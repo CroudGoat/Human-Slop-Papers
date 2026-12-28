@@ -427,6 +427,11 @@ def run_repro_command(
     with tempfile.TemporaryDirectory() as tmp:
         work_dir = Path(tmp) / "case"
         shutil.copytree(case_dir, work_dir, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        if expected_file:
+            # Remove expected baseline from the execution sandbox so scripts cannot read and echo it.
+            stale_expected = work_dir / expected_file
+            if stale_expected.exists():
+                stale_expected.unlink()
         if output_file:
             # Remove pre-existing baseline copy so the script must actually produce output_file.
             stale = work_dir / output_file
@@ -687,6 +692,21 @@ def check_visuals_sync(root: Path, report: Report) -> None:
     report.add("visuals-sync", "pass" if proc.returncode == 0 else "fail", detail)
 
 
+def check_claims_audit(root: Path, report: Report) -> None:
+    audit_script = root / "scripts" / "audit_claims.py"
+    if not audit_script.is_file():
+        report.add("claims-audit", "skip", "scripts/audit_claims.py not found")
+        return
+    proc = subprocess.run(
+        [sys.executable, str(audit_script), "--root", str(root)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    detail = (proc.stdout or proc.stderr).strip()
+    report.add("claims-audit", "pass" if proc.returncode == 0 else "fail", detail)
+
+
 def run_validation(
     root: Path,
     only_case: str | None = None,
@@ -694,6 +714,7 @@ def run_validation(
     strict_torch_diff: bool = False,
     check_catalog: bool = False,
     check_visuals: bool = False,
+    audit_claims: bool = False,
 ) -> Report:
     report = Report()
     case_dirs = iter_case_dirs(root, only_case=only_case)
@@ -720,6 +741,9 @@ def run_validation(
     if check_visuals and not only_case:
         check_visuals_sync(root, report)
 
+    if audit_claims and not only_case:
+        check_claims_audit(root, report)
+
     if check_catalog and not only_case and not report.errors:
         check_catalog_files(root, case_dirs, report)
 
@@ -739,6 +763,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--write-catalog", action="store_true", help="Regenerate catalog.json and llms.txt.")
     parser.add_argument("--check-catalog", action="store_true", help="Fail if catalog.json or llms.txt is stale.")
     parser.add_argument("--check-visuals", action="store_true", help="Fail if any verification.svg differs from scripts/generate_visuals.py.")
+    parser.add_argument("--audit-claims", action="store_true", help="Run scripts/audit_claims.py (SHA-256 checksums + raw numeric claim assertions).")
     parser.add_argument("--json-report", type=Path, default=None, help="Write machine-readable JSON report.")
     parser.add_argument("--markdown-summary", type=Path, default=None, help="Write Markdown summary table.")
     args = parser.parse_args(argv)
@@ -758,6 +783,7 @@ def main(argv: list[str] | None = None) -> int:
             strict_torch_diff=args.strict_torch_diff,
             check_catalog=args.check_catalog,
             check_visuals=args.check_visuals,
+            audit_claims=args.audit_claims,
         )
     except FileNotFoundError as exc:
         print(f"[FAIL] {exc}", file=sys.stderr)

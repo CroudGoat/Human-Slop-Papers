@@ -29,7 +29,7 @@ python3 scripts/new_case.py \
 python3 scripts/validate.py --write-catalog
 
 # 3. Validate the whole repository (CI default)
-python3 scripts/validate.py --check-catalog --check-visuals
+python3 scripts/validate.py --check-catalog --check-visuals --audit-claims
 python3 -m unittest discover -s tests -v
 
 # 4. Validate a single case (add --run-torch for PyTorch CPU cases)

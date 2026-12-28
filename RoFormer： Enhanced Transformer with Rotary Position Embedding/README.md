@@ -20,5 +20,5 @@
 
 - **数値検証:** Direct BF16 cast vs save_pretrained/from_pretrained leaves 63/64 inv_freq components different; max output gap reaches 0.00781 (pos 31) and 0.01172-0.01367 (pos 1023) across 3 seeds.
 - **対照条件:** Restoring original inv_freq yields exact match (restored True, gap=0.0) on all 3 seeds and both sequence lengths.
-- **データ整合性:** rope.log records 3 distinct seeds with identical state_dict weights and distinct long-context gap magnitudes.
+- **データ整合性:** rope.log records 3 seeds (0, 1, 2) with identical saved state_dict weights and pos-1023 gaps 0.01171875 (seed 0), 0.013671875 (seed 1), and 0.01171875 (seed 2).
 - **再生成:** `python3 scripts/generate_visuals.py`

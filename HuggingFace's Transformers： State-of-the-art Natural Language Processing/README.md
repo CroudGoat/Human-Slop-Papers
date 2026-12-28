@@ -18,7 +18,7 @@ Llama、Qwen2、Mistralの小型ランダムモデル各3シード。constraints
 
 ![Verification plot](verification.svg)
 
-- **数値検証:** Across 9 (model, seed) runs (Llama/Qwen2/Mistral x 3), EOS(=0) is selected 9/9 unpadded (100%) vs 0/9 left-padded (0%) under encoder_no_repeat_ngram_size=1.
-- **対照条件:** Removing the constraint on the same left-padded inputs restores EOS selection to 9/9 (100%); unbiased control logs raw logit max diffs <=4.5e-8.
-- **データ整合性:** constraints.txt and control.txt cover 27 distinct (model, seed, constraint) rows each with verified version headers.
+- **数値検証:** On encoder rows (9 of 27 per file), EOS(=0) is selected 9/9 unpadded vs 0/9 left-padded under encoder_no_repeat_ngram_size=1. Note: all 9 Mistral rows in both constraints.txt and control.txt match the corresponding Llama rows bit-for-bit (effectively 2 distinct model outputs).
+- **対照条件:** Removing the constraint on the same left-padded inputs restores EOS selection to 9/9; unbiased control logs raw logit max diffs <=4.47e-8.
+- **データ整合性:** constraints.txt and control.txt contain 27 rows each with identical Mistral==Llama rows (9/9 in both files) and distinct Qwen2 rows (0/9 match), explicitly disclosed as a cross-label identity note.
 - **再生成:** `python3 scripts/generate_visuals.py`

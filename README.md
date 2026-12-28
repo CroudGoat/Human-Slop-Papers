@@ -11,7 +11,7 @@ AI論文の式、公開実装、評価器を小さな反例で調べる。各フ
 
 **数値計算の検証**　[LayerNorm](Layer%20Normalization/) · [RMSNorm](Root%20Mean%20Square%20Layer%20Normalization/) · [Gradient Clipping](On%20the%20difficulty%20of%20training%20Recurrent%20Neural%20Networks/) · [Cross Entropy](Cross%20Entropy%20Loss/) · [AdamW](Decoupled%20Weight%20Decay%20Regularization/)
 
-[検算手順と対象バージョン](REPRODUCE.md) · `python3 scripts/validate.py --check-catalog --check-visuals` でリポジトリ全体・検証画像・データ整合性・標準ライブラリ検算を一括検証できる。全24件に数値検証・対照条件・実データ駆動の `verification.svg`・データ整合性チェック（`evidence` フィールド）を収録しており、論理や前提のみの指摘は受理しない。探索的な検証記録。後年のライブラリに生じる現象、既報、論文の仮定に関する反例を含む。個々の事例から研究不正、実運用での頻度、論文の性能値への影響は判断しない。
+[検算手順と対象バージョン](REPRODUCE.md) · `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims` でリポジトリ全体・検証画像・SHA-256改ざん検知・全24件の数値主張アサーション・標準ライブラリ検算を一括検証できる。全24件に数値検証・対照条件・実データ駆動の `verification.svg`・データ整合性チェック（`evidence` フィールド）を収録しており、論理や前提のみの指摘は受理しない。探索的な検証記録。後年のライブラリに生じる現象、既報、論文の仮定に関する反例を含む。個々の事例から研究不正、実運用での頻度、論文の性能値への影響は判断しない。
 
 ## 正規化・損失・最適化
 

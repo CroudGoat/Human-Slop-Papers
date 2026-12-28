@@ -30,11 +30,12 @@ jobs:
       - name: Run harness unit tests
         run: python -m unittest discover -s tests -v
 
-      - name: Validate repository, visuals, and stdlib reproducers
+      - name: Validate repository, visuals, claims, and stdlib reproducers
         run: |
           python scripts/validate.py \
             --check-catalog \
             --check-visuals \
+            --audit-claims \
             --json-report validation-report.json \
             --markdown-summary validation-summary.md
 

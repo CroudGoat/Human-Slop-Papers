@@ -57,8 +57,8 @@ Individual case write-ups are in Japanese.
 Requires Python 3.10 or later. Run from the repository root.
 
 ```sh
-python3 scripts/validate.py --check-catalog --check-visuals  # repository, visuals, integrity, and stdlib reproducers
-python3 scripts/validate.py --run-torch                      # also run CPU PyTorch reproducers
+python3 scripts/validate.py --check-catalog --check-visuals --audit-claims  # repository, visuals, checksums, claim assertions, and stdlib reproducers
+python3 scripts/validate.py --run-torch --strict-torch-diff                 # also run CPU PyTorch reproducers strictly
 ```
 
 The second command requires PyTorch. These commands execute only cases that declare a `case.json` manifest, plus the root-level checks. See [REPRODUCE.md](REPRODUCE.md) for the remaining cases, target versions, and external files.

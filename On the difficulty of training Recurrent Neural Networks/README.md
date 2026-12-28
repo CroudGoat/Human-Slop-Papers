@@ -24,7 +24,7 @@ CPU 8スレッドの記録では1枚だとノルムが無限大になり更新�
 
 ![Verification plot](verification.svg)
 
-- **数値検証:** For constant FP16 4096x4096 gradient (exact norm 65,408, finite in FP16), 1-chunk clipping reports inf and leaves 0/16,777,216 (0%) nonzero at 8 threads.
+- **数値検証:** For constant FP16 4096x4096 gradient (exact norm 65,408, finite in FP16), 1-chunk clipping reports inf and leaves 0/16,777,216 nonzero at 8 threads; 1024x1024 1-chunk reports inf only at 1 thread (survives at 2/4/8 threads).
 - **対照条件:** Splitting the identical tensor into 4 chunks (or checking FP64 double_norm=65,408 in threads.json) keeps 16,777,216/16,777,216 (100%) nonzero.
 - **データ整合性:** matrix.json, threads.json, half.json, and result.json record cross-thread, cross-dtype, and foreach comparisons with exact FP64 norms.
 - **再生成:** `python3 scripts/generate_visuals.py`

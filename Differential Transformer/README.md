@@ -23,7 +23,7 @@
 
 ![Verification plot](verification.svg)
 
-- **数値検証:** Upstream flat key repeat deviates from FlashDiff2 by up to 0.7697 (output) and 10.1716 (key grad) at kv=1 across 3 seeds.
+- **数値検証:** Upstream flat key repeat deviates from FlashDiff2 by up to 0.7697 (output, seed 0, kv=1) and 15.4061 (key grad, seed 1, kv=1) across 3 seeds (seed 0: 10.1716, seed 2: 9.6809).
 - **対照条件:** At kv=8 (repeat=1) and with paired-repeat fix across all kv in {8,4,2,1}, max output diff stays <=4.8e-7.
 - **データ整合性:** results.jsonl records 12 distinct (seed, kv) runs with non-identical floating-point deltas matching upstream vs paired layouts.
 - **再生成:** `python3 scripts/generate_visuals.py`

@@ -13,8 +13,8 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "Fixed strings '0' and '.' pass 31/31 (100%) language:response_language checks (19/31 full prompts); echo prefix passes 41/41 metadata-only repeat checks.",
-    "control": "Detectable multi-option response (options.csv) avoids language-detection fallback and triggers constrained_response (10/10).",
-    "data_integrity": "SHA256SUMS pins audit outputs; zero.csv, dot.csv, and options.csv each contain 834 instruction rows (541 prompts) with distinct pass totals (96, 81, 66)."
+    "numeric_check": "Fixed strings '0' and '.' pass 31/31 (100%) language:response_language checks (19/31 full prompts); echo prefix passes 41/41 metadata-only repeat checks (33/41 full prompts).",
+    "control": "options.csv avoids language-detection fallback (0/31 language pass) and passes constrained_response (10/10).",
+    "data_integrity": "SHA256SUMS pins the 6 external upstream input/code files (not the output CSVs). Output CSVs and audit.txt are pinned in scripts/data_checksums.json; zero/dot/options.csv each contain 834 instruction rows (541 prompts), with prompt_pass totals (96, 81, 66) and instruction_pass totals (239, 222, 198) matching audit.txt. Caveat: requirements.lock lists regex==2026.12.31 (unverified against PyPI)."
   }
 }

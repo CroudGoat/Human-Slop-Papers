@@ -5,16 +5,17 @@
 Python 3.10以降の標準ライブラリのみで、構造・相対リンク・構文・JSON/CSV・衛生検査（巨大バイナリやローカルパス混入の検出）・標準ライブラリ検算および `case.json` マニフェストを一括検証できる。
 
 ```sh
-python3 scripts/validate.py --check-catalog --check-visuals
+python3 scripts/validate.py --check-catalog --check-visuals --audit-claims
 python3 scripts/generate_visuals.py --check
+python3 scripts/audit_claims.py
 python3 -m unittest discover -s tests -v
 ```
 
 特定のフォルダだけを検証する場合、または CPU 版 PyTorch 検算も含めて実行する場合:
 
 ```sh
-python3 scripts/validate.py --case "Layer Normalization" --run-torch
-python3 scripts/validate.py --run-torch
+python3 scripts/validate.py --case "Layer Normalization" --run-torch --strict-torch-diff
+python3 scripts/validate.py --run-torch --strict-torch-diff
 ```
 
 ## 外部データを使わない検算 / Standalone Stdlib Checks

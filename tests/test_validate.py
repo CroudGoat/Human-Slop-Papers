@@ -254,6 +254,25 @@ class ValidateTests(unittest.TestCase):
             self.assertTrue(any("unsafe SVG" in e for e in report.errors))
             self.assertTrue(any("duplicate data file SHA-256" in e for e in report.errors))
 
+    def test_repro_cannot_read_expected_file_to_cheat(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            (case / "reproduce.py").write_text(
+                "from pathlib import Path\nprint(Path('expected.txt').read_text(), end='')\n",
+                encoding="utf-8",
+            )
+            status, details = validate.run_repro_command(
+                case_dir=case,
+                command=["python3", "reproduce.py"],
+                expected_file="expected.txt",
+                output_file=None,
+                deterministic=True,
+                timeout_sec=10,
+                strict_diff=True,
+            )
+            self.assertEqual(status, "fail", details)
+
 
 if __name__ == "__main__":
     unittest.main()

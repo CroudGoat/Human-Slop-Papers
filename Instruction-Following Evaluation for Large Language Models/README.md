@@ -22,5 +22,5 @@ Python 3.12で固定版のinstruction_following_evalパッケージとinput_data
 
 - **数値検証:** Fixed strings '0' and '.' pass 31/31 (100%) language:response_language checks (19/31 full prompts); echo prefix passes 41/41 metadata-only repeat checks.
 - **対照条件:** Detectable multi-option response (options.csv) avoids language-detection fallback and triggers constrained_response (10/10).
-- **データ整合性:** SHA256SUMS pins audit outputs; zero.csv, dot.csv, and options.csv each contain 834 instruction rows (541 prompts) with distinct pass totals (96, 81, 66).
+- **データ整合性:** SHA256SUMS pins the 6 external input/code files (not the output CSVs); output CSVs and audit.txt are pinned in scripts/data_checksums.json. zero/dot/options.csv each hold 834 rows (541 prompts) with prompt_pass=(96,81,66) and instruction_pass=(239,222,198) matching audit.txt. Caveat: requirements.lock lists regex==2026.12.31 (unverified against PyPI).
 - **再生成:** `python3 scripts/generate_visuals.py`

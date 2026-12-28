@@ -13,8 +13,8 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "Across 9 (model, seed) runs (Llama/Qwen2/Mistral x 3), EOS(=0) is selected 9/9 unpadded (100%) vs 0/9 left-padded (0%) under encoder_no_repeat_ngram_size=1.",
-    "control": "Removing the constraint on the same left-padded inputs restores EOS selection to 9/9 (100%); unbiased control logs raw logit max diffs <=4.5e-8.",
-    "data_integrity": "constraints.txt and control.txt cover 27 distinct (model, seed, constraint) rows each with verified version headers."
+    "numeric_check": "On encoder rows (9 of 27 per file), EOS(=0) is selected 9/9 unpadded vs 0/9 left-padded under encoder_no_repeat_ngram_size=1. Note: all 9 Mistral rows in both constraints.txt and control.txt match the corresponding Llama rows bit-for-bit (effectively 2 distinct model outputs: Llama/Mistral and Qwen2).",
+    "control": "Removing the constraint on the same left-padded inputs restores EOS selection to 9/9; unbiased control logs raw logit max diffs <=4.47e-8.",
+    "data_integrity": "constraints.txt and control.txt contain 27 rows each (3 models x 3 seeds x 3 constraints) with identical Mistral==Llama rows (9/9 in both files) and distinct Qwen2 rows (0/9 match vs Llama), explicitly disclosed as a cross-label identity note."
   }
 }

@@ -13,7 +13,7 @@
 
 ## Verification output
 
-<!-- Paste the output of `python3 scripts/validate.py --check-catalog --check-visuals` (add `--run-torch` for PyTorch cases). -->
+<!-- Paste the output of `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims` (add `--run-torch --strict-torch-diff` for PyTorch cases). -->
 
 ```text
 ```

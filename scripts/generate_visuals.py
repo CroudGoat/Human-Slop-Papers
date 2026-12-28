@@ -15,7 +15,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 WIDTH = 720
-HEIGHT = 340
+HEIGHT = 356
 BG = "#ffffff"
 PANEL = "#f8fafc"
 BORDER = "#cbd5e1"
@@ -120,7 +120,7 @@ def bar_chart(
         lx += 160
 
     if note:
-        lines.append(f'<text x="24" y="{HEIGHT - 14}" font-family="ui-sans-serif, sans-serif" font-size="10" fill="{MUTED}">{esc(note)}</text>')
+        lines.append(f'<text x="24" y="{HEIGHT - 28}" font-family="ui-sans-serif, sans-serif" font-size="10" fill="{MUTED}">{esc(note)}</text>')
 
     lines.extend(svg_footer())
     return "\n".join(lines)
@@ -181,7 +181,7 @@ def line_chart(
         lx += 200
 
     if note:
-        lines.append(f'<text x="24" y="{HEIGHT - 14}" font-family="ui-sans-serif, sans-serif" font-size="10" fill="{MUTED}">{esc(note)}</text>')
+        lines.append(f'<text x="24" y="{HEIGHT - 28}" font-family="ui-sans-serif, sans-serif" font-size="10" fill="{MUTED}">{esc(note)}</text>')
 
     lines.extend(svg_footer())
     return "\n".join(lines)
@@ -253,7 +253,7 @@ def grouped_bar_chart(
         lx += max(120, len(sname) * 7 + 36)
 
     if note:
-        lines.append(f'<text x="24" y="{HEIGHT - 14}" font-family="ui-sans-serif, sans-serif" font-size="10" fill="{MUTED}">{esc(note)}</text>')
+        lines.append(f'<text x="24" y="{HEIGHT - 28}" font-family="ui-sans-serif, sans-serif" font-size="10" fill="{MUTED}">{esc(note)}</text>')
 
     lines.extend(svg_footer())
     return "\n".join(lines)
@@ -484,7 +484,7 @@ def build_all(root: Path) -> dict[str, str]:
     ct = parse_eos_rate(root / d / "control.txt")
     out[d] = grouped_bar_chart(
         "Transformers Left-Pad + encoder_no_repeat_ngram Blocks EOS",
-        "EOS(=0) selection rate across Llama/Qwen2/Mistral (3 seeds each, n=9 per condition)",
+        "EOS(=0) selection rate on encoder rows only (9 of 27; Mistral matches Llama 9/9 identically)",
         ref_map["HuggingFace's Transformers: State-of-the-art Natural Language Processing"],
         ["unpadded", "left-padded", "padded no-constraint"],
         [
@@ -526,7 +526,7 @@ def build_all(root: Path) -> dict[str, str]:
         y_min=0,
         y_max=115,
         fmt="{:.1f}",
-        note="data: zero/dot/options/echo.csv (SHA256 verified)",
+        note="data: zero/dot/options/echo.csv (pinned in scripts/data_checksums.json)",
     )
 
     # 12. Layer Normalization (from layer.jsonl)
@@ -536,7 +536,7 @@ def build_all(root: Path) -> dict[str, str]:
         return next(r["norm"] for r in lrows if r["width"] == w and r["mode"] == m)
     out[d] = grouped_bar_chart(
         "LayerNorm Backward Residual Gradient Norm (Output Sum = 0)",
-        f"Exact gradient is 0; direct CPU BF16 leaves residual norm up to {lnorm(4096, 'bf16'):,.1f} at width=4096",
+        f"Exact gradient is 0; direct CPU BF16 leaves residual norm up to {lnorm(4096, 'bf16'):,.1f} (FP32 w=768 is 0.000423)",
         ref_map["Layer Normalization"],
         ["width=128", "width=768", "width=4096"],
         [
@@ -585,7 +585,7 @@ def build_all(root: Path) -> dict[str, str]:
         zero_rates.append(100.0 * z / len(sub))
         totals.append((z, len(sub)))
     out[d] = bar_chart(
-        "LongBench Code Scoring: Gold Reference Scored as 0.0",
+        "LongBench Gold Code Scored 0.0 (24 / 1,600 = 1.5%)",
         "Passing exact ground-truth code as prediction gets 0 on lines with #, //, or backticks",
         ref_map["LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding"],
         [
@@ -654,21 +654,26 @@ def build_all(root: Path) -> dict[str, str]:
     olines = (root / d / "results.txt").read_text(encoding="utf-8").splitlines()
     lor_w3 = float(olines[0].split("log_odds_ratio ")[1].split()[0])
     lor_w4 = float(olines[1].split("log_odds_ratio ")[1].split()[0])
+    # Matched length-normalized log-odds (mean log-prob over scored tokens: length=2 for width=3).
+    lp_a_norm = math.log(0.495) / 2.0
+    lp_b_norm = math.log(0.315) / 2.0
+    p_a_norm, p_b_norm = math.exp(lp_a_norm), math.exp(lp_b_norm)
+    analytic_lor = math.log((p_a_norm / (1.0 - p_a_norm)) / (p_b_norm / (1.0 - p_b_norm)))
     out[d] = bar_chart(
         "ORPO: Right-Side PAD Reverses Preference Log-Odds Ratio",
-        "Identical model probs flip log_odds_ratio from +0.618 (width=3) to -3.104 (width=4 w/ PAD)",
+        "Identical model probs flip length-normalized log_odds_ratio from +0.618 to -3.104 (w/ PAD)",
         ref_map["ORPO: Monolithic Preference Optimization without Reference Model"],
         [
             ("no PAD (width=3)", lor_w3, BLUE, "correct preference"),
             ("with PAD (width=4)", lor_w4, RED, "reversed preference"),
-            ("analytic no-PAD", math.log((0.495 / 0.505) / (0.315 / 0.685)), TEAL, "exact control"),
+            ("analytic norm ctrl", analytic_lor, TEAL, "exact length-norm"),
         ],
         y_label="log odds ratio",
         y_min=-3.8,
         y_max=1.3,
         fmt="{:.3f}",
         zero_line=True,
-        note="data: results.txt (post_eos_grad nonzero only at width=4)",
+        note="data: results.txt (length-norm mean logp)",
     )
 
     # 18. Gradient Clipping (from matrix.json + threads.json)
@@ -683,7 +688,7 @@ def build_all(root: Path) -> dict[str, str]:
     ]
     out[d] = bar_chart(
         "FP16 Gradient Clipping: Surviving Nonzero Elements by Partition",
-        "Exact norm is 65,408 (finite in FP16), yet 1-chunk reports inf and zeroes 100% of grads",
+        "4096^2 (8t) and 1024^2 (1t) 1-chunk report inf; 1024^2 (2t/4t/8t) survive (thread-dependent)",
         ref_map["On the difficulty of training Recurrent Neural Networks"],
         [
             ("4096^2 1-chunk (8t)", pct_nonzero[0], RED, "wiped to 0 (norm=inf)"),
@@ -790,7 +795,7 @@ def build_all(root: Path) -> dict[str, str]:
         y_min=0,
         y_max=1.1,
         fmt="{:.3f}",
-        note="data: trace.jsonl (q_len=2, k_len=5)",
+        note="data: trace.jsonl (q_len=2, k_len=5; [3,1,1] max err=1.43e-6)",
     )
 
     # 23. RMSNorm
@@ -828,8 +833,8 @@ def build_all(root: Path) -> dict[str, str]:
             ("extreme (3,1) 0.501", 0.876, RED, "below uniform"),
         ],
         y_label="auxiliary loss L",
-        y_min=0.75,
-        y_max=1.08,
+        y_min=0.0,
+        y_max=1.15,
         fmt="{:.3f}",
         note="verify: reproduce.py (exact rational)",
     )

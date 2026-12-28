@@ -40,7 +40,7 @@ def main() -> None:
     assert all(r["max_vio"] == 0.0 and r["bias"] == 0.0 for r in ctrl_balanced)
 
     print(f"cumulative_osc=({total_a},{total_b}) per_step_load_a={[r['load_a'] for r in osc]} max_vio=0.5")
-    for r in osc[:4]:
+    for r in osc:
         print(f"step={r['step']} bias={r['bias']:.2f} load=({r['load_a']},{r['load_b']}) max_vio={r['max_vio']:.2f}")
     print(f"control_balanced load_a={[r['load_a'] for r in ctrl_balanced]} max_vio=0.0")
     print("check=ok mean_balanced_step_skewed=true")
