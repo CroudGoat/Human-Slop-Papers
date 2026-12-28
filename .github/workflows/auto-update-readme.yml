@@ -9,6 +9,7 @@ on:
       - "formal/lean/*.lean"
       - "formal/rocq/*.v"
       - "formal/z3/verify_all.py"
+      - "replications/*.json"
       - "scripts/readme_sections.json"
       - "scripts/update_readme.py"
       - "scripts/validate.py"
@@ -41,12 +42,12 @@ jobs:
 
       - name: Commit updated files if changed
         run: |
-          if git diff --quiet catalog.json llms.txt README.md README.en.md; then
+          if git diff --quiet catalog.json llms.txt README.md README.en.md replications/README.md; then
             echo "Already up to date."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catalog.json llms.txt README.md README.en.md
-          git commit -m "docs(auto): sync catalog, llms.txt, and README tables"
+          git add catalog.json llms.txt README.md README.en.md replications/README.md
+          git commit -m "docs(auto): sync catalog, llms.txt, README, and replication tables"
           git push origin main

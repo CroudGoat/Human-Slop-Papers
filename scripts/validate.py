@@ -25,6 +25,7 @@ SYSTEM_DIRS = frozenset({
     "__pycache__",
     "formal",
     "notes",
+    "replications",
     "schema",
     "scripts",
     "templates",
@@ -84,6 +85,8 @@ VALID_VERDICT_RESULTS = frozenset({
     "numeric-boundary-proven",
     "benchmark-bug-proven",
 })
+VALID_REPLICATION_OUTCOMES = frozenset({"reproduced", "partial", "not-reproduced", "upstream-fixed"})
+DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 VALID_REPRO_KINDS = frozenset({"stdlib", "root-stdlib", "torch-cpu", "external-data"})
 
 # Match leaked local filesystem paths outside generic placeholder docs.
@@ -770,6 +773,75 @@ def check_claims_audit(root: Path, report: Report) -> None:
     report.add("claims-audit", "pass" if proc.returncode == 0 else "fail", detail)
 
 
+def check_replications(root: Path, case_dirs: list[Path], report: Report) -> None:
+    rep_dir = root / "replications"
+    if not rep_dir.is_dir():
+        return
+    rep_files = sorted(rep_dir.glob("*.json"))
+    valid_cases = {d.name for d in case_dirs}
+    issues: list[str] = []
+    required = {
+        "case",
+        "date",
+        "verifier",
+        "outcome",
+        "environment",
+        "command",
+        "observed_output",
+        "matches_baseline",
+        "ai_assisted",
+    }
+    allowed = required | {"notes"}
+    for path in rep_files:
+        rel = path.relative_to(root)
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            issues.append(f"{rel}: invalid JSON ({exc})")
+            continue
+        if not isinstance(data, dict):
+            issues.append(f"{rel}: root must be a JSON object")
+            continue
+        missing = sorted(required - set(data.keys()))
+        extra = sorted(set(data.keys()) - allowed)
+        if missing:
+            issues.append(f"{rel}: missing fields {missing}")
+        if extra:
+            issues.append(f"{rel}: unknown fields {extra}")
+        if data.get("case") not in valid_cases:
+            issues.append(f"{rel}: unknown case folder {data.get('case')!r}")
+        if not isinstance(data.get("date"), str) or not DATE_RE.match(data["date"]):
+            issues.append(f"{rel}: date must match YYYY-MM-DD")
+        if not isinstance(data.get("verifier"), str) or len(data["verifier"].strip()) < 2:
+            issues.append(f"{rel}: verifier must be >=2 chars")
+        if data.get("outcome") not in VALID_REPLICATION_OUTCOMES:
+            issues.append(f"{rel}: invalid outcome {data.get('outcome')!r}")
+        env = data.get("environment")
+        if not isinstance(env, dict):
+            issues.append(f"{rel}: environment must be an object")
+        else:
+            env_req = {"os", "python", "packages"}
+            env_allowed = env_req | {"hardware"}
+            if not env_req.issubset(env.keys()) or not set(env.keys()).issubset(env_allowed):
+                issues.append(f"{rel}: environment must have os, python, packages (and optional hardware)")
+            elif any(not isinstance(env[k], str) or len(env[k].strip()) < 2 for k in env):
+                issues.append(f"{rel}: environment values must be non-empty strings")
+        if not isinstance(data.get("command"), str) or len(data["command"].strip()) < 2:
+            issues.append(f"{rel}: command must be a non-empty string")
+        if not isinstance(data.get("observed_output"), str) or len(data["observed_output"].strip()) < 10:
+            issues.append(f"{rel}: observed_output must be >=10 chars")
+        if not isinstance(data.get("matches_baseline"), bool):
+            issues.append(f"{rel}: matches_baseline must be a boolean")
+        if not isinstance(data.get("ai_assisted"), bool):
+            issues.append(f"{rel}: ai_assisted must be a boolean")
+        if "notes" in data and not isinstance(data["notes"], str):
+            issues.append(f"{rel}: notes must be a string")
+    if issues:
+        report.add("replications", "fail", "; ".join(issues[:10]))
+    else:
+        report.add("replications", "pass", f"validated {len(rep_files)} independent replication records")
+
+
 def check_readme_sync(root: Path, report: Report) -> None:
     update_script = root / "scripts" / "update_readme.py"
     if not update_script.is_file():
@@ -812,6 +884,8 @@ def run_validation(
     check_data_files(root, all_files, report)
     check_hygiene(root, all_files, report)
     check_data_integrity(root, all_files, report)
+    if not only_case:
+        check_replications(root, case_dirs, report)
 
     manifest_paths = sorted(p for p in all_files if p.name == "case.json")
     if manifest_paths:

@@ -17,6 +17,7 @@ SYSTEM_DIRS = frozenset({
     "__pycache__",
     "formal",
     "notes",
+    "replications",
     "schema",
     "scripts",
     "templates",
@@ -29,6 +30,8 @@ CATALOG_START = "<!-- AUTO-CATALOG:START -->"
 CATALOG_END = "<!-- AUTO-CATALOG:END -->"
 SECTIONS_START = "<!-- AUTO-SECTIONS:START -->"
 SECTIONS_END = "<!-- AUTO-SECTIONS:END -->"
+REPLICATIONS_START = "<!-- AUTO-REPLICATIONS:START -->"
+REPLICATIONS_END = "<!-- AUTO-REPLICATIONS:END -->"
 
 DEFAULT_SECTIONS = [
     {"key": "norm_opt", "ja": "正規化・損失・最適化", "en": "Normalization, Loss, and Optimization"},
@@ -90,12 +93,25 @@ def load_cases(root: Path) -> list[dict]:
     return cases
 
 
-def compute_counts(root: Path, cases: list[dict]) -> dict:
+def load_replications(root: Path) -> list[dict]:
+    rep_dir = root / "replications"
+    if not rep_dir.is_dir():
+        return []
+    records: list[dict] = []
+    for path in sorted(rep_dir.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["_file"] = path.name
+        records.append(data)
+    return records
+
+
+def compute_counts(root: Path, cases: list[dict], replications: list[dict]) -> dict:
     cats = collections.Counter(c["category"] for c in cases)
     statuses = collections.Counter(c["status"] for c in cases)
     repros = collections.Counter(c["repro"]["kind"] for c in cases)
     verdicts = collections.Counter(c["verdict"]["result"] for c in cases)
     formal_status = collections.Counter(c["verdict"].get("formal_status", "empirical-only") for c in cases)
+    rep_outcomes = collections.Counter(r["outcome"] for r in replications)
     lean_files = sorted((root / "formal" / "lean").glob("*.lean")) if (root / "formal" / "lean").is_dir() else []
     rocq_files = sorted((root / "formal" / "rocq").glob("*.v")) if (root / "formal" / "rocq").is_dir() else []
     z3_cases = sum(1 for c in cases if c["verdict"].get("formal_z3"))
@@ -123,6 +139,9 @@ def compute_counts(root: Path, cases: list[dict]) -> dict:
         "z3_cases": z3_cases,
         "z3_topics": z3_topics,
         "z3_checks": z3_checks,
+        "replications_total": len(replications),
+        "rep_outcomes": rep_outcomes,
+        "replicated_cases": len({r["case"] for r in replications}),
     }
 
 
@@ -142,6 +161,7 @@ def render_stats_block(counts: dict, lang: str) -> str:
             f"| 形式検証ファイル | Lean 4: **{c['lean_files']}** ファイル（ケース連携 {c['linked_lean']}） / Rocq・Coq: **{c['rocq_files']}** ファイル（ケース連携 {c['linked_rocq']}） / Z3 SMT: **{c['z3_topics']}** テーマ・**{c['z3_checks']}** 検査（ケース連携 {c['z3_cases']}） |",
             f"| 再現種別 (`repro.kind`) | `external-data`: {c['repros']['external-data']} / `stdlib`: {c['repros']['stdlib']} / `torch-cpu`: {c['repros']['torch-cpu']} / `root-stdlib`: {c['repros']['root-stdlib']} |",
             f"| 上流状況 (`status`) | `upstream-reported`: {c['statuses']['upstream-reported']} / `unreported`: {c['statuses']['unreported']} / `mathematical-property`: {c['statuses']['mathematical-property']} / `known-limitation`: {c['statuses']['known-limitation']} / `upstream-fixed`: {c['statuses']['upstream-fixed']} |",
+            f"| 独立追試ログ ([`replications/`](replications/README.md)) | **{c['replications_total']} 件**（対象 {c['replicated_cases']} ケース：`reproduced`: {c['rep_outcomes']['reproduced']} / `partial`: {c['rep_outcomes']['partial']} / `not-reproduced`: {c['rep_outcomes']['not-reproduced']} / `upstream-fixed`: {c['rep_outcomes']['upstream-fixed']}） |",
         ]
     else:
         lines = [
@@ -153,17 +173,38 @@ def render_stats_block(counts: dict, lang: str) -> str:
             f"| Formal proof files | Lean 4: **{c['lean_files']}** files ({c['linked_lean']} linked) / Rocq/Coq: **{c['rocq_files']}** files ({c['linked_rocq']} linked) / Z3 SMT: **{c['z3_topics']}** topics / **{c['z3_checks']}** checks ({c['z3_cases']} linked) |",
             f"| Reproducer kind (`repro.kind`) | `external-data`: {c['repros']['external-data']} / `stdlib`: {c['repros']['stdlib']} / `torch-cpu`: {c['repros']['torch-cpu']} / `root-stdlib`: {c['repros']['root-stdlib']} |",
             f"| Upstream status (`status`) | `upstream-reported`: {c['statuses']['upstream-reported']} / `unreported`: {c['statuses']['unreported']} / `mathematical-property`: {c['statuses']['mathematical-property']} / `known-limitation`: {c['statuses']['known-limitation']} / `upstream-fixed`: {c['statuses']['upstream-fixed']} |",
+            f"| Independent replications ([`replications/`](replications/README.md)) | **{c['replications_total']}** ({c['replicated_cases']} cases: `reproduced`: {c['rep_outcomes']['reproduced']} / `partial`: {c['rep_outcomes']['partial']} / `not-reproduced`: {c['rep_outcomes']['not-reproduced']} / `upstream-fixed`: {c['rep_outcomes']['upstream-fixed']}) |",
         ]
     return "\n".join([STATS_START, *lines, STATS_END])
 
 
-def render_catalog_block(cases: list[dict], lang: str) -> str:
+def format_rep_cell(reps: list[dict]) -> str:
+    if not reps:
+        return "—"
+    cnt = collections.Counter(r["outcome"] for r in reps)
+    parts: list[str] = []
+    if cnt["reproduced"]:
+        parts.append(f"{cnt['reproduced']} reproduced")
+    if cnt["partial"]:
+        parts.append(f"{cnt['partial']} partial")
+    if cnt["not-reproduced"]:
+        parts.append(f"{cnt['not-reproduced']} not-repro")
+    if cnt["upstream-fixed"]:
+        parts.append(f"{cnt['upstream-fixed']} fixed")
+    return " / ".join(parts)
+
+
+def render_catalog_block(cases: list[dict], replications: list[dict], lang: str) -> str:
+    by_case: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in replications:
+        by_case[r["case"]].append(r)
+
     if lang == "ja":
-        summary = f"全 {len(cases)} ケースの判定・形式検証一覧（自動生成）"
-        header = "| # | ケース | カテゴリ | 判定 | 形式検証 | 再現種別 | 状態 |"
+        summary = f"全 {len(cases)} ケースの判定・形式検証・追試一覧（自動生成）"
+        header = "| # | ケース | カテゴリ | 判定 | 形式検証 | 追試 | 再現種別 | 状態 |"
     else:
-        summary = f"Full verdict and formal-verification table ({len(cases)} cases, auto-generated)"
-        header = "| # | Case | Category | Verdict | Formal | Repro | Status |"
+        summary = f"Full verdict, formal-verification, and replication table ({len(cases)} cases, auto-generated)"
+        header = "| # | Case | Category | Verdict | Formal | Replications | Repro | Status |"
 
     rows = [
         CATALOG_START,
@@ -171,7 +212,7 @@ def render_catalog_block(cases: list[dict], lang: str) -> str:
         f"<summary>{summary}</summary>",
         "",
         header,
-        "|---:|---|---|---|---|---|---|",
+        "|---:|---|---|---|---|---|---|---|",
     ]
     for idx, c in enumerate(cases, 1):
         folder_url = encode_folder(c["_folder"])
@@ -185,11 +226,32 @@ def render_catalog_block(cases: list[dict], lang: str) -> str:
         if v.get("formal_z3"):
             formal_links.append("[Z3](formal/z3/verify_all.py)")
         formal_cell = " · ".join(formal_links) if formal_links else "`empirical-only`"
+        rep_cell = format_rep_cell(by_case.get(c["_folder"], []))
         rows.append(
-            f"| {idx} | [{title}]({folder_url}/) | `{c['category']}` | `{v['result']}` | {formal_cell} | `{c['repro']['kind']}` | `{c['status']}` |"
+            f"| {idx} | [{title}]({folder_url}/) | `{c['category']}` | `{v['result']}` | {formal_cell} | {rep_cell} | `{c['repro']['kind']}` | `{c['status']}` |"
         )
     rows.extend(["", "</details>", CATALOG_END])
     return "\n".join(rows)
+
+
+def render_replications_table(replications: list[dict]) -> str:
+    if not replications:
+        return "\n".join([REPLICATIONS_START, "_No independent replication logs recorded yet._", REPLICATIONS_END])
+    lines = [
+        REPLICATIONS_START,
+        "| Date | Verifier | Case | Outcome | Environment | Baseline Match | Log |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for r in sorted(replications, key=lambda x: (x["date"], x["_file"]), reverse=True):
+        case_url = "../" + encode_folder(r["case"]) + "/"
+        env = r["environment"]
+        env_s = esc_cell(f"{env['os']} / Py {env['python']} / {env['packages']}")
+        match_s = "yes" if r["matches_baseline"] else "diff"
+        lines.append(
+            f"| `{r['date']}` | `{esc_cell(r['verifier'])}` | [{esc_cell(r['case'])}]({case_url}) | `{r['outcome']}` | {env_s} | `{match_s}` | [{r['_file']}]({r['_file']}) |"
+        )
+    lines.append(REPLICATIONS_END)
+    return "\n".join(lines)
 
 
 def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
@@ -253,10 +315,10 @@ def replace_block(text: str, start: str, end: str, replacement: str) -> str:
     return text[:si] + replacement + text[ei + len(end):]
 
 
-def render_readme(readme_path: Path, cases: list[dict], counts: dict, meta: dict, lang: str) -> str:
+def render_readme(readme_path: Path, cases: list[dict], replications: list[dict], counts: dict, meta: dict, lang: str) -> str:
     text = readme_path.read_text(encoding="utf-8")
     text = replace_block(text, STATS_START, STATS_END, render_stats_block(counts, lang))
-    text = replace_block(text, CATALOG_START, CATALOG_END, render_catalog_block(cases, lang))
+    text = replace_block(text, CATALOG_START, CATALOG_END, render_catalog_block(cases, replications, lang))
     if SECTIONS_START in text and SECTIONS_END in text:
         text = replace_block(text, SECTIONS_START, SECTIONS_END, render_sections_block(cases, meta, lang))
     return text
@@ -264,7 +326,8 @@ def render_readme(readme_path: Path, cases: list[dict], counts: dict, meta: dict
 
 def sync_readmes(root: Path, check_only: bool) -> list[str]:
     cases = load_cases(root)
-    counts = compute_counts(root, cases)
+    replications = load_replications(root)
+    counts = compute_counts(root, cases, replications)
     meta = load_section_meta(root)
     targets = ((root / "README.md", "ja"), (root / "README.en.md", "en"))
     stale: list[str] = []
@@ -272,12 +335,23 @@ def sync_readmes(root: Path, check_only: bool) -> list[str]:
         if not path.is_file():
             continue
         current = path.read_text(encoding="utf-8")
-        updated = render_readme(path, cases, counts, meta, lang)
+        updated = render_readme(path, cases, replications, counts, meta, lang)
         if updated != current:
             if check_only:
                 stale.append(path.name)
             else:
                 path.write_text(updated, encoding="utf-8")
+
+    rep_readme = root / "replications" / "README.md"
+    if rep_readme.is_file():
+        current_rep = rep_readme.read_text(encoding="utf-8")
+        if REPLICATIONS_START in current_rep and REPLICATIONS_END in current_rep:
+            updated_rep = replace_block(current_rep, REPLICATIONS_START, REPLICATIONS_END, render_replications_table(replications))
+            if updated_rep != current_rep:
+                if check_only:
+                    stale.append("replications/README.md")
+                else:
+                    rep_readme.write_text(updated_rep, encoding="utf-8")
     return stale
 
 

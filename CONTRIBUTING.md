@@ -72,6 +72,7 @@ Every submission must declare an explicit pass/fail `verdict` (what is refuted/m
 A full pull request is not required.
 
 - **New candidate finding:** open the "Submit a finding" issue form.
+- **Independent replication ("I ran it too"):** open the "Log a replication" issue form, or add a structured JSON file under `replications/` with `python3 scripts/log_replication.py --case "<folder>" --verifier "@you" --run` (see [replications/README.md](replications/README.md)).
 - **Dispute, correction, or update** (failed reproduction, upstream fix, methodological caveat, prior art): open the "Dispute or update an entry" issue form.
 
 Reports that an entry is wrong are as useful as new findings. Security vulnerabilities follow [SECURITY.md](SECURITY.md) instead.

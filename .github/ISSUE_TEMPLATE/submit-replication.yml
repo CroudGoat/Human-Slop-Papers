@@ -1,0 +1,67 @@
+name: Log a replication (追試報告)
+description: Report that you independently ran an existing case ("reproduced", "partial", "not-reproduced", or "upstream-fixed").
+title: "[Replication] "
+labels: ["replication"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        日本語・English どちらも歓迎です。既存ケースを自分の環境で追試した結果を気軽に報告してください。
+        PR として `replications/<YYYY-MM-DD>-<handle>-<slug>.json` を直接追加することもできます（`python3 scripts/log_replication.py --help`）。
+        ローカルパス（`/home/...`, `/Users/...`）や秘密情報は含めないでください。
+  - type: input
+    id: case
+    attributes:
+      label: Target case folder (対象ケース名)
+      placeholder: e.g. Layer Normalization / Switch Transformers： ...
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Replication outcome (追試結果)
+      options:
+        - reproduced (再現した)
+        - partial (一部条件で再現)
+        - not-reproduced (再現しなかった / 環境・バージョン差)
+        - upstream-fixed (最新版で修正済みを確認)
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment (OS / Python / Package versions / Hardware)
+      placeholder: "OS: Ubuntu 24.04 / macOS 15\nPython: 3.12.8\nPackages: torch==2.16.0+cpu, transformers==5.24.1\nHardware: CPU x86_64 / Apple M3 / RTX ..."
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command executed (実行コマンド)
+      placeholder: "python3 scripts/validate.py --case \"Layer Normalization\" --run-torch"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Observed output (実測出力・主要数値)
+      description: Paste the key observed output or diff. Remove any local paths or hostnames.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / screenshots / upstream links (補足・スクショ・関連リンク)
+      description: Optional. Attach a screenshot, note version differences, or link an upstream fix PR.
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I actually ran the command above in the stated environment and removed local paths / secrets.
+          required: true
+        - label: Any AI assistance is disclosed in the Notes above, or none was used.
+          required: true

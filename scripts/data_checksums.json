@@ -95,5 +95,6 @@
   "expected.txt": "ba187752cca3d371d3df67aff25b764241a225f8f850b39daa4fe968f242bc40",
   "identities.txt": "a1b4369fc3cca4cc665908808e39c99e6b5553d2561ba295b7acb1d53dce36de",
   "schema/case.schema.json": "81fff97c7433022adf911d614d53579b9f78438ee6f9ee2eb952a6a7f5d8169f",
+  "schema/replication.schema.json": "2696832bf58433e3762992cf12d8feece4cebced94880e614c3ab3cac69a62aa",
   "verl\uff08rollout_rs K1\u68c4\u5374\u30b5\u30f3\u30d7\u30ea\u30f3\u30b0\u306e\u5883\u754c\u53cd\u8ee2\uff09/output.txt": "050c5dab61b5a2c72d6e524dfcea075a3e3bf08dff34a38c40f24e47a8630217"
 }

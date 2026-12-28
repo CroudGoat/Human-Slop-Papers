@@ -35,6 +35,9 @@ python3 -m unittest discover -s tests -v
 
 # 4. Validate a single case (add --run-torch for PyTorch CPU cases)
 python3 scripts/validate.py --case "Layer Normalization" --run-torch
+
+# 5. Record an independent replication log under replications/
+python3 scripts/log_replication.py --case "Layer Normalization" --verifier "@handle" --outcome reproduced --run
 ```
 
 ## Mandatory Rules for Agent Submissions

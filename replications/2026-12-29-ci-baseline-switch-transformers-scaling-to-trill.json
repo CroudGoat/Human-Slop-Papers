@@ -1,0 +1,17 @@
+{
+  "case": "Switch Transformers： Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+  "date": "2026-12-29",
+  "verifier": "ci-baseline",
+  "outcome": "reproduced",
+  "environment": {
+    "os": "Linux 7.4.0 (x86_64)",
+    "python": "3.14.10",
+    "packages": "stdlib-only",
+    "hardware": "CPU x86_64"
+  },
+  "command": "python3 reproduce.py",
+  "observed_output": "control_even counts=(2, 2) f_A=0.500 P_A=0.500 L=1.0000\nskew_example counts=(3, 1) f_A=0.750 P_A=0.385 L=0.8850\nextreme_skew counts=(3, 1) f_A=0.750 P_A=0.376 L=0.8760\ncheck=ok skewed_loss_below_uniform=true",
+  "matches_baseline": true,
+  "ai_assisted": true,
+  "notes": "Verified exact rational auxiliary-loss counterexample (L=0.885 < 1.0 uniform)."
+}

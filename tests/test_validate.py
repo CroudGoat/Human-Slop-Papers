@@ -301,6 +301,11 @@ class ValidateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write_minimal_repo(root)
+            (root / "replications").mkdir(exist_ok=True)
+            (root / "replications" / "README.md").write_text(
+                "# Replications\n\n<!-- AUTO-REPLICATIONS:START -->\n<!-- AUTO-REPLICATIONS:END -->\n",
+                encoding="utf-8",
+            )
             for name in ("README.md", "README.en.md"):
                 p = root / name
                 p.write_text(
@@ -312,7 +317,10 @@ class ValidateTests(unittest.TestCase):
             sys.path.insert(0, str(REPO_ROOT / "scripts"))
             import update_readme  # noqa: E402
 
-            self.assertEqual(update_readme.sync_readmes(root, check_only=True), ["README.md", "README.en.md"])
+            self.assertEqual(
+                update_readme.sync_readmes(root, check_only=True),
+                ["README.md", "README.en.md", "replications/README.md"],
+            )
             self.assertEqual(update_readme.sync_readmes(root, check_only=False), [])
             self.assertEqual(update_readme.sync_readmes(root, check_only=True), [])
             # Verify generated markdown keeps index coverage valid.
@@ -338,6 +346,57 @@ class ValidateTests(unittest.TestCase):
             self.assertIn("(Case%20log%280%29%20test/README.md)", llms)
             report = validate.run_validation(root, check_catalog=True)
             self.assertEqual(report.errors, [])
+
+    def test_replications_validation_and_cli(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            sys.path.insert(0, str(REPO_ROOT / "scripts"))
+            import log_replication  # noqa: E402
+
+            rc = log_replication.main(
+                [
+                    "--root",
+                    str(root),
+                    "--case",
+                    "Sample Case",
+                    "--verifier",
+                    "@tester",
+                    "--outcome",
+                    "reproduced",
+                    "--command",
+                    "python3 reproduce.py",
+                    "--output",
+                    "verified ok output 12345",
+                    "--date",
+                    "2026-12-29",
+                ]
+            )
+            self.assertEqual(rc, 0)
+            report = validate.run_validation(root)
+            self.assertEqual(report.errors, [])
+
+            # Unknown case name and invalid outcome must fail validation.
+            bad = root / "replications" / "2026-12-29-bad.json"
+            bad.write_text(
+                json.dumps(
+                    {
+                        "case": "Nonexistent Case",
+                        "date": "2026-12-29",
+                        "verifier": "@bad",
+                        "outcome": "maybe",
+                        "environment": {"os": "Linux", "python": "3.12", "packages": "stdlib"},
+                        "command": "python3 x.py",
+                        "observed_output": "some observed output",
+                        "matches_baseline": False,
+                        "ai_assisted": False,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            report_bad = validate.run_validation(root)
+            self.assertTrue(any("replications" in e and "unknown case folder" in e for e in report_bad.errors))
+            self.assertTrue(any("replications" in e and "invalid outcome" in e for e in report_bad.errors))
 
 
 if __name__ == "__main__":
