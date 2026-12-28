@@ -22,8 +22,9 @@
   },
   "verdict": {
     "result": "impl-mismatch-proven",
-    "formal_status": "empirical-only",
+    "formal_status": "lean4-verified",
     "false_statement": "use_cayley_neumann=True with num_neumann_terms=t computes the t-term product (I+Q) sum_{k=0}^{t-1} Q^k.",
-    "corrected_statement": "range(3, t - 1) drops one power of Q, so t=3 and t=4 produce identical matrices and t=5 yields the 4-term polynomial I+2Q+2Q^2+2Q^3+Q^4."
+    "corrected_statement": "range(3, t - 1) drops one power of Q, so t=3 and t=4 produce identical matrices and t=5 yields the 4-term polynomial I+2Q+2Q^2+2Q^3+Q^4.",
+    "formal_lean": "formal/lean/PEFTCayleyOffByOne.lean"
   }
 }

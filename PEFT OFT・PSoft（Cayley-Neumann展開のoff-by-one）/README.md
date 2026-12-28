@@ -18,3 +18,5 @@
 [repro.py](repro.py)（ロジック最小反例・`t=3 == t=4` 確認込み） · [output.txt](output.txt)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+- **形式検証（Lean 4）:** [Lean 4](../formal/lean/PEFTCayleyOffByOne.lean)

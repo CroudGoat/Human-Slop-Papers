@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Deterministically update auto-generated stats and verdict tables in README.md and README.en.md."""
+"""Deterministically update auto-generated stats, category sections, and verdict tables in README.md and README.en.md."""
 
 from __future__ import annotations
 
 import argparse
 import collections
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -26,10 +27,52 @@ STATS_START = "<!-- AUTO-STATS:START -->"
 STATS_END = "<!-- AUTO-STATS:END -->"
 CATALOG_START = "<!-- AUTO-CATALOG:START -->"
 CATALOG_END = "<!-- AUTO-CATALOG:END -->"
+SECTIONS_START = "<!-- AUTO-SECTIONS:START -->"
+SECTIONS_END = "<!-- AUTO-SECTIONS:END -->"
+
+DEFAULT_SECTIONS = [
+    {"key": "norm_opt", "ja": "正規化・損失・最適化", "en": "Normalization, Loss, and Optimization"},
+    {"key": "attn_sae", "ja": "Attention・位置表現・適応・拡散・SAE", "en": "Attention, Positional Encoding, Adaptation, Diffusion, and SAE"},
+    {"key": "multimodal", "ja": "マルチモーダル・音声", "en": "Multimodal and Audio"},
+    {"key": "cache_gen", "ja": "キャッシュ・マスク・SSM・生成", "en": "Caching, Masking, SSM, and Generation"},
+    {"key": "moe_rl", "ja": "MoE・学習処理・RL", "en": "MoE, Training, and RL"},
+    {"key": "bench", "ja": "ベンチマーク・採点", "en": "Benchmarks and Scoring"},
+    {"key": "tables", "ja": "公開論文の掲載表・算術フォレンジック", "en": "Published Paper Tables and Arithmetic Forensics"},
+]
+
+CATEGORY_DEFAULT_SECTION = {
+    "numerics": "norm_opt",
+    "math": "norm_opt",
+    "implementation": "cache_gen",
+    "benchmark": "bench",
+}
+
+STATUS_JA = {
+    "unreported": "未報告",
+    "upstream-reported": "既報",
+    "upstream-fixed": "修正済",
+    "mathematical-property": "数理的性質",
+    "known-limitation": "既知制約",
+}
 
 
 def encode_folder(name: str) -> str:
     return quote(name, safe="")
+
+
+def load_section_meta(root: Path) -> dict:
+    meta_path = root / "scripts" / "readme_sections.json"
+    if meta_path.is_file():
+        return json.loads(meta_path.read_text(encoding="utf-8"))
+    return {"sections": DEFAULT_SECTIONS, "cases": {}}
+
+
+def extract_bold_summary(readme_path: Path) -> str:
+    if not readme_path.is_file():
+        return ""
+    text = readme_path.read_text(encoding="utf-8")
+    m = re.search(r"^\*\*([^*]+)\*\*", text, re.MULTILINE)
+    return m.group(1).strip() if m else ""
 
 
 def load_cases(root: Path) -> list[dict]:
@@ -42,6 +85,7 @@ def load_cases(root: Path) -> list[dict]:
             continue
         data = json.loads(manifest.read_text(encoding="utf-8"))
         data["_folder"] = path.name
+        data["_bold_ja"] = extract_bold_summary(path / "README.md")
         cases.append(data)
     return cases
 
@@ -138,6 +182,59 @@ def render_catalog_block(cases: list[dict], lang: str) -> str:
     return "\n".join(rows)
 
 
+def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
+    sections = meta.get("sections", DEFAULT_SECTIONS)
+    case_meta = meta.get("cases", {})
+    grouped: dict[str, list[dict]] = {s["key"]: [] for s in sections}
+    valid_keys = set(grouped.keys())
+
+    for c in cases:
+        folder = c["_folder"]
+        m = case_meta.get(folder, {})
+        sec_key = m.get("section")
+        if sec_key not in valid_keys:
+            sec_key = CATEGORY_DEFAULT_SECTION.get(c["category"], sections[0]["key"])
+        grouped[sec_key].append(c)
+
+    lines = [SECTIONS_START]
+    for sec in sections:
+        items = grouped[sec["key"]]
+        if not items:
+            continue
+        heading = f"## {sec['ja']}（{len(items)}）" if lang == "ja" else f"## {sec['en']} ({len(items)})"
+        lines.append(heading)
+        lines.append("")
+        for c in items:
+            folder = c["_folder"]
+            folder_url = encode_folder(folder)
+            m = case_meta.get(folder, {})
+            v = c["verdict"]
+            badges: list[str] = []
+            if v.get("formal_lean"):
+                badges.append("Lean 4")
+            if v.get("formal_rocq"):
+                badges.append("Rocq")
+            if v.get("formal_z3"):
+                badges.append("Z3")
+            if lang == "ja":
+                badges.append(STATUS_JA.get(c["status"], c["status"]))
+                label = m.get("label_ja") or c["title"]
+                summary = m.get("summary_ja") or c["_bold_ja"] or v["false_statement"]
+                badge_str = f"（{' · '.join(badges)}）"
+            else:
+                badges.append(c["status"])
+                label = m.get("label_en") or c["title"]
+                summary = m.get("summary_en") or v["false_statement"]
+                badge_str = f" ({' · '.join(badges)})"
+            lines.append(f"- [{label}]({folder_url}/){badge_str} — {summary}")
+        lines.append("")
+
+    if lines[-1] == "":
+        lines.pop()
+    lines.append(SECTIONS_END)
+    return "\n".join(lines)
+
+
 def replace_block(text: str, start: str, end: str, replacement: str) -> str:
     si = text.find(start)
     ei = text.find(end)
@@ -146,23 +243,26 @@ def replace_block(text: str, start: str, end: str, replacement: str) -> str:
     return text[:si] + replacement + text[ei + len(end):]
 
 
-def render_readme(readme_path: Path, cases: list[dict], counts: dict, lang: str) -> str:
+def render_readme(readme_path: Path, cases: list[dict], counts: dict, meta: dict, lang: str) -> str:
     text = readme_path.read_text(encoding="utf-8")
     text = replace_block(text, STATS_START, STATS_END, render_stats_block(counts, lang))
     text = replace_block(text, CATALOG_START, CATALOG_END, render_catalog_block(cases, lang))
+    if SECTIONS_START in text and SECTIONS_END in text:
+        text = replace_block(text, SECTIONS_START, SECTIONS_END, render_sections_block(cases, meta, lang))
     return text
 
 
 def sync_readmes(root: Path, check_only: bool) -> list[str]:
     cases = load_cases(root)
     counts = compute_counts(root, cases)
+    meta = load_section_meta(root)
     targets = ((root / "README.md", "ja"), (root / "README.en.md", "en"))
     stale: list[str] = []
     for path, lang in targets:
         if not path.is_file():
             continue
         current = path.read_text(encoding="utf-8")
-        updated = render_readme(path, cases, counts, lang)
+        updated = render_readme(path, cases, counts, meta, lang)
         if updated != current:
             if check_only:
                 stale.append(path.name)
@@ -172,7 +272,7 @@ def sync_readmes(root: Path, check_only: bool) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Update or verify auto-generated README tables.")
+    parser = argparse.ArgumentParser(description="Update or verify auto-generated README tables and sections.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--check", action="store_true", help="Fail if README.md or README.en.md is stale.")
     args = parser.parse_args(argv)

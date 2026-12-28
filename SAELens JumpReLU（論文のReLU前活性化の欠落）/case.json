@@ -22,8 +22,9 @@
   },
   "verdict": {
     "result": "impl-mismatch-proven",
-    "formal_status": "empirical-only",
+    "formal_status": "lean4-verified",
     "false_statement": "SAELens JumpReLU SAE implements the same threshold gradient dynamics as arXiv:2407.14435v3 Appendix J.",
-    "corrected_statement": "Omitting relu() before JumpReLU/Step shifts negative pre-activations outside the rectangular KDE window, zeroing threshold gradients."
+    "corrected_statement": "Omitting relu() before JumpReLU/Step shifts negative pre-activations outside the rectangular KDE window, zeroing threshold gradients.",
+    "formal_lean": "formal/lean/SAELensJumpReLU.lean"
   }
 }

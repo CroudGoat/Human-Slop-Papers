@@ -59,10 +59,11 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
 
-      - name: Run PyTorch CPU case reproducers
+      - name: Run PyTorch CPU case reproducers (strict on deterministic cases)
         run: |
           python scripts/validate.py \
             --run-torch \
+            --strict-torch-diff \
             --markdown-summary torch-summary.md
 
       - name: Publish summary

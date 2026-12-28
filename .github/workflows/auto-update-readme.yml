@@ -5,9 +5,11 @@ on:
     branches: [main]
     paths:
       - "*/case.json"
+      - "*/README.md"
       - "formal/lean/*.lean"
       - "formal/rocq/*.v"
       - "formal/z3/verify_all.py"
+      - "scripts/readme_sections.json"
       - "scripts/update_readme.py"
       - "scripts/validate.py"
   workflow_dispatch:

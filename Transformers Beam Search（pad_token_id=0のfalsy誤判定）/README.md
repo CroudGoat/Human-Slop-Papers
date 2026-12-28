@@ -13,3 +13,5 @@ Transformers 5.24.1 の `generation/utils.py:3680` は `output_fill_value = pad_
 [repro.py](repro.py) · [output.txt](output.txt)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+- **形式検証（Lean 4）:** [Lean 4](../formal/lean/BeamPadFalsy.lean)

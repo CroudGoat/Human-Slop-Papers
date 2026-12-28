@@ -25,8 +25,9 @@
   ],
   "verdict": {
     "result": "impl-mismatch-proven",
-    "formal_status": "empirical-only",
+    "formal_status": "lean4-verified",
     "false_statement": "Expected invariant fails empirically: Lion p0=0.05, g0=-0.004, lr=1e-3, wd=0.1: buggy 8-bit delta=-1.000e-3 vs CUDA decoupled ref delta=+9.950e-4 (gap 1.995e-3).",
-    "corrected_statement": "Control condition isolating the expected behavior: Adagrad is mirrored: Triton 8-bit applies decoupled decay while CUDA reference applies coupled decay."
+    "corrected_statement": "Control condition isolating the expected behavior: Adagrad is mirrored: Triton 8-bit applies decoupled decay while CUDA reference applies coupled decay.",
+    "formal_lean": "formal/lean/BitsAndBytesOptID.lean"
   }
 }

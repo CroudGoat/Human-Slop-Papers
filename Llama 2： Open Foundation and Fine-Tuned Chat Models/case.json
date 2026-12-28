@@ -22,8 +22,9 @@
   },
   "verdict": {
     "result": "benchmark-bug-proven",
-    "formal_status": "empirical-only",
+    "formal_status": "lean4-verified",
     "false_statement": "Expected invariant fails empirically: Llama 2 7B: reported 14.60 vs avg 8.55 (+6.05); 13B: reported 28.70 vs avg 16.30 (+12.40).",
-    "corrected_statement": "Control condition isolating the expected behavior: 10 of 12 other rows in the same column match within 0.05; Table 4 Code column matches all Llama 2 rows."
+    "corrected_statement": "Control condition isolating the expected behavior: 10 of 12 other rows in the same column match within 0.05; Table 4 Code column matches all Llama 2 rows.",
+    "formal_lean": "formal/lean/Llama2Table4.lean"
   }
 }

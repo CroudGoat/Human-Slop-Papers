@@ -22,8 +22,9 @@
   },
   "verdict": {
     "result": "benchmark-bug-proven",
-    "formal_status": "empirical-only",
+    "formal_status": "lean4-verified",
     "false_statement": "Expected invariant fails empirically: 6/9 probes invert: 'CORRECT'->NOT_ATTEMPTED, 'INCORRECT'->NOT_ATTEMPTED, 'NOT_ATTEMPTED'->CORRECT.",
-    "corrected_statement": "Control condition isolating the expected behavior: Single-letter inputs 'A', 'B', 'C' map accurately (3/3 OK)."
+    "corrected_statement": "Control condition isolating the expected behavior: Single-letter inputs 'A', 'B', 'C' map accurately (3/3 OK).",
+    "formal_lean": "formal/lean/SimpleQARegex.lean"
   }
 }

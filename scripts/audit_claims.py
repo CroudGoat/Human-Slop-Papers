@@ -266,6 +266,39 @@ def verify_all_claims(root: Path) -> list[str]:
     t = (root / "Switch Transformers： Scaling to Trillion Parameter Models with Simple and Efficient Sparsity/expected.txt").read_text(encoding="utf-8")
     assert_cond("L=1.0000" in t and "L=0.8850" in t and "L=0.8760" in t, "Switch expected.txt mismatch", errors)
 
+    # 25. Repo-wide mechanical checks across ALL case folders (all 72+ cases)
+    system_dirs = {".git", ".github", "__pycache__", "formal", "notes", "schema", "scripts", "templates", "tests"}
+    all_case_dirs = sorted(
+        p for p in root.iterdir()
+        if p.is_dir() and p.name not in system_dirs and not p.name.startswith(".")
+    )
+    assert_cond(len(all_case_dirs) >= 24, f"unexpected case folder count: {len(all_case_dirs)}", errors)
+    for case_dir in all_case_dirs:
+        cj_path = case_dir / "case.json"
+        if not cj_path.is_file():
+            errors.append(f"{case_dir.name}: missing case.json")
+            continue
+        cj = json.loads(cj_path.read_text(encoding="utf-8"))
+        vis = cj.get("evidence", {}).get("visual", "")
+        if not vis or not (case_dir / vis).is_file() or (case_dir / vis).stat().st_size == 0:
+            errors.append(f"{case_dir.name}: missing or empty evidence.visual ({vis})")
+        verdict = cj.get("verdict", {})
+        if verdict.get("formal_status") == "lean4-verified":
+            lean_rel = verdict.get("formal_lean", "")
+            lean_file = root / lean_rel if lean_rel else None
+            if not lean_file or not lean_file.is_file():
+                errors.append(f"{case_dir.name}: missing formal_lean file {lean_rel}")
+            elif "sorry" in lean_file.read_text(encoding="utf-8"):
+                errors.append(f"{case_dir.name}: sorry token found in {lean_rel}")
+        # Confirm every case has either a root-stdlib script or at least one non-empty committed data/output file.
+        if cj.get("repro", {}).get("kind") != "root-stdlib":
+            data_files = [
+                f for f in case_dir.iterdir()
+                if f.is_file() and f.suffix.lower() in DATA_SUFFIXES and f.name != "case.json" and f.stat().st_size > 0
+            ]
+            if not data_files:
+                errors.append(f"{case_dir.name}: no non-empty committed numeric/log output file")
+
     return errors
 
 
@@ -292,7 +325,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[FAIL] {err}", file=sys.stderr)
         return 1
 
-    print(f"[PASS] audit_claims: verified {n_files} SHA-256 checksums and all 24 case numeric assertions")
+    print(f"[PASS] audit_claims: verified {n_files} SHA-256 checksums, 24 deep assertions, and all case folder invariants")
     return 0
 
 

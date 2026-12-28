@@ -25,8 +25,9 @@
   ],
   "verdict": {
     "result": "counterexample-proven",
-    "formal_status": "empirical-only",
+    "formal_status": "lean4-verified",
     "false_statement": "Expected invariant fails empirically: At beta=0.1, eps=0.1: rDPO(20)=-0.1231, rDPO(40)=-0.4819, rDPO(80)=-0.9997 with negative derivative everywhere.",
-    "corrected_statement": "Control condition isolating the expected behavior: cDPO mixture (+eps) remains strictly positive: cDPO(20)=0.3269, cDPO(40)=0.4181, cDPO(80)=0.8003."
+    "corrected_statement": "Control condition isolating the expected behavior: cDPO mixture (+eps) remains strictly positive: cDPO(20)=0.3269, cDPO(40)=0.4181, cDPO(80)=0.8003.",
+    "formal_lean": "formal/lean/RDPOUnbounded.lean"
   }
 }

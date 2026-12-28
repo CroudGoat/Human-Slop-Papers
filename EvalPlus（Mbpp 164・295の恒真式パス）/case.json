@@ -22,8 +22,9 @@
   },
   "verdict": {
     "result": "benchmark-bug-proven",
-    "formal_status": "empirical-only",
+    "formal_status": "lean4-verified",
     "false_statement": "Expected invariant fails empirically: Mbpp/164 returns True for exact_match=False; Mbpp/295 returns True for exact_match=False, out=0.",
-    "corrected_statement": "Control condition isolating the expected behavior: Mbpp/295 with out=1 returns False (properly rejected)."
+    "corrected_statement": "Control condition isolating the expected behavior: Mbpp/295 with out=1 returns False (properly rejected).",
+    "formal_lean": "formal/lean/EvalPlusTautology.lean"
   }
 }

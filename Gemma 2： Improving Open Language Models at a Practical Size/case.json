@@ -22,8 +22,9 @@
   },
   "verdict": {
     "result": "benchmark-bug-proven",
-    "formal_status": "empirical-only",
+    "formal_status": "lean4-verified",
     "false_statement": "Expected invariant fails empirically: Gemma-2 2B sum=401 over 8 scores -> exact mean 50.125 (rounding interval [50.075, 50.175]), printed 50.0.",
-    "corrected_statement": "Control condition isolating the expected behavior: All 6 sibling models in the same row satisfy [mean-0.05, mean+0.05] exactly."
+    "corrected_statement": "Control condition isolating the expected behavior: All 6 sibling models in the same row satisfy [mean-0.05, mean+0.05] exactly.",
+    "formal_lean": "formal/lean/Gemma2TableAverage.lean"
   }
 }

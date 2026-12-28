@@ -22,8 +22,9 @@
   },
   "verdict": {
     "result": "impl-mismatch-proven",
-    "formal_status": "empirical-only",
+    "formal_status": "lean4-verified",
     "false_statement": "ladder_int8xint2_kernel with ws_num=3 maps rows of wqkv (2560/640/640) to [s_q, s_k, s_v] correctly.",
-    "corrected_statement": "ws_idx = out_idx / (N / ws_num) partitions N=3840 into equal thirds of 1280, mis-scaling half of Q and all of K."
+    "corrected_statement": "ws_idx = out_idx / (N / ws_num) partitions N=3840 into equal thirds of 1280, mis-scaling half of Q and all of K.",
+    "formal_lean": "formal/lean/BitNetWQKVIndex.lean"
   }
 }
