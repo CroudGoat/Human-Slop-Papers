@@ -1,0 +1,74 @@
+# Contributing
+
+Contributions from anywhere are welcome. English is preferred; Japanese is also accepted. This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## What belongs here
+
+| Category | Scope | Example |
+|---|---|---|
+| `math` | Counterexample to a formulation or stated assumption | A claimed minimum that is not the minimum |
+| `implementation` | Bug in official reference code | A mask misaligned on cached decoding |
+| `numerics` | Framework or kernel precision edge case | An update rounded away in BF16 |
+| `benchmark` | Dataset, evaluator, or scoring flaw | A reference answer scored as wrong |
+
+## Evidence rules
+
+1. **Pin exact sources.** Use an arXiv ID with version and equation or section, a GitHub permalink with a 40-character commit SHA, or an exact package version. Branch links such as `main` are not pinned.
+2. **Provide a minimal, self-contained reproducer.** Prefer the pure Python standard library. CPU-only PyTorch is allowed.
+3. **Do not commit** copyrighted PDFs, model weights, datasets or other files larger than 1 MB, or local filesystem paths.
+4. **Include a matched control** that isolates the cause, such as an FP32/FP64 reference, a shifted/unshifted pair, or a fixed implementation.
+5. **State scope and non-claims.** Do not allege misconduct. Do not extrapolate to rankings or published numbers without measuring that effect. Keep a verified counterexample separate from untested real-world impact.
+6. **Disclose prior art**, including upstream issues and pull requests.
+7. **AI-assisted submissions are welcome** if disclosed and independently verified by a human contributor, who has read the sources and run the reproducer.
+
+## Pull request workflow
+
+1. Copy `templates/case-template/` to a new top-level folder named after the paper or operator. Replace `:`, `?`, and `/` with fullwidth `：`, `？`, `／`, or use a clean ASCII name.
+
+   ```sh
+   cp -r templates/case-template "Your Paper Title"
+   ```
+
+2. Fill in the folder:
+   - `README.md`: claim, counterexample, control, scope. Change the two index links from `../../` to `../`, or the link check fails.
+   - `case.json`: must conform to [`schema/case.schema.json`](schema/case.schema.json).
+   - `reproduce.py`: assert both the discrepancy and the control.
+   - `expected.txt`: saved output, or a documented log.
+3. Add the entry to both [`README.md`](README.md) and [`README.en.md`](README.en.md). If you cannot write Japanese, add an English line to `README.md` and say so in the pull request.
+4. Validate locally, then open a pull request.
+
+   ```sh
+   python3 scripts/validate.py
+   python3 scripts/validate.py --case "Your Paper Title"
+   python3 scripts/validate.py --run-torch   # if the case uses PyTorch
+   ```
+
+   For a PyTorch case, `--run-torch` can be combined with `--case`.
+
+### `case.json` fields
+
+| Field | Values |
+|---|---|
+| `status` | `unreported`, `upstream-reported`, `upstream-fixed`, `mathematical-property`, `known-limitation` |
+| `repro.kind` | `stdlib`, `torch-cpu`, `external-data` |
+
+`external-data` reproducers are not executed in CI. Describe the required files and pinned versions in the case `README.md`.
+
+## Using GitHub Issues
+
+A full pull request is not required.
+
+- **New candidate finding:** open the "Submit a finding" issue form.
+- **Dispute, correction, or update** (failed reproduction, upstream fix, methodological caveat, prior art): open the "Dispute or update an entry" issue form.
+
+Reports that an entry is wrong are as useful as new findings. Security vulnerabilities follow [SECURITY.md](SECURITY.md) instead.
+
+## 日本語クイックスタート
+
+1. `templates/case-template/` を、論文名または演算名を付けた新しい最上位フォルダへコピーする。
+2. `README.md`、`case.json`、`reproduce.py`、`expected.txt` を埋める。テンプレート内の一覧へのリンクは `../../` から `../` に直す。
+3. 出典はarXivの版と式番号、40桁のコミットSHA、正確なパッケージ版のいずれかで固定する。条件をそろえた対照を入れ、主張しない範囲を明記する。
+4. ルートの `README.md` と `README.en.md` の両方に項目を追加する。
+5. `python3 scripts/validate.py` を実行してからプルリクエストを作る。
+
+PDF、モデル重み、1 MBを超えるファイル、ローカルのパスはコミットしない。研究不正の指摘はせず、測定していない性能値や順位への影響は述べない。AIを使った場合は明記し、人が独立に検証する。PRにせず、Issueフォームで候補の報告や既存項目への指摘を送ってもよい。

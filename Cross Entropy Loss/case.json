@@ -1,0 +1,20 @@
+{
+  "title": "Cross Entropy Loss",
+  "category": "numerics",
+  "source_url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+  "pinned_ref": "torch==2.15.0+cu132",
+  "status": "upstream-reported",
+  "upstream_links": [
+    "https://github.com/pytorch/pytorch/issues/201120",
+    "https://github.com/pytorch/pytorch/pull/202038",
+    "https://github.com/pytorch/pytorch/pull/202049"
+  ],
+  "repro": {
+    "kind": "torch-cpu",
+    "command": ["python3", "reduce.py"],
+    "expected_file": "reduce.jsonl",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Direct FP16 mean-reduction overflow boundary at 65,519/65,520 rows on CPU."
+  }
+}

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribution guide
+    url: https://github.com/King-of-Jimoto/Human-Slop-Papers/blob/main/CONTRIBUTING.md
+    about: Categories, evidence rules, and the pull request workflow.
+  - name: Reproduction steps
+    url: https://github.com/King-of-Jimoto/Human-Slop-Papers/blob/main/REPRODUCE.md
+    about: How to run the existing checks and which versions they target.

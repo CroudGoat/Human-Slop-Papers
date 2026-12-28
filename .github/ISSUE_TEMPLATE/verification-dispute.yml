@@ -1,0 +1,36 @@
+name: Dispute or update an entry
+description: Report a failed reproduction, an upstream fix, a methodological correction, or prior art.
+title: "[Update] "
+labels: ["dispute / correction"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Affected folder or entry
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of update
+      options:
+        - Reproduction failure
+        - Upstream fixed
+        - Methodological correction
+        - Prior art link
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Details and evidence
+      description: What should change and why. Include pinned links, commands, and output.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment, commit, and version
+      description: Repository commit, upstream version or SHA, OS, Python, and package versions. Remove local paths.
+    validations:
+      required: true

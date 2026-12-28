@@ -1,0 +1,90 @@
+name: Submit a finding
+description: Report a candidate finding in a paper, implementation, numerical kernel, or benchmark.
+title: "[Finding] "
+labels: ["status:needs-repro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English is preferred; Japanese is also accepted. Read CONTRIBUTING.md first.
+        Do not post security vulnerabilities here; report them to the upstream maintainers.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - math
+        - implementation
+        - numerics
+        - benchmark
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: Target paper, library, or benchmark
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Pinned reference
+      description: arXiv ID with version and equation or section, GitHub permalink with a 40-character commit SHA, or exact package version.
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim versus observed behavior
+      description: The stated property and how the behavior differs from it.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Minimal reproducer
+      description: Self-contained code. Prefer the Python standard library; CPU-only PyTorch is allowed.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: control
+    attributes:
+      label: Matched control condition
+      description: For example an FP64 reference, a shifted/unshifted pair, or a fixed implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Observed and expected output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, and package versions. Remove local paths and hostnames.
+    validations:
+      required: true
+  - type: textarea
+    id: prior-art
+    attributes:
+      label: Prior art and upstream links
+      description: Related issues, pull requests, or publications. Write "none found" and where you searched if there are none.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope and verification
+      options:
+        - label: A human has run the reproducer and checked it against the pinned source.
+          required: true
+        - label: This report does not allege misconduct and does not claim unmeasured impact on rankings or published results.
+          required: true
+        - label: This report contains no PDFs, model weights, large datasets, local paths, or secrets.
+          required: true
+        - label: Any AI assistance is disclosed in this report, or none was used.
+          required: true

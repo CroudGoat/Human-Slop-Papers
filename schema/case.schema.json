@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/King-of-Jimoto/Human-Slop-Papers/blob/main/schema/case.schema.json",
+  "title": "Human-Slop-Papers Case Manifest",
+  "description": "Metadata and reproducible verification specification for a single case folder.",
+  "type": "object",
+  "required": ["title", "category", "source_url", "pinned_ref", "status", "repro"],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Paper, operator, or benchmark title matching the folder."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["math", "implementation", "numerics", "benchmark"],
+      "description": "Primary defect or property classification."
+    },
+    "source_url": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "Canonical upstream paper, documentation, or repository URL."
+    },
+    "pinned_ref": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Pinned arXiv version, 40-char git commit SHA, or exact library version."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unreported",
+        "upstream-reported",
+        "upstream-fixed",
+        "mathematical-property",
+        "known-limitation"
+      ],
+      "description": "Current upstream/literature status of the observation."
+    },
+    "upstream_links": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "description": "Related upstream issues, PRs, or prior reports."
+    },
+    "repro": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["stdlib", "torch-cpu", "external-data"],
+          "description": "Execution environment required for automated verification."
+        },
+        "command": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minLength": 1,
+          "description": "Command tokens executed with Python replaced by the active interpreter when token 0 is 'python' or 'python3'."
+        },
+        "expected_file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Relative file path in the case folder compared against stdout or output_file."
+        },
+        "output_file": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Relative file name written by the reproducer inside its working directory (defaults to stdout comparison)."
+        },
+        "deterministic": {
+          "type": "boolean",
+          "default": true,
+          "description": "When true, stdlib reproducers must match expected_file byte-for-byte; torch-cpu diffs are reported as warnings unless --strict-torch-diff is enabled."
+        },
+        "timeout_sec": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300,
+          "default": 60
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional runtime or external-file prerequisites."
+        }
+      }
+    }
+  }
+}

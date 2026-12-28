@@ -1,0 +1,179 @@
+"""Unit tests for scripts/validate.py."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import validate  # noqa: E402
+
+
+def write_minimal_repo(root: Path) -> Path:
+    """Create a valid minimal repository layout inside root."""
+    (root / "README.md").write_text("# Index\n\n- [Sample Case](Sample%20Case/)\n", encoding="utf-8")
+    (root / "README.en.md").write_text("# Index\n\n- [Sample Case](Sample%20Case/)\n", encoding="utf-8")
+    case = root / "Sample Case"
+    case.mkdir()
+    (case / "README.md").write_text(
+        "# Sample Case\n\n**Counterexample summary.**\n\n"
+        "[Source](https://arxiv.org/abs/0000.00000) · [Index](../README.md)\n\n"
+        "Detailed explanation with matched control and explicit scope.\n",
+        encoding="utf-8",
+    )
+    (case / "reproduce.py").write_text("assert 1 + 1 == 2\nprint('ok')\n", encoding="utf-8")
+    (case / "expected.txt").write_text("ok\n", encoding="utf-8")
+    (case / "case.json").write_text(
+        json.dumps(
+            {
+                "title": "Sample Case",
+                "category": "math",
+                "source_url": "https://arxiv.org/abs/0000.00000",
+                "pinned_ref": "arXiv:0000.00000v1",
+                "status": "mathematical-property",
+                "repro": {
+                    "kind": "stdlib",
+                    "command": ["python3", "reproduce.py"],
+                    "expected_file": "expected.txt",
+                    "deterministic": True,
+                    "timeout_sec": 15,
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    return case
+
+
+class ValidateTests(unittest.TestCase):
+    def test_valid_minimal_repo_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            report = validate.run_validation(root)
+            self.assertEqual(report.errors, [])
+
+    def test_detects_broken_markdown_link(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            (case / "README.md").write_text(
+                "# Sample Case\n\n[Source](https://arxiv.org/abs/0000.00000) · [Missing](nope.py)\n",
+                encoding="utf-8",
+            )
+            report = validate.run_validation(root)
+            self.assertTrue(any("markdown-links" in e for e in report.errors))
+
+    def test_detects_unindexed_case(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            extra = root / "Unlisted Case"
+            extra.mkdir()
+            (extra / "README.md").write_text(
+                "# Unlisted Case\n\n[Source](https://arxiv.org/abs/0000.00001) body text here.\n",
+                encoding="utf-8",
+            )
+            report = validate.run_validation(root)
+            self.assertTrue(any("index-coverage:README.md" in e for e in report.errors))
+
+    def test_detects_leaked_local_path_and_forbidden_binary(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            (case / "notes.txt").write_text("loaded from /home/alice/secret.pt\n", encoding="utf-8")
+            (case / "paper.pdf").write_bytes(b"%PDF-1.4")
+            report = validate.run_validation(root)
+            hygiene_errors = [e for e in report.errors if e.startswith("artifact-hygiene:")]
+            self.assertEqual(len(hygiene_errors), 1)
+            self.assertIn("leaked local path", hygiene_errors[0])
+            self.assertIn("forbidden binary/archive extension", hygiene_errors[0])
+
+    def test_detects_repro_output_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            (case / "expected.txt").write_text("different\n", encoding="utf-8")
+            report = validate.run_validation(root)
+            self.assertTrue(any("output mismatch" in e for e in report.errors))
+
+    def test_single_case_mode_runs_isolated(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            report = validate.run_validation(root, only_case="Sample Case")
+            self.assertEqual(report.errors, [])
+
+    def test_template_manifest_passes(self) -> None:
+        template_dir = REPO_ROOT / "templates" / "case-template"
+        data, errors = validate.validate_case_manifest(template_dir / "case.json")
+        self.assertEqual(errors, [])
+        self.assertIsNotNone(data)
+        status, details = validate.run_repro_command(
+            case_dir=template_dir,
+            command=data["repro"]["command"],
+            expected_file=data["repro"]["expected_file"],
+            output_file=None,
+            deterministic=True,
+            timeout_sec=30,
+            strict_diff=True,
+        )
+        self.assertEqual(status, "pass", details)
+
+    def test_catches_repro_timeout(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            (case / "reproduce.py").write_text("import time; time.sleep(5)\n", encoding="utf-8")
+            status, details = validate.run_repro_command(
+                case_dir=case,
+                command=["python3", "reproduce.py"],
+                expected_file="expected.txt",
+                output_file=None,
+                deterministic=True,
+                timeout_sec=1,
+                strict_diff=True,
+            )
+            self.assertEqual(status, "fail")
+            self.assertIn("timed out", details)
+
+    def test_rejects_unknown_repro_field_and_bad_types(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            manifest = json.loads((case / "case.json").read_text(encoding="utf-8"))
+            manifest["title"] = "x"
+            manifest["repro"]["deterministic"] = "yes"
+            manifest["repro"]["extra_field"] = 123
+            (case / "case.json").write_text(json.dumps(manifest), encoding="utf-8")
+            _, errors = validate.validate_case_manifest(case / "case.json")
+            self.assertTrue(any("title" in e for e in errors))
+            self.assertTrue(any("deterministic" in e for e in errors))
+            self.assertTrue(any("unknown repro fields" in e for e in errors))
+
+    def test_output_file_must_be_generated_not_stale_copy(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            # No-op script should fail if output_file == expected_file was deleted pre-run.
+            (case / "reproduce.py").write_text("pass\n", encoding="utf-8")
+            status, details = validate.run_repro_command(
+                case_dir=case,
+                command=["python3", "reproduce.py"],
+                expected_file="expected.txt",
+                output_file="expected.txt",
+                deterministic=True,
+                timeout_sec=10,
+                strict_diff=True,
+            )
+            self.assertEqual(status, "fail")
+            self.assertIn("not created", details)
+
+
+if __name__ == "__main__":
+    unittest.main()

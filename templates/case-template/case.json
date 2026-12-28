@@ -1,0 +1,15 @@
+{
+  "title": "Example Case Template",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/0000.00000",
+  "pinned_ref": "template-v1",
+  "status": "mathematical-property",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": ["python3", "reproduce.py"],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  }
+}

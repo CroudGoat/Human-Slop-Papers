@@ -1,0 +1,66 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-stdlib:
+    name: Stdlib & Repository Checks (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run harness unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate repository and stdlib reproducers
+        run: |
+          python scripts/validate.py \
+            --json-report validation-report.json \
+            --markdown-summary validation-summary.md
+
+      - name: Publish summary
+        if: always() && hashFiles('validation-summary.md') != ''
+        run: cat validation-summary.md >> "$GITHUB_STEP_SUMMARY"
+
+  validate-torch-cpu:
+    name: PyTorch CPU Reproducers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+      - name: Run PyTorch CPU case reproducers
+        run: |
+          python scripts/validate.py \
+            --run-torch \
+            --markdown-summary torch-summary.md
+
+      - name: Publish summary
+        if: always() && hashFiles('torch-summary.md') != ''
+        run: cat torch-summary.md >> "$GITHUB_STEP_SUMMARY"

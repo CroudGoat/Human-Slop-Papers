@@ -1,0 +1,591 @@
+#!/usr/bin/env python3
+"""Validate repository structure, links, hygiene, and reproducible checks."""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import csv
+import difflib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from urllib.parse import unquote
+
+SYSTEM_DIRS = frozenset({
+    ".git",
+    ".github",
+    "__pycache__",
+    "notes",
+    "schema",
+    "scripts",
+    "templates",
+    "tests",
+})
+
+FORBIDDEN_EXTENSIONS = frozenset({
+    ".bin",
+    ".ckpt",
+    ".gguf",
+    ".h5",
+    ".onnx",
+    ".parquet",
+    ".pdf",
+    ".pkl",
+    ".pt",
+    ".pth",
+    ".pyc",
+    ".pyo",
+    ".safetensors",
+    ".tar",
+    ".tgz",
+    ".zip",
+})
+
+TEXT_EXTENSIONS = frozenset({
+    ".csv",
+    ".json",
+    ".jsonl",
+    ".log",
+    ".md",
+    ".py",
+    ".sh",
+    ".toml",
+    ".txt",
+    ".yaml",
+    ".yml",
+})
+
+MAX_FILE_BYTES = 1_000_000
+VALID_CATEGORIES = frozenset({"math", "implementation", "numerics", "benchmark"})
+VALID_STATUSES = frozenset({
+    "unreported",
+    "upstream-reported",
+    "upstream-fixed",
+    "mathematical-property",
+    "known-limitation",
+})
+VALID_REPRO_KINDS = frozenset({"stdlib", "torch-cpu", "external-data"})
+
+# Match leaked local filesystem paths outside generic placeholder docs.
+LEAKED_PATH_RE = re.compile(
+    r"(?:(?:/home/|/Users/)[A-Za-z0-9._-]+/|[A-Za-z]:\\\\Users\\\\[A-Za-z0-9._-]+\\\\)"
+)
+MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+URL_RE = re.compile(r"https://[^\s)>]+")
+
+
+@dataclass
+class CheckResult:
+    name: str
+    status: str  # "pass", "fail", "skip", "warn"
+    details: str = ""
+
+
+@dataclass
+class Report:
+    checks: list[CheckResult] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+    def add(self, name: str, status: str, details: str = "") -> None:
+        self.checks.append(CheckResult(name=name, status=status, details=details))
+        if status == "fail":
+            self.errors.append(f"{name}: {details}")
+        elif status == "warn":
+            self.warnings.append(f"{name}: {details}")
+
+
+def iter_case_dirs(root: Path, only_case: str | None = None) -> list[Path]:
+    """Return sorted top-level case directories."""
+    if only_case:
+        target = root / only_case
+        if not target.is_dir():
+            raise FileNotFoundError(f"Case directory not found: {only_case}")
+        return [target]
+    return sorted(
+        p for p in root.iterdir()
+        if p.is_dir() and p.name not in SYSTEM_DIRS and not p.name.startswith(".")
+    )
+
+
+def strip_code_blocks(markdown_text: str) -> str:
+    """Remove fenced code blocks and inline code spans before scanning links."""
+    no_fences = re.sub(r"```.*?```", "", markdown_text, flags=re.DOTALL)
+    return re.sub(r"`[^`]*`", "", no_fences)
+
+
+def check_markdown_links(root: Path, md_files: list[Path], report: Report) -> None:
+    broken: list[str] = []
+    checked = 0
+    for md_path in md_files:
+        text = strip_code_blocks(md_path.read_text(encoding="utf-8"))
+        for match in MD_LINK_RE.finditer(text):
+            raw_target = match.group(1)
+            if raw_target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            path_part = unquote(raw_target.split("#", 1)[0])
+            if not path_part:
+                continue
+            checked += 1
+            resolved = (md_path.parent / path_part).resolve()
+            try:
+                resolved.relative_to(root.resolve())
+            except ValueError:
+                broken.append(f"{md_path.relative_to(root)} -> {raw_target} (escapes repo root)")
+                continue
+            if not resolved.exists():
+                broken.append(f"{md_path.relative_to(root)} -> {raw_target}")
+    if broken:
+        report.add("markdown-links", "fail", f"{len(broken)} broken: " + "; ".join(broken[:10]))
+    else:
+        report.add("markdown-links", "pass", f"verified {checked} relative links")
+
+
+def check_index_coverage(root: Path, case_dirs: list[Path], report: Report) -> None:
+    index_files = [root / "README.md"]
+    if (root / "README.en.md").exists():
+        index_files.append(root / "README.en.md")
+
+    for index_path in index_files:
+        text = index_path.read_text(encoding="utf-8")
+        linked_dirs: set[str] = set()
+        for match in MD_LINK_RE.finditer(strip_code_blocks(text)):
+            raw_target = match.group(1)
+            if raw_target.startswith(("http://", "https://", "#")):
+                continue
+            decoded = unquote(raw_target.split("#", 1)[0]).rstrip("/")
+            if decoded and "/" not in decoded:
+                linked_dirs.add(decoded)
+        missing = [d.name for d in case_dirs if d.name not in linked_dirs]
+        label = f"index-coverage:{index_path.name}"
+        if missing:
+            report.add(label, "fail", f"unindexed cases: {', '.join(missing[:10])}")
+        else:
+            report.add(label, "pass", f"all {len(case_dirs)} cases indexed")
+
+
+def check_case_structure(root: Path, case_dirs: list[Path], report: Report) -> None:
+    issues: list[str] = []
+    for case_dir in case_dirs:
+        readme = case_dir / "README.md"
+        if not readme.is_file():
+            issues.append(f"{case_dir.name}: missing README.md")
+            continue
+        content = readme.read_text(encoding="utf-8").strip()
+        if len(content) < 40:
+            issues.append(f"{case_dir.name}: README.md is too short")
+        if not URL_RE.search(content):
+            issues.append(f"{case_dir.name}: README.md has no https:// reference URL")
+    if issues:
+        report.add("case-structure", "fail", "; ".join(issues[:10]))
+    else:
+        report.add("case-structure", "pass", f"checked {len(case_dirs)} case folders")
+
+
+def check_python_syntax(root: Path, py_files: list[Path], report: Report) -> None:
+    errors: list[str] = []
+    for py_path in py_files:
+        try:
+            ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+        except SyntaxError as exc:
+            errors.append(f"{py_path.relative_to(root)}:{exc.lineno}: {exc.msg}")
+    if errors:
+        report.add("python-syntax", "fail", "; ".join(errors[:10]))
+    else:
+        report.add("python-syntax", "pass", f"parsed {len(py_files)} Python files")
+
+
+def check_data_files(root: Path, files: list[Path], report: Report) -> None:
+    errors: list[str] = []
+    count = 0
+    for path in files:
+        suffix = path.suffix.lower()
+        if suffix == ".json":
+            count += 1
+            try:
+                json.loads(path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as exc:
+                errors.append(f"{path.relative_to(root)}: {exc}")
+        elif suffix == ".jsonl":
+            count += 1
+            for lineno, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if not line.strip():
+                    continue
+                try:
+                    json.loads(line)
+                except json.JSONDecodeError as exc:
+                    errors.append(f"{path.relative_to(root)}:{lineno}: {exc}")
+                    break
+        elif suffix == ".csv":
+            count += 1
+            try:
+                with path.open(encoding="utf-8", newline="") as handle:
+                    rows = list(csv.reader(handle))
+                if not rows:
+                    errors.append(f"{path.relative_to(root)}: empty CSV")
+            except csv.Error as exc:
+                errors.append(f"{path.relative_to(root)}: {exc}")
+    if errors:
+        report.add("data-files", "fail", "; ".join(errors[:10]))
+    else:
+        report.add("data-files", "pass", f"validated {count} JSON/JSONL/CSV files")
+
+
+def check_hygiene(root: Path, files: list[Path], report: Report) -> None:
+    issues: list[str] = []
+    for path in files:
+        rel = path.relative_to(root)
+        if path.suffix.lower() in FORBIDDEN_EXTENSIONS:
+            issues.append(f"{rel}: forbidden binary/archive extension ({path.suffix})")
+        size = path.stat().st_size
+        if size > MAX_FILE_BYTES:
+            issues.append(f"{rel}: exceeds {MAX_FILE_BYTES} bytes ({size} bytes)")
+        if path.suffix.lower() in TEXT_EXTENSIONS:
+            # Allow this script and its unit tests to reference regex patterns.
+            if rel.parts[:1] in {("scripts",), ("tests",)}:
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            match = LEAKED_PATH_RE.search(text)
+            if match:
+                issues.append(f"{rel}: possible leaked local path ({match.group(0)})")
+    if issues:
+        report.add("artifact-hygiene", "fail", "; ".join(issues[:10]))
+    else:
+        report.add("artifact-hygiene", "pass", f"checked {len(files)} files (no blobs or leaked paths)")
+
+
+def validate_case_manifest(manifest_path: Path) -> tuple[dict | None, list[str]]:
+    """Validate a case.json file against the repository contract."""
+    errors: list[str] = []
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return None, [f"invalid JSON: {exc}"]
+    if not isinstance(data, dict):
+        return None, ["manifest root must be a JSON object"]
+
+    required = ("title", "category", "source_url", "pinned_ref", "status", "repro")
+    for key in required:
+        if key not in data:
+            errors.append(f"missing required field '{key}'")
+
+    allowed = set(required) | {"upstream_links"}
+    extra = set(data.keys()) - allowed
+    if extra:
+        errors.append(f"unknown fields: {sorted(extra)}")
+
+    if not isinstance(data.get("title"), str) or len(data["title"].strip()) < 2:
+        errors.append("title must be a string with at least 2 characters")
+    if data.get("category") not in VALID_CATEGORIES:
+        errors.append(f"invalid category: {data.get('category')!r}")
+    if data.get("status") not in VALID_STATUSES:
+        errors.append(f"invalid status: {data.get('status')!r}")
+    if not isinstance(data.get("source_url"), str) or not data["source_url"].startswith("https://"):
+        errors.append("source_url must start with https://")
+    if not isinstance(data.get("pinned_ref"), str) or len(data["pinned_ref"].strip()) < 2:
+        errors.append("pinned_ref must be a non-empty version, commit SHA, or arXiv ID")
+
+    if "upstream_links" in data:
+        links = data["upstream_links"]
+        if not isinstance(links, list) or not all(
+            isinstance(u, str) and u.startswith("https://") for u in links
+        ):
+            errors.append("upstream_links must be a list of https:// URLs")
+
+    repro = data.get("repro")
+    if not isinstance(repro, dict):
+        errors.append("repro must be an object")
+    else:
+        allowed_repro = {"kind", "command", "expected_file", "output_file", "deterministic", "timeout_sec", "notes"}
+        extra_repro = set(repro.keys()) - allowed_repro
+        if extra_repro:
+            errors.append(f"unknown repro fields: {sorted(extra_repro)}")
+        kind = repro.get("kind")
+        if kind not in VALID_REPRO_KINDS:
+            errors.append(f"invalid repro.kind: {kind!r}")
+        if kind in {"stdlib", "torch-cpu"}:
+            cmd = repro.get("command")
+            if not isinstance(cmd, list) or not cmd or not all(isinstance(c, str) and c for c in cmd):
+                errors.append("repro.command must be a non-empty list of strings")
+        if "expected_file" in repro:
+            if not isinstance(repro["expected_file"], str) or not repro["expected_file"]:
+                errors.append("repro.expected_file must be a non-empty string")
+            elif not (manifest_path.parent / repro["expected_file"]).is_file():
+                errors.append(f"repro.expected_file not found: {repro['expected_file']}")
+        if "output_file" in repro and (not isinstance(repro["output_file"], str) or not repro["output_file"]):
+            errors.append("repro.output_file must be a non-empty string")
+        if "deterministic" in repro and not isinstance(repro["deterministic"], bool):
+            errors.append("repro.deterministic must be a boolean")
+        if "notes" in repro and not isinstance(repro["notes"], str):
+            errors.append("repro.notes must be a string")
+        if "timeout_sec" in repro:
+            t = repro["timeout_sec"]
+            if isinstance(t, bool) or not isinstance(t, int) or not (1 <= t <= 300):
+                errors.append("repro.timeout_sec must be an integer in [1, 300]")
+    return data, errors
+
+
+def run_repro_command(
+    case_dir: Path,
+    command: list[str],
+    expected_file: str | None,
+    output_file: str | None,
+    deterministic: bool,
+    timeout_sec: int,
+    strict_diff: bool,
+) -> tuple[str, str]:
+    """Execute a case reproducer in an isolated temporary directory."""
+    resolved_cmd = list(command)
+    if resolved_cmd[0] in {"python", "python3"}:
+        resolved_cmd[0] = sys.executable
+
+    env = os.environ.copy()
+    env.setdefault("OMP_NUM_THREADS", "1")
+    env.setdefault("MKL_NUM_THREADS", "1")
+    env.setdefault("PYTHONUTF8", "1")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        work_dir = Path(tmp) / "case"
+        shutil.copytree(case_dir, work_dir, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        if output_file:
+            # Remove pre-existing baseline copy so the script must actually produce output_file.
+            stale = work_dir / output_file
+            if stale.exists():
+                stale.unlink()
+        try:
+            proc = subprocess.run(
+                resolved_cmd,
+                cwd=work_dir,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=timeout_sec,
+                check=False,
+            )
+        except subprocess.TimeoutExpired:
+            return "fail", f"timed out after {timeout_sec}s"
+        if proc.returncode != 0:
+            err = (proc.stderr or proc.stdout).strip().splitlines()
+            tail = " | ".join(err[-3:]) if err else f"exit code {proc.returncode}"
+            return "fail", f"exit {proc.returncode}: {tail}"
+
+        if not expected_file:
+            return "pass", "exited 0"
+
+        expected_text = (case_dir / expected_file).read_text(encoding="utf-8")
+        if output_file:
+            actual_path = work_dir / output_file
+            if not actual_path.is_file():
+                return "fail", f"expected output file not created: {output_file}"
+            actual_text = actual_path.read_text(encoding="utf-8")
+        else:
+            actual_text = proc.stdout
+
+        if actual_text == expected_text:
+            return "pass", f"matched {expected_file}"
+
+        diff = list(
+            difflib.unified_diff(
+                expected_text.splitlines(),
+                actual_text.splitlines(),
+                fromfile=expected_file,
+                tofile="actual",
+                lineterm="",
+            )
+        )
+        preview = " | ".join(diff[:8])
+        if deterministic and strict_diff:
+            return "fail", f"output mismatch vs {expected_file}: {preview}"
+        return "warn", f"exited 0, output differed from {expected_file} (non-deterministic/env-dependent): {preview}"
+
+
+def check_root_stdlib_scripts(root: Path, report: Report) -> None:
+    for script, expected in (("verify.py", "expected.txt"), ("identities.py", "identities.txt")):
+        script_path = root / script
+        expected_path = root / expected
+        if not script_path.is_file() or not expected_path.is_file():
+            continue
+        with tempfile.TemporaryDirectory() as tmp:
+            work_dir = Path(tmp)
+            shutil.copy2(script_path, work_dir / script)
+            shutil.copy2(expected_path, work_dir / expected)
+            status, details = run_repro_command(
+                case_dir=work_dir,
+                command=[sys.executable, script],
+                expected_file=expected,
+                output_file=None,
+                deterministic=True,
+                timeout_sec=60,
+                strict_diff=True,
+            )
+        report.add(f"stdlib:{script}", status, details)
+
+
+def check_manifests(
+    root: Path,
+    manifest_paths: list[Path],
+    run_torch: bool,
+    strict_torch_diff: bool,
+    report: Report,
+) -> None:
+    torch_available = False
+    if run_torch:
+        probe = subprocess.run(
+            [sys.executable, "-c", "import torch; print(torch.__version__)"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        torch_available = probe.returncode == 0
+        if not torch_available:
+            report.add("torch-runtime", "fail", "PyTorch not importable under --run-torch")
+            return
+        report.add("torch-runtime", "pass", f"torch {probe.stdout.strip()}")
+
+    for manifest_path in manifest_paths:
+        rel_dir = manifest_path.parent.relative_to(root)
+        name = f"case:{rel_dir}"
+        data, errors = validate_case_manifest(manifest_path)
+        if errors or data is None:
+            report.add(name, "fail", "; ".join(errors))
+            continue
+
+        repro = data["repro"]
+        kind = repro["kind"]
+        if kind == "external-data":
+            report.add(name, "pass", "manifest valid (external-data repro not run in CI)")
+            continue
+        if kind == "torch-cpu" and not run_torch:
+            report.add(name, "skip", "manifest valid (pass --run-torch to execute)")
+            continue
+
+        status, details = run_repro_command(
+            case_dir=manifest_path.parent,
+            command=repro["command"],
+            expected_file=repro.get("expected_file"),
+            output_file=repro.get("output_file"),
+            deterministic=repro.get("deterministic", True),
+            timeout_sec=repro.get("timeout_sec", 60),
+            strict_diff=(kind == "stdlib") or strict_torch_diff,
+        )
+        report.add(name, status, details)
+
+
+def render_markdown_summary(report: Report) -> str:
+    counts = {s: sum(1 for c in report.checks if c.status == s) for s in ("pass", "warn", "skip", "fail")}
+    lines = [
+        "## Verification Summary",
+        "",
+        f"- **Pass**: {counts['pass']} | **Warn**: {counts['warn']} | **Skip**: {counts['skip']} | **Fail**: {counts['fail']}",
+        "",
+        "| Check | Status | Details |",
+        "|---|---|---|",
+    ]
+    icon = {"pass": "PASS", "warn": "WARN", "skip": "SKIP", "fail": "FAIL"}
+    for check in report.checks:
+        safe_details = check.details.replace("|", "\\|").replace("\n", " ")
+        lines.append(f"| `{check.name}` | {icon[check.status]} | {safe_details} |")
+    lines.append("")
+    return "\n".join(lines)
+
+
+def collect_repo_files(root: Path, scope_dirs: list[Path] | None = None) -> list[Path]:
+    """Return tracked/workspace files excluding .git and __pycache__."""
+    roots = scope_dirs if scope_dirs is not None else [root]
+    found: list[Path] = []
+    for base in roots:
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = sorted(d for d in dirnames if d not in {".git", "__pycache__"})
+            for filename in sorted(filenames):
+                found.append(Path(dirpath) / filename)
+    return found
+
+
+def run_validation(
+    root: Path,
+    only_case: str | None = None,
+    run_torch: bool = False,
+    strict_torch_diff: bool = False,
+) -> Report:
+    report = Report()
+    case_dirs = iter_case_dirs(root, only_case=only_case)
+    scope_dirs = case_dirs if only_case else None
+    all_files = collect_repo_files(root, scope_dirs=scope_dirs)
+
+    md_files = [p for p in all_files if p.suffix.lower() == ".md"]
+    py_files = [p for p in all_files if p.suffix.lower() == ".py"]
+
+    check_case_structure(root, case_dirs, report)
+    if not only_case:
+        check_index_coverage(root, case_dirs, report)
+        check_root_stdlib_scripts(root, report)
+    check_markdown_links(root, md_files, report)
+    check_python_syntax(root, py_files, report)
+    check_data_files(root, all_files, report)
+    check_hygiene(root, all_files, report)
+
+    manifest_paths = sorted(p for p in all_files if p.name == "case.json")
+    if manifest_paths:
+        check_manifests(root, manifest_paths, run_torch=run_torch, strict_torch_diff=strict_torch_diff, report=report)
+
+    return report
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Validate Human-Slop-Papers repository and reproducers.")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Repository root.")
+    parser.add_argument("--case", type=str, default=None, help="Validate a single top-level case folder.")
+    parser.add_argument("--run-torch", action="store_true", help="Also execute torch-cpu case.json reproducers.")
+    parser.add_argument(
+        "--strict-torch-diff",
+        action="store_true",
+        help="Fail when torch-cpu deterministic outputs differ from saved baselines.",
+    )
+    parser.add_argument("--json-report", type=Path, default=None, help="Write machine-readable JSON report.")
+    parser.add_argument("--markdown-summary", type=Path, default=None, help="Write Markdown summary table.")
+    args = parser.parse_args(argv)
+
+    try:
+        report = run_validation(
+            root=args.root.resolve(),
+            only_case=args.case,
+            run_torch=args.run_torch,
+            strict_torch_diff=args.strict_torch_diff,
+        )
+    except FileNotFoundError as exc:
+        print(f"[FAIL] {exc}", file=sys.stderr)
+        return 1
+
+    for check in report.checks:
+        print(f"[{check.status.upper():4s}] {check.name}: {check.details}")
+
+    if args.json_report:
+        args.json_report.write_text(
+            json.dumps(
+                {
+                    "ok": not report.errors,
+                    "checks": [asdict(c) for c in report.checks],
+                    "errors": report.errors,
+                    "warnings": report.warnings,
+                },
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+    if args.markdown_summary:
+        args.markdown_summary.write_text(render_markdown_summary(report), encoding="utf-8")
+
+    return 1 if report.errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

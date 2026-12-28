@@ -1,0 +1,20 @@
+{
+  "title": "Decoupled Weight Decay Regularization",
+  "category": "numerics",
+  "source_url": "https://arxiv.org/abs/1711.05101",
+  "pinned_ref": "torch==2.15.0+cu132",
+  "status": "upstream-reported",
+  "upstream_links": [
+    "https://github.com/pytorch/pytorch/issues/147437",
+    "https://github.com/huggingface/transformers/issues/50581"
+  ],
+  "repro": {
+    "kind": "torch-cpu",
+    "command": ["python3", "verify.py"],
+    "output_file": "result.json",
+    "expected_file": "result.json",
+    "deterministic": false,
+    "timeout_sec": 60,
+    "notes": "Exhaustive BF16/FP16 bit-pattern check for AdamW without FP32 master weights; output includes torch.__version__."
+  }
+}

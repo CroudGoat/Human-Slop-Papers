@@ -1,0 +1,16 @@
+{
+  "title": "Layer Normalization",
+  "category": "numerics",
+  "source_url": "https://arxiv.org/abs/1607.06450",
+  "pinned_ref": "torch==2.15.0+cu132",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "torch-cpu",
+    "command": ["python3", "layer.py"],
+    "expected_file": "layer.jsonl",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "CPU BF16/FP32/FP64/mixed LayerNorm backward comparison (1 thread, no autocast)."
+  }
+}

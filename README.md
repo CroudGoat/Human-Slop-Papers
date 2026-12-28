@@ -1,10 +1,17 @@
 # Human-Slop-Papers
 
+[![Verify](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/verify.yml/badge.svg)](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/verify.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+日本語 | [English](README.en.md) · [貢献ガイド / Contributing](CONTRIBUTING.md) · [検算手順 / Reproduce](REPRODUCE.md) · [新規テンプレート / Template](templates/case-template/)
+
 AI論文の式、公開実装、評価器を小さな反例で調べる。各フォルダは論文・技術報告の題名に対応する。ファイル名ではコロンと疑問符を全角にした。交差エントロピーは特定の論文に帰属しないため、演算名で独立させた。
+
+> Minimal reproducible counterexamples for AI papers, reference implementations, numerical kernels, and evaluation harnesses. Worldwide Issue and PR contributions are welcome — see [README.en.md](README.en.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **数値計算の検証**　[LayerNorm](Layer%20Normalization/) · [RMSNorm](Root%20Mean%20Square%20Layer%20Normalization/) · [Gradient Clipping](On%20the%20difficulty%20of%20training%20Recurrent%20Neural%20Networks/) · [Cross Entropy](Cross%20Entropy%20Loss/) · [AdamW](Decoupled%20Weight%20Decay%20Regularization/)
 
-[検算手順と対象バージョン](REPRODUCE.md) · 探索的な検証記録。後年のライブラリに生じる現象、既報、論文の仮定に関する反例を含む。個々の事例から研究不正、実運用での頻度、論文の性能値への影響は判断しない。
+[検算手順と対象バージョン](REPRODUCE.md) · `python3 scripts/validate.py` でリポジトリ全体と標準ライブラリ検算を一括検証できる。探索的な検証記録。後年のライブラリに生じる現象、既報、論文の仮定に関する反例を含む。個々の事例から研究不正、実運用での頻度、論文の性能値への影響は判断しない。
 
 ## 正規化・損失・最適化
 

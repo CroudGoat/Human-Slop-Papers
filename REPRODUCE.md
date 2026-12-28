@@ -1,6 +1,22 @@
-# 検算手順
+# 検算手順 / Verification Guide
 
-## 外部データを使わない検算
+## 自動検証ハーネス / Automated Harness
+
+Python 3.10以降の標準ライブラリのみで、構造・相対リンク・構文・JSON/CSV・衛生検査（巨大バイナリやローカルパス混入の検出）・標準ライブラリ検算および `case.json` マニフェストを一括検証できる。
+
+```sh
+python3 scripts/validate.py
+python3 -m unittest discover -s tests -v
+```
+
+特定のフォルダだけを検証する場合、または CPU 版 PyTorch 検算も含めて実行する場合:
+
+```sh
+python3 scripts/validate.py --case "Layer Normalization" --run-torch
+python3 scripts/validate.py --run-torch
+```
+
+## 外部データを使わない検算 / Standalone Stdlib Checks
 
 Python 3.10以降の標準ライブラリで、リポジトリ直下から実行する。差分がなければ保存値と一致する。アサーションを有効にして実行する。
 

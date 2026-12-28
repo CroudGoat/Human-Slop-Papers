@@ -1,0 +1,20 @@
+{
+  "title": "On the difficulty of training Recurrent Neural Networks",
+  "category": "numerics",
+  "source_url": "https://arxiv.org/abs/1211.5063",
+  "pinned_ref": "torch==2.15.0+cu132",
+  "status": "upstream-reported",
+  "upstream_links": [
+    "https://github.com/pytorch/pytorch/issues/169237",
+    "https://github.com/pytorch/pytorch/issues/193006"
+  ],
+  "repro": {
+    "kind": "torch-cpu",
+    "command": ["python3", "half.py"],
+    "output_file": "half.json",
+    "expected_file": "half.json",
+    "deterministic": false,
+    "timeout_sec": 60,
+    "notes": "CPU FP16 global gradient clipping partitioning sensitivity; output depends on PyTorch build and CPU SIMD/thread count."
+  }
+}
