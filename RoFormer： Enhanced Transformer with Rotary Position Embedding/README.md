@@ -6,7 +6,7 @@
 
 小型Llamaを直接BF16化した経路と、保存してBF16指定で読み直した経路を比較。state_dictの全要素は同じでも、保存対象外のinv_freqが前者でBF16、後者でFP32となった。64成分中63成分に差があった。
 
-3シード、長さ32と1024の連続位置で比較。元の周波数を戻すと出力が完全一致した。比較対象はTransformersのLlama実装で、RoFormerの実験結果は再評価していない。
+3シード、長さ32と1024の連続位置で比較。元の周波数を戻すと出力が完全一致した。比較対象はTransformersのLlama実装で、RoFormerの実験結果は再評価していない。[既報 #49288](https://github.com/huggingface/transformers/issues/49288)
 
 ## 検証資料
 

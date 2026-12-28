@@ -21,7 +21,9 @@
       "status": "mathematical-property",
       "source_url": "https://arxiv.org/abs/2408.15664",
       "pinned_ref": "arXiv:2408.15664",
-      "upstream_links": [],
+      "upstream_links": [
+        "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"
+      ],
       "repro_kind": "root-stdlib"
     },
     {
@@ -55,11 +57,12 @@
       "folder": "DeepScaleR： Surpassing O1-Preview with a 1.5B Model by Scaling RL",
       "title": "DeepScaleR: Surpassing O1-Preview with a 1.5B Model by Scaling RL",
       "category": "benchmark",
-      "status": "known-limitation",
+      "status": "upstream-reported",
       "source_url": "https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview",
       "pinned_ref": "agentica-project/verl@b76a6826d151e632d6aafbf94e8a6cebb55c6d8b",
       "upstream_links": [
-        "https://huggingface.co/datasets/agentica-org/DeepScaleR-Preview-Dataset/tree/b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29"
+        "https://huggingface.co/datasets/agentica-org/DeepScaleR-Preview-Dataset/tree/b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29",
+        "https://github.com/verl-project/verl/issues/5625"
       ],
       "repro_kind": "root-stdlib"
     },
@@ -121,10 +124,12 @@
       "folder": "Instruction-Following Evaluation for Large Language Models",
       "title": "Instruction-Following Evaluation for Large Language Models",
       "category": "benchmark",
-      "status": "known-limitation",
+      "status": "upstream-reported",
       "source_url": "https://arxiv.org/abs/2311.07911",
       "pinned_ref": "google-research/google-research@b58316bfe718ba898b4a6f332624186b17140061",
-      "upstream_links": [],
+      "upstream_links": [
+        "https://github.com/thinking-machines-lab/tinker-cookbook/pull/1065"
+      ],
       "repro_kind": "external-data"
     },
     {
@@ -234,20 +239,24 @@
       "folder": "RoFormer： Enhanced Transformer with Rotary Position Embedding",
       "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
       "category": "implementation",
-      "status": "known-limitation",
+      "status": "upstream-reported",
       "source_url": "https://arxiv.org/abs/2104.09864",
       "pinned_ref": "transformers==5.24.1",
-      "upstream_links": [],
+      "upstream_links": [
+        "https://github.com/huggingface/transformers/issues/49288"
+      ],
       "repro_kind": "external-data"
     },
     {
       "folder": "Robust Speech Recognition via Large-Scale Weak Supervision",
       "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
       "category": "implementation",
-      "status": "known-limitation",
+      "status": "upstream-reported",
       "source_url": "https://arxiv.org/abs/2212.04356",
       "pinned_ref": "openai/whisper@86098128c0b4f24f0e2aa2994de830614b474227",
-      "upstream_links": [],
+      "upstream_links": [
+        "https://github.com/openai/whisper/pull/2911"
+      ],
       "repro_kind": "external-data"
     },
     {
@@ -269,7 +278,9 @@
       "status": "mathematical-property",
       "source_url": "https://arxiv.org/abs/2101.03961",
       "pinned_ref": "arXiv:2101.03961",
-      "upstream_links": [],
+      "upstream_links": [
+        "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"
+      ],
       "repro_kind": "root-stdlib"
     }
   ]

@@ -6,7 +6,7 @@
 
 [Google Researchの固定版](https://github.com/google-research/google-research/tree/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval)のstrict判定に固定応答を与えた。言語検出に失敗すると成功を返すため、数字の0だけでもピリオドだけでも言語指定31件をすべて通過した。それぞれ他の指示も含めて通ったのはそのうち19件。
 
-三つの選択肢をすべて列挙した応答は該当10件を通過。復唱に続いて回答する課題では、指定された接頭辞だけで復唱の検査41件を通過した。後者は各行のメタデータを使用。指示ごとの検査とプロンプト全体の合否を分けて読む。実際のモデルの採点変化は未測定。
+三つの選択肢をすべて列挙した応答は該当10件を通過。復唱に続いて回答する課題では、指定された接頭辞だけで復唱の検査41件を通過した。後者は各行のメタデータを使用。指示ごとの検査とプロンプト全体の合否を分けて読む。実際のモデルの採点変化は未測定。[既報 PR #1065](https://github.com/thinking-machines-lab/tinker-cookbook/pull/1065)
 
 Python 3.12で固定版のinstruction_following_evalパッケージとinput_data.jsonlを配置。requirements.lockの依存関係とnltk_data内のpunkt_tabを用意してaudit.pyを実行する。
 

@@ -4,7 +4,9 @@
   "source_url": "https://arxiv.org/abs/2101.03961",
   "pinned_ref": "arXiv:2101.03961",
   "status": "mathematical-property",
-  "upstream_links": [],
+  "upstream_links": [
+    "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"
+  ],
   "repro": {
     "kind": "root-stdlib",
     "command": [
