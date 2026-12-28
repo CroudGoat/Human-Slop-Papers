@@ -61,7 +61,7 @@ Transformersを使う実行記録は5.24.1、Trainerの比較はAccelerate 1.16.
 
 ## 追加検証フォルダ（Transformers 5.24.1・PyTorch 2.15.0・論文フォレンジック）
 
-追加した32フォルダにはそれぞれ `repro.py`（複数ある場合は `repro_*.py`）と、記録環境（CPU、`CUDA_VISIBLE_DEVICES=""`、PyTorch 2.15.0+cu132、Transformers 5.24.1、Python 3.14）で再実行した保存出力（`output.txt` または `*.txt`）を同梱している。
+追加した48フォルダ（合計72件）にはそれぞれ `repro.py`（複数ある場合は `repro_*.py`）と、記録環境（CPU、`CUDA_VISIBLE_DEVICES=""`、PyTorch 2.15.0+cu132、Transformers 5.24.1、Python 3.14）で再実行した保存出力（`output.txt` または `*.txt`）を同梱している。
 
 - 標準ライブラリのみ（または numpy のみ）で即再現できる例: Top-H Decoding、Provably Robust DPO、bitsandbytes 8-bit 減衰ロジック、EvalPlus、SimpleQA、LiveCodeBench、BIG-Bench Hard、Llama 2、WizardLM、Gemma 2、Mistral 7B。
 - PyTorch / Transformers を使う例は、各フォルダを作業ディレクトリとして `CUDA_VISIBLE_DEVICES="" python3 repro.py` で実行する。外部リポジトリ本体・モデル重み・評価問題文は同梱しない。
