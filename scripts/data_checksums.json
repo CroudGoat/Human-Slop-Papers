@@ -56,6 +56,7 @@
   "Phi-4-multimodal\uff08\u97f3\u58f0\u30a8\u30f3\u30b3\u30fc\u30c0\u306e\u30de\u30b9\u30af\u7834\u68c4\uff09/output.txt": "7c0d5a410f04579a5eed4843777c8468f9d2b26e1ecfdc50c3cabff9da1f4b87",
   "Provably Robust DPO\uff08rDPO\u640d\u5931\u306e\u975e\u6709\u754c\u6027\uff09/output.txt": "8da16e335a27767f05f8df4dbaaf402ecf8a0427eb0309be281fdc967b860172",
   "PyTorch CPU Fused Adam\u30fbAdamW\uff08\u975e\u9023\u7d9a\u30c6\u30f3\u30bd\u30eb\uff09/output.txt": "ef5205fa50803142715489f2fb8565747dcf7c0663454daad1696f124aa1444b",
+  "PyTorch MultiheadAttention\uff08need_weights\u306b\u3088\u308bNaN\u30fb0\u53cd\u8ee2\uff09/output.txt": "50f236324aa7346cdbacf9d8d11e32894f0e3311c6a4c1b05975872a45dc6345",
   "PyTorch RMSNorm\uff08\u4e8c\u4e57\u548c\u30aa\u30fc\u30d0\u30fc\u30d5\u30ed\u30fc\uff09/output.txt": "179bf51a66cad6ce4e629b75f8c19aed05ec7b389defacf15701e11b4ddca6b6",
   "Qwen Technical Report/hashes.txt": "bd434d7fdbc44b7452be97da5074741e2dbe6a24065ef71eb1b3fca7bfc10605",
   "Qwen Technical Report/qwen.jsonl": "36e49177887502c33eb09e54f5fd3af7f4a463e83d6e4896fe8cc3e02f2297d3",

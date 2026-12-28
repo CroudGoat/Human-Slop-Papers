@@ -1,0 +1,8 @@
+bool mask:
+  need_weights=True  row2 all-NaN = True
+  need_weights=False row2 all-0.0 = False
+  unmasked rows max diff          = 0.000e+00
+float -inf mask:
+  need_weights=True  row2 all-NaN = True
+  need_weights=False row2 all-0.0 = True
+  unmasked rows max diff          = 1.249e-16

@@ -88,6 +88,8 @@ Individual case write-ups are in Japanese.
 - [Gemma 2： Improving Open Language Models at a Practical Size](Gemma%202%EF%BC%9A%20Improving%20Open%20Language%20Models%20at%20a%20Practical%20Size/) — Gemma-2 2B `Average (8)` value `50.0` is outside `[50.075, 50.175]` from its 8 displayed scores (mean `50.125`).
 - [Mistral 7B](Mistral%207B/) — Table 2 caption 'outperforms Llama 2 13B on all metrics' contradicts NQ column (28.8 vs 29.0).
 
+- [PyTorch MultiheadAttention（need_weightsによるNaN・0反転）](PyTorch%20MultiheadAttention%EF%BC%88need_weights%E3%81%AB%E3%82%88%E3%82%8BNaN%E3%83%BB0%E5%8F%8D%E8%BB%A2%EF%BC%89/) — Toggling `need_weights` flips fully-masked query rows between `NaN` and `0.0`.
+
 ## Quick Verification
 
 Requires Python 3.10 or later. Run from the repository root.

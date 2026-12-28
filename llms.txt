@@ -13,7 +13,7 @@
 - [scripts/validate.py](scripts/validate.py): Zero-dependency repository and reproducer validator
 - [scripts/new_case.py](scripts/new_case.py): CLI scaffolding helper for new cases
 
-## Cases (56)
+## Cases (57)
 - [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE・GPT-OSS（パック系列の文書間リーク）/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/51072
 - [Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting](Autoformer%EF%BC%9A%20Decomposition%20Transformers%20with%20Auto-Correlation%20for%20Long-Term%20Series%20Forecasting/README.md) [implementation | known-limitation | stdlib] — https://arxiv.org/abs/2106.13008
 - [Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts](Auxiliary-Loss-Free%20Load%20Balancing%20Strategy%20for%20Mixture-of-Experts/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2408.15664
@@ -54,6 +54,7 @@
 - [Phi-4-multimodal（音声エンコーダのマスク破棄）](Phi-4-multimodal（音声エンコーダのマスク破棄）/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/phi4_multimodal/modeling_phi4_multimodal.py#L1029
 - [Provably Robust DPO（rDPO損失の非有界性）](Provably%20Robust%20DPO（rDPO損失の非有界性）/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2403.00409
 - [PyTorch CPU Fused Adam・AdamW（非連続テンソル）](PyTorch%20CPU%20Fused%20Adam・AdamW（非連続テンソル）/README.md) [implementation | upstream-reported | torch-cpu] — https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html
+- [PyTorch MultiheadAttention（need_weightsによるNaN・0反転）](PyTorch%20MultiheadAttention（need_weightsによるNaN・0反転）/README.md) [implementation | unreported | torch-cpu] — https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html
 - [PyTorch RMSNorm（二乗和オーバーフロー）](PyTorch%20RMSNorm（二乗和オーバーフロー）/README.md) [numerics | unreported | torch-cpu] — https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html
 - [Qwen Technical Report](Qwen%20Technical%20Report/README.md) [implementation | upstream-reported | external-data] — https://arxiv.org/abs/2309.16609
 - [RULER: What's the Real Context Size of Your Long-Context Language Models?](RULER%EF%BC%9A%20What%27s%20the%20Real%20Context%20Size%20of%20Your%20Long-Context%20Language%20Models%EF%BC%9F/README.md) [benchmark | unreported | external-data] — https://arxiv.org/abs/2404.06654

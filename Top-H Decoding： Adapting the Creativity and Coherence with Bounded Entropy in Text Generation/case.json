@@ -11,8 +11,9 @@
       "repro.py"
     ],
     "expected_file": "output.txt",
-    "deterministic": true,
-    "timeout_sec": 60
+    "deterministic": false,
+    "timeout_sec": 60,
+    "notes": "Exact Case A/B/D are deterministic; Case C tie-breaking count varies across Python/libm versions (115/200 on Python 3.14, 151/200 on Python 3.10)."
   },
   "evidence": {
     "visual": "verification.svg",

@@ -34,7 +34,7 @@ for b, (m, l) in tab.items():
     better = F(m) > F(l)
     if not better:
         viol.append(b)
-    print(f"{b:10} {F(m):>8} {F(l):>10}  {'yes' if better else 'NO'}")
+    print(f"{b:10} {str(F(m)):>8} {str(F(l)):>10}  {'yes' if better else 'NO'}")
 print(f"\nMetrics where Mistral does NOT outperform Llama 2 13B: {viol}")
 print("The table's own bolding marks Llama 2 13B's 29.0% as the NQ column best,")
 print("so the authors' own formatting already contradicts the caption's 'all metrics'.")
