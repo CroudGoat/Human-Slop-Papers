@@ -1,0 +1,23 @@
+{
+  "title": "EvalPlus（Mbpp 164・295の恒真式パス）",
+  "category": "benchmark",
+  "source_url": "https://github.com/evalplus/evalplus/blob/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e/evalplus/eval/__init__.py",
+  "pinned_ref": "evalplus@26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Mbpp/164 returns True for exact_match=False; Mbpp/295 returns True for exact_match=False, out=0.",
+    "control": "Mbpp/295 with out=1 returns False (properly rejected).",
+    "data_integrity": "Logic mirror reproduces pinned evalplus/eval/__init__.py:162-165 with assertions."
+  }
+}

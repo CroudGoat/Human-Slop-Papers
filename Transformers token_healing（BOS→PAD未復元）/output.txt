@@ -1,0 +1,6 @@
+original prompt ids: [2, 3, 6, 7]
+healed prompt ids   : [1, 3, 6]
+BOS still present?   False
+PAD where BOS was?   True
+trailing space kept? False
+decoded healed      : '<pad>ab'

@@ -1,0 +1,21 @@
+=== 1. attention mass landing on disallowed keys ===
+  seed=0 T_sub=16 allowed=4/16 | mass_on_disallowed buggy=0.5282 correct=0.0000 | max_single_pad_weight=0.0447
+  seed=1 T_sub=16 allowed=4/16 | mass_on_disallowed buggy=0.5249 correct=0.0000 | max_single_pad_weight=0.0456
+  seed=2 T_sub=16 allowed=4/16 | mass_on_disallowed buggy=0.5261 correct=0.0000 | max_single_pad_weight=0.0449
+
+=== 2. batch padding leakage into valid frames ===
+  seed=0: max|d| valid frames item0=3.127e-05 item1=0.000e+00 output_scale=6.758e-06 ratio_item0=4.627
+  seed=1: max|d| valid frames item0=1.897e-05 item1=0.000e+00 output_scale=5.825e-06 ratio_item0=3.257
+  seed=2: max|d| valid frames item0=1.450e-05 item1=0.000e+00 output_scale=4.627e-06 ratio_item0=3.134
+
+=== 3. streaming chunk mask is inert (lookahead past the window) ===
+  seed=0 T_sub=64 frame0 allowed=4 first_disallowed=4
+        |d| on frame 0 = 5.767e-08 (correct value: 0), output scale 6.638e-06
+  seed=1 T_sub=64 frame0 allowed=4 first_disallowed=4
+        |d| on frame 0 = 3.804e-07 (correct value: 0), output scale 5.825e-06
+  seed=2 T_sub=64 frame0 allowed=4 first_disallowed=4
+        |d| on frame 0 = 2.226e-08 (correct value: 0), output scale 4.771e-06
+
+=== 4. backward: gradients on padded frames must be exactly 0 ===
+  seed=0: |grad| padded frames=3.048876e-04 valid frames=5.429090e-04 ratio=0.5616
+  seed=1: |grad| padded frames=2.372355e-04 valid frames=3.637866e-04 ratio=0.6521

@@ -1,0 +1,28 @@
+{
+  "title": "Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/issues/48039",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro_stop.py"
+    ],
+    "expected_file": "stop.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "stop_strings=['cd']: plain stops at 4 new tokens, prompt-lookup emits all 20; TopP(0.5) on fake torch.ones masks 16/32 ids, truncating [5,6,16,17] -> [5,6].",
+    "control": "Empty warper list keeps [5,6,16,17]; NoBadWords([[1]]) crops precisely at id 1.",
+    "data_integrity": "stop.txt and warper.txt verify both defects end-to-end with exact matched controls."
+  },
+  "upstream_links": [
+    "https://github.com/huggingface/transformers/issues/48039",
+    "https://github.com/huggingface/transformers/issues/50051"
+  ]
+}

@@ -1,0 +1,2 @@
+inputs_embeds path FAILED: RuntimeError: It seems like you tried to call `forward` from `inputs_embeds` without providing `input_ids`, and that the `inputs_embeds` you provided do not exactly match the embedding weights. 
+control (zero pad row): inputs_embeds path OK

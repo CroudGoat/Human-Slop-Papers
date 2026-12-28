@@ -1,0 +1,4 @@
+after crop: cum_int=7 tensor=2
+max |logit gap| StaticCache-rollback vs full forward: 0.133611
+max |logit gap| DynamicCache-rollback vs full forward: 1.154840e-07
+max |logit gap| StaticCache no-crop vs full forward: 6.146729e-08

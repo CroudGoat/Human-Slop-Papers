@@ -1,0 +1,12 @@
+
+== time_step_limit=(0.0, inf) : 13 prefill + 1 decode ==
+  prefill+decode vs full: max_abs_diff=3.576279e-07 (|ref|max=1.6312e+00, rel=2.192e-07) worst=(0, 13, 8)
+  per-pos: [0.0, 0.0, 0.0, 0.0]
+
+== time_step_limit=(0.001, inf) : 13 prefill + 1 decode ==
+  prefill+decode vs full: max_abs_diff=2.831221e-07 (|ref|max=1.6312e+00, rel=1.736e-07) worst=(0, 13, 1)
+  per-pos: [0.0, 0.0, 0.0, 0.0]
+
+== time_step_limit=(0.5, inf) : 13 prefill + 1 decode ==
+  prefill+decode vs full: max_abs_diff=7.506030e-02 (|ref|max=1.6270e+00, rel=4.613e-02) worst=(0, 13, 4)
+  per-pos: [0.0, 0.0, 0.0, 0.058898]

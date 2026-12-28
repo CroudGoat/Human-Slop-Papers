@@ -1,0 +1,10 @@
+delta   rDPO       cDPO       d(rDPO)/d(delta)
+  0.0    +0.6931    +0.6931     -0.062500
+  5.0    +0.4116    +0.5241     -0.050254
+ 10.0    +0.1883    +0.4133     -0.039394
+ 20.0    -0.1231    +0.3269     -0.024420
+ 40.0    -0.4819    +0.4181     -0.014299
+ 80.0    -0.9997    +0.8003     -0.012534
+
+Expectation check at delta=40, eps=0.1: E[rDPO]=0.018150 == clean=0.018150
+Note: unbiased in expectation, yet pointwise negative and unbounded below as delta -> +inf.

@@ -1,0 +1,28 @@
+{
+  "title": "GLM-4V・GLM-46V（ビーム拡張時の動画特徴ドロップ）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/issues/49274",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "expand_size=2 yields 0 video feature groups (expected 2) for both glm46v and glm4v.",
+    "control": "Image features yield 2 groups; video with video_token_id placeholder also yields 2 groups.",
+    "data_integrity": "output.txt tests both models across bug, image control, and placeholder-ID control."
+  },
+  "upstream_links": [
+    "https://github.com/huggingface/transformers/issues/49274",
+    "https://github.com/huggingface/transformers/pull/52199"
+  ]
+}

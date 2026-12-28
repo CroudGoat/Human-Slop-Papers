@@ -1,0 +1,20 @@
+mamba_selective_scan params: ['hidden_states', 'dt', 'A', 'B', 'C', 'D', 'z', 'delta_bias', 'delta_softplus', 'return_last_state', 'use_mambapy', 'use_associative_scan', 'kwargs']
+has 'initial_state': False
+
+=== 1-token decode (works) ===
+  prefill 12 + 1 tok : max_abs_diff=4.768372e-07 (|ref|max=3.5076e+00, rel=1.359e-07) worst=(0, 12, 25)
+
+=== multi-token forwards with a cache (state discarded) ===
+  prefill 12 + 2 tok: max_abs_diff=4.768372e-07 (|ref|max=3.5076e+00, rel=1.359e-07) worst=(0, 12, 25)
+     per-pos diff: [0.0, 0.0]
+  prefill 11 + 3 tok: max_abs_diff=1.716375e-03 (|ref|max=3.5076e+00, rel=4.893e-04) worst=(0, 12, 27)
+     per-pos diff: [0.0, 0.001128, 0.001716]
+  prefill 9 + 2 tok: max_abs_diff=1.693130e-03 (|ref|max=3.5076e+00, rel=4.827e-04) worst=(0, 12, 27)
+     per-pos diff: [0.0, 0.001244, 0.000876, 0.001259, 0.001693]
+  prefill 9 + 3 tok: max_abs_diff=1.244396e-03 (|ref|max=3.5076e+00, rel=3.548e-04) worst=(0, 9, 28)
+     per-pos diff: [0.0, 0.001244, 0.000876, 0.000832, 0.000752]
+
+=== the first token of a warm multi-token chunk ===
+  pos 9 : 1-tok decode diff   = 4.76837158203125e-07
+  pos 9 : 2-tok chunk  diff   = 0.0012443959712982178
+  => same position, only difference is whether the chunk was 1 or 2 tokens long

@@ -1,0 +1,23 @@
+--- what dtype does the mask builder hand to attention? ---
+  eager mask dtype=torch.float64 unique=[0.0] allowed_fraction=1.000
+        after logical_not -> masked fraction=1.000 (should be 0.000)
+  sdpa  mask dtype=torch.bool unique=[True] allowed_fraction=0.000
+        after logical_not -> masked fraction=0.000 (should be 0.000)
+
+--- end-to-end encoder output ---
+  seed=0 impl=eager T=49: frames=7 nan_frames=7 all_nan=True
+  seed=0 impl=eager T=105: frames=14 nan_frames=14 all_nan=True
+  seed=1 impl=eager T=49: frames=7 nan_frames=7 all_nan=True
+  seed=1 impl=eager T=105: frames=14 nan_frames=14 all_nan=True
+  seed=0 impl=sdpa  T=49: frames=7 nan_frames=0 all_nan=False
+  seed=0 impl=sdpa  T=105: frames=14 nan_frames=0 all_nan=False
+  seed=1 impl=sdpa  T=49: frames=7 nan_frames=0 all_nan=False
+  seed=1 impl=sdpa  T=105: frames=14 nan_frames=0 all_nan=False
+
+--- sibling parakeet encoder (same logical_not pattern, line 324) ---
+  parakeet impl=eager: frames=7 nan_frames=0 all_nan=False
+  parakeet impl=sdpa : frames=7 nan_frames=0 all_nan=False
+
+--- backward: does the NaN also destroy gradients? ---
+  impl=eager grad nan_frac=0.980 grad_norm=nan
+  impl=sdpa  grad nan_frac=0.000 grad_norm=0.000e+00

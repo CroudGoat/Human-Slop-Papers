@@ -1,0 +1,27 @@
+{
+  "title": "SynthID Text Watermark（Assisted Decodingでの透かし崩壊）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/issues/50051",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "For 6 generated tokens, plain makes 6 processor calls vs assisted 13 calls; final context [[19,19,8,23]] vs true suffix [19,8,23,23].",
+    "control": "Non-assisted decoding records exactly 1 call per generated token with exact suffix context.",
+    "data_integrity": "output.txt logs generated ids, processor call counts, and post-generation n-gram context."
+  },
+  "upstream_links": [
+    "https://github.com/huggingface/transformers/issues/50051"
+  ]
+}

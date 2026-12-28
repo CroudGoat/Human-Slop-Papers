@@ -1,0 +1,4 @@
+layers=4 shared=2 lts=True: TypeError: 'NoneType' object is not subscriptable
+layers=4 shared=2 lts=True: TypeError: 'NoneType' object is not subscriptable
+layers=4 shared=4 lts=False: ValueError: `get_seq_length` can only be called on Attention layers, and the current Cache seem to onl
+layers=8 shared=4 lts=False: ValueError: The set of layer types producing a cache is different than the set of layer types using th

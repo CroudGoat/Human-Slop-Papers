@@ -1,0 +1,27 @@
+{
+  "title": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/issues/51072",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro_afmoe.py"
+    ],
+    "expected_file": "afmoe.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "AFMoE doc-B leak across 3 seeds: 0.4088, 0.4229, 0.5486; GPT-OSS doc-B leak: 0.083378 (packed loss 4.864902 vs 4.858781).",
+    "control": "Explicit block-diagonal mask on AFMoE yields 8.94e-8..2.09e-7; Llama control yields 1.19e-7.",
+    "data_integrity": "afmoe.txt (3 seeds) and gptoss.txt (matched Llama control) verify both architectures separately."
+  },
+  "upstream_links": [
+    "https://github.com/huggingface/transformers/issues/51072"
+  ]
+}

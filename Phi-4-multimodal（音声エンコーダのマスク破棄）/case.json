@@ -1,0 +1,24 @@
+{
+  "title": "Phi-4-multimodal（音声エンコーダのマスク破棄）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/phi4_multimodal/modeling_phi4_multimodal.py#L1029",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Attention mass on disallowed keys (4/16 allowed): 0.5282, 0.5249, 0.5261 across seeds 0..2; pad-only change moves valid frames by 4.627x output scale.",
+    "control": "Correct masked_fill(-inf) reference places 0.0000 mass on disallowed keys.",
+    "data_integrity": "output.txt logs 3 seeds of disallowed mass plus batch padding leakage ratios."
+  }
+}

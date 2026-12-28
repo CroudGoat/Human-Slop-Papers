@@ -1,0 +1,8 @@
+no warper        -> [5, 6, 0, 1]
+empty list       -> [5, 6, 0, 1]
+TopP(0.9) on fake uniform logits masks token ids: [16, 30, 31]
+with TopP(0.9) warper -> [5, 6, 0, 1]
+TopP(0.5) masks 16/32 token ids on fake logits: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+no warper, intersecting seq -> [5, 6, 16, 17]
+with TopP(0.5) warper -> [5, 6]  <- silently cropped, no error/warning
+with NoBadWords([[1]]) -> [5, 6, 0] (expected [5,6,0]: crop AT 1)

@@ -1,0 +1,3 @@
+gpt_oss packed doc-B vs alone:  0.083378
+llama   packed doc-B vs alone:  1.192093e-07
+gpt_oss packed loss=4.864902 vs mean of per-doc losses=4.858781

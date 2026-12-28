@@ -1,0 +1,23 @@
+{
+  "title": "PyTorch RMSNorm（二乗和オーバーフロー）",
+  "category": "numerics",
+  "source_url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html",
+  "pinned_ref": "torch==2.15.0+cu132",
+  "status": "unreported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "At C=16 FP32, |x|=1.8e19 and 2.0e19 return out_absmax=0.0 and backward grad_absmax=0.0 (exact result 1.0).",
+    "control": "At |x|=1.0e17 and 1.0e18 RMSNorm returns 0.9999999; nn.LayerNorm stays finite at |x|=1.0e19.",
+    "data_integrity": "output.txt records 4 magnitude probes plus backward grad and LayerNorm parity check on torch 2.15.0+cu132."
+  }
+}

@@ -1,0 +1,7 @@
+model          cache= err   past_key_values= err  warnings
+mamba            9.54e-07               3.22e-01  0
+mamba2           5.96e-07               1.76e+00  0
+nemotron_h       1.27e-07               1.27e-07  2
+zamba2           2.09e-07               2.09e-07  2
+qwen3_next       1.19e-07               1.19e-07  2
+bamba            9.36e-04               9.36e-04  2

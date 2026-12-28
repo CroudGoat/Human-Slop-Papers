@@ -1,0 +1,6 @@
+fp32 rms_norm x=1.000e+17: out_absmax=9.999999e-01 exact=1.0 SILENT_ZERO=False
+fp32 rms_norm x=1.000e+18: out_absmax=9.999999e-01 exact=1.0 SILENT_ZERO=False
+fp32 rms_norm x=1.800e+19: out_absmax=0.000000e+00 exact=1.0 SILENT_ZERO=True
+fp32 rms_norm x=2.000e+19: out_absmax=0.000000e+00 exact=1.0 SILENT_ZERO=True
+fp32 x=1e19 backward: grad_absmax = 0.0 (0.0 = silently dead row)
+fp32 layer_norm x=1e19 finite: True

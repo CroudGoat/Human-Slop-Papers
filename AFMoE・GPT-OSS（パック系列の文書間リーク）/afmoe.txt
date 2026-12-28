@@ -1,0 +1,3 @@
+seed=0: default_packed_vs_solo=4.088e-01  explicit_block_mask_vs_solo=2.086e-07
+seed=1: default_packed_vs_solo=4.229e-01  explicit_block_mask_vs_solo=8.941e-08
+seed=2: default_packed_vs_solo=5.486e-01  explicit_block_mask_vs_solo=1.341e-07

@@ -1,0 +1,8 @@
+--- glm46v: image_token_id=1500 video_token_id=1501
+  expand(video features, expand_size=2) -> 0 groups (expected 2)
+  expand(image features, expand_size=2) -> 2 groups (expected 2)
+  expand(video, ids containing video_token_id) -> 2 groups (expected 2)
+--- glm4v: image_token_id=1500 video_token_id=1501
+  expand(video features, expand_size=2) -> 0 groups (expected 2)
+  expand(image features, expand_size=2) -> 2 groups (expected 2)
+  expand(video, ids containing video_token_id) -> 2 groups (expected 2)

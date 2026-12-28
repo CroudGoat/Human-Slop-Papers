@@ -1,0 +1,3 @@
+attn_layer_indices=[0]: default_pos=4.322e-04  explicit_pos=1.416e-07
+attn_layer_indices=[1]: default_pos=5.838e-04  explicit_pos=1.043e-07
+attn_layer_indices=[0, 2]: default_pos=1.817e-03  explicit_pos=8.941e-08

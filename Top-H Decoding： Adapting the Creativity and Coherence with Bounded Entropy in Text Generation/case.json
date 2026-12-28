@@ -1,0 +1,26 @@
+{
+  "title": "Top-H Decoding： Adapting the Creativity and Coherence with Bounded Entropy in Text Generation",
+  "category": "implementation",
+  "source_url": "https://arxiv.org/abs/2509.02510",
+  "pinned_ref": "arXiv:2509.02510; ErfanBaghaei/Top-H-Decoding@8b94d62b238ed62793627f4a2556d90188560854",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Uniform-1000 alpha=0.873 keeps 415 tokens (41.5% mass) in paper vs 87 (8.7%) in HF/official; coef=1.0 triggers IndexError in 115/200 (57.5%) trials.",
+    "control": "p=(0.99,0.009,0.001), alpha=0.875 keeps [0,1] (0.9990) in paper vs [0] (0.9900) in HF/official; uniform-100 alpha=0.99 keeps 95 vs 98.",
+    "data_integrity": "Pure stdlib float64 simulation reproduces all 4 cases (A/B/C/D) deterministically."
+  },
+  "upstream_links": [
+    "https://github.com/huggingface/transformers/issues/50228"
+  ]
+}

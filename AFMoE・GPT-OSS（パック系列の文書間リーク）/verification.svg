@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+<rect width="720" height="340" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="338" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Packed Sequence Doc-B Leakage vs Controls</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#475569">Omitting position_ids disables packed-document isolation</text>
+<line x1="24" y1="62" x2="696" y2="62" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="84" y="84" width="604" height="184" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="84" y1="268.0" x2="688" y2="268.0" stroke="#e2e8f0"/>
+<text x="76" y="272.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0</text>
+<line x1="84" y1="222.0" x2="688" y2="222.0" stroke="#e2e8f0"/>
+<text x="76" y="226.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.137</text>
+<line x1="84" y1="176.0" x2="688" y2="176.0" stroke="#e2e8f0"/>
+<text x="76" y="180.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.274</text>
+<line x1="84" y1="130.0" x2="688" y2="130.0" stroke="#e2e8f0"/>
+<text x="76" y="134.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.411</text>
+<line x1="84" y1="84.0" x2="688" y2="84.0" stroke="#e2e8f0"/>
+<text x="76" y="88.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.549</text>
+<text x="20" y="176.0" transform="rotate(-90 20 176.0)" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">max |delta|</text>
+<rect x="110.6" y="130.9" width="67.6" height="137.1" fill="#dc2626" rx="2"/>
+<text x="144.4" y="124.9" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.409</text>
+<text x="144.4" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">AFMoE s0</text>
+<rect x="231.4" y="84.0" width="67.6" height="184.0" fill="#dc2626" rx="2"/>
+<text x="265.2" y="78.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.549</text>
+<text x="265.2" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">AFMoE s2</text>
+<rect x="352.2" y="266.0" width="67.6" height="2.0" fill="#0d9488" rx="2"/>
+<text x="386.0" y="260.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">2.09e-7</text>
+<text x="386.0" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">AFMoE block ctl</text>
+<rect x="473.0" y="240.0" width="67.6" height="28.0" fill="#d97706" rx="2"/>
+<text x="506.8" y="234.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.0834</text>
+<text x="506.8" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">GPT-OSS</text>
+<rect x="593.8" y="266.0" width="67.6" height="2.0" fill="#0d9488" rx="2"/>
+<text x="627.6" y="260.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">1.19e-7</text>
+<text x="627.6" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">Llama ctl</text>
+<text x="696" y="326" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">source: transformers==5.24.1 (#51072)</text>
+</svg>

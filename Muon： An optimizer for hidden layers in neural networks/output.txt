@@ -1,0 +1,22 @@
+==============================================================================
+1) One-step scalar map at lambda = 1 (claimed floor is 0.5)
+==============================================================================
+lambda trajectory from 1.0: [1.0, 0.4914, 1.2401, 0.5194, 1.188, 0.485, 1.2516, 0.5296, 1.1686]
+-> first step lands at 0.4914 < 0.5; dynamics oscillate, they do not
+   settle inside [0.5, 1.5]
+
+==============================================================================
+2) Fixed points of the singular-value map (a+b*lam+c*lam^2)^2*lam = lam
+==============================================================================
+positive fixed points: 0.75347 and 1.59701
+-> upper attractor 1.59701 > 1.5: even converged outputs violate the claim
+
+==============================================================================
+3) Measured S' after the exact 5-step Muon iteration (random inputs)
+==============================================================================
+64x64: S' min=0.0650  max=1.1579  mean=0.8516  frac(S' < 0.5)=0.016
+256x256: S' min=0.0208  max=1.2019  mean=0.8851  frac(S' < 0.5)=0.012
+1024x1024: S' min=0.0020  max=1.2023  mean=0.8925  frac(S' < 0.5)=0.021
+
+tiny singular value lambda0=1e-8 after 5 steps: 2.35e-03  (per-step growth ~ a^2 = 11.86;
+  nowhere near the [0.5,1.5] band — small directions are passed through)

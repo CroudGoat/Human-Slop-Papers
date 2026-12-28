@@ -1,0 +1,28 @@
+{
+  "title": "Gemma 4（PLE逆引きとKV共有Prefill）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/issues/51857",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro_ple.py"
+    ],
+    "expected_file": "ple.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Nonzero pad row triggers RuntimeError on inputs_embeds path; KV-shared PLE-less prefill triggers TypeError: 'NoneType' object is not subscriptable.",
+    "control": "Zero pad row control succeeds on the identical inputs_embeds call.",
+    "data_integrity": "ple.txt and kvshare.txt verify both defects and the zero-pad control independently."
+  },
+  "upstream_links": [
+    "https://github.com/huggingface/transformers/issues/51857",
+    "https://github.com/huggingface/transformers/issues/51578"
+  ]
+}

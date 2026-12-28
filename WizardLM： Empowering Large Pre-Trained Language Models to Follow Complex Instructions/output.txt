@@ -1,0 +1,37 @@
+GRIM test vs GSM8K test set N=1319 (paper states greedy decoding):
+  ok            37.15  (WizardLM-13b V1.0 (main T2))  = 490/1319 = 37.1494%
+  UNATTAINABLE  35.81  (WizardLM-13b (apx, epoch 2.50))  straddle: 472/1319=35.7847% and 473/1319=35.8605%
+  UNATTAINABLE  35.66  (WizardLM-13b (apx, epoch 2.75))  straddle: 470/1319=35.6331% and 471/1319=35.7089%
+  UNATTAINABLE  31.83  (WizardLM-13b SG (epoch 2.50))  straddle: 419/1319=31.7665% and 420/1319=31.8423%
+  UNATTAINABLE  33.04  (WizardLM-13b SG (epoch 2.75))  straddle: 435/1319=32.9795% and 436/1319=33.0553%
+  ok            31.46  (WizardLM-13b SG (epoch 3.0))  = 415/1319 = 31.4632%
+  UNATTAINABLE  66.01  (WizardLM-65b (epoch 2.50))  straddle: 870/1319=65.9591% and 871/1319=66.0349%
+  UNATTAINABLE  67.46  (WizardLM-65b (epoch 2.75))  straddle: 889/1319=67.3995% and 890/1319=67.4754%
+  UNATTAINABLE  66.39  (WizardLM-65b (epoch 3.0))  straddle: 875/1319=66.3381% and 876/1319=66.4139%
+  UNATTAINABLE  68.70  (WizardLM-70b (epoch 2.50))  straddle: 906/1319=68.6884% and 907/1319=68.7642%
+  UNATTAINABLE  70.61  (WizardLM-70b (epoch 3.0))  straddle: 931/1319=70.5838% and 932/1319=70.6596%
+  UNATTAINABLE  89.32  (WizardLM-70b [other table])  straddle: 1178/1319=89.3101% and 1179/1319=89.3859%
+  UNATTAINABLE   8.35  (Alpaca-13b)  straddle: 110/1319=8.3397% and 111/1319=8.4155%
+  ok            24.34  (Vicuna-13b)  = 321/1319 = 24.3366%
+  ok             8.95  (Baize-13b)  = 118/1319 = 8.9462%
+  ok             7.13  (CAMEL-13b)  = 94/1319 = 7.1266%
+  UNATTAINABLE  36.50  (Tulu-13b)  straddle: 481/1319=36.4670% and 482/1319=36.5428%
+  UNATTAINABLE   5.79  (LlaMA-13b (SNI))  straddle: 76/1319=5.7619% and 77/1319=5.8378%
+  UNATTAINABLE  13.67  (LlaMA-13b (SNI) [2nd])  straddle: 180/1319=13.6467% and 181/1319=13.7225%
+  UNATTAINABLE  32.05  (LlaMA-13b (SNI) [3rd])  straddle: 422/1319=31.9939% and 423/1319=32.0697%
+  UNATTAINABLE  80.70  (ChatGPT-3.5 [2nd table])  straddle: 1064/1319=80.6672% and 1065/1319=80.7430%
+  UNATTAINABLE  59.49  (WizardLM-70b SG (2.50))  straddle: 784/1319=59.4390% and 785/1319=59.5148%
+  UNATTAINABLE  87.50  (WizardLM-70b SG (2.75))  straddle: 1154/1319=87.4905% and 1155/1319=87.5663%
+  ok            70.43  (WizardLM-70b [other])  = 929/1319 = 70.4321%
+  UNATTAINABLE  78.10  (WizardLM-13b 250K [other])  straddle: 1030/1319=78.0895% and 1031/1319=78.1653%
+  UNATTAINABLE  86.32  (WizardLM-13b L2-70B-Chat Evol [other])  straddle: 1138/1319=86.2775% and 1139/1319=86.3533%
+  UNATTAINABLE  86.49  (WizardLM-13b L2-70B-Chat Evol [2nd])  straddle: 1140/1319=86.4291% and 1141/1319=86.5049%
+  UNATTAINABLE  87.73  (WizardLM-13b SG [2nd table])  straddle: 1157/1319=87.7180% and 1158/1319=87.7938%
+  UNATTAINABLE  89.68  (WizardLM-70b SG (3.0) [2nd])  straddle: 1182/1319=89.6133% and 1183/1319=89.6892%
+  UNATTAINABLE  89.09  (WizardLM-70b [2nd])  straddle: 1175/1319=89.0826% and 1176/1319=89.1585%
+
+UNATTAINABLE: 24/30 reported two-decimal GSM8K values
+
+Single-eval denominators N in [50,20000] making ALL 30 values attainable: 10314 candidates; the 12 smallest are [7822, 7965, 8000, 8165, 8275, 8411, 8539, 8625, 8690, 8705, 8718, 8771]
+  of these, multiples of the true test size 1319: [10552, 11871, 13190, 14509, 15828, 17147, 18466, 19785]
+Averaging n sampling passes on the 1319-question set explains all values only for n in [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50] (greedy decoding is deterministic, so any n>1 contradicts the paper's stated protocol).

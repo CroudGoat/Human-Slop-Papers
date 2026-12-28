@@ -1,0 +1,15 @@
+# Mistral 7B
+
+**Table 2 キャプションの「全指標で Llama 2 13B を上回る」が、同表の NQ 列（28.8 vs 29.0）と矛盾する。**
+
+[原論文](https://arxiv.org/abs/2310.06825) · [一覧](../README.md)
+
+`arXiv:2310.06825`（最新v1）の Table 2 キャプションは `Mistral outperforms Llama 2 13B on all metrics` と述べているが、同じ表の NQ（Natural Questions）列は Mistral 7B **`28.8`**（`144/5`）に対し Llama 2 13B **`29.0`**（`29`、著者自身が最大値として太字表記）である。他の11指標はすべて Mistral 側が上回る。
+
+![Verification plot](verification.svg)
+
+## 検証資料
+
+[repro.py](repro.py) · [output.txt](output.txt)
+
+実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。

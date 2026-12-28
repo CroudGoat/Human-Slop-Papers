@@ -1,0 +1,27 @@
+{
+  "title": "Bamba（キャッシュ時position_idsの0リセット）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/issues/52145",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Default vs full max_abs_diff: 4.322e-4 ([0]), 5.838e-4 ([1]), 1.817e-3 ([0, 2]).",
+    "control": "Passing explicit position_ids drops all 3 configs to 8.941e-8..1.416e-7 (~10^4x lower).",
+    "data_integrity": "output.txt isolates only the position_ids argument across 3 attention-layer placements."
+  },
+  "upstream_links": [
+    "https://github.com/huggingface/transformers/issues/52145"
+  ]
+}

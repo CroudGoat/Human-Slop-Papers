@@ -58,3 +58,11 @@ diff -u "$base/Decoupled Weight Decay Regularization/result.json" result.json
 Transformersを使う実行記録は5.24.1、Trainerの比較はAccelerate 1.16.0。原則として各フォルダを作業ディレクトリとし、個別記事に示した外部ファイルを配置して python3 で実行する。外部ソースを読み込む例では指定版の内容を確認してから使う。モデル重み、原論文PDF、評価用の問題文やコード本体は同梱しない。
 
 結果には保存済みの探索的ログも含む。入力を意図的に選んだ機能検査なので、行数やシード数から母集団での発生率は推定できない。
+
+## 追加検証フォルダ（Transformers 5.24.1・PyTorch 2.15.0・論文フォレンジック）
+
+追加した32フォルダにはそれぞれ `repro.py`（複数ある場合は `repro_*.py`）と、記録環境（CPU、`CUDA_VISIBLE_DEVICES=""`、PyTorch 2.15.0+cu132、Transformers 5.24.1、Python 3.14）で再実行した保存出力（`output.txt` または `*.txt`）を同梱している。
+
+- 標準ライブラリのみ（または numpy のみ）で即再現できる例: Top-H Decoding、Provably Robust DPO、bitsandbytes 8-bit 減衰ロジック、EvalPlus、SimpleQA、LiveCodeBench、BIG-Bench Hard、Llama 2、WizardLM、Gemma 2、Mistral 7B。
+- PyTorch / Transformers を使う例は、各フォルダを作業ディレクトリとして `CUDA_VISIBLE_DEVICES="" python3 repro.py` で実行する。外部リポジトリ本体・モデル重み・評価問題文は同梱しない。
+- 一部の外部ライブラリ項目（bitsandbytes、EvalPlus、LiveCodeBench、BIG-Bench Hard）は、元の固定コミットから抽出したロジック最小反例を同梱しており、個別のREADMEに固定コミットSHAと該当行を明記している。

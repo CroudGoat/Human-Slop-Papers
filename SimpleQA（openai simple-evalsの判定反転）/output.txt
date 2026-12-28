@@ -1,0 +1,10 @@
+'CORRECT'                -> NOT_ATTEMPTED  (expected CORRECT       ) INVERTED
+'INCORRECT'              -> NOT_ATTEMPTED  (expected INCORRECT     ) INVERTED
+'NOT_ATTEMPTED'          -> CORRECT        (expected NOT_ATTEMPTED ) INVERTED
+'A'                      -> CORRECT        (expected CORRECT       ) OK
+'B'                      -> INCORRECT      (expected INCORRECT     ) OK
+'C'                      -> NOT_ATTEMPTED  (expected NOT_ATTEMPTED ) OK
+'Grade: CORRECT'         -> NOT_ATTEMPTED  (expected CORRECT       ) INVERTED
+'Grade: INCORRECT'       -> NOT_ATTEMPTED  (expected INCORRECT     ) INVERTED
+'Grade: NOT_ATTEMPTED'   -> CORRECT        (expected NOT_ATTEMPTED ) INVERTED
+mismatches: 6/9

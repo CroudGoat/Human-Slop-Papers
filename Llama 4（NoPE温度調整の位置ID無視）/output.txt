@@ -1,0 +1,2 @@
+attn_temperature_tuning=True:  padded-row vs alone max|diff| = 2.656020e-04
+attn_temperature_tuning=False: padded-row vs alone max|diff| = 5.960464e-08

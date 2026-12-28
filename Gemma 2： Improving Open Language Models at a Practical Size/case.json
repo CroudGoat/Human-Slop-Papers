@@ -1,0 +1,23 @@
+{
+  "title": "Gemma 2： Improving Open Language Models at a Practical Size",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2408.00118",
+  "pinned_ref": "arXiv:2408.00118v3",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Gemma-2 2B sum=401 over 8 scores -> exact mean 50.125 (rounding interval [50.075, 50.175]), printed 50.0.",
+    "control": "All 6 sibling models in the same row satisfy [mean-0.05, mean+0.05] exactly.",
+    "data_integrity": "Exact fractions.Fraction mean and rounding-interval check across all 7 columns."
+  }
+}

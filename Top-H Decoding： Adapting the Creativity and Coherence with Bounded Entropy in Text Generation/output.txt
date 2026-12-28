@@ -1,0 +1,34 @@
+==============================================================================
+CASE A: p = (0.99, 0.009, 0.001), alpha = 0.875  (margins ~1e-3 >> fp eps)
+==============================================================================
+H(p)            = 0.085483 bits
+paper tau       = 0.074798 bits
+H(q_{t0,t1})   = 0.074149 bits   (<= tau -> paper keeps t1)
+HF cumH(t0,t1)  = 0.075517 bits (> tau -> HF drops t1)
+paper    keeps: [0, 1]   (mass 0.9990)
+HF       keeps: [0]   (mass 0.9900)
+official keeps: [0]   (mass 0.9900)
+
+==============================================================================
+CASE B: uniform distribution over 1000 tokens, alpha = 0.873
+==============================================================================
+paper    keeps 415 tokens (closed form 1000^alpha = 415.91); mass 41.5% of distribution
+HF       keeps 87 tokens; mass 8.7%
+official keeps 87 tokens; mass 8.7%
+-> the paper's rule keeps ~4.7x more probability mass than either implementation on this input
+
+==============================================================================
+CASE C: official repo IndexError (out-of-bounds read top_n_probs[100])
+        coef = 1.0 — allowed by the official validation (0 < alpha <= 1)
+==============================================================================
+coef=1.0 on 200 seeded random 100-token distributions:
+  out-of-bounds IndexError in 115/200 cases (57.5%)
+  example error: official code: top_n_probs[100] out of range (tensor size 100) at loop iteration 99
+For any coef < 1 the break always fires at loop iteration 98, i.e. the
+keep/drop decision for every token uses the entropy of the NEXT token too.
+
+==============================================================================
+CASE D: official repo retains the threshold-violating token
+==============================================================================
+paper    keeps 95 tokens (log2(j) <= 0.99*log2(100) -> j <= 95.50)
+official keeps 98 tokens (last one has H(q_S) = 6.6147 > paper tau 6.5774: the violating token is retained)

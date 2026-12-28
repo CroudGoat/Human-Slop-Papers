@@ -1,0 +1,6 @@
+prompt ids: [2, 3, 4, 5, 6, 7, 2, 3, 4, 5, 6, 7]
+plain     : [2, 3, 4, 5, 6, 7, 2, 3, 4, 5, 6, 7, 2, 3, 4, 5] -> 'abcdefabcdefabcd'
+prompt-lkp: [2, 3, 4, 5, 6, 7, 2, 3, 4, 5, 6, 7, 2, 3, 4, 5, 6, 7, 2, 3, 4, 5, 6, 7, 2, 3, 4, 5, 6, 7, 2, 3] -> 'abcdefabcdefabcdefabcdefabcdefab'
+
+new tokens plain: 4
+new tokens assist: 20

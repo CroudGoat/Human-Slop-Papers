@@ -1,0 +1,24 @@
+{
+  "title": "Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/integrations/sdpa_attention.py",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Changing sinks to +2.0/-3.0 shifts eager by 0.1679 / 0.05379 vs SDPA 0.000; at init sinks=0.0 eager vs SDPA differs by 0.05740.",
+    "control": "Eager attention applies s_aux properly and reflects sink magnitude changes.",
+    "data_integrity": "output.txt records init, +2.0, and -3.0 sink perturbations on identical weights and input IDs."
+  }
+}

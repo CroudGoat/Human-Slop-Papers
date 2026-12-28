@@ -1,0 +1,26 @@
+{
+  "title": "bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）",
+  "category": "implementation",
+  "source_url": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/43bbf8bdef94f0120dba1a7180fd4baa9e077f04/bitsandbytes/backends/triton/kernels_optim.py",
+  "pinned_ref": "bitsandbytes@43bbf8bdef94f0120dba1a7180fd4baa9e077f04",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Lion p0=0.05, g0=-0.004, lr=1e-3, wd=0.1: buggy 8-bit delta=-1.000e-3 vs CUDA decoupled ref delta=+9.950e-4 (gap 1.995e-3).",
+    "control": "Adagrad is mirrored: Triton 8-bit applies decoupled decay while CUDA reference applies coupled decay.",
+    "data_integrity": "Logic mirror matches pinned kernels_optim.py:948-953 and csrc/kernels.cu:1216-1225; sign flip asserted."
+  },
+  "upstream_links": [
+    "https://github.com/bitsandbytes-foundation/bitsandbytes/issues/1992"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "WizardLM： Empowering Large Pre-Trained Language Models to Follow Complex Instructions",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2304.12244",
+  "pinned_ref": "arXiv:2304.12244v3",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "24/30 two-decimal GSM8K values admit no integer k with round(100*k/1319, 2) equal to printed value.",
+    "control": "6/30 sister values match k/1319 exactly (e.g., 37.15 = 490/1319 = 37.1494%).",
+    "data_integrity": "Exact rational GRIM sweep verifies smallest single-denominator candidate is 7822 (10552 for multiples of 1319)."
+  }
+}

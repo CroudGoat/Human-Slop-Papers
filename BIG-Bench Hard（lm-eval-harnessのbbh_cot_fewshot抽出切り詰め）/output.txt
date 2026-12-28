@@ -1,0 +1,4 @@
+'So the answer is 123.'      -> extracted='123'        exact_match=1
+'So the answer is 123'       -> extracted='12'         exact_match=0
+'So the answer is 123. '     -> extracted='123.'       exact_match=0
+'The answer is 123.'         -> extracted='[invalid]'  exact_match=0

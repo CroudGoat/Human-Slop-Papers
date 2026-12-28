@@ -1,0 +1,7 @@
+Lion p0=0.05 g0=-0.004 lr=1e-3 wd=0.1:
+  triton_8bit (bug): 0.049000 (delta=-1.000000e-03)
+  cuda_ref (decoupled): 0.050995 (delta=+9.950000e-04)
+  direction flipped: True
+Adagrad decay mode:
+  triton_8bit: decoupled
+  cuda_ref:    coupled

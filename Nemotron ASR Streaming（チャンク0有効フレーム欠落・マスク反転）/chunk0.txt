@@ -1,0 +1,22 @@
+=== per-layer: real conv output time vs output_length() bookkeeping ===
+seq_len=49 kernel=3 stride=2 left_pad=1 left_pad_init=2
+  streaming(chunk0) real frames=25  output_length(streaming)= [24]  -> 1 valid frame(s) get zeroed
+  offline           real frames=25  output_length(offline)=[25]
+  streaming(chunk1) real frames=24 reported=[24]  -> 0 zeroed
+
+=== full subsampler: which frames are zeroed? ===
+  T=  49 streaming frames=  7 offline frames=  7 zeroed_tail_streaming=0 last_frame_norm=2.569e+00 second_last=2.563e+00
+  T= 105 streaming frames= 14 offline frames= 14 zeroed_tail_streaming=0 last_frame_norm=2.578e+00 second_last=2.577e+00
+  T= 161 streaming frames= 21 offline frames= 21 zeroed_tail_streaming=0 last_frame_norm=2.575e+00 second_last=2.576e+00
+  T= 201 streaming frames= 26 offline frames= 26 zeroed_tail_streaming=0 last_frame_norm=2.592e+00 second_last=2.570e+00
+
+=== the zeroed frames are REAL audio, not padding ===
+  T=49 all-valid input -> zeroed output frames [] of 7
+  first layer: correct chunk-0 length would be [25] vs reported tensor([24])
+
+=== 5. impact: buggy vs patched output_length (chunk 0) ===
+  T=  49 frames=  7 max|buggy-fixed|=1.429e-01 relative=0.384 zeroed_frames_buggy=0
+  T= 105 frames= 14 max|buggy-fixed|=1.351e-01 relative=0.358 zeroed_frames_buggy=0
+  T= 161 frames= 21 max|buggy-fixed|=1.530e-01 relative=0.401 zeroed_frames_buggy=0
+  T= 201 frames= 26 max|buggy-fixed|=1.416e-01 relative=0.377 zeroed_frames_buggy=0
+  T= 333 frames= 42 max|buggy-fixed|=1.440e-01 relative=0.382 zeroed_frames_buggy=0

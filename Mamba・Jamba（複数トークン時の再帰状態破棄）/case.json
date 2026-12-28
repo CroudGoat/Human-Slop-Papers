@@ -1,0 +1,27 @@
+{
+  "title": "Mamba・Jamba（複数トークン時の再帰状態破棄）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/issues/50195",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "has initial_state=False; prefill 11 + 3 tok yields max_abs_diff=1.716375e-3.",
+    "control": "1-token cached decode (prefill 12 + 1 tok) yields max_abs_diff=4.768372e-7.",
+    "data_integrity": "output.txt inspects mamba_selective_scan signature and compares 1-token vs multi-token cached forwards."
+  },
+  "upstream_links": [
+    "https://github.com/huggingface/transformers/issues/50195"
+  ]
+}

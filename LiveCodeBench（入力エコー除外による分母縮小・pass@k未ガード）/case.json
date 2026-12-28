@@ -1,0 +1,28 @@
+{
+  "title": "LiveCodeBench（入力エコー除外による分母縮小・pass@k未ガード）",
+  "category": "benchmark",
+  "source_url": "https://github.com/LiveCodeBench/LiveCodeBench/issues/158",
+  "pinned_ref": "LiveCodeBench@28fef95ea8c9f7a547c8329f2cd3d32b92c1fa24",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Sole correct '25' with stdin '5' scores pass@1=0.000; 1/2 correct ['30','25'] scores 1.000 instead of 0.500; n=10,c=0,k=25 returns 1.000.",
+    "control": "Non-colliding 1/2 correct ['30','999'] scores 0.500; n=10,c=0,k=10 returns 0.000.",
+    "data_integrity": "Uses numpy pass@k estimator and pinned compute_code_execution_metrics.py:11-18 logic."
+  },
+  "upstream_links": [
+    "https://github.com/LiveCodeBench/LiveCodeBench/issues/158",
+    "https://github.com/LiveCodeBench/LiveCodeBench/issues/187"
+  ]
+}

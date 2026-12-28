@@ -1,0 +1,24 @@
+{
+  "title": "Mamba・Mamba2（past_key_valuesの無警告無視）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/mamba2/modeling_mamba2.py",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "mamba: cache=9.54e-7 vs past_key_values=3.22e-1 (0 warnings); mamba2: 5.96e-7 vs 1.76e+0 (0 warnings).",
+    "control": "nemotron_h/zamba2/qwen3_next emit 2 warnings and match both paths within 2.09e-7.",
+    "data_integrity": "output.txt compares cache= vs past_key_values= and warning counts across 6 architectures."
+  }
+}

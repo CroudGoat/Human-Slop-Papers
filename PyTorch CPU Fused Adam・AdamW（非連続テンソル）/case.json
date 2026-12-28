@@ -1,0 +1,26 @@
+{
+  "title": "PyTorch CPU Fused Adam・AdamW（非連続テンソル）",
+  "category": "implementation",
+  "source_url": "https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html",
+  "pinned_ref": "torch==2.15.0+cu132",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "On stride-2 FP64 view big[::2], fused yields [0.0495, 0.149, 0.3485, 0.4, 0.5, 0.6] vs reference [0.0495, 0.249, 0.2485, 0.348, 0.5475, 0.547] (max diff 0.10).",
+    "control": "Loop and foreach paths produce identical correct updates and leave odd parent slots untouched.",
+    "data_integrity": "output.txt logs the full view and parent buffer after 1 step; odd slots clobbered = True."
+  },
+  "upstream_links": [
+    "https://github.com/pytorch/pytorch/issues/205497"
+  ]
+}

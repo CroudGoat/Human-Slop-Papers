@@ -1,0 +1,23 @@
+{
+  "title": "SimpleQA（openai simple-evalsの判定反転）",
+  "category": "benchmark",
+  "source_url": "https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py",
+  "pinned_ref": "openai/simple-evals@652c89d0ca9df547706735883097e9537d40dc47",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "6/9 probes invert: 'CORRECT'->NOT_ATTEMPTED, 'INCORRECT'->NOT_ATTEMPTED, 'NOT_ATTEMPTED'->CORRECT.",
+    "control": "Single-letter inputs 'A', 'B', 'C' map accurately (3/3 OK).",
+    "data_integrity": "output.txt tests all 9 word/prefixed/letter variants against the pinned regex logic."
+  }
+}

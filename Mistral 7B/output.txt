@@ -1,0 +1,18 @@
+Caption claim: 'Mistral outperforms Llama 2 13B on all metrics'
+benchmark   Mistral Llama2-13B  Mistral better?
+MMLU         601/10      278/5  yes
+HellaSwag    813/10     807/10  yes
+WinoG        753/10     729/10  yes
+PIQA             83      404/5  yes
+Arc-e            80      376/5  yes
+Arc-c         111/2      244/5  yes
+NQ            144/5         29  NO
+TriviaQA     699/10      348/5  yes
+HumanEval      61/2     189/10  yes
+MBPP           95/2      177/5  yes
+MATH         131/10          6  yes
+GSM8K         261/5     343/10  yes
+
+Metrics where Mistral does NOT outperform Llama 2 13B: ['NQ']
+The table's own bolding marks Llama 2 13B's 29.0% as the NQ column best,
+so the authors' own formatting already contradicts the caption's 'all metrics'.

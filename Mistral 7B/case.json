@@ -1,0 +1,23 @@
+{
+  "title": "Mistral 7B",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2310.06825",
+  "pinned_ref": "arXiv:2310.06825v1",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Natural Questions (NQ): Mistral 7B = 28.8 (144/5) vs Llama 2 13B = 29.0 (29, bolded as column best).",
+    "control": "Other 11/12 metrics in Table 2 favor Mistral 7B.",
+    "data_integrity": "Exact fractions.Fraction comparison across all 12 metrics in Table 2."
+  }
+}

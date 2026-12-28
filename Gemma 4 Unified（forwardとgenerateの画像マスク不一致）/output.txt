@@ -1,0 +1,11 @@
+layer_types: ['sliding_attention', 'full_attention'] sliding_window: 4 use_bidirectional_attention: vision
+buggy keys: ['full_attention', 'sliding_attention'] | correct keys: ['full_attention', 'sliding_attention']
+  full_attention: entries where forward allows but generate forbids = 6, vice versa = 0 (of 64)
+      e.g. query token 1 (mm_type=1) -> key token 2 (mm_type=1): forward allows=True generate allows=False
+  sliding_attention: entries where forward allows but generate forbids = 0, vice versa = 0 (of 64)
+
+forward() called the generic helper: True | block_sequence_ids passed: True
+forward()'s mask equals generate()'s mask: False
+
+logits: max|diff|=1.211e-02 scale=2.938e-01 mean|diff|=5.733e-04
+grad norm per token: ['1.133e+00', '1.214e+00', '9.260e-01', '1.520e+00', '9.380e-01', '1.304e+00', '7.365e-01', '5.982e-01']

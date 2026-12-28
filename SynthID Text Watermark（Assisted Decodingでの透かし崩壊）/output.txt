@@ -1,0 +1,6 @@
+<class 'transformers.generation.logits_process.SynthIDTextWatermarkLogitsProcessor'>
+no assist out [5, 7, 9, 11, 20, 10, 26, 18, 26] proc num_calls 6
+proc context after [[20, 10, 26, 18]]
+assist out [5, 7, 9, 30, 6, 19, 8, 23, 23] proc num_calls 13
+proc context after [[19, 19, 8, 23]]
+num generated tokens 6

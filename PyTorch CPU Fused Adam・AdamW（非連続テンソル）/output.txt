@@ -1,0 +1,5 @@
+fused view after 1 step: [0.0495, 0.149, 0.3485, 0.4, 0.5, 0.6]
+fused parent buffer    : [0.0495, 0.05, 0.149, -0.05, 0.3485, -0.05, 0.4, 0.0, 0.5, 0.0, 0.6]
+odd slots clobbered    : True
+loop  view after 1 step: [0.0495, 0.249, 0.2485, 0.348, 0.5475, 0.547]
+WRONG: True

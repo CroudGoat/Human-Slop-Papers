@@ -1,0 +1,7 @@
+=== SDPA compressed attention no-op ===
+CSA: eager(with vs without)=1.423e-01  sdpa(with vs without)=0.000e+00  eager_vs_sdpa=1.995e-01
+HCA: eager(with vs without)=1.113e-01  sdpa(with vs without)=0.000e+00  eager_vs_sdpa=1.390e-01
+
+=== Compressor ignores attention_mask and position_ids ===
+CSA: pad_content_leak=1.812e-01  position_offset_leak=2.828e-01
+HCA: pad_content_leak=1.143e-01  position_offset_leak=2.204e-01

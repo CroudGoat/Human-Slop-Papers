@@ -1,0 +1,26 @@
+{
+  "title": "BIG-Bench Hard（lm-eval-harnessのbbh_cot_fewshot抽出切り詰め）",
+  "category": "benchmark",
+  "source_url": "https://github.com/EleutherAI/lm-evaluation-harness/blob/65a25f43a712bceced763bcb2a1e31e16936253f/lm_eval/tasks/bbh/cot_fewshot/_cot_fewshot_template_yaml",
+  "pinned_ref": "EleutherAI/lm-evaluation-harness@65a25f43a712bceced763bcb2a1e31e16936253f",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Only 'So the answer is 123.' scores 1; '123'->'12' (0), '123. '->'123.' (0), capitalized 'The answer is'->'[invalid]' (0).",
+    "control": "Exact trailing period without whitespace matches gold '123' cleanly.",
+    "data_integrity": "output.txt checks all 4 punctuation/casing variants deterministically via stdlib re."
+  },
+  "upstream_links": [
+    "https://github.com/EleutherAI/lm-evaluation-harness/issues/4720"
+  ]
+}

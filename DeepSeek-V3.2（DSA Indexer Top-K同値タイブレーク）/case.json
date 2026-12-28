@@ -1,0 +1,24 @@
+{
+  "title": "DeepSeek-V3.2（DSA Indexer Top-K同値タイブレーク）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L236-L269",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Full vs 1-tok cache (L=16): 6.080e-2; chunk2 (L=16): 6.080e-2; chunk3 (L=15): 6.124e-2.",
+    "control": "Setting index_topk=999 (disabling truncation) reduces error to 1.490e-8.",
+    "data_integrity": "output.txt logs 12 same-length seeds plus cache, chunk2, chunk3, and no-truncation control."
+  }
+}

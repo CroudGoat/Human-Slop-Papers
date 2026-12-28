@@ -1,0 +1,3 @@
+sinks=0.0 (init): eager_vs_sdpa=5.740e-02
+sinks=+2.0: eager_delta=1.679e-01  sdpa_delta=0.000e+00
+sinks=-3.0: eager_delta=5.379e-02  sdpa_delta=0.000e+00

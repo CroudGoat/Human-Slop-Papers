@@ -1,0 +1,24 @@
+{
+  "title": "Gemma 4 Unified（forwardとgenerateの画像マスク不一致）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/gemma4_unified/modeling_gemma4_unified.py#L1181",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "At S=8 (4-token image block), 6/64 full_attention entries allow future tokens forbidden by generate(); e.g. query 1 -> key 2.",
+    "control": "create_masks_for_vision_model (used by gemma3/gemma4 and generate()) forbids those entries.",
+    "data_integrity": "output.txt compares the exact boolean masks produced by forward() vs generate() helpers."
+  }
+}

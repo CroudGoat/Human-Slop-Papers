@@ -1,0 +1,19 @@
+model    size  reported  avg(GSM8K,MATH)    dev  verdict  (tolerance 0.05)
+MPT      7B        4.90           4.9000   0.00  MATCH
+MPT      30B       9.10           9.1500  -0.05  MATCH
+Falcon   7B        4.60           4.5500   0.05  MATCH
+Falcon   40B      12.60          12.5500   0.05  MATCH
+Llama1   7B        6.95           6.9500   0.00  MATCH
+Llama1   13B      10.90          10.8500   0.05  MATCH
+Llama1   33B      21.40          21.3500   0.05  MATCH
+Llama1   65B      30.80          30.7500   0.05  MATCH
+Llama2   7B       14.60           8.5500   6.05  *** VIOLATION ***  <-- equals GSM8K-only score, not the average
+Llama2   13B      28.70          16.3000  12.40  *** VIOLATION ***  <-- equals GSM8K-only score, not the average
+Llama2   34B      24.20          24.2200  -0.02  MATCH
+Llama2   70B      35.20          35.1500   0.05  MATCH
+
+Sanity: the same Table 4 rows' 'Code' column = avg(HumanEval, MBPP pass@1):
+Llama2   7B   reported=16.80 avg=16.800 MATCH
+Llama2   13B  reported=24.50 avg=24.450 MATCH
+Llama2   34B  reported=27.80 avg=27.800 MATCH
+Llama2   70B  reported=37.50 avg=37.450 MATCH
