@@ -1,0 +1,17 @@
+# Cross Entropy Loss
+
+**同じ確率分布の勾配が共通シフトで逆転する。**
+
+[実装の境界条件の参照元](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html) · [一覧](../README.md)
+
+正解をクラス0とし、ロジットを (6+(2−s)t, (1−s)t) とする。差は常に6+t。t=0の損失微分は −1/(1+exp(6)) で、sには依存しない。
+
+CPUの直接BF16ではsを0、1、2と変えると勾配が順に正、ゼロ、負になった。正解側の確率が1に丸まる一方、他方の寄与が残る。FP64では3通りとも理論値と一致する範囲だった。
+
+別の境界として、全ロジットがゼロの2クラスで平均損失はlog(2)になる。直接FP16で65,519行から65,520行に増やすと、この環境では損失も勾配もゼロになった。入力を先にFP32にすると消失しない。これはPyTorchの演算例で、特定の論文には帰属させない。
+
+## 検証資料
+
+[ce.py](ce.py) · [ce.log](ce.log) · [reduce.py](reduce.py) · [reduce.jsonl](reduce.jsonl)
+
+実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。

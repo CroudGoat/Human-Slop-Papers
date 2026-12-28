@@ -1,0 +1,16 @@
+5.24.1 2.15.0+cu132
+0 torch.bfloat16 torch.float32 63
+gap 31 0.0078125 0
+restored True
+gap 1023 0.01171875 11
+restored True
+1 torch.bfloat16 torch.float32 63
+gap 31 0.0078125 0
+restored True
+gap 1023 0.013671875 11
+restored True
+2 torch.bfloat16 torch.float32 63
+gap 31 0.0078125 0
+restored True
+gap 1023 0.01171875 12
+restored True

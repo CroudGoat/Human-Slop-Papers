@@ -1,0 +1,13 @@
+# Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting
+
+**訓練中の遅延選択は同じバッチの他の系列に依存する。**
+
+[既報の参照元](https://arxiv.org/abs/2106.13008) · [一覧](../README.md)
+
+[原実装](https://github.com/thuml/Autoformer/blob/51c7d416ae120b805fd5beef2f4ccf7de496a6ff/layers/AutoCorrelation.py#L30-L60)の訓練経路はバッチ平均から候補を選び、推論時は系列ごとに選ぶ。
+
+候補を1個とし、ある系列の相関を(2,1,0)、別の系列を(0,4,0)とする。前者だけなら遅延0だが、同時に訓練すると平均(1,2.5,0)から遅延1が選ばれる。推論時の前者は遅延0のまま。
+
+付録の高速化版と[著者回答](https://github.com/thuml/Autoformer/issues/167)に記載された設計。別実装で報告された奇数長の問題については、この版の逆FFTが[長さを明示](https://github.com/thuml/Autoformer/blob/51c7d416ae120b805fd5beef2f4ccf7de496a6ff/layers/AutoCorrelation.py#L110-L113)するので同じ指摘は当てはまらない。
+
+[候補選択の検算](../identities.py)

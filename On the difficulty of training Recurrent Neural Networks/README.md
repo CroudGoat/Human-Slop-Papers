@@ -1,0 +1,21 @@
+# On the difficulty of training Recurrent Neural Networks
+
+**同じ勾配が分割方法によって全消失する。**
+
+[実装の境界条件の参照元](https://arxiv.org/abs/1211.5063) · [一覧](../README.md)
+
+論文で扱われるノルムクリッピングのPyTorch実装例。全要素が15.96875の4096²個のFP16勾配を、1枚または4枚に分けて全体に1回だけしきい値1を適用する。正確なノルム65408はFP16の範囲内。
+
+CPU 8スレッドの記録では1枚だとノルムが無限大になり更新がゼロ、4枚だと非ゼロ。総和の順序やカーネルに依存する。別形状・スレッド数の対照も添付した。[数値精度の注意点](https://docs.pytorch.org/docs/stable/notes/numerical_accuracy.html)
+
+## 検証資料
+
+[matrix.py](matrix.py) · [matrix.json](matrix.json) · [half.py](half.py) · [half.json](half.json) · [threads.py](threads.py) · [threads.json](threads.json)
+
+実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## Gradient Clipping と中間値のオーバーフロー
+
+[別の検算](verify.py)では同じ値を512個持つ勾配と、値が1の勾配をまとめてクリップする。FP32で各値が10¹⁸なら真のノルムは約2.26 × 10¹⁹で表現可能だが、二乗和は約5.12 × 10³⁸となりFP32の最大値を超える。この実行では報告ノルムが無限大となり、小さな勾配も同時に消えた。
+
+[全出力](result.json)にはFP32、BF16、FP64とforeachの両設定を含めた。これは極端に大きい入力を使った別の例。先のFP16分割例でどの中間演算があふれたかを特定するものではない。

@@ -1,0 +1,2 @@
+{"torch": "2.15.0+cu132", "transformers": "5.24.1", "backend": "sdpa", "mask": [0, 0, 0], "max_difference": 0.0, "a_top": 32099, "b_top": 32099, "first_head": null}
+{"torch": "2.15.0+cu132", "transformers": "5.24.1", "backend": "sdpa", "mask": [1, 0, 0], "max_difference": 0.0, "a_top": 1, "b_top": 1, "first_head": null}

@@ -1,0 +1,245 @@
+{
+  "torch": "2.15.0+cu132",
+  "rows": [
+    {
+      "dtype": "torch.float16",
+      "foreach": false,
+      "groups": 1,
+      "grad": 63.0,
+      "true_norm": 64512.0,
+      "reported": "64992.0",
+      "post_norm": 0.9921875,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": false,
+      "groups": 1,
+      "grad": 63.875,
+      "true_norm": 65408.0,
+      "reported": "inf",
+      "post_norm": 0.0,
+      "nonzero": 0
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": false,
+      "groups": 1,
+      "grad": 64.0,
+      "true_norm": 65536.0,
+      "reported": "inf",
+      "post_norm": 0.0,
+      "nonzero": 0
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": false,
+      "groups": 4,
+      "grad": 63.0,
+      "true_norm": 64512.0,
+      "reported": "64512.0",
+      "post_norm": 1.0,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": false,
+      "groups": 4,
+      "grad": 63.875,
+      "true_norm": 65408.0,
+      "reported": "65504.0",
+      "post_norm": 0.998046875,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": false,
+      "groups": 4,
+      "grad": 64.0,
+      "true_norm": 65536.0,
+      "reported": "inf",
+      "post_norm": 0.0,
+      "nonzero": 0
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": true,
+      "groups": 1,
+      "grad": 63.0,
+      "true_norm": 64512.0,
+      "reported": "64992.0",
+      "post_norm": 0.9921875,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": true,
+      "groups": 1,
+      "grad": 63.875,
+      "true_norm": 65408.0,
+      "reported": "inf",
+      "post_norm": 0.0,
+      "nonzero": 0
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": true,
+      "groups": 1,
+      "grad": 64.0,
+      "true_norm": 65536.0,
+      "reported": "inf",
+      "post_norm": 0.0,
+      "nonzero": 0
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": true,
+      "groups": 4,
+      "grad": 63.0,
+      "true_norm": 64512.0,
+      "reported": "64512.0",
+      "post_norm": 1.0,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": true,
+      "groups": 4,
+      "grad": 63.875,
+      "true_norm": 65408.0,
+      "reported": "65504.0",
+      "post_norm": 0.998046875,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float16",
+      "foreach": true,
+      "groups": 4,
+      "grad": 64.0,
+      "true_norm": 65536.0,
+      "reported": "inf",
+      "post_norm": 0.0,
+      "nonzero": 0
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": false,
+      "groups": 1,
+      "grad": 63.0,
+      "true_norm": 64512.0,
+      "reported": "64504.13671875",
+      "post_norm": 1.0001218318938927,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": false,
+      "groups": 1,
+      "grad": 63.875,
+      "true_norm": 65408.0,
+      "reported": "65471.71875",
+      "post_norm": 0.9990267753579528,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": false,
+      "groups": 1,
+      "grad": 64.0,
+      "true_norm": 65536.0,
+      "reported": "65536.0",
+      "post_norm": 1.0,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": false,
+      "groups": 4,
+      "grad": 63.0,
+      "true_norm": 64512.0,
+      "reported": "64504.921875",
+      "post_norm": 1.0001097917537924,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": false,
+      "groups": 4,
+      "grad": 63.875,
+      "true_norm": 65408.0,
+      "reported": "65407.875",
+      "post_norm": 1.0000019073470412,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": false,
+      "groups": 4,
+      "grad": 64.0,
+      "true_norm": 65536.0,
+      "reported": "65536.0",
+      "post_norm": 1.0,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": true,
+      "groups": 1,
+      "grad": 63.0,
+      "true_norm": 64512.0,
+      "reported": "64504.13671875",
+      "post_norm": 1.0001218318938927,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": true,
+      "groups": 1,
+      "grad": 63.875,
+      "true_norm": 65408.0,
+      "reported": "65471.71875",
+      "post_norm": 0.9990267753579528,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": true,
+      "groups": 1,
+      "grad": 64.0,
+      "true_norm": 65536.0,
+      "reported": "65536.0",
+      "post_norm": 1.0,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": true,
+      "groups": 4,
+      "grad": 63.0,
+      "true_norm": 64512.0,
+      "reported": "64504.921875",
+      "post_norm": 1.0001097917537924,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": true,
+      "groups": 4,
+      "grad": 63.875,
+      "true_norm": 65408.0,
+      "reported": "65407.875",
+      "post_norm": 1.0000019073470412,
+      "nonzero": 1048576
+    },
+    {
+      "dtype": "torch.float32",
+      "foreach": true,
+      "groups": 4,
+      "grad": 64.0,
+      "true_norm": 65536.0,
+      "reported": "65536.0",
+      "post_norm": 1.0,
+      "nonzero": 1048576
+    }
+  ]
+}

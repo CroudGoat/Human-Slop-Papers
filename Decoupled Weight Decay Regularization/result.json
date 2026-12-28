@@ -1,0 +1,55 @@
+{
+  "torch": "2.15.0+cu132",
+  "cpu": true,
+  "lr": 0.0001,
+  "weight_decay": 0.1,
+  "steps": 1000,
+  "torch.bfloat16_one_step_zero_grad": {
+    "total": 65278,
+    "changed": 0,
+    "nonfinite": 0
+  },
+  "torch.bfloat16_eps_1e-4_control": {
+    "total": 65278,
+    "changed": 0,
+    "nonfinite": 0
+  },
+  "torch.bfloat16_decay_only": {
+    "total": 65278,
+    "changed": 0
+  },
+  "torch.float16_one_step_zero_grad": {
+    "total": 63486,
+    "changed": 63486,
+    "nonfinite": 63486
+  },
+  "torch.float16_eps_1e-4_control": {
+    "total": 63486,
+    "changed": 0,
+    "nonfinite": 0
+  },
+  "torch.float16_decay_only": {
+    "total": 63486,
+    "changed": 0
+  },
+  "torch.bfloat16": {
+    "zero_grad": "1.0",
+    "unit_grad": 1.0,
+    "moment1": 0.984375,
+    "moment2": 0.5
+  },
+  "torch.float16": {
+    "zero_grad": "nan",
+    "unit_grad": 1.0,
+    "moment1": 0.998046875,
+    "moment2": 0.63330078125
+  },
+  "torch.float32": {
+    "zero_grad": "0.9900344610214233",
+    "unit_grad": 0.890518069267273,
+    "moment1": 0.9999997615814209,
+    "moment2": 0.6323016285896301
+  },
+  "ideal_decay": 0.9900497842463927,
+  "ideal_second_moment": 0.6323045752290363
+}

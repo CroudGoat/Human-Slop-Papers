@@ -1,0 +1,4 @@
+{"torch": "2.15.0+cu132", "transformers": "5.24.1", "backend": "eager", "mask": [0, 0, 0], "max_difference": 17.10092544555664, "a_top": 3, "b_top": 9, "first_head": [0.3333333432674408, 0.3333333432674408, 0.3333333432674408]}
+{"torch": "2.15.0+cu132", "transformers": "5.24.1", "backend": "eager", "mask": [1, 0, 0], "max_difference": 0.0, "a_top": 1, "b_top": 1, "first_head": [1.0, 0.0, 0.0]}
+{"torch": "2.15.0+cu132", "transformers": "5.24.1", "backend": "sdpa", "mask": [0, 0, 0], "max_difference": 17.100927352905273, "a_top": 3, "b_top": 9, "first_head": null}
+{"torch": "2.15.0+cu132", "transformers": "5.24.1", "backend": "sdpa", "mask": [1, 0, 0], "max_difference": 0.0, "a_top": 1, "b_top": 1, "first_head": null}

@@ -1,0 +1,20 @@
+# Differential Transformer
+
+**鍵の複製順で差分の相手が変わる。**
+
+[原資料の参照元](https://arxiv.org/abs/2410.05258) · [一覧](../README.md)
+
+[論文の式(1)](https://arxiv.org/pdf/2410.05258)は、二組のクエリと鍵でそれぞれ注意分布を作り、片方からもう片方の定数倍を引く。GQAでは複数のクエリヘッドが同じ鍵を共有する。
+
+鍵のペアを(a,b)、複製数を2とする。
+
+- [通常版の83〜112行](https://github.com/microsoft/unilm/blob/94f48d23a0ee53210c4f81f82432418f21724cc8/Diff-Transformer/multihead_diffattn.py#L83-L112)は、平坦化した鍵を個別に複製する。[複製関数](https://github.com/microsoft/unilm/blob/94f48d23a0ee53210c4f81f82432418f21724cc8/Diff-Transformer/multihead_diffattn.py#L15-L24)の結果は(a,a,b,b)。隣同士を組に戻すと(a,a)と(b,b)になる。
+- [FlashDiff2の94〜103行](https://github.com/microsoft/unilm/blob/94f48d23a0ee53210c4f81f82432418f21724cc8/Diff-Transformer/multihead_flashdiff_2.py#L94-L103)は、先に枝を分離する。各枝で鍵を共有するので、組は(a,b)と(a,b)になる。
+
+同じ重みでも、少なくとも一方の枝で異なる鍵を使いうる。複製数1では差は消える。クエリは枝ごとに異なるので、同じ鍵を使うだけで差分がゼロになるとは限らない。移植時には鍵のペアを保って複製し、枝ごとの対応を比較すると切り分けられる。
+
+[検算コード](../verify.py) · [出力](../expected.txt)
+
+## CPUによる照合
+
+リンク先の同じコミットから multihead_diffattn.py、multihead_flashdiff_1.py、multihead_flashdiff_2.py の拡張子を .txt に変えて配置し、[check.py](check.py)を実行。CPUのSDPAでFlashAttentionを代用した。8クエリヘッド、KVヘッド8・4・2・1、3シード。[各出力と鍵勾配の最大絶対差](results.jsonl)は、FlashDiff2を基準に通常版、ペア単位に修正した通常版、FlashDiff1の順。KVヘッド8では差が小さく、複製時だけ通常版が外れた。GPUカーネルの比較ではない。

@@ -1,0 +1,20 @@
+{
+  "torch": "2.15.0+cu132",
+  "threads": 8,
+  "rows": [
+    {
+      "chunks": 1,
+      "pre_exact": 65408.0,
+      "reported": "inf",
+      "post": 0.0,
+      "nonzero": 0
+    },
+    {
+      "chunks": 4,
+      "pre_exact": 65408.0,
+      "reported": "65504.0",
+      "post": 0.998046875,
+      "nonzero": 16777216
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Robust Speech Recognition via Large-Scale Weak Supervision
+
+**キャッシュ追加時に参照する三角マスクの位置がずれる。**
+
+[実装の境界条件の参照元](https://arxiv.org/abs/2212.04356) · [一覧](../README.md)
+
+[OpenAI実装](https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/model.py#L128-L140)で鍵長5、クエリ長2のSDPAを使うと、上端からの因果制約が適用される。末尾の2位置に必要な平均は2.5と3だが、先頭2位置に対応する1と1.5になった。
+
+小型のランダムなデコーダーでも、一括処理と3+1+1分割は許容誤差内で一致し、3+2では不一致。独自に複数トークンを継ぎ足す場合の検証で、通常の文字起こし品質は未評価。
+
+上記の model.py を model.py.txt として配置し、python3 verify.py を実行する。
+
+## 検証資料
+
+[verify.py](verify.py) · [trace.jsonl](trace.jsonl)
+
+実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。

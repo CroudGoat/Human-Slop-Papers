@@ -1,0 +1,4 @@
+width 3 logp [-0.35159875820672337, -0.5775913200782521] log_odds_ratio 0.618088646751066 L_OR 0.43111571546232513 post_eos_grad [0.0, 0.0]
+width 4 logp [-2.5369842651318613, -0.4201810519381102] log_odds_ratio -3.1042089582148416 L_OR 3.148091854420584 post_eos_grad [-0.34607946419723357, 0.09298977737003698]
+disable_prompt_loss True positive SFT labels [[-100, 1, -100, -100]]
+disable_prompt_loss False positive SFT labels [[1, 1, -100, -100]]

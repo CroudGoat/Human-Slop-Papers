@@ -1,0 +1,4 @@
+{"end": 5.0, "padding_mask": false, "full": [1.0, 1.5, 2.0, 2.5, 3.0], "block": [3.0, 3.0], "single": 2.5}
+{"end": 5.0, "padding_mask": true, "full": [1.0, 1.5, 2.0, 2.5, 3.0], "block": [3.0, 3.0], "single": 2.5}
+{"end": 105.0, "padding_mask": false, "full": [1.0, 1.5, 2.0, 2.5, 23.0], "block": [23.0, 23.0], "single": 2.5}
+{"end": 105.0, "padding_mask": true, "full": [1.0, 1.5, 2.0, 2.5, 23.0], "block": [23.0, 23.0], "single": 2.5}
