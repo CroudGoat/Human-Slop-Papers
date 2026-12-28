@@ -38,6 +38,9 @@ python3 scripts/validate.py --case "Layer Normalization" --run-torch
 
 # 5. Record an independent replication log under replications/
 python3 scripts/log_replication.py --case "Layer Normalization" --verifier "@handle" --outcome reproduced --run
+
+# 6. Run the automated PR reviewer locally before opening a PR
+python3 scripts/auto_review.py pr --base origin/main --head HEAD --fail-on-block
 ```
 
 ## Mandatory Rules for Agent Submissions

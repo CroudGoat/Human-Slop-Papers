@@ -1,0 +1,238 @@
+name: Auto Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review-pr:
+    name: Automated PR Review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run automated PR review checks
+        id: review
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr_body.md"
+          set +e
+          python3 scripts/auto_review.py pr \
+            --base "$BASE_SHA" \
+            --head "$HEAD_SHA" \
+            --pr-title "$PR_TITLE" \
+            --pr-body-file "$RUNNER_TEMP/pr_body.md" \
+            --json-out "$RUNNER_TEMP/review.json" \
+            --markdown-out "$RUNNER_TEMP/review.md" \
+            --fail-on-block
+          rc=$?
+          set -e
+          echo "exit_code=$rc" >> "$GITHUB_OUTPUT"
+          if [ -f "$RUNNER_TEMP/review.md" ]; then
+            cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Post or update PR review comment
+        if: always()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const path = require("path");
+            const tmp = process.env.RUNNER_TEMP;
+            const jsonPath = path.join(tmp, "review.json");
+            const mdPath = path.join(tmp, "review.md");
+            if (!fs.existsSync(jsonPath) || !fs.existsSync(mdPath)) {
+              core.warning("Review output artifacts not found; skipping PR comment.");
+              return;
+            }
+            const report = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+            const body = fs.readFileSync(mdPath, "utf8");
+            const marker = "<!-- human-slop-papers-auto-review -->";
+            const issue_number = context.payload.pull_request.number;
+            const { owner, repo } = context.repo;
+
+            try {
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                owner,
+                repo,
+                issue_number,
+                per_page: 100,
+              });
+              const existing = comments.find(
+                (c) => c.user && c.user.type === "Bot" && c.body && c.body.includes(marker)
+              );
+              if (existing) {
+                await github.rest.issues.updateComment({
+                  owner,
+                  repo,
+                  comment_id: existing.id,
+                  body,
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number,
+                  body,
+                });
+              }
+
+              if (report.verdict === "CHANGES_REQUESTED") {
+                await github.rest.pulls.createReview({
+                  owner,
+                  repo,
+                  pull_number: issue_number,
+                  commit_id: context.payload.pull_request.head.sha,
+                  event: "REQUEST_CHANGES",
+                  body: `Automated review found ${report.blocking_count} blocking issue(s). See the itemized auto-review comment for exact fix commands.`,
+                });
+              } else if (report.verdict === "APPROVE_CANDIDATE") {
+                const reviews = await github.paginate(github.rest.pulls.listReviews, {
+                  owner,
+                  repo,
+                  pull_number: issue_number,
+                  per_page: 100,
+                });
+                const stale = reviews.filter(
+                  (r) =>
+                    r.user &&
+                    r.user.type === "Bot" &&
+                    r.state === "CHANGES_REQUESTED" &&
+                    r.body &&
+                    r.body.includes("Automated review found")
+                );
+                for (const rev of stale) {
+                  await github.rest.pulls.dismissReview({
+                    owner,
+                    repo,
+                    pull_number: issue_number,
+                    review_id: rev.id,
+                    message: "All automated review checks now pass.",
+                  });
+                }
+              }
+            } catch (err) {
+              core.warning(`Could not post PR comment/review (expected on fork PRs with read-only token): ${err.message}`);
+            }
+
+      - name: Enforce blocking PR review findings
+        if: steps.review.outputs.exit_code != '0'
+        run: |
+          echo "Automated PR review reported blocking findings." >&2
+          exit 1
+
+  review-issue:
+    name: Automated Issue Review & Triage
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run automated Issue review checks
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+        run: |
+          printf '%s' "$ISSUE_BODY" > "$RUNNER_TEMP/issue_body.md"
+          python3 scripts/auto_review.py issue \
+            --title "$ISSUE_TITLE" \
+            --body-file "$RUNNER_TEMP/issue_body.md" \
+            --labels "$ISSUE_LABELS" \
+            --json-out "$RUNNER_TEMP/review.json" \
+            --markdown-out "$RUNNER_TEMP/review.md"
+          cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post or update Issue review comment and triage labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const path = require("path");
+            const tmp = process.env.RUNNER_TEMP;
+            const jsonPath = path.join(tmp, "review.json");
+            const mdPath = path.join(tmp, "review.md");
+            if (!fs.existsSync(jsonPath) || !fs.existsSync(mdPath)) {
+              return;
+            }
+            const report = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+            const body = fs.readFileSync(mdPath, "utf8");
+            const marker = "<!-- human-slop-papers-auto-review -->";
+            const issue_number = context.payload.issue.number;
+            const { owner, repo } = context.repo;
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number,
+              per_page: 100,
+            });
+            const existing = comments.find(
+              (c) => c.user && c.user.type === "Bot" && c.body && c.body.includes(marker)
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number,
+                body,
+              });
+            }
+
+            if (Array.isArray(report.add_labels) && report.add_labels.length > 0) {
+              await github.rest.issues.addLabels({
+                owner,
+                repo,
+                issue_number,
+                labels: report.add_labels,
+              });
+            }
+            for (const label of report.remove_labels || []) {
+              try {
+                await github.rest.issues.removeLabel({
+                  owner,
+                  repo,
+                  issue_number,
+                  name: label,
+                });
+              } catch (_) {
+                // Ignore if label was not present on the issue.
+              }
+            }

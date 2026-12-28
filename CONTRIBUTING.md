@@ -17,14 +17,14 @@ Every submission must declare an explicit pass/fail `verdict` (what is refuted/m
 
 1. **Declare an explicit verdict (`verdict` in `case.json` and Issue/PR forms).** State `result`, `false_statement`, `corrected_statement`, and link a verified formal proof (`formal/lean/*.lean`, plus `formal/rocq/*.v` and `formal/z3/verify_all.py` when applicable). GitHub Actions runs Lean 4.36.0, Rocq/Coq, and Z3 automatically.
 2. **Pin exact sources.** Use an arXiv ID with version and equation or section, a GitHub permalink with a 40-character commit SHA, or an exact package version. Branch links such as `main` are not pinned.
-2. **Provide a minimal, self-contained reproducer.** Prefer the pure Python standard library. CPU-only PyTorch is allowed.
-3. **Do not commit** copyrighted PDFs, model weights, datasets or other files larger than 1 MB, unsafe SVGs (`<script>`, event handlers, external URLs), or local filesystem paths.
-4. **Include a matched control** that isolates the cause, such as an FP32/FP64 reference, a shifted/unshifted pair, or a fixed implementation.
-5. **Include numeric verification and a visual artifact (`verification.svg` or `<=1 MB` raster image).** Plot real observed values versus the matched control; embed the image in the case `README.md` and declare it in `case.json` under `evidence.visual`.
-6. **Document a data-integrity check (`evidence.data_integrity`).** Verify distinct inputs, hashes, duplicate rows, conflicting labels, or unexpected identical values across supposedly different dates, splits, or conditions (when that anomaly itself is the finding, state the exact matching records and baseline comparison).
-7. **State scope and non-claims.** Do not allege misconduct. Do not extrapolate to rankings or published numbers without measuring that effect. Keep a verified counterexample separate from untested real-world impact.
-8. **Disclose prior art**, including upstream issues and pull requests.
-9. **AI-assisted submissions are welcome** if disclosed and independently verified by a human contributor, who has read the sources and run the reproducer.
+3. **Provide a minimal, self-contained reproducer.** Prefer the pure Python standard library. CPU-only PyTorch is allowed.
+4. **Do not commit** copyrighted PDFs, model weights, datasets or other files larger than 1 MB, unsafe SVGs (`<script>`, event handlers, external URLs), or local filesystem paths.
+5. **Include a matched control** that isolates the cause, such as an FP32/FP64 reference, a shifted/unshifted pair, or a fixed implementation.
+6. **Include numeric verification and a visual artifact (`verification.svg` or `<=1 MB` raster image).** Plot real observed values versus the matched control; embed the image in the case `README.md` and declare it in `case.json` under `evidence.visual`.
+7. **Document a data-integrity check (`evidence.data_integrity`).** Verify distinct inputs, hashes, duplicate rows, conflicting labels, or unexpected identical values across supposedly different dates, splits, or conditions (when that anomaly itself is the finding, state the exact matching records and baseline comparison).
+8. **State scope and non-claims.** Do not allege misconduct. Do not extrapolate to rankings or published numbers without measuring that effect. Keep a verified counterexample separate from untested real-world impact.
+9. **Disclose prior art**, including upstream issues and pull requests.
+10. **AI-assisted submissions are welcome** if disclosed and independently verified by a human contributor, who has read the sources and run the reproducer.
 
 ## Pull request workflow
 
@@ -50,9 +50,12 @@ Every submission must declare an explicit pass/fail `verdict` (what is refuted/m
    python3 scripts/validate.py --write-catalog
    python3 scripts/update_readme.py
    python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme
+   python3 scripts/auto_review.py pr --base origin/main --head HEAD --fail-on-block
    python3 scripts/validate.py --case "Your Paper Title"
    python3 scripts/validate.py --run-torch --strict-torch-diff   # if the case uses PyTorch
    ```
+
+   Every pull request and issue is also checked automatically by the [Auto Review](.github/workflows/auto-review.yml) GitHub Actions workflow, which posts an itemized review comment (and requests changes or applies triage labels such as `review:auto-passed` / `status:needs-evidence` when verdict, numeric output, matched control, visual artifact, or pinned references are missing).
 
    For AI coding agents, see [`AGENTS.md`](AGENTS.md) and [`llms.txt`](llms.txt).
 
