@@ -297,5 +297,28 @@ class ValidateTests(unittest.TestCase):
             self.assertTrue(any("verdict.formal_lean file not found" in e for e in errors))
 
 
+    def test_update_readme_sync_and_stale_detection(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            for name in ("README.md", "README.en.md"):
+                p = root / name
+                p.write_text(
+                    p.read_text(encoding="utf-8")
+                    + "\n<!-- AUTO-STATS:START -->\n<!-- AUTO-STATS:END -->\n"
+                    + "<!-- AUTO-CATALOG:START -->\n<!-- AUTO-CATALOG:END -->\n",
+                    encoding="utf-8",
+                )
+            sys.path.insert(0, str(REPO_ROOT / "scripts"))
+            import update_readme  # noqa: E402
+
+            self.assertEqual(update_readme.sync_readmes(root, check_only=True), ["README.md", "README.en.md"])
+            self.assertEqual(update_readme.sync_readmes(root, check_only=False), [])
+            self.assertEqual(update_readme.sync_readmes(root, check_only=True), [])
+            # Verify generated markdown keeps index coverage valid.
+            report = validate.run_validation(root)
+            self.assertEqual(report.errors, [])
+
+
 if __name__ == "__main__":
     unittest.main()

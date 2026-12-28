@@ -751,6 +751,21 @@ def check_claims_audit(root: Path, report: Report) -> None:
     report.add("claims-audit", "pass" if proc.returncode == 0 else "fail", detail)
 
 
+def check_readme_sync(root: Path, report: Report) -> None:
+    update_script = root / "scripts" / "update_readme.py"
+    if not update_script.is_file():
+        report.add("readme-sync", "skip", "scripts/update_readme.py not found")
+        return
+    proc = subprocess.run(
+        [sys.executable, str(update_script), "--root", str(root), "--check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    detail = (proc.stdout or proc.stderr).strip()
+    report.add("readme-sync", "pass" if proc.returncode == 0 else "fail", detail)
+
+
 def run_validation(
     root: Path,
     only_case: str | None = None,
@@ -759,6 +774,7 @@ def run_validation(
     check_catalog: bool = False,
     check_visuals: bool = False,
     audit_claims: bool = False,
+    check_readme: bool = False,
 ) -> Report:
     report = Report()
     case_dirs = iter_case_dirs(root, only_case=only_case)
@@ -788,6 +804,9 @@ def run_validation(
     if audit_claims and not only_case:
         check_claims_audit(root, report)
 
+    if check_readme and not only_case:
+        check_readme_sync(root, report)
+
     if check_catalog and not only_case and not report.errors:
         check_catalog_files(root, case_dirs, report)
 
@@ -808,6 +827,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--check-catalog", action="store_true", help="Fail if catalog.json or llms.txt is stale.")
     parser.add_argument("--check-visuals", action="store_true", help="Fail if any verification.svg differs from scripts/generate_visuals.py.")
     parser.add_argument("--audit-claims", action="store_true", help="Run scripts/audit_claims.py (SHA-256 checksums + raw numeric claim assertions).")
+    parser.add_argument("--check-readme", action="store_true", help="Fail if auto-generated README.md/README.en.md blocks are out of date.")
     parser.add_argument("--json-report", type=Path, default=None, help="Write machine-readable JSON report.")
     parser.add_argument("--markdown-summary", type=Path, default=None, help="Write Markdown summary table.")
     args = parser.parse_args(argv)
@@ -828,6 +848,7 @@ def main(argv: list[str] | None = None) -> int:
             check_catalog=args.check_catalog,
             check_visuals=args.check_visuals,
             audit_claims=args.audit_claims,
+            check_readme=args.check_readme,
         )
     except FileNotFoundError as exc:
         print(f"[FAIL] {exc}", file=sys.stderr)

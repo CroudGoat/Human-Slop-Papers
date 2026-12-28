@@ -1,0 +1,50 @@
+name: Auto-Update README & Catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*/case.json"
+      - "formal/lean/*.lean"
+      - "formal/rocq/*.v"
+      - "formal/z3/verify_all.py"
+      - "scripts/update_readme.py"
+      - "scripts/validate.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync-docs:
+    name: Sync catalog.json, llms.txt, README.md, and README.en.md
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate catalog and README tables
+        run: |
+          python scripts/validate.py --write-catalog
+          python scripts/update_readme.py
+
+      - name: Commit updated files if changed
+        run: |
+          if git diff --quiet catalog.json llms.txt README.md README.en.md; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json llms.txt README.md README.en.md
+          git commit -m "docs(auto): sync catalog, llms.txt, and README tables"
+          git push origin main

@@ -8,3 +8,10 @@ venv/
 validation-report.json
 validation-summary.md
 torch-summary.md
+formal/rocq/.lia.cache
+formal/rocq/.nra.cache
+formal/rocq/*.vo
+formal/rocq/*.glob
+formal/rocq/*.vok
+formal/rocq/*.vos
+formal/rocq/.*.aux

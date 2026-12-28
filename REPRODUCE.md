@@ -5,7 +5,8 @@
 Python 3.10以降の標準ライブラリのみで、構造・相対リンク・構文・JSON/CSV・衛生検査（巨大バイナリやローカルパス混入の検出）・標準ライブラリ検算および `case.json` マニフェストを一括検証できる。
 
 ```sh
-python3 scripts/validate.py --check-catalog --check-visuals --audit-claims
+python3 scripts/update_readme.py --check
+python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme
 python3 scripts/generate_visuals.py --check
 python3 scripts/audit_claims.py
 python3 -m unittest discover -s tests -v

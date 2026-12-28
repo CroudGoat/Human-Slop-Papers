@@ -25,11 +25,12 @@ python3 scripts/new_case.py \
   --status mathematical-property \
   --kind stdlib
 
-# 2. Regenerate catalog.json and llms.txt after adding or editing case.json
+# 2. Regenerate catalog.json, llms.txt, and auto-generated README tables
 python3 scripts/validate.py --write-catalog
+python3 scripts/update_readme.py
 
 # 3. Validate the whole repository (CI default)
-python3 scripts/validate.py --check-catalog --check-visuals --audit-claims
+python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme
 python3 -m unittest discover -s tests -v
 
 # 4. Validate a single case (add --run-torch for PyTorch CPU cases)

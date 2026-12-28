@@ -48,7 +48,8 @@ Every submission must declare an explicit pass/fail `verdict` (what is refuted/m
 
    ```sh
    python3 scripts/validate.py --write-catalog
-   python3 scripts/validate.py --check-catalog --check-visuals --audit-claims
+   python3 scripts/update_readme.py
+   python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme
    python3 scripts/validate.py --case "Your Paper Title"
    python3 scripts/validate.py --run-torch --strict-torch-diff   # if the case uses PyTorch
    ```
