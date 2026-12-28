@@ -1,0 +1,29 @@
+{
+  "title": "BitNet（weight_scale逆量子化方向の反転）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/integrations/bitnet.py#L180-L197",
+  "pinned_ref": "transformers==5.24.1; microsoft/BitNet@0b341e582afbf9e1011f24744b554c96a3477eb5",
+  "status": "unreported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With ternary weights and s=2.0, true/AutoBitLinear output is [1.007874, -2.992126] vs legacy BitLinear [0.251969, -0.748031] (exact ratio 0.25 = 1/s^2).",
+    "control": "AutoBitLinear (bitnet.py:281) multiplies by weight_scale and matches the GPU kernel and bitnet-b1.58-2B-4T-bf16 absmean convention.",
+    "data_integrity": "Mirrors transformers/integrations/bitnet.py:182 vs :281 and microsoft/BitNet utils/convert-hf-to-gguf-bitnet.py:807,1108."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Legacy BitLinear (default linear_class='bitlinear') and GGUF F16/F32 converter invert absmean quantization by dividing by weight_scale.",
+    "corrected_statement": "Because absmean scale s multiplies ternary weights during dequantization, dividing by s introduces an exact 1/s^2 scaling error."
+  }
+}

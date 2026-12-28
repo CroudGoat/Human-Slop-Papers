@@ -1,0 +1,6 @@
+N=3840, ws_num=3, N//ws_num=1280
+wrong rows: 1920 / 3840 (range 1280..3199)
+row    0: kernel=1.218750 correct=1.218750 ratio=1.000000
+row 1280: kernel=1.796875 correct=1.218750 ratio=1.474359
+row 2560: kernel=2.296875 correct=1.796875 ratio=1.278261
+row 3200: kernel=2.296875 correct=2.296875 ratio=1.000000

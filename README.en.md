@@ -102,6 +102,13 @@ Individual case write-ups are in Japanese.
 - [Liger-Kernel VESPO（vLLM token_maskのlog(0)による勾配消失）](Liger-Kernel%20VESPO%EF%BC%88vLLM%20token_mask%E3%81%AElog%280%29%E3%81%AB%E3%82%88%E3%82%8B%E5%8B%BE%E9%85%8D%E6%B6%88%E5%A4%B1%EF%BC%89/) — Unmasked `log(vllm_is_ratio)` clamps zeroed tokens to `log(1e-8)` and sums them, collapsing `phi_seq` to `~1e-15` and loss to `0.0` (#1783).
 - [Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）](Liger-Kernel%20FusedLinearCrossEntropy%EF%BC%88%E5%87%8D%E7%B5%90%E5%85%A5%E5%8A%9B%E3%81%A7%E3%81%AE%E5%8B%BE%E9%85%8D%E6%B6%88%E5%A4%B1%EF%BC%89/) — Weight and bias gradients are gated on `_input.requires_grad` rather than `weight.requires_grad`, returning `weight.grad = None` silently (#1644).
 
+- [BitNet GPU（wqkv weight_scaleの3等分インデックス誤り）](BitNet%20GPU%EF%BC%88wqkv%20weight_scale%E3%81%AE3%E7%AD%89%E5%88%86%E3%82%A4%E3%83%B3%E3%83%87%E3%83%83%E3%82%AF%E3%82%B9%E8%AA%A4%E3%82%8A%EF%BC%89/) — CUDA kernel splits `N=3840` into thirds of `1280` instead of `2560/640/640`, mis-scaling 1920/3840 rows.
+- [BitNet（weight_scale逆量子化方向の反転）](BitNet%EF%BC%88weight_scale%E9%80%86%E9%87%8F%E5%AD%90%E5%8C%96%E6%96%B9%E5%90%91%E3%81%AE%E5%8F%8D%E8%BB%A2%EF%BC%89/) — Legacy HF `BitLinear` (default) and GGUF F16/F32 converter divide by `weight_scale` instead of multiplying (`1/s^2` error).
+- [Diffusers FlowMatchEuler（per_token_timestepsのdt符号反転）](Diffusers%20FlowMatchEuler%EF%BC%88per_token_timesteps%E3%81%AEdt%E7%AC%A6%E5%8F%B7%E5%8F%8D%E8%BB%A2%EF%BC%89/) — `per_token_timesteps` computes `dt = current_sigma - next_sigma` (positive) instead of `sigma_next - sigma` (negative), stepping backwards.
+- [Min-SNR Diffusion（_predict_xstart_from_vのt.shape誤ブロードキャスト）](Min-SNR%20Diffusion%EF%BC%88_predict_xstart_from_v%E3%81%AEt.shape%E8%AA%A4%E3%83%96%E3%83%AD%E3%83%BC%E3%83%89%E3%82%AD%E3%83%A3%E3%82%B9%E3%83%88%EF%BC%89/) — `_predict_xstart_from_v` broadcasts using `t.shape` instead of `x_t.shape`, crashing on `B!=W` and silently corrupting when `B==W`.
+- [Muon（微小勾配でのスケール不変性破綻）](Muon%EF%BC%88%E5%BE%AE%E5%B0%8F%E5%8B%BE%E9%85%8D%E3%81%A7%E3%81%AE%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%AB%E4%B8%8D%E5%A4%89%E6%80%A7%E7%A0%B4%E7%B6%BB%EF%BC%89/) — BF16 `X / (X.norm() + 1e-7)` breaks `Ortho(cG)=Ortho(G)` for small gradients (`s=1e-7 -> 1.109`, `s=1e-12 -> 0.00485`).
+- [SAELens JumpReLU（論文のReLU前活性化の欠落）](SAELens%20JumpReLU%EF%BC%88%E8%AB%96%E6%96%87%E3%81%AEReLU%E5%89%8D%E6%B4%BB%E6%80%A7%E5%8C%96%E3%81%AE%E6%AC%A0%E8%90%BD%EF%BC%89/) — SAELens omits the paper's `relu(...)` before JumpReLU/Step, zeroing threshold gradients at negative pre-activations.
+
 ## Quick Verification
 
 Requires Python 3.10 or later. Run from the repository root.

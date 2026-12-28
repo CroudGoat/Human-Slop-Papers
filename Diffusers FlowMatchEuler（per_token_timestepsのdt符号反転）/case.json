@@ -1,0 +1,29 @@
+{
+  "title": "Diffusers FlowMatchEuler（per_token_timestepsのdt符号反転）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/diffusers/blob/487cf6385ccf61d2bd0d957129084f4106fe4b14/src/diffusers/schedulers/scheduling_flow_match_euler_discrete.py#L495-L520",
+  "pinned_ref": "huggingface/diffusers@487cf6385ccf61d2bd0d957129084f4106fe4b14",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "At sigma=0.5005 -> 0.25075, standard dt=-0.249750018 vs per_token dt=+0.249750018, yielding exact opposite prev_sample signs.",
+    "control": "Standard branch (line 513) computes dt = sigma_next - sigma < 0 and integrates toward sigma=0.",
+    "data_integrity": "Mirrors scheduling_flow_match_euler_discrete.py:505,513,520 exactly; verified against pinned scheduler output."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "FlowMatchEulerDiscreteScheduler.step with per_token_timesteps takes the same Euler step direction as the standard branch.",
+    "corrected_statement": "Line 505 computes dt = current_sigma - next_sigma (positive), flipping the sign of prev_sample = sample + dt * model_output."
+  }
+}

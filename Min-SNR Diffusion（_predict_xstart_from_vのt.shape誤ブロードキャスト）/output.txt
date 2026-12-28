@@ -1,0 +1,4 @@
+Case A (B=2, 64x64): RuntimeError: The size of tensor a (2) must match the size of tensor b (64) at non-singleton dimension 3
+Case B (B=4, 4x4): max_abs_diff=0.005496
+sample 0 buggy:   [0.0, 0.009423960000276566, 0.01763203926384449, 0.02448875829577446]
+sample 0 correct: [0.0, 0.009994999505579472, 0.019989999011158943, 0.02998499944806099]

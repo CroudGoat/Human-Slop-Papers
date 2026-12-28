@@ -1,0 +1,8 @@
+scale=1e+00 bf16_norm=2.000000e+00 out_singular_values=[0.71875, 0.71875, 0.71875, 0.71875]
+scale=1e-03 bf16_norm=1.998901e-03 out_singular_values=[0.71875, 0.71875, 0.71875, 0.71875]
+scale=1e-06 bf16_norm=1.996756e-06 out_singular_values=[0.953125, 0.953125, 0.953125, 0.953125]
+scale=1e-07 bf16_norm=2.002344e-07 out_singular_values=[1.109375, 1.109375, 1.109375, 1.109375]
+scale=1e-08 bf16_norm=2.002344e-08 out_singular_values=[0.859375, 0.859375, 0.859375, 0.859375]
+scale=1e-12 bf16_norm=2.003731e-12 out_singular_values=[0.004852294921875, 0.004852294921875, 0.004852294921875, 0.004852294921875]
+scale=1e-20 bf16_norm=2.001115e-20 out_singular_values=[4.865796654485166e-11, 4.865796654485166e-11, 4.865796654485166e-11, 4.865796654485166e-11]
+If Ortho(cG)=Ortho(G) held, all singular values would equal the scale=1 output (0.71875).

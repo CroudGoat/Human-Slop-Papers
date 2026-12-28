@@ -1,0 +1,29 @@
+{
+  "title": "BitNet GPU（wqkv weight_scaleの3等分インデックス誤り）",
+  "category": "implementation",
+  "source_url": "https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/gpu/bitnet_kernels/bitnet_kernels.h#L79-L82",
+  "pinned_ref": "microsoft/BitNet@0b341e582afbf9e1011f24744b554c96a3477eb5",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "1920/3840 rows (1280..3199) receive the wrong scale: row 1280 ratio=1.474359 (s_k/s_q), row 2560 ratio=1.278261 (s_v/s_k).",
+    "control": "Rows 0..1279 and 3200..3839 receive the correct scale (ratio=1.000000); gpu/test.py uses ws=ones(6), masking the bug.",
+    "data_integrity": "Mirrors bitnet_kernels.cu:4-5, bitnet_kernels.h:79-82, and convert_checkpoint.py:42-52 using real layer-0 scales."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "ladder_int8xint2_kernel with ws_num=3 maps rows of wqkv (2560/640/640) to [s_q, s_k, s_v] correctly.",
+    "corrected_statement": "ws_idx = out_idx / (N / ws_num) partitions N=3840 into equal thirds of 1280, mis-scaling half of Q and all of K."
+  }
+}

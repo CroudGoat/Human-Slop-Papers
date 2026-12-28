@@ -1,0 +1,29 @@
+{
+  "title": "Min-SNR Diffusion（_predict_xstart_from_vのt.shape誤ブロードキャスト）",
+  "category": "implementation",
+  "source_url": "https://github.com/TiankaiHang/Min-SNR-Diffusion-Training/blob/5189997d6bbde5a1301bcf31a54d2b3589f7309c/guided_diffusion/gaussian_diffusion.py#L393-L398",
+  "pinned_ref": "TiankaiHang/Min-SNR-Diffusion-Training@5189997d6bbde5a1301bcf31a54d2b3589f7309c",
+  "status": "unreported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "B=2, 64x64 raises RuntimeError; B=4, 4x4 silently broadcasts along width (sample 0 col 3 gets 0.024489 instead of 0.029985).",
+    "control": "Passing x_t.shape (matching line 390 _predict_xstart_from_eps) broadcasts cleanly along the batch axis.",
+    "data_integrity": "Mirrors gaussian_diffusion.py:393-398 verbatim; live repo test also confirms max_abs_diff=0.109924 on full v-prediction formula."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "_predict_xstart_from_v scales each sample b in x_t by alpha_cumprod[t_b].",
+    "corrected_statement": "Passing t.shape to _extract_into_tensor crashes when B!=W and silently mixes alpha[t_j] across columns when B==W."
+  }
+}

@@ -1,0 +1,2 @@
+raw x=-0.019999999552965164 (SAELens):  JumpReLU_grad=-0.000000  Step_grad=-0.000000
+relu x=0.0 (paper):   JumpReLU_grad=-0.200000  Step_grad=-20.000000

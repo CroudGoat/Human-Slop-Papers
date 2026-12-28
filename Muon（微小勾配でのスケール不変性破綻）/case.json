@@ -1,0 +1,29 @@
+{
+  "title": "Muon（微小勾配でのスケール不変性破綻）",
+  "category": "numerics",
+  "source_url": "https://github.com/KellerJordan/Muon/blob/f98f1cacc0263b04290753e32be8d498c1efc806/muon.py#L5-L31",
+  "pinned_ref": "KellerJordan/Muon@f98f1cacc0263b04290753e32be8d498c1efc806",
+  "status": "unreported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "For G=s*I_4: s=1,1e-3 -> 0.71875; s=1e-6 -> 0.953125; s=1e-7 -> 1.109375; s=1e-12 -> 0.004852; s=1e-20 -> 4.866e-11.",
+    "control": "Exact scale-invariant normalization should yield 0.71875 at all nonzero scales.",
+    "data_integrity": "output.txt sweeps 7 gradient magnitudes from 1e0 down to 1e-20 on identical I_4 direction."
+  },
+  "verdict": {
+    "result": "numeric-boundary-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Muon's Newton-Schulz normalization X / (X.norm() + 1e-7) preserves Ortho(cG) = Ortho(G) across small gradient scales.",
+    "corrected_statement": "Adding fixed 1e-7 in the denominator shrinks small-norm matrices before the quintic iteration, violating scale invariance below ~1e-6."
+  }
+}

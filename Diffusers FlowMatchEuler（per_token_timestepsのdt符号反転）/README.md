@@ -1,0 +1,21 @@
+# Diffusers FlowMatchEuler（`per_token_timesteps` の `dt` 符号反転）
+
+**`per_token_timesteps` 分岐だけが `dt = current_sigma - next_sigma`（正）を計算しており、Euler 更新の符号が反転する。**
+
+[参照実装](https://github.com/huggingface/diffusers/blob/487cf6385ccf61d2bd0d957129084f4106fe4b14/src/diffusers/schedulers/scheduling_flow_match_euler_discrete.py#L495-L520) · [一覧](../README.md)
+
+`huggingface/diffusers`（commit `487cf638`）の `scheduling_flow_match_euler_discrete.py` では：
+
+- `per_token_timesteps` 分岐（505行）: `dt = current_sigma - next_sigma`（正）
+- 通常分岐（513行）: `dt = sigma_next - sigma`（負）
+- 共通更新（520行）: `prev_sample = sample + dt * model_output`
+
+`sigma = 0.5005 → 0.25075`、`sample = 0.0, model_output = 1.0` の最小反例では、通常分岐が **`-0.249750018`** に対し `per_token_timesteps` 分岐が **`+0.249750018`** と逆方向へ進む。調査時点で該当 issue は未確認。
+
+![Verification plot](verification.svg)
+
+## 検証資料
+
+[repro.py](repro.py)（ロジック最小反例） · [output.txt](output.txt)
+
+実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。

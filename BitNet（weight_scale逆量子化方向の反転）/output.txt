@@ -1,0 +1,4 @@
+true/AutoBitLinear: [1.0078740157480315, -2.9921259842519685]
+legacy BitLinear:   [0.25196850393700787, -0.7480314960629921]
+legacy/true ratio:  [0.25, 0.25] (expected 1/s^2 = 0.25)
+GGUF converter/true ratio on nonzero entries: [0.25, 0.25, 0.25, 0.25]

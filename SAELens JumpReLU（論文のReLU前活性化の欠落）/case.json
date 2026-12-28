@@ -1,0 +1,29 @@
+{
+  "title": "SAELens JumpReLU（論文のReLU前活性化の欠落）",
+  "category": "implementation",
+  "source_url": "https://github.com/decoderesearch/SAELens/blob/1e3e13f59bdc834c1ebfe46b1d5f674af675c04e/sae_lens/saes/jumprelu_sae.py#L316-L332",
+  "pinned_ref": "decoderesearch/SAELens@1e3e13f59bdc834c1ebfe46b1d5f674af675c04e; arXiv:2407.14435v3",
+  "status": "unreported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "At default theta=0.01, bandwidth=0.05, raw x=-0.02: SAELens threshold grads are 0.0 / 0.0 vs paper ReLU path -0.2 / -20.0.",
+    "control": "Forward outputs of JumpReLU and Step are both 0.0 on either path (only the STE gradient window shifts).",
+    "data_integrity": "Mirrors sae_lens/saes/jumprelu_sae.py:23-82,316-332 against arXiv:2407.14435v3 Appendix J pseudocode."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "SAELens JumpReLU SAE implements the same threshold gradient dynamics as arXiv:2407.14435v3 Appendix J.",
+    "corrected_statement": "Omitting relu() before JumpReLU/Step shifts negative pre-activations outside the rectangular KDE window, zeroing threshold gradients."
+  }
+}

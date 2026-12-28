@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 66,
+  "count": 72,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -61,6 +61,26 @@
         "https://github.com/huggingface/transformers/issues/52145"
       ],
       "repro_kind": "external-data"
+    },
+    {
+      "folder": "BitNet GPU（wqkv weight_scaleの3等分インデックス誤り）",
+      "title": "BitNet GPU（wqkv weight_scaleの3等分インデックス誤り）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/gpu/bitnet_kernels/bitnet_kernels.h#L79-L82",
+      "pinned_ref": "microsoft/BitNet@0b341e582afbf9e1011f24744b554c96a3477eb5",
+      "upstream_links": [],
+      "repro_kind": "stdlib"
+    },
+    {
+      "folder": "BitNet（weight_scale逆量子化方向の反転）",
+      "title": "BitNet（weight_scale逆量子化方向の反転）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/integrations/bitnet.py#L180-L197",
+      "pinned_ref": "transformers==5.24.1; microsoft/BitNet@0b341e582afbf9e1011f24744b554c96a3477eb5",
+      "upstream_links": [],
+      "repro_kind": "torch-cpu"
     },
     {
       "folder": "Cross Entropy Loss",
@@ -143,6 +163,16 @@
         "https://github.com/microsoft/unilm/blob/94f48d23a0ee53210c4f81f82432418f21724cc8/Diff-Transformer/multihead_diffattn.py#L83-L112"
       ],
       "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "Diffusers FlowMatchEuler（per_token_timestepsのdt符号反転）",
+      "title": "Diffusers FlowMatchEuler（per_token_timestepsのdt符号反転）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/diffusers/blob/487cf6385ccf61d2bd0d957129084f4106fe4b14/src/diffusers/schedulers/scheduling_flow_match_euler_discrete.py#L495-L520",
+      "pinned_ref": "huggingface/diffusers@487cf6385ccf61d2bd0d957129084f4106fe4b14",
+      "upstream_links": [],
+      "repro_kind": "stdlib"
     },
     {
       "folder": "EvalPlus（Mbpp 164・295の恒真式パス）",
@@ -393,6 +423,16 @@
       "repro_kind": "external-data"
     },
     {
+      "folder": "Min-SNR Diffusion（_predict_xstart_from_vのt.shape誤ブロードキャスト）",
+      "title": "Min-SNR Diffusion（_predict_xstart_from_vのt.shape誤ブロードキャスト）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/TiankaiHang/Min-SNR-Diffusion-Training/blob/5189997d6bbde5a1301bcf31a54d2b3589f7309c/guided_diffusion/gaussian_diffusion.py#L393-L398",
+      "pinned_ref": "TiankaiHang/Min-SNR-Diffusion-Training@5189997d6bbde5a1301bcf31a54d2b3589f7309c",
+      "upstream_links": [],
+      "repro_kind": "torch-cpu"
+    },
+    {
       "folder": "Mistral 7B",
       "title": "Mistral 7B",
       "category": "benchmark",
@@ -413,6 +453,16 @@
         "https://github.com/huggingface/transformers/pull/49769"
       ],
       "repro_kind": "external-data"
+    },
+    {
+      "folder": "Muon（微小勾配でのスケール不変性破綻）",
+      "title": "Muon（微小勾配でのスケール不変性破綻）",
+      "category": "numerics",
+      "status": "unreported",
+      "source_url": "https://github.com/KellerJordan/Muon/blob/f98f1cacc0263b04290753e32be8d498c1efc806/muon.py#L5-L31",
+      "pinned_ref": "KellerJordan/Muon@f98f1cacc0263b04290753e32be8d498c1efc806",
+      "upstream_links": [],
+      "repro_kind": "torch-cpu"
     },
     {
       "folder": "Muon： An optimizer for hidden layers in neural networks",
@@ -595,6 +645,16 @@
         "https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html"
       ],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "SAELens JumpReLU（論文のReLU前活性化の欠落）",
+      "title": "SAELens JumpReLU（論文のReLU前活性化の欠落）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/decoderesearch/SAELens/blob/1e3e13f59bdc834c1ebfe46b1d5f674af675c04e/sae_lens/saes/jumprelu_sae.py#L316-L332",
+      "pinned_ref": "decoderesearch/SAELens@1e3e13f59bdc834c1ebfe46b1d5f674af675c04e; arXiv:2407.14435v3",
+      "upstream_links": [],
+      "repro_kind": "torch-cpu"
     },
     {
       "folder": "SimpleQA（openai simple-evalsの判定反転）",
