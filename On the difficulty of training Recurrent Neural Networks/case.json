@@ -10,11 +10,11 @@
   ],
   "repro": {
     "kind": "torch-cpu",
-    "command": ["python3", "half.py"],
-    "output_file": "half.json",
-    "expected_file": "half.json",
+    "command": ["python3", "matrix.py"],
+    "output_file": "matrix.json",
+    "expected_file": "matrix.json",
     "deterministic": false,
     "timeout_sec": 60,
-    "notes": "CPU FP16 global gradient clipping partitioning sensitivity; output depends on PyTorch build and CPU SIMD/thread count."
+    "notes": "CPU FP16 global gradient clipping partitioning check (4096x4096 vs 4x1024x4096); exact numbers depend on PyTorch build, CPU SIMD width, and thread count."
   }
 }
