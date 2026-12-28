@@ -22,5 +22,11 @@
   },
   "upstream_links": [
     "https://github.com/EleutherAI/lm-evaluation-harness/issues/4720"
-  ]
+  ],
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Only 'So the answer is 123.' scores 1; '123'->'12' (0), '123. '->'123.' (0), capitalized 'The answer is'->'[invalid]' (0).",
+    "corrected_statement": "Control condition isolating the expected behavior: Exact trailing period without whitespace matches gold '123' cleanly."
+  }
 }

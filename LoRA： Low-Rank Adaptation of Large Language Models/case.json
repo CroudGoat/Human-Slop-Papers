@@ -23,5 +23,13 @@
     "numeric_check": "With B=0 and unit ||A||=1, first-step update norm decreases monotonically from 1.0000 (0 deg) through 0.7071 (45 deg) to 0.0000 (90 deg).",
     "control": "Aligned initialization (0 deg) achieves full gradient projection norm 1.0000 under identical zero initial delta-W.",
     "data_integrity": "Asserts constant unit norm across all 5 orientations and strict monotonic attenuation of ||delta W_1||."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "false_statement": "First-step LoRA update at B=0 depends only on the norm of A, not its orientation.",
+    "corrected_statement": "Unit-norm A aligned with G recovers the full negative gradient direction.",
+    "formal_lean": "formal/lean/LoRA.lean",
+    "formal_z3": false,
+    "formal_status": "lean4-verified"
   }
 }

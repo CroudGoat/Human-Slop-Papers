@@ -16,5 +16,13 @@
     "numeric_check": "Direct BF16 cast vs save_pretrained/from_pretrained leaves 63/64 inv_freq components different; max output gap reaches 0.00781 (pos 31) and 0.01172-0.01367 (pos 1023) across 3 seeds.",
     "control": "Restoring original inv_freq yields exact match (restored True, gap=0.0) on all 3 seeds and both sequence lengths.",
     "data_integrity": "rope.log records 3 seeds (0, 1, 2) with identical saved state_dict weights and pos-1023 max gaps of 0.01171875 (seed 0), 0.013671875 (seed 1), and 0.01171875 (seed 2; matches seed 0)."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "false_statement": "save_pretrained/from_pretrained preserves non-persistent inv_freq dtype across BF16 reload.",
+    "corrected_statement": "Restoring the original inv_freq dtype eliminates reload discrepancy.",
+    "formal_lean": "formal/lean/RoFormerReload.lean",
+    "formal_z3": false,
+    "formal_status": "lean4-verified"
   }
 }

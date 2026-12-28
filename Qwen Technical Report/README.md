@@ -24,3 +24,10 @@
 - **対照条件:** Single-token append and full-sequence evaluation keep token-4 output strictly at 2.5 regardless of V5 in {5, 105}.
 - **データ整合性:** hashes.txt confirms all 6 pinned Qwen model repos share identical SHA-256 (7482892d...daac7) across distinct commit revisions in revisions.txt.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** Multi-token cache append without explicit causal mask matches causal attention output.
+- **修正版の正の定理:** Causal masking ignores future tokens; unmasked diff equals (v4' - v4)/5.
+- **検証コード:** [Lean 4](../formal/lean/QwenCache.lean) · [Z3](../formal/z3/verify_all.py)

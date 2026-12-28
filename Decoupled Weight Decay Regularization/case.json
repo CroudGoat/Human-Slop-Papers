@@ -25,5 +25,13 @@
     "numeric_check": "After 1 AdamW step (grad=0, lr=1e-4, wd=0.1), BF16 changes 0/65,278 bit patterns; FP16 turns 63,486/63,486 nonfinite with default eps.",
     "control": "Setting eps=1e-4 eliminates FP16 nonfinite values (0/63,486) while weight decay still rounds to 0 changed; FP32 yields 0.99003 vs ideal 0.99005.",
     "data_integrity": "Exhaustive enumeration over all finite nonzero BF16 (65,278) and FP16 (63,486) bit patterns logged in result.json with exact ideal references."
+  },
+  "verdict": {
+    "result": "numeric-boundary-proven",
+    "false_statement": "Positive lr*weight_decay always changes positive weights after finite-precision rounding.",
+    "corrected_statement": "Weight decay moves strictly past half-ULP whenever w*lr*wd > half_ulp.",
+    "formal_lean": "formal/lean/AdamWDecay.lean",
+    "formal_z3": true,
+    "formal_status": "lean4-verified"
   }
 }

@@ -26,3 +26,10 @@ metrics.py を metrics.txt として data.zip と同じ場所に置き、fuzzywu
 - **再生成:** `python3 scripts/generate_visuals.py`
 
 追加証跡: [results.csv](results.csv)
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `benchmark-bug-proven`
+- **誤り／不一致の命題:** Passing exact gold reference code as prediction always matches under LongBench scoring.
+- **修正版の正の定理:** Applying comment-line filtering symmetrically to prediction and gold preserves exact match.
+- **検証コード:** [Lean 4](../formal/lean/LongBenchScoring.lean) · [Rocq](../formal/rocq/LongBenchScoring.v)

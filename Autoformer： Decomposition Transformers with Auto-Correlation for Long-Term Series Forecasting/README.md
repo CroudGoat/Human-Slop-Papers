@@ -22,3 +22,10 @@
 - **再生成:** `python3 scripts/generate_visuals.py`
 
 追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** Batch-averaged training lag selection always agrees with per-series inference lag selection.
+- **修正版の正の定理:** Homogeneous batches preserve per-series lag selection (avg(u,u) = u).
+- **検証コード:** [Lean 4](../formal/lean/Autoformer.lean) · [Rocq](../formal/rocq/Autoformer.v)

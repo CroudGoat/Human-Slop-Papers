@@ -1,6 +1,7 @@
 # Human-Slop-Papers
 
 [![Verify](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/verify.yml/badge.svg)](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/verify.yml)
+[![Formal Verify](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/formal-verify.yml/badge.svg)](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/formal-verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 English | [日本語](README.md)
@@ -99,8 +100,11 @@ Individual case write-ups are in Japanese.
 Requires Python 3.10 or later. Run from the repository root.
 
 ```sh
-python3 scripts/validate.py --check-catalog --check-visuals --audit-claims  # repository, visuals, checksums, claim assertions, and stdlib reproducers
-python3 scripts/validate.py --run-torch --strict-torch-diff                 # also run CPU PyTorch reproducers strictly
+python3 scripts/validate.py --check-catalog --check-visuals --audit-claims  # repository, visuals, checksums, verdicts, and stdlib reproducers
+python3 scripts/check_formal_axioms.py --target lean                         # verify Lean 4 proofs (zero sorry / standard axioms only)
+python3 scripts/check_formal_axioms.py --target rocq                         # verify Rocq/Coq proofs (zero axioms)
+python3 formal/z3/verify_all.py                                              # independent Z3 SMT cross-check
+python3 scripts/validate.py --run-torch --strict-torch-diff                  # also run CPU PyTorch reproducers strictly
 ```
 
 The second command requires PyTorch. These commands execute only cases that declare a `case.json` manifest, plus the root-level checks. See [REPRODUCE.md](REPRODUCE.md) for the remaining cases, target versions, and external files.

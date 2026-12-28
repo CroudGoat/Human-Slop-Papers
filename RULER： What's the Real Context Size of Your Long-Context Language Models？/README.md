@@ -26,3 +26,10 @@
 - **再生成:** `python3 scripts/generate_visuals.py`
 
 追加証跡: [4096.csv](4096.csv) · [8192.csv](8192.csv)
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `benchmark-bug-proven`
+- **誤り／不一致の命題:** An arbitrary wrong shuffle seed recovers the same target list as the generating seed.
+- **修正版の正の定理:** Exact inverse permutation recovers targets without counting; wrong seed control fails.
+- **検証コード:** [Lean 4](../formal/lean/RULERPosition.lean)

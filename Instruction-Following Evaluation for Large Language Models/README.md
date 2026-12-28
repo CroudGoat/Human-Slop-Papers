@@ -24,3 +24,10 @@ Python 3.12で固定版のinstruction_following_evalパッケージとinput_data
 - **対照条件:** Detectable multi-option response (options.csv) avoids language-detection fallback and triggers constrained_response (10/10).
 - **データ整合性:** SHA256SUMS pins the 6 external input/code files (not the output CSVs); output CSVs and audit.txt are pinned in scripts/data_checksums.json. zero/dot/options.csv each hold 834 rows (541 prompts) with prompt_pass=(96,81,66) and instruction_pass=(239,222,198) matching audit.txt. Caveat: requirements.lock lists regex==2026.12.31 (unverified against PyPI).
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `benchmark-bug-proven`
+- **誤り／不一致の命題:** Undetectable language outputs are rejected by strict language-constraint checking.
+- **修正版の正の定理:** Fail-closed handling (None -> false) rejects outputs whose language cannot be detected.
+- **検証コード:** [Lean 4](../formal/lean/IFEvalFallback.lean) · [Rocq](../formal/rocq/IFEvalFallback.v)

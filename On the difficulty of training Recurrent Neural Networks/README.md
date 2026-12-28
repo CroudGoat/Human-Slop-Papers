@@ -28,3 +28,10 @@ CPU 8スレッドの記録では1枚だとノルムが無限大になり更新�
 - **対照条件:** Splitting the identical tensor into 4 chunks (or checking FP64 double_norm=65,408 in threads.json) keeps 16,777,216/16,777,216 (100%) nonzero.
 - **データ整合性:** matrix.json, threads.json, half.json, and result.json record cross-thread, cross-dtype, and foreach comparisons with exact FP64 norms.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `numeric-boundary-proven`
+- **誤り／不一致の命題:** A gradient whose exact L2 norm fits in FP16 cannot overflow intermediate sum-of-squares.
+- **修正版の正の定理:** Max-abs rescaling keeps normalized element squares bounded by 1.
+- **検証コード:** [Lean 4](../formal/lean/GradientClipping.lean) · [Z3](../formal/z3/verify_all.py)

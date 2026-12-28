@@ -1,5 +1,5 @@
 name: Submit a finding
-description: Report a candidate finding backed by numeric output, a matched control, a visual artifact, and a data-integrity check.
+description: Report a candidate finding with an explicit pass/fail verdict, formal verification, numeric output, matched control, visual artifact, and data-integrity check.
 title: "[Finding] "
 labels: ["status:needs-repro"]
 body:
@@ -7,8 +7,22 @@ body:
     attributes:
       value: |
         English is preferred; Japanese is also accepted. Read CONTRIBUTING.md first.
-        Logic-only or premise-only critiques without numeric verification, a matched control, data-integrity checks, and a visual plot/screenshot are not accepted (to avoid speculative or AI-slop reports).
+        Every submission must explicitly state the verdict (whether the claim is true/false or mismatched) and attach verifiable evidence (numeric output, matched control, visual plot, data-integrity check, and Lean 4 / Rocq / Z3 verification or an explicit reason why formalization is out of scope).
+        Logic-only or premise-only critiques without executable evidence are not accepted.
         Do not post security vulnerabilities here; report them to the upstream maintainers.
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Verdict (is the claim true or false?)
+      description: Explicitly classify whether the target claim/invariant is proven false, mismatched, reproduced numerically, or only a hypothesis.
+      options:
+        - counterexample-proven (False — explicit counterexample proven)
+        - impl-mismatch-proven (Mismatch — implementation differs from spec)
+        - numeric-boundary-proven (Boundary — breaks under finite precision)
+        - benchmark-bug-proven (Bug/Leak — scorer/eval defect proven)
+        - hypothesis-only (Unverified — requires formal/numeric proof)
+    validations:
+      required: true
   - type: dropdown
     id: category
     attributes:
@@ -36,8 +50,16 @@ body:
   - type: textarea
     id: claim
     attributes:
-      label: Claim versus observed behavior
-      description: The exact stated property and the concrete numeric/data discrepancy observed.
+      label: False statement vs corrected statement
+      description: State (1) the exact claim/invariant refuted or mismatched and (2) the corrected positive theorem/invariant with the missing assumption made explicit.
+    validations:
+      required: true
+  - type: textarea
+    id: formal
+    attributes:
+      label: Formal verification (Lean 4 / Rocq / Z3)
+      description: Paste a minimal Lean 4 (no sorry / no native_decide), Rocq/Coq (Closed under global context), or Z3 script/output verifying both the counterexample and the corrected theorem. If strictly empirical/kernel-only, write "n/a" and explain why.
+      render: text
     validations:
       required: true
   - type: textarea
@@ -96,6 +118,8 @@ body:
     attributes:
       label: Scope and verification
       options:
+        - label: I stated an explicit true/false verdict along with both the refuted statement and the corrected positive statement.
+          required: true
         - label: A human has run the reproducer and checked it against the pinned source.
           required: true
         - label: This report is backed by numeric output, a matched control, visual evidence, and a data-integrity check (not logic-only or premise-only criticism).

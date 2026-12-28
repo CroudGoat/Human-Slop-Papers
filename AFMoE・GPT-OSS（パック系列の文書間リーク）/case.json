@@ -23,5 +23,11 @@
   },
   "upstream_links": [
     "https://github.com/huggingface/transformers/issues/51072"
-  ]
+  ],
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: AFMoE doc-B leak across 3 seeds: 0.4088, 0.4229, 0.5486; GPT-OSS doc-B leak: 0.083378 (packed loss 4.864902 vs 4.858781).",
+    "corrected_statement": "Control condition isolating the expected behavior: Explicit block-diagonal mask on AFMoE yields 8.94e-8..2.09e-7; Llama control yields 1.19e-7."
+  }
 }

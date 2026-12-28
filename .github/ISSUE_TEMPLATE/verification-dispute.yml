@@ -21,6 +21,18 @@ body:
         - Prior art link
     validations:
       required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Proposed verdict after update
+      options:
+        - No verdict change
+        - Confirmed false / counterexample-proven
+        - Confirmed impl-mismatch / bug
+        - Original claim actually holds (retract/revise entry)
+        - Upstream fixed (mark upstream-fixed)
+    validations:
+      required: true
   - type: textarea
     id: evidence
     attributes:

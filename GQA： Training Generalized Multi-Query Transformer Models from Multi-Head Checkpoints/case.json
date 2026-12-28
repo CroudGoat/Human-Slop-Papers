@@ -21,5 +21,13 @@
     "numeric_check": "Original (1,1) and sign-flipped (1,-1) both output 0.731059 in MHA; after GQA key averaging, flipped drops to 0.500000 (gap 0.231059).",
     "control": "Original parameterization (1,1) is unchanged by GQA mean-pooling (0.731059 -> 0.731059, diff 0.000000).",
     "data_integrity": "Asserts distinct parameter tuples, exact pre-pooling functional equality, and post-pooling divergence >0.23."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "false_statement": "Key mean-pooling preserves equivalence across functionally identical sign-flipped MHA heads.",
+    "corrected_statement": "Mean-pooling preserves logits when grouped head keys are already identical.",
+    "formal_lean": "formal/lean/GQA.lean",
+    "formal_z3": false,
+    "formal_status": "lean4-verified"
   }
 }

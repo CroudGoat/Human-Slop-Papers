@@ -13,9 +13,10 @@ Contributions from anywhere are welcome. English is preferred; Japanese is also 
 
 ## Evidence rules
 
-Every submission must stand on concrete empirical evidence. Logic-only or premise-only criticism without numeric output, a matched control, a visual artifact, and a data-integrity check is not accepted.
+Every submission must declare an explicit pass/fail `verdict` (what is refuted/mismatched and what holds under added assumptions) and stand on concrete empirical and formal evidence. Logic-only or premise-only criticism without verifiable checks is not accepted.
 
-1. **Pin exact sources.** Use an arXiv ID with version and equation or section, a GitHub permalink with a 40-character commit SHA, or an exact package version. Branch links such as `main` are not pinned.
+1. **Declare an explicit verdict (`verdict` in `case.json` and Issue/PR forms).** State `result`, `false_statement`, `corrected_statement`, and link a verified formal proof (`formal/lean/*.lean`, plus `formal/rocq/*.v` and `formal/z3/verify_all.py` when applicable). GitHub Actions runs Lean 4.36.0, Rocq/Coq, and Z3 automatically.
+2. **Pin exact sources.** Use an arXiv ID with version and equation or section, a GitHub permalink with a 40-character commit SHA, or an exact package version. Branch links such as `main` are not pinned.
 2. **Provide a minimal, self-contained reproducer.** Prefer the pure Python standard library. CPU-only PyTorch is allowed.
 3. **Do not commit** copyrighted PDFs, model weights, datasets or other files larger than 1 MB, unsafe SVGs (`<script>`, event handlers, external URLs), or local filesystem paths.
 4. **Include a matched control** that isolates the cause, such as an FP32/FP64 reference, a shifted/unshifted pair, or a fixed implementation.

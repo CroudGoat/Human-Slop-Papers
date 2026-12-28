@@ -24,3 +24,10 @@
 - **対照条件:** FP32/upcast/mixed modes give norm=0.0 at w=128/4096 and 0.0004229 (<=0.00043) at w=768; FP64 gives 7.88e-13 at w=768. Shifting inputs by -1 (shift.log) eliminates residual gradients.
 - **データ整合性:** layer.jsonl records 15 distinct (width, mode) runs (torch 2.15.0+cu132). Analytic gradient element prediction -2*(1/256)^2*199^3 ~= -240.5 matches observed grad[0]=-240.0.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `numeric-boundary-proven`
+- **誤り／不一致の命題:** Zero-sum LayerNorm output guarantees zero input gradient even with rounded saved mean.
+- **修正版の正の定理:** Zero mean rounding error yields exactly zero residual backward gradient.
+- **検証コード:** [Lean 4](../formal/lean/LayerNormRounding.lean) · [Z3](../formal/z3/verify_all.py)

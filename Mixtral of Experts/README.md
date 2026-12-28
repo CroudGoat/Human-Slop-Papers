@@ -26,3 +26,10 @@ Transformers 5.24.1のTrainerで同じ4行をまとめた場合と4分割した�
 - **対照条件:** FP32 aux-loss control matches dispatch [0,2] == [0,2]; unequal-split control (unequal.txt) changes total loss (e.g. Mixtral seed 0: 3.4983 vs 3.4863) while the aux-gradient norm ratio stays ~4.00x.
 - **データ整合性:** native.jsonl contains 8 rows (mixtral/qwen x mask x dtype, no seed column). results.txt and unequal.txt contain 12 rows each (4 architectures x 3 seeds) with distinct loss values.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** Recomputing top-k on BF16-rounded scores always agrees with dispatched router indices.
+- **修正版の正の定理:** Sharing the actual dispatch indices guarantees exact router/aux-loss agreement.
+- **検証コード:** [Lean 4](../formal/lean/MixtralAuxTopK.lean)

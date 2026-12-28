@@ -22,3 +22,10 @@
 - **再生成:** `python3 scripts/generate_visuals.py`
 
 追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `counterexample-proven`
+- **誤り／不一致の命題:** Key mean-pooling preserves equivalence across functionally identical sign-flipped MHA heads.
+- **修正版の正の定理:** Mean-pooling preserves logits when grouped head keys are already identical.
+- **検証コード:** [Lean 4](../formal/lean/GQA.lean)

@@ -23,5 +23,14 @@
     "numeric_check": "With eps=1e-6, squared output varies across input scale: 0.0588 (0.25x), 0.5000 (1x, x=1e-3), 0.8000 (2x), 0.9901 (10x).",
     "control": "Exact eps=0 control stays invariant at 1.000000 across all scales (0.25x through 10x).",
     "data_integrity": "Exact Fraction checks verify witness identities 1/2 (1x) vs 4/5 (2x) with zero floating-point rounding."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "false_statement": "RMSNorm with fixed eps > 0 remains strictly scale-invariant for all positive inputs.",
+    "corrected_statement": "Scale invariance holds exactly for eps = 0 (and scaling x by c equals scaling eps by 1/c^2).",
+    "formal_lean": "formal/lean/RMSNorm.lean",
+    "formal_rocq": "formal/rocq/RMSNorm.v",
+    "formal_z3": true,
+    "formal_status": "lean4-verified"
   }
 }

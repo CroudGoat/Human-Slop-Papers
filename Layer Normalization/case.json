@@ -23,5 +23,13 @@
     "numeric_check": "Direct CPU BF16 LayerNorm on alternating [1+1/128, 1] leaves residual input-grad L2 norms of 1,920.0 (w=128), 4,703.0 (w=768), and 10,861.2 (w=4096) despite zero output sum.",
     "control": "FP32/upcast/mixed modes give norm=0.0 at w=128 and w=4096, and 0.0004229 (<=0.00043) at w=768; FP64 gives 7.88e-13 at w=768. Shifting inputs by -1 (shift.log) eliminates residual gradients.",
     "data_integrity": "layer.jsonl records 15 distinct (width, mode) runs (torch 2.15.0+cu132). Analytic gradient element prediction -2*(1/256)^2*199^3 ~= -240.5 matches observed grad[0]=-240.0. (pinned_ref notes separate torch 2.16.0+cpu repro; saved log is from 2.15.0+cu132.)"
+  },
+  "verdict": {
+    "result": "numeric-boundary-proven",
+    "false_statement": "Zero-sum LayerNorm output guarantees zero input gradient even with rounded saved mean.",
+    "corrected_statement": "Zero mean rounding error yields exactly zero residual backward gradient.",
+    "formal_lean": "formal/lean/LayerNormRounding.lean",
+    "formal_z3": true,
+    "formal_status": "lean4-verified"
   }
 }

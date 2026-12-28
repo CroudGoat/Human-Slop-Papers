@@ -24,5 +24,11 @@
   "upstream_links": [
     "https://github.com/LiveCodeBench/LiveCodeBench/issues/158",
     "https://github.com/LiveCodeBench/LiveCodeBench/issues/187"
-  ]
+  ],
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Sole correct '25' with stdin '5' scores pass@1=0.000; 1/2 correct ['30','25'] scores 1.000 instead of 0.500; n=10,c=0,k=25 returns 1.000.",
+    "corrected_statement": "Control condition isolating the expected behavior: Non-colliding 1/2 correct ['30','999'] scores 0.500; n=10,c=0,k=10 returns 0.000."
+  }
 }

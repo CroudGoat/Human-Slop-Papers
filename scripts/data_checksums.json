@@ -83,5 +83,5 @@
   "bitsandbytes Triton 8-bit \u6700\u9069\u5316\u5668\uff08Lion\u30fbAdagrad\u306e\u6e1b\u8870\u5165\u308c\u66ff\u308f\u308a\uff09/output.txt": "b74b09a1d75c48d762b2ca94d051d7c89f28c9d0d69c499518a745baa3bcd1a9",
   "expected.txt": "ba187752cca3d371d3df67aff25b764241a225f8f850b39daa4fe968f242bc40",
   "identities.txt": "a1b4369fc3cca4cc665908808e39c99e6b5553d2561ba295b7acb1d53dce36de",
-  "schema/case.schema.json": "600bf51581b7d0a4938aa2b335ab0dd95761de13c3c0c71829e77129b71bf8f6"
+  "schema/case.schema.json": "81fff97c7433022adf911d614d53579b9f78438ee6f9ee2eb952a6a7f5d8169f"
 }

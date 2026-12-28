@@ -24,3 +24,10 @@ CPUの直接BF16ではsを0、1、2と変えると勾配が順に正、ゼロ、
 - **対照条件:** FP64 reference stays invariant near -0.0024726 across shifts; casting inputs to FP32 preserves loss=0.69315/3.46574 and nonzero gradients.
 - **データ整合性:** Cross-checks ce.log (48 shift/dtype rows) and reduce.jsonl (20 batch-size/cast rows) with unique parameters and no duplicate records.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `numeric-boundary-proven`
+- **誤り／不一致の命題:** Common additive logit shifts remain gradient-invariant under low-precision rounding.
+- **修正版の正の定理:** Logit differences and exact softmax probabilities are strictly shift-invariant.
+- **検証コード:** [Lean 4](../formal/lean/CrossEntropyShift.lean)

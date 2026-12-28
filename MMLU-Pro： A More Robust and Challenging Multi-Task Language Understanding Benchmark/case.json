@@ -14,5 +14,14 @@
     "numeric_check": "Content-blind mock API cycling A,B,C jumps from 0.25 (1/4) at retries=0 to 0.75 (3/4) at retries=2 when stopping on gold labels.",
     "control": "Default retries=0 executes exactly one call per item (['A'] x 4) and saves AAAA without consulting gold answers.",
     "data_integrity": "trace.jsonl records exact per-item API call lists and saved predictions, distinguishing single-shot vs gold-gated retry paths."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "false_statement": "Stopping retries upon matching the gold label does not inflate a content-blind API.",
+    "corrected_statement": "Single-shot evaluation (retries=0) evaluates attempt 0 without gold-gated stopping.",
+    "formal_lean": "formal/lean/MMLUProRetry.lean",
+    "formal_rocq": "formal/rocq/MMLUProRetry.v",
+    "formal_z3": false,
+    "formal_status": "lean4-verified"
   }
 }

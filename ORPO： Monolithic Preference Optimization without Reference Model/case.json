@@ -23,5 +23,14 @@
     "numeric_check": "Adding right-side PAD flips log_odds_ratio from +0.618 (width=3) to -3.104 (width=4) and turns post_eos_grad from [0.0,0.0] to [-0.346,0.093].",
     "control": "Without right-side PAD (width=3), analytic exact value and implementation agree on positive preference (+0.618089) with zero post-EOS gradient.",
     "data_integrity": "results.txt verifies both mask-offset preference reversal and PAD==EOS label dropping across identical underlying token probabilities."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "false_statement": "Unshifted response mask subtraction excludes right-side PAD and preserves preference order.",
+    "corrected_statement": "Shifting total/prompt masks removes post-EOS PAD; equal positive PAD preserves order.",
+    "formal_lean": "formal/lean/ORPO.lean",
+    "formal_rocq": "formal/rocq/ORPO.v",
+    "formal_z3": true,
+    "formal_status": "lean4-verified"
   }
 }

@@ -20,5 +20,11 @@
     "numeric_check": "mamba: cache=9.54e-7 vs past_key_values=3.22e-1 (0 warnings); mamba2: 5.96e-7 vs 1.76e+0 (0 warnings).",
     "control": "nemotron_h/zamba2/qwen3_next emit 2 warnings and match both paths within 2.09e-7.",
     "data_integrity": "output.txt compares cache= vs past_key_values= and warning counts across 6 architectures."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: mamba: cache=9.54e-7 vs past_key_values=3.22e-1 (0 warnings); mamba2: 5.96e-7 vs 1.76e+0 (0 warnings).",
+    "corrected_statement": "Control condition isolating the expected behavior: nemotron_h/zamba2/qwen3_next emit 2 warnings and match both paths within 2.09e-7."
   }
 }

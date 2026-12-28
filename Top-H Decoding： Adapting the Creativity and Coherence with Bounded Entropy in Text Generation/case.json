@@ -23,5 +23,11 @@
   },
   "upstream_links": [
     "https://github.com/huggingface/transformers/issues/50228"
-  ]
+  ],
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Uniform-1000 alpha=0.873 keeps 415 tokens (41.5% mass) in paper vs 87 (8.7%) in HF/official; coef=1.0 triggers IndexError in 115/200 (57.5%) trials.",
+    "corrected_statement": "Control condition isolating the expected behavior: p=(0.99,0.009,0.001), alpha=0.875 keeps [0,1] (0.9990) in paper vs [0] (0.9900) in HF/official; uniform-100 alpha=0.99 keeps 95 vs 98."
+  }
 }

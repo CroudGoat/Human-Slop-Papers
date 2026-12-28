@@ -24,3 +24,10 @@
 - **対照条件:** Chunk split [3,1,1] matches full-sequence output within <=1.44e-6 (max measured 1.430511e-6) across all 5 token positions.
 - **データ整合性:** trace.jsonl records exact analytic expectation vs observed values for n=1,2,3 and full 5-token per-position errors for [3,1,1] vs [3,2].
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** Top-left triangular causal mask matches bottom-right offset mask when q_len < k_len.
+- **修正版の正の定理:** Both masks agree when q_len == k_len (or with offset k_len - q_len).
+- **検証コード:** [Lean 4](../formal/lean/WhisperMask.lean) · [Z3](../formal/z3/verify_all.py)

@@ -1,0 +1,80 @@
+name: Formal Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean4:
+    name: Lean 4.36.0 (Zero sorry / Standard Axioms Only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Verify all Lean 4 proofs and axioms
+        run: |
+          lean --version
+          python3 scripts/check_formal_axioms.py --target lean
+          {
+            echo "## Lean 4 Verification"
+            echo ""
+            echo "Verified all files under \`formal/lean/\` with zero \`sorryAx\`, zero \`native_decide\`, and zero custom axioms."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  rocq:
+    name: Rocq / Coq (Constructive / Zero Axioms)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Coq (Rocq prover)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends coq
+          coqc --version
+
+      - name: Verify all Rocq/Coq proofs and Print Assumptions
+        run: |
+          python3 scripts/check_formal_axioms.py --target rocq
+          {
+            echo "## Rocq / Coq Verification"
+            echo ""
+            echo "Verified all files under \`formal/rocq/\` with \`Closed under the global context\` (zero axioms)."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  z3:
+    name: Z3 SMT Cross-Check (Counterexamples SAT / Fixes UNSAT)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install z3-solver
+        run: python -m pip install --upgrade pip z3-solver
+
+      - name: Run Z3 SMT verification
+        run: |
+          python formal/z3/verify_all.py | tee z3-output.txt
+          {
+            echo "## Z3 SMT Verification"
+            echo ""
+            echo '```text'
+            cat z3-output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

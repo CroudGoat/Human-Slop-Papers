@@ -23,5 +23,14 @@
     "numeric_check": "Series u=(2,1,0) selects lag 0 alone; paired with v=(0,4,0), batch mean (1,2.5,0) selects lag 1.",
     "control": "Homogeneous batch (u,u) and per-series inference preserve lag 0 with mean (2.0,1.0,0.0).",
     "data_integrity": "Asserts u != v, matching row lengths, and exact Fraction means before comparing lag indices."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "false_statement": "Batch-averaged training lag selection always agrees with per-series inference lag selection.",
+    "corrected_statement": "Homogeneous batches preserve per-series lag selection (avg(u,u) = u).",
+    "formal_lean": "formal/lean/Autoformer.lean",
+    "formal_rocq": "formal/rocq/Autoformer.v",
+    "formal_z3": false,
+    "formal_status": "lean4-verified"
   }
 }

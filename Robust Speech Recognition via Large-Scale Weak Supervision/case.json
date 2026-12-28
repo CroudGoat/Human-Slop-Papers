@@ -16,5 +16,13 @@
     "numeric_check": "For q_len=2, k_len=5 SDPA, Whisper returns [1.0, 1.5] instead of [2.5, 3.0]; chunk split [3,2] spikes token-3 error to 0.9340.",
     "control": "Chunk split [3,1,1] matches full-sequence output within <=1.44e-6 (max measured 1.430511e-6) across all 5 token positions.",
     "data_integrity": "trace.jsonl records exact analytic expectation vs observed values for n=1,2,3 and full 5-token per-position errors for [3,1,1] vs [3,2]."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "false_statement": "Top-left triangular causal mask matches bottom-right offset mask when q_len < k_len.",
+    "corrected_statement": "Both masks agree when q_len == k_len (or with offset k_len - q_len).",
+    "formal_lean": "formal/lean/WhisperMask.lean",
+    "formal_z3": true,
+    "formal_status": "lean4-verified"
   }
 }

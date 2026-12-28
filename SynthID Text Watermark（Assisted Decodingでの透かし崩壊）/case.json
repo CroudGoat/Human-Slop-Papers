@@ -23,5 +23,11 @@
   },
   "upstream_links": [
     "https://github.com/huggingface/transformers/issues/50051"
-  ]
+  ],
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: For 6 generated tokens, plain makes 6 processor calls vs assisted 13 calls; final context [[19,19,8,23]] vs true suffix [19,8,23,23].",
+    "corrected_statement": "Control condition isolating the expected behavior: Non-assisted decoding records exactly 1 call per generated token with exact suffix context."
+  }
 }

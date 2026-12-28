@@ -20,5 +20,11 @@
     "numeric_check": "After crop: cum_int=7 vs tensor=2; StaticCache-rollback vs full max |logit gap| = 0.133611.",
     "control": "DynamicCache-rollback gives 1.154840e-7; StaticCache without crop gives 6.146729e-8.",
     "data_integrity": "output.txt reports both internal cursor mismatch and matched DynamicCache/no-crop controls."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: After crop: cum_int=7 vs tensor=2; StaticCache-rollback vs full max |logit gap| = 0.133611.",
+    "corrected_statement": "Control condition isolating the expected behavior: DynamicCache-rollback gives 1.154840e-7; StaticCache without crop gives 6.146729e-8."
   }
 }

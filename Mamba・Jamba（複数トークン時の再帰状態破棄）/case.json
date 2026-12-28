@@ -23,5 +23,11 @@
   },
   "upstream_links": [
     "https://github.com/huggingface/transformers/issues/50195"
-  ]
+  ],
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: has initial_state=False; prefill 11 + 3 tok yields max_abs_diff=1.716375e-3.",
+    "corrected_statement": "Control condition isolating the expected behavior: 1-token cached decode (prefill 12 + 1 tok) yields max_abs_diff=4.768372e-7."
+  }
 }

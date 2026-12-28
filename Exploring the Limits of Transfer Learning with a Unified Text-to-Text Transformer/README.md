@@ -24,3 +24,10 @@
 - **対照条件:** Mask=[1,0,0] gives max_difference=0.0; SDPA control replacing finite-min rows with -inf also gives max_difference=0.0.
 - **データ整合性:** results.jsonl and control.jsonl record matching torch/transformers versions with distinct eager vs SDPA outputs and non-empty top-token checks.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** A fully masked attention row with finite-floor mask is independent of masked token values.
+- **修正版の正の定理:** Explicitly zeroing fully masked rows (or -inf masking with an unmasked token) removes dependence.
+- **検証コード:** [Lean 4](../formal/lean/T5AllMasked.lean) · [Z3](../formal/z3/verify_all.py)

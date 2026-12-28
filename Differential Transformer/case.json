@@ -23,5 +23,14 @@
     "numeric_check": "Upstream flat key repeat deviates from FlashDiff2 by up to 0.7697 (output, seed 0, kv=1) and 15.4061 (key grad, seed 1, kv=1) across 3 seeds.",
     "control": "At kv=8 (repeat=1) and with paired-repeat fix across all kv in {8,4,2,1}, max output diff stays <=4.8e-7.",
     "data_integrity": "results.jsonl records 12 distinct (seed, kv) runs (kv in {8,4,2,1} x seeds {0,1,2}) with non-identical floating-point deltas."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "false_statement": "Flat key repetition (a,a,b,b) always equals paired key repetition (a,b,a,b).",
+    "corrected_statement": "Both repetition orders coincide when repeat factor is 1 (kv_heads == q_heads).",
+    "formal_lean": "formal/lean/DifferentialTransformer.lean",
+    "formal_rocq": "formal/rocq/DifferentialTransformer.v",
+    "formal_z3": false,
+    "formal_status": "lean4-verified"
   }
 }

@@ -23,5 +23,14 @@
     "numeric_check": "Skewed routing (3,1) with probs 0.51/0.01 achieves L=0.8850 (extreme 0.501/0.001 achieves 0.8760), strictly below uniform L=1.0000.",
     "control": "Uniform allocation (2,2) gives f_A=0.500, P_A=0.500, L=1.0000; identity L=1+4(f_A-0.5)(P_A-0.5) holds exactly.",
     "data_integrity": "Exact Fraction checks confirm positive softmax-realizable probabilities and algebraic identity agreement on all 3 cases."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "false_statement": "Uniform routing (L = 1) is the global minimum of the Switch auxiliary loss.",
+    "corrected_statement": "L = 1 + 4(f_A - 1/2)(P_A - 1/2) >= 1 holds whenever f_A = P_A.",
+    "formal_lean": "formal/lean/SwitchTransformers.lean",
+    "formal_rocq": "formal/rocq/SwitchTransformers.v",
+    "formal_z3": true,
+    "formal_status": "lean4-verified"
   }
 }

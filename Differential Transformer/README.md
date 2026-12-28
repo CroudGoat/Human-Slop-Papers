@@ -27,3 +27,10 @@
 - **対照条件:** At kv=8 (repeat=1) and with paired-repeat fix across all kv in {8,4,2,1}, max output diff stays <=4.8e-7.
 - **データ整合性:** results.jsonl records 12 distinct (seed, kv) runs with non-identical floating-point deltas matching upstream vs paired layouts.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** Flat key repetition (a,a,b,b) always equals paired key repetition (a,b,a,b).
+- **修正版の正の定理:** Both repetition orders coincide when repeat factor is 1 (kv_heads == q_heads).
+- **検証コード:** [Lean 4](../formal/lean/DifferentialTransformer.lean) · [Rocq](../formal/rocq/DifferentialTransformer.v)

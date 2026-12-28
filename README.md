@@ -1,6 +1,7 @@
 # Human-Slop-Papers
 
 [![Verify](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/verify.yml/badge.svg)](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/verify.yml)
+[![Formal Verify](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/formal-verify.yml/badge.svg)](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/formal-verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 日本語 | [English](README.en.md) · [貢献ガイド / Contributing](CONTRIBUTING.md) · [検算手順 / Reproduce](REPRODUCE.md) · [AI / Agent Guide](AGENTS.md) · [catalog.json](catalog.json) · [llms.txt](llms.txt)
@@ -11,7 +12,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で調べ
 
 **数値計算の検証**　[LayerNorm](Layer%20Normalization/) · [RMSNorm](Root%20Mean%20Square%20Layer%20Normalization/) · [PyTorch RMSNorm](PyTorch%20RMSNorm%EF%BC%88%E4%BA%8C%E4%B9%97%E5%92%8C%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%95%E3%83%AD%E3%83%BC%EF%BC%89/) · [Gradient Clipping](On%20the%20difficulty%20of%20training%20Recurrent%20Neural%20Networks/) · [Cross Entropy](Cross%20Entropy%20Loss/) · [AdamW](Decoupled%20Weight%20Decay%20Regularization/)
 
-[検算手順と対象バージョン](REPRODUCE.md) · `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims` でリポジトリ全体・検証画像・SHA-256改ざん検知・標準ライブラリ検算を一括検証できる。全60件に数値検証・対照条件・実データ駆動の `verification.svg`・データ整合性チェック（`evidence` フィールド）を収録している。探索的な検証記録。後年のライブラリに生じる現象、既報、論文の仮定・掲載表に関する反例を含む。個々の事例から研究不正、実運用での頻度、論文の性能値への影響は判断しない。
+[検算手順と対象バージョン](REPRODUCE.md) · `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims` で全60件・検証画像・SHA-256改ざん検知・数値主張アサーション・標準ライブラリ検算を一括検証できる。さらに GitHub Actions の [Formal Verify](.github/workflows/formal-verify.yml) で **Lean 4.36.0**（`formal/lean/` 25ファイル・`sorry` ゼロ・標準公理のみ）、**Rocq / Coq**（`formal/rocq/` 12ファイル・公理ゼロ）、**Z3 SMT**（`formal/z3/verify_all.py`）が自動実行され、全60件に明示的な `verdict`（`lean4-verified` 24件 / `empirical-only` 36件）を必須化している。探索的な検証記録。後年のライブラリに生じる現象、既報、論文の仮定・掲載表に関する反例を含む。個々の事例から研究不正、実運用での頻度、論文の性能値への影響は判断しない。
 
 ## 正規化・損失・最適化
 

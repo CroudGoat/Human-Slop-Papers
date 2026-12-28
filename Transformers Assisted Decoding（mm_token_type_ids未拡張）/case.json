@@ -20,5 +20,11 @@
     "numeric_check": "Assisted forward receives input_ids=(1,5) with mm_token_type_ids=(1,4); direct _prepare_token_type_ids leaves mm_token_type_ids and moe_mm_token_type_ids at (1,4) instead of expected (1,7).",
     "control": "Non-assisted generate control completes cleanly with matching (1,4) and (1,1) shapes.",
     "data_integrity": "output.txt logs both end-to-end assisted failure and direct helper shape check."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Assisted forward receives input_ids=(1,5) with mm_token_type_ids=(1,4); direct _prepare_token_type_ids leaves mm_token_type_ids and moe_mm_token_type_ids at (1,4) instead of expected (1,7).",
+    "corrected_statement": "Control condition isolating the expected behavior: Non-assisted generate control completes cleanly with matching (1,4) and (1,1) shapes."
   }
 }

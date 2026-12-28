@@ -19,5 +19,11 @@
     "numeric_check": "24/30 two-decimal GSM8K values admit no integer k with round(100*k/1319, 2) equal to printed value.",
     "control": "6/30 sister values match k/1319 exactly (e.g., 37.15 = 490/1319 = 37.1494%).",
     "data_integrity": "Exact rational GRIM sweep verifies smallest single-denominator candidate is 7822 (10552 for multiples of 1319)."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: 24/30 two-decimal GSM8K values admit no integer k with round(100*k/1319, 2) equal to printed value.",
+    "corrected_statement": "Control condition isolating the expected behavior: 6/30 sister values match k/1319 exactly (e.g., 37.15 = 490/1319 = 37.1494%)."
   }
 }

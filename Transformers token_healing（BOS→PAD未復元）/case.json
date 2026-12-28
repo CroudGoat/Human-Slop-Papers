@@ -20,5 +20,11 @@
     "numeric_check": "Prompt [BOS=2, 'a', 'b', ' '] ([2, 3, 6, 7]) becomes [PAD=1, 'a', 'b'] ([1, 3, 6], '<pad>ab').",
     "control": "Original prompt preserves BOS=2 and trailing space token 7.",
     "data_integrity": "output.txt asserts BOS absent, PAD placed at slot 0, and trailing space removed."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Prompt [BOS=2, 'a', 'b', ' '] ([2, 3, 6, 7]) becomes [PAD=1, 'a', 'b'] ([1, 3, 6], '<pad>ab').",
+    "corrected_statement": "Control condition isolating the expected behavior: Original prompt preserves BOS=2 and trailing space token 7."
   }
 }

@@ -23,6 +23,7 @@ SYSTEM_DIRS = frozenset({
     ".git",
     ".github",
     "__pycache__",
+    "formal",
     "notes",
     "schema",
     "scripts",
@@ -76,6 +77,12 @@ VALID_STATUSES = frozenset({
     "upstream-fixed",
     "mathematical-property",
     "known-limitation",
+})
+VALID_VERDICT_RESULTS = frozenset({
+    "counterexample-proven",
+    "impl-mismatch-proven",
+    "numeric-boundary-proven",
+    "benchmark-bug-proven",
 })
 VALID_REPRO_KINDS = frozenset({"stdlib", "root-stdlib", "torch-cpu", "external-data"})
 
@@ -316,7 +323,7 @@ def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tup
     if not isinstance(data, dict):
         return None, ["manifest root must be a JSON object"]
 
-    required = ("title", "category", "source_url", "pinned_ref", "status", "repro", "evidence")
+    required = ("title", "category", "source_url", "pinned_ref", "status", "repro", "evidence", "verdict")
     for key in required:
         if key not in data:
             errors.append(f"missing required field '{key}'")
@@ -402,6 +409,43 @@ def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tup
             val = evidence.get(key)
             if not isinstance(val, str) or len(val.strip()) < 10:
                 errors.append(f"evidence.{key} must be a non-empty description (>=10 chars)")
+
+    verdict = data.get("verdict")
+    if not isinstance(verdict, dict):
+        errors.append("verdict must be an object with result, formal_status, false_statement, and corrected_statement")
+    else:
+        allowed_v = {"result", "formal_status", "false_statement", "corrected_statement", "formal_lean", "formal_rocq", "formal_z3"}
+        extra_v = set(verdict.keys()) - allowed_v
+        if extra_v:
+            errors.append(f"unknown verdict fields: {sorted(extra_v)}")
+        if verdict.get("result") not in VALID_VERDICT_RESULTS:
+            errors.append(f"invalid verdict.result: {verdict.get('result')!r}")
+        fstatus = verdict.get("formal_status")
+        if fstatus not in {"lean4-verified", "empirical-only"}:
+            errors.append(f"invalid verdict.formal_status: {fstatus!r}")
+        for key in ("false_statement", "corrected_statement"):
+            val = verdict.get(key)
+            if not isinstance(val, str) or len(val.strip()) < 10:
+                errors.append(f"verdict.{key} must be a non-empty description (>=10 chars)")
+        lean_rel = verdict.get("formal_lean")
+        if fstatus == "lean4-verified":
+            if not isinstance(lean_rel, str) or not re.match(r"^formal/lean/[A-Za-z0-9_]+\.lean$", lean_rel):
+                errors.append("verdict.formal_lean must match formal/lean/<Name>.lean when formal_status is lean4-verified")
+            elif root is not None and not (root / lean_rel).is_file():
+                errors.append(f"verdict.formal_lean file not found: {lean_rel}")
+        elif lean_rel is not None:
+            if not isinstance(lean_rel, str) or not re.match(r"^formal/lean/[A-Za-z0-9_]+\.lean$", lean_rel):
+                errors.append("verdict.formal_lean must match formal/lean/<Name>.lean")
+            elif root is not None and not (root / lean_rel).is_file():
+                errors.append(f"verdict.formal_lean file not found: {lean_rel}")
+        if "formal_rocq" in verdict:
+            rocq_rel = verdict["formal_rocq"]
+            if not isinstance(rocq_rel, str) or not re.match(r"^formal/rocq/[A-Za-z0-9_]+\.v$", rocq_rel):
+                errors.append("verdict.formal_rocq must match formal/rocq/<Name>.v")
+            elif root is not None and not (root / rocq_rel).is_file():
+                errors.append(f"verdict.formal_rocq file not found: {rocq_rel}")
+        if "formal_z3" in verdict and not isinstance(verdict["formal_z3"], bool):
+            errors.append("verdict.formal_z3 must be a boolean")
     return data, errors
 
 

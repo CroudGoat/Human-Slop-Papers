@@ -24,3 +24,10 @@
 - **対照条件:** Default retries=0 executes exactly one call per item (['A'] x 4) and saves AAAA without consulting gold answers.
 - **データ整合性:** trace.jsonl records exact per-item API call lists and saved predictions, distinguishing single-shot vs gold-gated retry paths.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `benchmark-bug-proven`
+- **誤り／不一致の命題:** Stopping retries upon matching the gold label does not inflate a content-blind API.
+- **修正版の正の定理:** Single-shot evaluation (retries=0) evaluates attempt 0 without gold-gated stopping.
+- **検証コード:** [Lean 4](../formal/lean/MMLUProRetry.lean) · [Rocq](../formal/rocq/MMLUProRetry.v)

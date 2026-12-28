@@ -22,3 +22,10 @@
 - **再生成:** `python3 scripts/generate_visuals.py`
 
 追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `counterexample-proven`
+- **誤り／不一致の命題:** RMSNorm with fixed eps > 0 remains strictly scale-invariant for all positive inputs.
+- **修正版の正の定理:** Scale invariance holds exactly for eps = 0 (and scaling x by c equals scaling eps by 1/c^2).
+- **検証コード:** [Lean 4](../formal/lean/RMSNorm.lean) · [Rocq](../formal/rocq/RMSNorm.v) · [Z3](../formal/z3/verify_all.py)

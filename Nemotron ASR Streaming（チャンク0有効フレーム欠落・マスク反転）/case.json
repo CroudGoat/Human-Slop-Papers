@@ -24,5 +24,11 @@
   "upstream_links": [
     "https://github.com/huggingface/transformers/pull/48817",
     "https://github.com/huggingface/transformers/pull/49721"
-  ]
+  ],
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Chunk 0 T=49, k=3, s=2 reports 24 frames instead of 25 (1 valid frame zeroed); eager mask inversion yields masked_fraction=1.000 and all-NaN output.",
+    "corrected_statement": "Control condition isolating the expected behavior: Chunk 1 matches 24/24; SDPA bool mask gives masked_fraction=0.000 and zero NaNs."
+  }
 }

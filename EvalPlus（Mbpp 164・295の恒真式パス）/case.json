@@ -19,5 +19,11 @@
     "numeric_check": "Mbpp/164 returns True for exact_match=False; Mbpp/295 returns True for exact_match=False, out=0.",
     "control": "Mbpp/295 with out=1 returns False (properly rejected).",
     "data_integrity": "Logic mirror reproduces pinned evalplus/eval/__init__.py:162-165 with assertions."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Mbpp/164 returns True for exact_match=False; Mbpp/295 returns True for exact_match=False, out=0.",
+    "corrected_statement": "Control condition isolating the expected behavior: Mbpp/295 with out=1 returns False (properly rejected)."
   }
 }

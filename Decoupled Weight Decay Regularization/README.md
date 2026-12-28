@@ -22,3 +22,10 @@ FP16では既定のεがゼロに丸まり非有限値になる別の問題も�
 - **対照条件:** Setting eps=1e-4 eliminates FP16 nonfinite values (0/63,486) while weight decay still rounds to 0 changed; FP32 yields 0.99003 vs ideal 0.99005.
 - **データ整合性:** Exhaustive enumeration over all finite nonzero BF16 (65,278) and FP16 (63,486) bit patterns logged in result.json with exact ideal references.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `numeric-boundary-proven`
+- **誤り／不一致の命題:** Positive lr*weight_decay always changes positive weights after finite-precision rounding.
+- **修正版の正の定理:** Weight decay moves strictly past half-ULP whenever w*lr*wd > half_ulp.
+- **検証コード:** [Lean 4](../formal/lean/AdamWDecay.lean) · [Z3](../formal/z3/verify_all.py)

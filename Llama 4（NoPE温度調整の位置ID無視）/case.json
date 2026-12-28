@@ -20,5 +20,11 @@
     "numeric_check": "Left-padded row vs standalone: max|diff|=2.656020e-4 with attn_temperature_tuning=True.",
     "control": "With attn_temperature_tuning=False the identical comparison drops to 5.960464e-8 (~4456x smaller).",
     "data_integrity": "output.txt isolates only the attn_temperature_tuning flag on identical tiny model configs."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Left-padded row vs standalone: max|diff|=2.656020e-4 with attn_temperature_tuning=True.",
+    "corrected_statement": "Control condition isolating the expected behavior: With attn_temperature_tuning=False the identical comparison drops to 5.960464e-8 (~4456x smaller)."
   }
 }

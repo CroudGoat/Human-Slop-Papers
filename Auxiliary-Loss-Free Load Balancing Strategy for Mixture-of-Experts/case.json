@@ -23,5 +23,14 @@
     "numeric_check": "6-step cumulative load is (6,6), yet every step routes 2-0 or 0-2 tokens (max_vio=0.50).",
     "control": "Scores (0.51,0.49) yield balanced (1,1) load, zero bias drift, and max_vio=0.00 at every step.",
     "data_integrity": "Checks conservation of token count per step and exact Fraction bias trajectory across 6 steps."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "false_statement": "Cumulative balanced load across steps implies balanced load at every individual step.",
+    "corrected_statement": "When per-step raw scores assign (1,1), bias stays 0 and per-step load stays balanced.",
+    "formal_lean": "formal/lean/AuxLossFree.lean",
+    "formal_rocq": "formal/rocq/AuxLossFree.v",
+    "formal_z3": true,
+    "formal_status": "lean4-verified"
   }
 }

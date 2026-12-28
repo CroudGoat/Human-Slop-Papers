@@ -55,10 +55,20 @@ def write_minimal_repo(root: Path) -> Path:
                     "control": "Matched control condition verifies baseline invariant.",
                     "data_integrity": "Verified non-empty output and no duplicate inputs.",
                 },
+                "verdict": {
+                    "result": "counterexample-proven",
+                    "formal_status": "lean4-verified",
+                    "false_statement": "Sample false statement refuted by explicit witness.",
+                    "corrected_statement": "Sample corrected theorem holding under explicit assumptions.",
+                    "formal_lean": "formal/lean/Sample.lean",
+                    "formal_z3": False,
+                },
             }
         ),
         encoding="utf-8",
     )
+    (root / "formal" / "lean").mkdir(parents=True, exist_ok=True)
+    (root / "formal" / "lean" / "Sample.lean").write_text("theorem ok : True := trivial\n", encoding="utf-8")
     return case
 
 
@@ -190,6 +200,9 @@ class ValidateTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write_minimal_repo(root)
+            (root / "formal" / "lean" / "SwitchTransformers.lean").write_text(
+                "theorem ok : True := trivial\n", encoding="utf-8"
+            )
             rc = new_case.main(
                 [
                     "--root",
@@ -272,6 +285,16 @@ class ValidateTests(unittest.TestCase):
                 strict_diff=True,
             )
             self.assertEqual(status, "fail", details)
+
+    def test_rejects_missing_verdict_and_bad_lean_path(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            manifest = json.loads((case / "case.json").read_text(encoding="utf-8"))
+            manifest["verdict"]["formal_lean"] = "formal/lean/DoesNotExist.lean"
+            (case / "case.json").write_text(json.dumps(manifest), encoding="utf-8")
+            _, errors = validate.validate_case_manifest(case / "case.json", root=root)
+            self.assertTrue(any("verdict.formal_lean file not found" in e for e in errors))
 
 
 if __name__ == "__main__":

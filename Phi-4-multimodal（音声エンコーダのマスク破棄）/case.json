@@ -20,5 +20,11 @@
     "numeric_check": "Attention mass on disallowed keys (4/16 allowed): 0.5282, 0.5249, 0.5261 across seeds 0..2; pad-only change moves valid frames by 4.627x output scale.",
     "control": "Correct masked_fill(-inf) reference places 0.0000 mass on disallowed keys.",
     "data_integrity": "output.txt logs 3 seeds of disallowed mass plus batch padding leakage ratios."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Attention mass on disallowed keys (4/16 allowed): 0.5282, 0.5249, 0.5261 across seeds 0..2; pad-only change moves valid frames by 4.627x output scale.",
+    "corrected_statement": "Control condition isolating the expected behavior: Correct masked_fill(-inf) reference places 0.0000 mass on disallowed keys."
   }
 }

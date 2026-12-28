@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/King-of-Jimoto/Human-Slop-Papers/blob/main/schema/case.schema.json",
   "title": "Human-Slop-Papers Case Manifest",
-  "description": "Metadata, reproducible verification specification, and mandatory numeric/visual/data-integrity evidence for a single case folder.",
+  "description": "Metadata, reproducible verification specification, mandatory numeric/visual/data-integrity evidence, and formal verdict for a single case folder.",
   "type": "object",
-  "required": ["title", "category", "source_url", "pinned_ref", "status", "repro", "evidence"],
+  "required": ["title", "category", "source_url", "pinned_ref", "status", "repro", "evidence", "verdict"],
   "additionalProperties": false,
   "properties": {
     "title": {
@@ -115,6 +115,53 @@
           "type": "string",
           "minLength": 10,
           "description": "Data/hash/cross-split integrity check confirming distinct inputs, unexpected identical-value anomalies, duplicates, or exact arithmetic verification."
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "required": ["result", "formal_status", "false_statement", "corrected_statement"],
+      "additionalProperties": false,
+      "description": "Explicit pass/fail verdict stating what is proven false or mismatched, what holds under added assumptions, and its formal verification status.",
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "counterexample-proven",
+            "impl-mismatch-proven",
+            "numeric-boundary-proven",
+            "benchmark-bug-proven"
+          ],
+          "description": "Canonical verdict classifying the verified finding."
+        },
+        "formal_status": {
+          "type": "string",
+          "enum": ["lean4-verified", "empirical-only"],
+          "description": "Whether the verdict is backed by a machine-checked Lean 4 proof (lean4-verified) or currently verified empirically/numerically only (empirical-only)."
+        },
+        "false_statement": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Exact claim or implicit invariant refuted by the counterexample or empirical check."
+        },
+        "corrected_statement": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Corrected positive theorem or invariant holding under explicit conditions."
+        },
+        "formal_lean": {
+          "type": "string",
+          "pattern": "^formal/lean/[A-Za-z0-9_]+\\.lean$",
+          "description": "Repo-relative path to the Lean 4 proof file (required when formal_status is lean4-verified)."
+        },
+        "formal_rocq": {
+          "type": "string",
+          "pattern": "^formal/rocq/[A-Za-z0-9_]+\\.v$",
+          "description": "Optional repo-relative path to the independent Rocq/Coq proof file."
+        },
+        "formal_z3": {
+          "type": "boolean",
+          "description": "Whether this case has an independent check in formal/z3/verify_all.py."
         }
       }
     }

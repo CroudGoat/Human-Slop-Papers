@@ -17,5 +17,13 @@
     "numeric_check": "Replace with exact measured discrepancy vs expected/reference value.",
     "control": "Replace with matched control condition isolating the cause.",
     "data_integrity": "Replace with duplicate/hash/cross-split or exact arithmetic integrity check."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Replace with the exact claim or implicit invariant refuted.",
+    "corrected_statement": "Replace with the positive theorem holding under explicit assumptions.",
+    "formal_lean": "formal/lean/SwitchTransformers.lean",
+    "formal_z3": false
   }
 }

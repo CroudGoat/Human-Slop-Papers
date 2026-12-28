@@ -22,3 +22,10 @@ Llama、Qwen2、Mistralの小型ランダムモデル各3シード。constraints
 - **対照条件:** Removing the constraint on the same left-padded inputs restores EOS selection to 9/9; unbiased control logs raw logit max diffs <=4.47e-8.
 - **データ整合性:** constraints.txt and control.txt contain 27 rows each with identical Mistral==Llama rows (9/9 in both files) and distinct Qwen2 rows (0/9 match), explicitly disclosed as a cross-label identity note.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** Left padding never blocks EOS under encoder_no_repeat_ngram_size=1 when PAD == EOS.
+- **修正版の正の定理:** Filtering PAD tokens before n-gram banning preserves EOS availability.
+- **検証コード:** [Lean 4](../formal/lean/HFLeftPad.lean)

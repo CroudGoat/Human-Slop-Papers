@@ -19,5 +19,11 @@
     "numeric_check": "Gemma-2 2B sum=401 over 8 scores -> exact mean 50.125 (rounding interval [50.075, 50.175]), printed 50.0.",
     "control": "All 6 sibling models in the same row satisfy [mean-0.05, mean+0.05] exactly.",
     "data_integrity": "Exact fractions.Fraction mean and rounding-interval check across all 7 columns."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Gemma-2 2B sum=401 over 8 scores -> exact mean 50.125 (rounding interval [50.075, 50.175]), printed 50.0.",
+    "corrected_statement": "Control condition isolating the expected behavior: All 6 sibling models in the same row satisfy [mean-0.05, mean+0.05] exactly."
   }
 }

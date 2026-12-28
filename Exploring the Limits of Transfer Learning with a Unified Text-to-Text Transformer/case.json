@@ -14,5 +14,13 @@
     "numeric_check": "Under mask=[0,0,0], changing masked inputs [1,2,3]->[1,9,12] shifts t5-small logits by 17.1009 (eager) and 17.1009 (SDPA).",
     "control": "Mask=[1,0,0] gives max_difference=0.0; SDPA control replacing finite-min rows with -inf also gives max_difference=0.0.",
     "data_integrity": "results.jsonl and control.jsonl record matching torch/transformers versions with distinct eager vs SDPA outputs and non-empty top-token checks."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "false_statement": "A fully masked attention row with finite-floor mask is independent of masked token values.",
+    "corrected_statement": "Explicitly zeroing fully masked rows (or -inf masking with an unmasked token) removes dependence.",
+    "formal_lean": "formal/lean/T5AllMasked.lean",
+    "formal_z3": true,
+    "formal_status": "lean4-verified"
   }
 }

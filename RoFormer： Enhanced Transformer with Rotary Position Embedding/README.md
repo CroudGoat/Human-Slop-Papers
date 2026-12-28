@@ -22,3 +22,10 @@
 - **対照条件:** Restoring original inv_freq yields exact match (restored True, gap=0.0) on all 3 seeds and both sequence lengths.
 - **データ整合性:** rope.log records 3 seeds (0, 1, 2) with identical saved state_dict weights and pos-1023 gaps 0.01171875 (seed 0), 0.013671875 (seed 1), and 0.01171875 (seed 2).
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** save_pretrained/from_pretrained preserves non-persistent inv_freq dtype across BF16 reload.
+- **修正版の正の定理:** Restoring the original inv_freq dtype eliminates reload discrepancy.
+- **検証コード:** [Lean 4](../formal/lean/RoFormerReload.lean)

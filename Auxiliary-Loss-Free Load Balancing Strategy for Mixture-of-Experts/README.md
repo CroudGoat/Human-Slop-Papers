@@ -25,3 +25,10 @@
 - **再生成:** `python3 scripts/generate_visuals.py`
 
 追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `counterexample-proven`
+- **誤り／不一致の命題:** Cumulative balanced load across steps implies balanced load at every individual step.
+- **修正版の正の定理:** When per-step raw scores assign (1,1), bias stays 0 and per-step load stays balanced.
+- **検証コード:** [Lean 4](../formal/lean/AuxLossFree.lean) · [Rocq](../formal/rocq/AuxLossFree.v) · [Z3](../formal/z3/verify_all.py)

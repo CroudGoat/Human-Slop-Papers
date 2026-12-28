@@ -24,5 +24,14 @@
     "numeric_check": "Analytical policy gradient flips from -0.4 (joint) to +0.5 (split); pinned verl flips from +0.9156 (budget 16,384) to -0.3792 (budget 32,768).",
     "control": "Analytic values match verl outputs to <1e-6 (+0.915615 vs +0.915616; -0.379221 vs -0.379221).",
     "data_integrity": "Public dataset audit flags 94 exact-duplicate questions with conflicting integer answers (146 lower-bound rows) and 1 exact overlap with MATH-500."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "false_statement": "Equal-weight response averaging across dynamic microbatches equals joint token-weighted averaging.",
+    "corrected_statement": "Weighting each microbatch mean by valid-token ratio recovers the exact joint mean.",
+    "formal_lean": "formal/lean/DeepScaleR.lean",
+    "formal_rocq": "formal/rocq/DeepScaleR.v",
+    "formal_z3": true,
+    "formal_status": "lean4-verified"
   }
 }

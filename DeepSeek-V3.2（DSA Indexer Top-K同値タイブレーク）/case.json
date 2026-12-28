@@ -20,5 +20,11 @@
     "numeric_check": "Full vs 1-tok cache (L=16): 6.080e-2; chunk2 (L=16): 6.080e-2; chunk3 (L=15): 6.124e-2.",
     "control": "Setting index_topk=999 (disabling truncation) reduces error to 1.490e-8.",
     "data_integrity": "output.txt logs 12 same-length seeds plus cache, chunk2, chunk3, and no-truncation control."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: Full vs 1-tok cache (L=16): 6.080e-2; chunk2 (L=16): 6.080e-2; chunk3 (L=15): 6.124e-2.",
+    "corrected_statement": "Control condition isolating the expected behavior: Setting index_topk=999 (disabling truncation) reduces error to 1.490e-8."
   }
 }

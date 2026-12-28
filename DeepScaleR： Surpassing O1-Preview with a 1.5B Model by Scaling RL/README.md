@@ -38,3 +38,10 @@
 - **対照条件:** Analytic values match verl outputs to <1e-6 (+0.915615 vs +0.915616; -0.379221 vs -0.379221).
 - **データ整合性:** Public dataset audit flags 94 exact-duplicate questions with conflicting integer answers (146 lower-bound rows) and 1 exact overlap with MATH-500.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** Equal-weight response averaging across dynamic microbatches equals joint token-weighted averaging.
+- **修正版の正の定理:** Weighting each microbatch mean by valid-token ratio recovers the exact joint mean.
+- **検証コード:** [Lean 4](../formal/lean/DeepScaleR.lean) · [Rocq](../formal/rocq/DeepScaleR.v) · [Z3](../formal/z3/verify_all.py)

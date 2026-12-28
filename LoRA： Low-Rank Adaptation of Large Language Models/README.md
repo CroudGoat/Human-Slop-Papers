@@ -22,3 +22,10 @@ G=(1,0) でランク1のAを(1,0)にすると差分は(−1,0)、(0,1)ならゼ�
 - **再生成:** `python3 scripts/generate_visuals.py`
 
 追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `counterexample-proven`
+- **誤り／不一致の命題:** First-step LoRA update at B=0 depends only on the norm of A, not its orientation.
+- **修正版の正の定理:** Unit-norm A aligned with G recovers the full negative gradient direction.
+- **検証コード:** [Lean 4](../formal/lean/LoRA.lean)

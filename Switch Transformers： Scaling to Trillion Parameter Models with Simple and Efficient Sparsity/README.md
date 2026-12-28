@@ -32,3 +32,10 @@ fは実際に各専門家が選ばれた割合、Pは選択前の確率の平均
 - **再生成:** `python3 scripts/generate_visuals.py`
 
 追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `counterexample-proven`
+- **誤り／不一致の命題:** Uniform routing (L = 1) is the global minimum of the Switch auxiliary loss.
+- **修正版の正の定理:** L = 1 + 4(f_A - 1/2)(P_A - 1/2) >= 1 holds whenever f_A = P_A.
+- **検証コード:** [Lean 4](../formal/lean/SwitchTransformers.lean) · [Rocq](../formal/rocq/SwitchTransformers.v) · [Z3](../formal/z3/verify_all.py)

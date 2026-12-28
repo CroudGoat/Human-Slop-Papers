@@ -19,5 +19,11 @@
     "numeric_check": "One step sends lambda=1.0 -> 0.4914 (<0.5); positive fixed points are 0.75347 and 1.59701 (>1.5); 1024x1024 singular values span [0.002, 1.202].",
     "control": "Claimed Uniform(0.5, 1.5) floor is 0.500 and ceiling is 1.500.",
     "data_integrity": "output.txt prints exact polynomial trajectory, roots, and seeded BF16 matrix SVD bounds."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Expected invariant fails empirically: One step sends lambda=1.0 -> 0.4914 (<0.5); positive fixed points are 0.75347 and 1.59701 (>1.5); 1024x1024 singular values span [0.002, 1.202].",
+    "corrected_statement": "Control condition isolating the expected behavior: Claimed Uniform(0.5, 1.5) floor is 0.500 and ceiling is 1.500."
   }
 }

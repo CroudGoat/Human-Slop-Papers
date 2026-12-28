@@ -24,3 +24,10 @@
 - **再生成:** `python3 scripts/generate_visuals.py`
 
 追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** Unbiased auxiliary loss L=1 guarantees balanced biased actual token dispatch.
+- **修正版の正の定理:** When routing bias is zero, actual dispatch counts equal auxiliary-loss counts.
+- **検証コード:** [Lean 4](../formal/lean/DeepSeekV3.lean) · [Rocq](../formal/rocq/DeepSeekV3.v) · [Z3](../formal/z3/verify_all.py)

@@ -21,5 +21,14 @@
     "numeric_check": "With bias=+0.03 on scores (0.51,0.49)/(0.49,0.51), dispatch becomes (2,0) while aux count stays (1,1) and aux_loss remains 1.000.",
     "control": "At bias=0.00, dispatch and aux count agree at (1,1) with aux_loss=1.000.",
     "data_integrity": "Exact Fraction verification confirms aux_loss invariance despite full token skew under eq. 16 vs eq. 18 separation."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "false_statement": "Unbiased auxiliary loss L=1 guarantees balanced biased actual token dispatch.",
+    "corrected_statement": "When routing bias is zero, actual dispatch counts equal auxiliary-loss counts.",
+    "formal_lean": "formal/lean/DeepSeekV3.lean",
+    "formal_rocq": "formal/rocq/DeepSeekV3.v",
+    "formal_z3": true,
+    "formal_status": "lean4-verified"
   }
 }

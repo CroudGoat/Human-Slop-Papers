@@ -27,3 +27,10 @@
 - **対照条件:** Without right-side PAD (width=3), analytic exact value and implementation agree on positive preference (+0.618089) with zero post-EOS gradient.
 - **データ整合性:** results.txt verifies both mask-offset preference reversal and PAD==EOS label dropping across identical underlying token probabilities.
 - **再生成:** `python3 scripts/generate_visuals.py`
+
+## 形式検証・判定（Verdict）
+
+- **判定:** `impl-mismatch-proven`
+- **誤り／不一致の命題:** Unshifted response mask subtraction excludes right-side PAD and preserves preference order.
+- **修正版の正の定理:** Shifting total/prompt masks removes post-EOS PAD; equal positive PAD preserves order.
+- **検証コード:** [Lean 4](../formal/lean/ORPO.lean) · [Rocq](../formal/rocq/ORPO.v) · [Z3](../formal/z3/verify_all.py)
