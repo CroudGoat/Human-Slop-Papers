@@ -13,3 +13,12 @@ FP16では既定のεがゼロに丸まり非有限値になる別の問題も�
 [verify.py](verify.py) · [result.json](result.json)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** After 1 AdamW step (grad=0, lr=1e-4, wd=0.1), BF16 changes 0/65,278 bit patterns; FP16 turns 63,486/63,486 nonfinite with default eps.
+- **対照条件:** Setting eps=1e-4 eliminates FP16 nonfinite values (0/63,486) while weight decay still rounds to 0 changed; FP32 yields 0.99003 vs ideal 0.99005.
+- **データ整合性:** Exhaustive enumeration over all finite nonzero BF16 (65,278) and FP16 (63,486) bit patterns logged in result.json with exact ideal references.
+- **再生成:** `python3 scripts/generate_visuals.py`

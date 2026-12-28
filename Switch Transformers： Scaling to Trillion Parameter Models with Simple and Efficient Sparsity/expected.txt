@@ -1,0 +1,4 @@
+control_even counts=(2, 2) f_A=0.500 P_A=0.500 L=1.0000
+skew_example counts=(3, 1) f_A=0.750 P_A=0.385 L=0.8850
+extreme_skew counts=(3, 1) f_A=0.750 P_A=0.376 L=0.8760
+check=ok skewed_loss_below_uniform=true

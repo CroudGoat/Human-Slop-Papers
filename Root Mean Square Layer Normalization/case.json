@@ -8,14 +8,20 @@
     "https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html"
   ],
   "repro": {
-    "kind": "root-stdlib",
+    "kind": "stdlib",
     "command": [
       "python3",
-      "identities.py"
+      "reproduce.py"
     ],
-    "expected_file": "identities.txt",
+    "expected_file": "expected.txt",
     "deterministic": true,
     "timeout_sec": 30,
-    "notes": "Exact rational check for fixed eps scale-invariance breaking in root identities.py."
+    "notes": "Scale-invariance sweep for fixed eps=1e-6 vs exact eps=0 control (exact rational)."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With eps=1e-6, squared output varies across input scale: 0.0588 (0.25x), 0.5000 (1x, x=1e-3), 0.8000 (2x), 0.9901 (10x).",
+    "control": "Exact eps=0 control stays invariant at 1.000000 across all scales (0.25x through 10x).",
+    "data_integrity": "Exact Fraction checks verify witness identities 1/2 (1x) vs 4/5 (2x) with zero floating-point rounding."
   }
 }

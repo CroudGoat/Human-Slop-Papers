@@ -21,3 +21,14 @@ fは実際に各専門家が選ばれた割合、Pは選択前の確率の平均
 ただし、選択先を固定した局所的な勾配は過負荷側の確率を下げる方向に働きうる。上の反例から学習時に負荷分散が機能しないとは言えない。[既知の解説資料（Zenodo）](https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf)も参照。
 
 [検算コード](../verify.py) · [出力](../expected.txt)
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Skewed routing (3,1) with probs 0.51/0.01 achieves L=0.8850 (extreme 0.501/0.001 achieves 0.8760), strictly below uniform L=1.0000.
+- **対照条件:** Uniform allocation (2,2) gives f_A=0.500, P_A=0.500, L=1.0000; identity L=1+4(f_A-0.5)(P_A-0.5) holds exactly.
+- **データ整合性:** Exact Fraction checks confirm positive softmax-realizable probabilities and algebraic identity agreement on all 3 cases.
+- **再生成:** `python3 scripts/generate_visuals.py`
+
+追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)

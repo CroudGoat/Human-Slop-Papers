@@ -12,7 +12,7 @@
       "upstream_links": [
         "https://github.com/thuml/Autoformer/issues/167"
       ],
-      "repro_kind": "root-stdlib"
+      "repro_kind": "stdlib"
     },
     {
       "folder": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
@@ -24,7 +24,7 @@
       "upstream_links": [
         "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"
       ],
-      "repro_kind": "root-stdlib"
+      "repro_kind": "stdlib"
     },
     {
       "folder": "Cross Entropy Loss",
@@ -74,7 +74,7 @@
       "source_url": "https://arxiv.org/abs/2412.19437",
       "pinned_ref": "arXiv:2412.19437",
       "upstream_links": [],
-      "repro_kind": "root-stdlib"
+      "repro_kind": "stdlib"
     },
     {
       "folder": "Differential Transformer",
@@ -106,7 +106,7 @@
       "source_url": "https://arxiv.org/abs/2305.13245",
       "pinned_ref": "arXiv:2305.13245",
       "upstream_links": [],
-      "repro_kind": "root-stdlib"
+      "repro_kind": "stdlib"
     },
     {
       "folder": "HuggingFace's Transformers： State-of-the-art Natural Language Processing",
@@ -154,7 +154,7 @@
       "upstream_links": [
         "https://arxiv.org/abs/2407.05000"
       ],
-      "repro_kind": "root-stdlib"
+      "repro_kind": "stdlib"
     },
     {
       "folder": "LongBench： A Bilingual, Multitask Benchmark for Long Context Understanding",
@@ -269,7 +269,7 @@
       "upstream_links": [
         "https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html"
       ],
-      "repro_kind": "root-stdlib"
+      "repro_kind": "stdlib"
     },
     {
       "folder": "Switch Transformers： Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
@@ -281,7 +281,7 @@
       "upstream_links": [
         "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"
       ],
-      "repro_kind": "root-stdlib"
+      "repro_kind": "stdlib"
     }
   ]
 }

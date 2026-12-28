@@ -1,0 +1,4 @@
+orig    mha=0.731059 gqa=0.731059 diff=0.000000
+flipped mha=0.731059 gqa=0.500000 diff=-0.231059
+gap_after_pooling=0.231059
+check=ok pre_equal_post_diverged=true

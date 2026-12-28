@@ -29,7 +29,7 @@ python3 scripts/new_case.py \
 python3 scripts/validate.py --write-catalog
 
 # 3. Validate the whole repository (CI default)
-python3 scripts/validate.py --check-catalog
+python3 scripts/validate.py --check-catalog --check-visuals
 python3 -m unittest discover -s tests -v
 
 # 4. Validate a single case (add --run-torch for PyTorch CPU cases)
@@ -39,8 +39,8 @@ python3 scripts/validate.py --case "Layer Normalization" --run-torch
 ## Mandatory Rules for Agent Submissions
 
 1. **Pin every reference.** Use an arXiv ID + version/section, a 40-character GitHub commit SHA, or an exact package version. Never link to moving branches (`main`/`master`).
-2. **Include a matched control.** Every reproducer must assert both the observed discrepancy and a control condition (FP64/exact arithmetic, shifted input, or fixed implementation).
+2. **Include a matched control, numeric output, visual artifact, and data-integrity check.** Every case must declare `evidence.{visual, numeric_check, control, data_integrity}` in `case.json`, embed `verification.svg` (or `<=1 MB` raster image) in `README.md`, and verify distinct inputs, duplicates, hashes, or cross-split/cross-date consistency. Logic-only or premise-only critiques are rejected.
 3. **Never fabricate or overclaim.** Separate verified counterexamples from unmeasured real-world incidence, benchmark rankings, or misconduct claims.
-4. **Respect artifact and privacy gates.** Never commit PDFs, model weights, archives, files over 1 MB, `.pyc` files, local filesystem paths (`/home/...`, `/Users/...`), secrets, or internal chat/session IDs.
+4. **Respect artifact and privacy gates.** Never commit PDFs, model weights, archives, files over 1 MB, unsafe SVGs, `.pyc` files, local filesystem paths (`/home/...`, `/Users/...`), secrets, or internal chat/session IDs.
 5. **Update all indexes.** Add every new case to `README.md`, `README.en.md`, and run `python3 scripts/validate.py --write-catalog` to sync `catalog.json` and `llms.txt`.
 6. **Disclose AI assistance.** State clearly in the PR or Issue that AI tools assisted and confirm a human reviewed the pinned source and executed the reproducer.

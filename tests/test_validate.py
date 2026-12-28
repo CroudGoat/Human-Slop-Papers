@@ -24,11 +24,16 @@ def write_minimal_repo(root: Path) -> Path:
     (case / "README.md").write_text(
         "# Sample Case\n\n**Counterexample summary.**\n\n"
         "[Source](https://arxiv.org/abs/0000.00000) · [Index](../README.md)\n\n"
+        "![Verification plot](verification.svg)\n\n"
         "Detailed explanation with matched control and explicit scope.\n",
         encoding="utf-8",
     )
     (case / "reproduce.py").write_text("assert 1 + 1 == 2\nprint('ok')\n", encoding="utf-8")
     (case / "expected.txt").write_text("ok\n", encoding="utf-8")
+    (case / "verification.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="40"></svg>\n',
+        encoding="utf-8",
+    )
     (case / "case.json").write_text(
         json.dumps(
             {
@@ -43,6 +48,12 @@ def write_minimal_repo(root: Path) -> Path:
                     "expected_file": "expected.txt",
                     "deterministic": True,
                     "timeout_sec": 15,
+                },
+                "evidence": {
+                    "visual": "verification.svg",
+                    "numeric_check": "Measured value matches exact expected value 2.",
+                    "control": "Matched control condition verifies baseline invariant.",
+                    "data_integrity": "Verified non-empty output and no duplicate inputs.",
                 },
             }
         ),
@@ -213,6 +224,35 @@ class ValidateTests(unittest.TestCase):
             write_minimal_repo(root)
             report = validate.run_validation(root, check_catalog=True)
             self.assertTrue(any("catalog-sync" in e for e in report.errors))
+
+    def test_rejects_missing_evidence_and_unembedded_visual(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            (case / "README.md").write_text(
+                "# Sample Case\n\n[Source](https://arxiv.org/abs/0000.00000) body without image.\n",
+                encoding="utf-8",
+            )
+            manifest = json.loads((case / "case.json").read_text(encoding="utf-8"))
+            manifest["evidence"]["numeric_check"] = "short"
+            (case / "case.json").write_text(json.dumps(manifest), encoding="utf-8")
+            _, errors = validate.validate_case_manifest(case / "case.json")
+            self.assertTrue(any("README.md must embed evidence.visual" in e for e in errors))
+            self.assertTrue(any("evidence.numeric_check" in e for e in errors))
+
+    def test_detects_unsafe_svg_and_duplicate_data_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            (case / "verification.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>\n',
+                encoding="utf-8",
+            )
+            (case / "a.csv").write_text("k,v\n1,2\n", encoding="utf-8")
+            (case / "b.csv").write_text("k,v\n1,2\n", encoding="utf-8")
+            report = validate.run_validation(root)
+            self.assertTrue(any("unsafe SVG" in e for e in report.errors))
+            self.assertTrue(any("duplicate data file SHA-256" in e for e in report.errors))
 
 
 if __name__ == "__main__":

@@ -11,3 +11,14 @@
 変換後、元のモデルは共有鍵が(0,1)のまま。一方、等価モデルは平均鍵が(0,0)となり、出力は1/2になる。つまり**変換前の関数だけから平均化後の関数は決まらない**。追加学習で回復するか、通常のチェックポイントでどの程度起こるかは未検証。
 
 [検算](../identities.py)
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Original (1,1) and sign-flipped (1,-1) both output 0.731059 in MHA; after GQA key averaging, flipped drops to 0.500000 (gap 0.231059).
+- **対照条件:** Original parameterization (1,1) is unchanged by GQA mean-pooling (0.731059 -> 0.731059, diff 0.000000).
+- **データ整合性:** Asserts distinct parameter tuples, exact pre-pooling functional equality, and post-pooling divergence >0.23.
+- **再生成:** `python3 scripts/generate_visuals.py`
+
+追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)

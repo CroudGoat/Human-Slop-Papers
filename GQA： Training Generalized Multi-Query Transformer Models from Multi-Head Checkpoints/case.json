@@ -6,14 +6,20 @@
   "status": "mathematical-property",
   "upstream_links": [],
   "repro": {
-    "kind": "root-stdlib",
+    "kind": "stdlib",
     "command": [
       "python3",
-      "identities.py"
+      "reproduce.py"
     ],
-    "expected_file": "identities.txt",
+    "expected_file": "expected.txt",
     "deterministic": true,
     "timeout_sec": 30,
-    "notes": "Sign-flip invariance vs key-averaging non-invariance checked in root identities.py."
+    "notes": "Sign-flip invariance before pooling vs divergence after key averaging."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Original (1,1) and sign-flipped (1,-1) both output 0.731059 in MHA; after GQA key averaging, flipped drops to 0.500000 (gap 0.231059).",
+    "control": "Original parameterization (1,1) is unchanged by GQA mean-pooling (0.731059 -> 0.731059, diff 0.000000).",
+    "data_integrity": "Asserts distinct parameter tuples, exact pre-pooling functional equality, and post-pooling divergence >0.23."
   }
 }

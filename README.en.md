@@ -9,7 +9,7 @@ Small counterexamples that examine equations in AI papers, public implementation
 
 [Contributing](CONTRIBUTING.md) · [Reproduction steps and target versions (Japanese)](REPRODUCE.md) · [Agent guide (`AGENTS.md`)](AGENTS.md) · [`catalog.json`](catalog.json) · [`llms.txt`](llms.txt) · [Case template](templates/case-template/)
 
-**Scope:** these are exploratory verification records. They include behavior arising in later libraries, previously reported issues, and counterexamples concerning paper assumptions. No individual case supports a judgment about research misconduct, frequency in real-world use, or effect on published performance numbers.
+**Scope:** every case includes concrete numeric verification, a matched control, a deterministic `verification.svg` plot built from measured outputs or exact rational checks, and a data-integrity check (logic-only or premise-only critiques are not accepted). These are exploratory verification records covering later libraries, previously reported issues, and paper assumptions. No individual case supports a judgment about research misconduct, real-world incidence, or impact on published performance numbers.
 
 Individual case write-ups are in Japanese.
 
@@ -57,8 +57,8 @@ Individual case write-ups are in Japanese.
 Requires Python 3.10 or later. Run from the repository root.
 
 ```sh
-python3 scripts/validate.py              # repository checks and stdlib reproducers
-python3 scripts/validate.py --run-torch  # also run CPU PyTorch reproducers
+python3 scripts/validate.py --check-catalog --check-visuals  # repository, visuals, integrity, and stdlib reproducers
+python3 scripts/validate.py --run-torch                      # also run CPU PyTorch reproducers
 ```
 
 The second command requires PyTorch. These commands execute only cases that declare a `case.json` manifest, plus the root-level checks. See [REPRODUCE.md](REPRODUCE.md) for the remaining cases, target versions, and external files.

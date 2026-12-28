@@ -11,3 +11,14 @@
 これはゼロ除算を避ける設計とのトレードオフ。比較時は[実装のeps](https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html)と入力の平均二乗を併記したい。特定のモデルで実害が出たという結果ではない。
 
 [有理数で検算](../identities.py)
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** With eps=1e-6, squared output varies across input scale: 0.0588 (0.25x), 0.5000 (1x, x=1e-3), 0.8000 (2x), 0.9901 (10x).
+- **対照条件:** Exact eps=0 control stays invariant at 1.000000 across all scales (0.25x through 10x).
+- **データ整合性:** Exact Fraction checks verify witness identities 1/2 (1x) vs 4/5 (2x) with zero floating-point rounding.
+- **再生成:** `python3 scripts/generate_visuals.py`
+
+追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)

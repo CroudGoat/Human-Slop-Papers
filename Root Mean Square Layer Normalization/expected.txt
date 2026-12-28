@@ -1,0 +1,7 @@
+scale= 0.25 x=0.00025 eps_sq_out=0.058824 ctrl_eps0=1.000000
+scale= 0.50 x=0.00050 eps_sq_out=0.200000 ctrl_eps0=1.000000
+scale= 1.00 x=0.00100 eps_sq_out=0.500000 ctrl_eps0=1.000000
+scale= 2.00 x=0.00200 eps_sq_out=0.800000 ctrl_eps0=1.000000
+scale= 4.00 x=0.00400 eps_sq_out=0.941176 ctrl_eps0=1.000000
+scale=10.00 x=0.01000 eps_sq_out=0.990099 ctrl_eps0=1.000000
+witness_ratio=1/2_vs_4/5 check=ok

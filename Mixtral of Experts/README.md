@@ -17,3 +17,12 @@ Transformers 5.24.1のTrainerで同じ4行をまとめた場合と4分割した�
 [native_sizes.py](native_sizes.py) · [native.jsonl](native.jsonl) · [check.py](check.py) · [results.txt](results.txt) · [unequal.txt](unequal.txt)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** BF16 aux-loss top-k selects experts [0,1] vs actual dispatch [0,2] (Mixtral); Trainer 4-chunk accumulation inflates aux gradient norm ratio to 4.00x across 4 MoE architectures.
+- **対照条件:** FP32 aux-loss control matches dispatch [0,2] == [0,2]; unequal-split control (unequal.txt) changes total loss (e.g. Mixtral seed 0: 3.4983 vs 3.4863) while the aux-gradient norm ratio stays ~4.00x.
+- **データ整合性:** native.jsonl, results.txt, and unequal.txt record 3 distinct seeds per architecture (Mixtral, Qwen2-MoE, Qwen3-MoE, OLMoE) with non-identical loss/grad traces.
+- **再生成:** `python3 scripts/generate_visuals.py`

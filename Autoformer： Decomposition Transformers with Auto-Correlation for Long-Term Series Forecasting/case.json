@@ -8,14 +8,20 @@
     "https://github.com/thuml/Autoformer/issues/167"
   ],
   "repro": {
-    "kind": "root-stdlib",
+    "kind": "stdlib",
     "command": [
       "python3",
-      "identities.py"
+      "reproduce.py"
     ],
-    "expected_file": "identities.txt",
+    "expected_file": "expected.txt",
     "deterministic": true,
     "timeout_sec": 30,
-    "notes": "Batch-averaged lag selection counterexample verified in root identities.py."
+    "notes": "Batch-averaged lag selection counterexample and homogeneous control (exact rational)."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Series u=(2,1,0) selects lag 0 alone; paired with v=(0,4,0), batch mean (1,2.5,0) selects lag 1.",
+    "control": "Homogeneous batch (u,u) and per-series inference preserve lag 0 with mean (2.0,1.0,0.0).",
+    "data_integrity": "Asserts u != v, matching row lengths, and exact Fraction means before comparing lag indices."
   }
 }

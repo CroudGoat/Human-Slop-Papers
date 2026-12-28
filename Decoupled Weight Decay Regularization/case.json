@@ -10,11 +10,20 @@
   ],
   "repro": {
     "kind": "torch-cpu",
-    "command": ["python3", "verify.py"],
+    "command": [
+      "python3",
+      "verify.py"
+    ],
     "output_file": "result.json",
     "expected_file": "result.json",
     "deterministic": false,
     "timeout_sec": 60,
     "notes": "Exhaustive BF16/FP16 bit-pattern check for AdamW without FP32 master weights; output includes torch.__version__."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "After 1 AdamW step (grad=0, lr=1e-4, wd=0.1), BF16 changes 0/65,278 bit patterns; FP16 turns 63,486/63,486 nonfinite with default eps.",
+    "control": "Setting eps=1e-4 eliminates FP16 nonfinite values (0/63,486) while weight decay still rounds to 0 changed; FP32 yields 0.99003 vs ideal 0.99005.",
+    "data_integrity": "Exhaustive enumeration over all finite nonzero BF16 (65,278) and FP16 (63,486) bit patterns logged in result.json with exact ideal references."
   }
 }

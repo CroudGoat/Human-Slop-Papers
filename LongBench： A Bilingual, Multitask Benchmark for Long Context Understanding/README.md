@@ -15,3 +15,14 @@ metrics.py を metrics.txt として data.zip と同じ場所に置き、fuzzywu
 [verify.py](verify.py)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Feeding exact gold reference code as prediction yields score=0.0 on 5/500 lcc, 8/500 repobench-p, 8/300 lcc_e, and 3/300 repobench-p_e rows (24/1,600 total).
+- **対照条件:** Remaining 1,576/1,600 gold rows score non-zero under the same unmodified scorer, isolating lines containing #, //, or backticks.
+- **データ整合性:** results.csv logs 1,600 per-row hashed IDs without copyrighted prompt text across 4 named splits (counts 500/500/300/300).
+- **再生成:** `python3 scripts/generate_visuals.py`
+
+追加証跡: [results.csv](results.csv)

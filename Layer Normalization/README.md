@@ -15,3 +15,12 @@
 [layer.py](layer.py) · [layer.jsonl](layer.jsonl) · [shift.py](shift.py) · [shift.log](shift.log)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Direct CPU BF16 LayerNorm on alternating [1+1/128, 1] leaves residual input-grad L2 norms of 1,920 (w=128), 4,703 (w=768), and 10,861.2 (w=4096) despite zero output sum.
+- **対照条件:** FP32/upcast/mixed modes keep norm=0.0 at w=128 and <=0.00042 at w=768; shifting inputs by -1 (shift.log) eliminates residual gradients.
+- **データ整合性:** layer.jsonl verifies 15 distinct (width, mode) runs with saved mean/inv values matching analytic prediction -2*(1/256)^2*199^3 ~= -240.5.
+- **再生成:** `python3 scripts/generate_visuals.py`

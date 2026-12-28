@@ -18,5 +18,11 @@
     "deterministic": true,
     "timeout_sec": 30,
     "notes": "Batch-partition gradient dependence verified in root verify.py; dataset conflict audit in audit.py requires external JSON."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Analytical policy gradient flips from -0.4 (joint) to +0.5 (split); pinned verl flips from +0.9156 (budget 16,384) to -0.3792 (budget 32,768).",
+    "control": "Analytic values match verl outputs to <1e-6 (+0.915615 vs +0.915616; -0.379221 vs -0.379221).",
+    "data_integrity": "Public dataset audit flags 94 exact-duplicate questions with conflicting integer answers (146 lower-bound rows) and 1 exact overlap with MATH-500."
   }
 }

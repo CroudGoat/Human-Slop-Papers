@@ -7,6 +7,7 @@ import argparse
 import ast
 import csv
 import difflib
+import hashlib
 import json
 import os
 import re
@@ -64,6 +65,11 @@ TEXT_EXTENSIONS = frozenset({
 
 MAX_FILE_BYTES = 1_000_000
 VALID_CATEGORIES = frozenset({"math", "implementation", "numerics", "benchmark"})
+VISUAL_EXTENSIONS = frozenset({".svg", ".png", ".jpg", ".jpeg", ".webp"})
+UNSAFE_SVG_RE = re.compile(
+    r"(?:<script\b|<foreignObject\b|javascript:|on[a-z]+\s*=|(?:xlink:)?href\s*=\s*['\"]https?://)",
+    re.IGNORECASE,
+)
 VALID_STATUSES = frozenset({
     "unreported",
     "upstream-reported",
@@ -249,6 +255,12 @@ def check_hygiene(root: Path, files: list[Path], report: Report) -> None:
         size = path.stat().st_size
         if size > MAX_FILE_BYTES:
             issues.append(f"{rel}: exceeds {MAX_FILE_BYTES} bytes ({size} bytes)")
+        if path.suffix.lower() == ".svg":
+            svg_text = path.read_text(encoding="utf-8", errors="replace")
+            if "<svg" not in svg_text or "</svg>" not in svg_text:
+                issues.append(f"{rel}: malformed SVG (missing root <svg> element)")
+            elif UNSAFE_SVG_RE.search(svg_text):
+                issues.append(f"{rel}: unsafe SVG content detected (script/handler/external href)")
         if path.suffix.lower() in TEXT_EXTENSIONS:
             # Allow this script and its unit tests to reference regex patterns.
             if rel.parts[:1] in {("scripts",), ("tests",)}:
@@ -260,7 +272,38 @@ def check_hygiene(root: Path, files: list[Path], report: Report) -> None:
     if issues:
         report.add("artifact-hygiene", "fail", "; ".join(issues[:10]))
     else:
-        report.add("artifact-hygiene", "pass", f"checked {len(files)} files (no blobs or leaked paths)")
+        report.add("artifact-hygiene", "pass", f"checked {len(files)} files (no blobs, unsafe SVGs, or leaked paths)")
+
+
+def check_data_integrity(root: Path, files: list[Path], report: Report) -> None:
+    """Detect empty evidence files and unexpected cross-file exact SHA-256 duplicates."""
+    issues: list[str] = []
+    by_sha: dict[str, list[str]] = {}
+    checked = 0
+    for path in files:
+        rel = path.relative_to(root)
+        if rel.parts[:1] in {("scripts",), ("tests",), ("templates",)}:
+            continue
+        if path.suffix.lower() not in {".json", ".jsonl", ".csv", ".log", ".txt"}:
+            continue
+        if path.name in {"catalog.json", "llms.txt", "case.json", "expected.txt", "identities.txt", "requirements.lock", "SHA256SUMS", "hashes.txt", "revisions.txt"}:
+            continue
+        checked += 1
+        raw = path.read_bytes()
+        if not raw.strip():
+            issues.append(f"{rel}: empty data file")
+            continue
+        digest = hashlib.sha256(raw).hexdigest()
+        by_sha.setdefault(digest, []).append(str(rel))
+
+    for digest, paths in sorted(by_sha.items()):
+        if len(paths) > 1:
+            issues.append(f"duplicate data file SHA-256 ({digest[:12]}): {', '.join(paths)}")
+
+    if issues:
+        report.add("data-integrity", "fail", "; ".join(issues[:10]))
+    else:
+        report.add("data-integrity", "pass", f"checked {checked} evidence data files (no empties or exact cross-file duplicates)")
 
 
 def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tuple[dict | None, list[str]]:
@@ -273,7 +316,7 @@ def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tup
     if not isinstance(data, dict):
         return None, ["manifest root must be a JSON object"]
 
-    required = ("title", "category", "source_url", "pinned_ref", "status", "repro")
+    required = ("title", "category", "source_url", "pinned_ref", "status", "repro", "evidence")
     for key in required:
         if key not in data:
             errors.append(f"missing required field '{key}'")
@@ -333,6 +376,32 @@ def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tup
             t = repro["timeout_sec"]
             if isinstance(t, bool) or not isinstance(t, int) or not (1 <= t <= 300):
                 errors.append("repro.timeout_sec must be an integer in [1, 300]")
+
+    evidence = data.get("evidence")
+    if not isinstance(evidence, dict):
+        errors.append("evidence must be an object with visual, numeric_check, control, and data_integrity")
+    else:
+        req_ev = ("visual", "numeric_check", "control", "data_integrity")
+        extra_ev = set(evidence.keys()) - set(req_ev)
+        if extra_ev:
+            errors.append(f"unknown evidence fields: {sorted(extra_ev)}")
+        visual = evidence.get("visual")
+        if not isinstance(visual, str) or Path(visual).suffix.lower() not in VISUAL_EXTENSIONS:
+            errors.append(f"evidence.visual must be a relative image path ({', '.join(sorted(VISUAL_EXTENSIONS))})")
+        else:
+            visual_path = manifest_path.parent / visual
+            if not visual_path.is_file():
+                errors.append(f"evidence.visual file not found: {visual}")
+            readme_path = manifest_path.parent / "README.md"
+            if readme_path.is_file():
+                readme_text = strip_code_blocks(readme_path.read_text(encoding="utf-8"))
+                img_pattern = re.compile(r"!\[[^\]]*\]\(" + re.escape(visual) + r"(?:\s+\"[^\"]*\")?\)")
+                if not img_pattern.search(readme_text):
+                    errors.append(f"README.md must embed evidence.visual via ![...]({visual})")
+        for key in ("numeric_check", "control", "data_integrity"):
+            val = evidence.get(key)
+            if not isinstance(val, str) or len(val.strip()) < 10:
+                errors.append(f"evidence.{key} must be a non-empty description (>=10 chars)")
     return data, errors
 
 
@@ -603,12 +672,28 @@ def check_catalog_files(root: Path, case_dirs: list[Path], report: Report) -> No
         report.add("catalog-sync", "pass", f"catalog.json and llms.txt in sync ({catalog['count']} cases)")
 
 
+def check_visuals_sync(root: Path, report: Report) -> None:
+    gen_script = root / "scripts" / "generate_visuals.py"
+    if not gen_script.is_file():
+        report.add("visuals-sync", "skip", "scripts/generate_visuals.py not found")
+        return
+    proc = subprocess.run(
+        [sys.executable, str(gen_script), "--root", str(root), "--check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    detail = (proc.stdout or proc.stderr).strip()
+    report.add("visuals-sync", "pass" if proc.returncode == 0 else "fail", detail)
+
+
 def run_validation(
     root: Path,
     only_case: str | None = None,
     run_torch: bool = False,
     strict_torch_diff: bool = False,
     check_catalog: bool = False,
+    check_visuals: bool = False,
 ) -> Report:
     report = Report()
     case_dirs = iter_case_dirs(root, only_case=only_case)
@@ -626,10 +711,14 @@ def run_validation(
     check_python_syntax(root, py_files, report)
     check_data_files(root, all_files, report)
     check_hygiene(root, all_files, report)
+    check_data_integrity(root, all_files, report)
 
     manifest_paths = sorted(p for p in all_files if p.name == "case.json")
     if manifest_paths:
         check_manifests(root, manifest_paths, run_torch=run_torch, strict_torch_diff=strict_torch_diff, report=report)
+
+    if check_visuals and not only_case:
+        check_visuals_sync(root, report)
 
     if check_catalog and not only_case and not report.errors:
         check_catalog_files(root, case_dirs, report)
@@ -649,6 +738,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--write-catalog", action="store_true", help="Regenerate catalog.json and llms.txt.")
     parser.add_argument("--check-catalog", action="store_true", help="Fail if catalog.json or llms.txt is stale.")
+    parser.add_argument("--check-visuals", action="store_true", help="Fail if any verification.svg differs from scripts/generate_visuals.py.")
     parser.add_argument("--json-report", type=Path, default=None, help="Write machine-readable JSON report.")
     parser.add_argument("--markdown-summary", type=Path, default=None, help="Write Markdown summary table.")
     args = parser.parse_args(argv)
@@ -667,6 +757,7 @@ def main(argv: list[str] | None = None) -> int:
             run_torch=args.run_torch,
             strict_torch_diff=args.strict_torch_diff,
             check_catalog=args.check_catalog,
+            check_visuals=args.check_visuals,
         )
     except FileNotFoundError as exc:
         print(f"[FAIL] {exc}", file=sys.stderr)

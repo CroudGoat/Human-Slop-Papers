@@ -8,14 +8,20 @@
     "https://arxiv.org/abs/2407.05000"
   ],
   "repro": {
-    "kind": "root-stdlib",
+    "kind": "stdlib",
     "command": [
       "python3",
-      "identities.py"
+      "reproduce.py"
     ],
-    "expected_file": "identities.txt",
+    "expected_file": "expected.txt",
     "deterministic": true,
     "timeout_sec": 30,
-    "notes": "First-step update orientation dependence checked in root identities.py."
+    "notes": "First-step LoRA update norm sweep over initial matrix A orientation with B=0."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With B=0 and unit ||A||=1, first-step update norm decreases monotonically from 1.0000 (0 deg) through 0.7071 (45 deg) to 0.0000 (90 deg).",
+    "control": "Aligned initialization (0 deg) achieves full gradient projection norm 1.0000 under identical zero initial delta-W.",
+    "data_integrity": "Asserts constant unit norm across all 5 orientations and strict monotonic attenuation of ||delta W_1||."
   }
 }

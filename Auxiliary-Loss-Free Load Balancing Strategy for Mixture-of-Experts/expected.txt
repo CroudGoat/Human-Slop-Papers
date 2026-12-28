@@ -1,0 +1,7 @@
+cumulative_osc=(6,6) per_step_load_a=[2, 0, 2, 0, 2, 0] max_vio=0.5
+step=0 bias=0.00 load=(2,0) max_vio=0.50
+step=1 bias=-0.02 load=(0,2) max_vio=0.50
+step=2 bias=0.00 load=(2,0) max_vio=0.50
+step=3 bias=-0.02 load=(0,2) max_vio=0.50
+control_balanced load_a=[1, 1, 1, 1, 1, 1] max_vio=0.0
+check=ok mean_balanced_step_skewed=true

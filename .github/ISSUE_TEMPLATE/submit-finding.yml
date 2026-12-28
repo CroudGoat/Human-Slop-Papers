@@ -1,5 +1,5 @@
 name: Submit a finding
-description: Report a candidate finding in a paper, implementation, numerical kernel, or benchmark.
+description: Report a candidate finding backed by numeric output, a matched control, a visual artifact, and a data-integrity check.
 title: "[Finding] "
 labels: ["status:needs-repro"]
 body:
@@ -7,6 +7,7 @@ body:
     attributes:
       value: |
         English is preferred; Japanese is also accepted. Read CONTRIBUTING.md first.
+        Logic-only or premise-only critiques without numeric verification, a matched control, data-integrity checks, and a visual plot/screenshot are not accepted (to avoid speculative or AI-slop reports).
         Do not post security vulnerabilities here; report them to the upstream maintainers.
   - type: dropdown
     id: category
@@ -36,7 +37,7 @@ body:
     id: claim
     attributes:
       label: Claim versus observed behavior
-      description: The stated property and how the behavior differs from it.
+      description: The exact stated property and the concrete numeric/data discrepancy observed.
     validations:
       required: true
   - type: textarea
@@ -51,14 +52,29 @@ body:
     id: control
     attributes:
       label: Matched control condition
-      description: For example an FP64 reference, a shifted/unshifted pair, or a fixed implementation.
+      description: For example an FP64 reference, a shifted/unshifted pair, a different seed/split, or a fixed implementation.
     validations:
       required: true
   - type: textarea
     id: output
     attributes:
-      label: Observed and expected output
+      label: Numeric verification output (observed vs control)
+      description: Exact measured numbers, counts, or hashes comparing observed and control runs.
       render: text
+    validations:
+      required: true
+  - type: textarea
+    id: visual
+    attributes:
+      label: Visual evidence (SVG/PNG plot or screenshot)
+      description: Attach a rendered plot, diff table screenshot, or self-contained SVG comparing observed behavior against the matched control (generated from real outputs, never mockups).
+    validations:
+      required: true
+  - type: textarea
+    id: data-integrity
+    attributes:
+      label: Data integrity & anomaly check
+      description: Confirm inputs are distinct and uncorrupted (or document the anomaly itself, e.g. identical numbers across different dates/splits/conditions, duplicate rows, conflicting labels, or SHA-256 matches).
     validations:
       required: true
   - type: textarea
@@ -81,6 +97,8 @@ body:
       label: Scope and verification
       options:
         - label: A human has run the reproducer and checked it against the pinned source.
+          required: true
+        - label: This report is backed by numeric output, a matched control, visual evidence, and a data-integrity check (not logic-only or premise-only criticism).
           required: true
         - label: This report does not allege misconduct and does not claim unmeasured impact on rankings or published results.
           required: true

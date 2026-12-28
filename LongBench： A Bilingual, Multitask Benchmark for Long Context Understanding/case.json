@@ -8,5 +8,11 @@
   "repro": {
     "kind": "external-data",
     "notes": "Requires pinned LongBench data.zip, metrics.py (as metrics.txt), and fuzzywuzzy==0.18.0."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Feeding exact gold reference code as prediction yields score=0.0 on 5/500 lcc, 8/500 repobench-p, 8/300 lcc_e, and 3/300 repobench-p_e rows (24/1,600 total).",
+    "control": "Remaining 1,576/1,600 gold rows score non-zero under the same unmodified scorer, isolating lines containing #, //, or backticks.",
+    "data_integrity": "results.csv logs 1,600 per-row hashed IDs without copyrighted prompt text across 4 named splits (counts 500/500/300/300)."
   }
 }

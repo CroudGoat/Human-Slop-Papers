@@ -29,3 +29,12 @@
 [分割検算](partition.py)は8組各8応答、各組に長さ8000の成功例4本と256の失敗例4本を置き、プロンプト長を100に固定する。先頭のスコア微分はゼロ、以降は系列内平均が成功時1、失敗時10となる合成例。トークン予算16,384と32,768で分割した際に方策項の微分が正から負に変わった。[分割と手計算値](partition.json)を参照。学習全体の更新方向は未評価。
 
 [固定版verl](https://github.com/agentica-project/verl/tree/b76a6826d151e632d6aafbf94e8a6cebb55c6d8b/verl)から utils/seqlen_balancing.py を balance.py、utils/torch_functional.py と trainer/ppo/core_algos.py は元のファイル名で配置し、python3 partition.py を実行する。[補助コード](verify.py)が対象関数を抽出する。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Analytical policy gradient flips from -0.4 (joint) to +0.5 (split); pinned verl flips from +0.9156 (budget 16,384) to -0.3792 (budget 32,768).
+- **対照条件:** Analytic values match verl outputs to <1e-6 (+0.915615 vs +0.915616; -0.379221 vs -0.379221).
+- **データ整合性:** Public dataset audit flags 94 exact-duplicate questions with conflicting integer answers (146 lower-bound rows) and 1 exact overlap with MATH-500.
+- **再生成:** `python3 scripts/generate_visuals.py`

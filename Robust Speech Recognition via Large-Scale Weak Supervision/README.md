@@ -15,3 +15,12 @@
 [verify.py](verify.py) · [trace.jsonl](trace.jsonl)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** For q_len=2, k_len=5 SDPA, Whisper returns [1.0, 1.5] instead of [2.5, 3.0]; chunk split [3,2] spikes token-3 error to 0.9340.
+- **対照条件:** Chunk split [3,1,1] matches full-sequence output within <=1.43e-6 across all 5 token positions.
+- **データ整合性:** trace.jsonl records exact analytic expectation vs observed values for n=1,2,3 and full 5-token per-position errors for [3,1,1] vs [3,2].
+- **再生成:** `python3 scripts/generate_visuals.py`

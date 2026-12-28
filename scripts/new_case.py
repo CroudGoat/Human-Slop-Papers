@@ -41,10 +41,15 @@ def build_readme(title: str, source_url: str, summary: str, kind: str) -> str:
         "Describe the minimal input and the exact discrepancy observed.\n\n"
         "## Matched Control\n\n"
         "Describe the control condition (e.g. exact arithmetic, FP64 reference, or fixed code).\n\n"
+        "## Visual & Data-Integrity Evidence\n\n"
+        "![Verification plot](verification.svg)\n\n"
+        "- **Numeric check:** exact observed vs expected numbers from `reproduce.py`.\n"
+        "- **Control:** matched baseline isolating the discrepancy.\n"
+        "- **Data integrity:** verify distinct inputs, non-empty outputs, hashes, cross-split/date consistency, and absence of unexpected identical values.\n\n"
         "## Scope and Limitations\n\n"
         "State clearly what this check does **not** claim (e.g. production incidence, published rankings, or author intent).\n\n"
         "## Verification Artifacts\n\n"
-        f"[case.json](case.json) · [reproduce.py](reproduce.py) · [expected.txt](expected.txt)\n\n"
+        f"[case.json](case.json) · [reproduce.py](reproduce.py) · [expected.txt](expected.txt) · [verification.svg](verification.svg)\n\n"
         f"Run {run_hint}\n"
     )
 
@@ -78,6 +83,12 @@ def build_manifest(
         "status": status,
         "upstream_links": upstream_links,
         "repro": repro,
+        "evidence": {
+            "visual": "verification.svg",
+            "numeric_check": "Replace with exact measured discrepancy vs expected/reference value.",
+            "control": "Replace with matched control condition isolating the cause.",
+            "data_integrity": "Replace with duplicate/hash/cross-split or exact arithmetic integrity check.",
+        },
     }
 
 
@@ -130,6 +141,14 @@ def scaffold_case(
         encoding="utf-8",
     )
     (case_dir / "expected.txt").write_text("ok\n", encoding="utf-8")
+    (case_dir / "verification.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240">'
+        '<rect width="640" height="240" fill="#ffffff" rx="8"/>'
+        f'<text x="24" y="36" font-family="ui-sans-serif, sans-serif" font-size="14" font-weight="700" fill="#0f172a">{title[:60]}</text>'
+        '<text x="24" y="60" font-family="ui-sans-serif, sans-serif" font-size="11" fill="#475569">Replace with measured observed vs control plot.</text>'
+        '</svg>\n',
+        encoding="utf-8",
+    )
     return case_dir
 
 

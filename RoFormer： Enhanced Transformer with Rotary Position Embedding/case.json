@@ -10,5 +10,11 @@
   "repro": {
     "kind": "external-data",
     "notes": "Requires transformers==5.24.1 and torch; compares BF16 cast vs save_pretrained/from_pretrained inv_freq dtype."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Direct BF16 cast vs save_pretrained/from_pretrained leaves 63/64 inv_freq components different; max output gap reaches 0.00781 (pos 31) and 0.01172-0.01367 (pos 1023) across 3 seeds.",
+    "control": "Restoring original inv_freq yields exact match (restored True, gap=0.0) on all 3 seeds and both sequence lengths.",
+    "data_integrity": "rope.log records 3 distinct seeds with identical state_dict weights and distinct long-context gap magnitudes."
   }
 }

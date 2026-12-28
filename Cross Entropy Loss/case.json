@@ -11,10 +11,19 @@
   ],
   "repro": {
     "kind": "torch-cpu",
-    "command": ["python3", "reduce.py"],
+    "command": [
+      "python3",
+      "reduce.py"
+    ],
     "expected_file": "reduce.jsonl",
     "deterministic": true,
     "timeout_sec": 60,
     "notes": "Direct FP16 mean-reduction overflow boundary at 65,519/65,520 rows on CPU."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "At gap=6, BF16 gradient flips sign across common shifts s=0,1,2 (+0.00247, 0.0, -0.00247); FP16 zero-logit mean overflows to 0.0/nan at 65,520 rows.",
+    "control": "FP64 reference stays invariant near -0.0024726 across shifts; casting inputs to FP32 preserves loss=0.69315/3.46574 and nonzero gradients.",
+    "data_integrity": "Cross-checks ce.log (48 shift/dtype rows) and reduce.jsonl (20 batch-size/cast rows) with unique parameters and no duplicate records."
   }
 }

@@ -13,13 +13,17 @@ Contributions from anywhere are welcome. English is preferred; Japanese is also 
 
 ## Evidence rules
 
+Every submission must stand on concrete empirical evidence. Logic-only or premise-only criticism without numeric output, a matched control, a visual artifact, and a data-integrity check is not accepted.
+
 1. **Pin exact sources.** Use an arXiv ID with version and equation or section, a GitHub permalink with a 40-character commit SHA, or an exact package version. Branch links such as `main` are not pinned.
 2. **Provide a minimal, self-contained reproducer.** Prefer the pure Python standard library. CPU-only PyTorch is allowed.
-3. **Do not commit** copyrighted PDFs, model weights, datasets or other files larger than 1 MB, or local filesystem paths.
+3. **Do not commit** copyrighted PDFs, model weights, datasets or other files larger than 1 MB, unsafe SVGs (`<script>`, event handlers, external URLs), or local filesystem paths.
 4. **Include a matched control** that isolates the cause, such as an FP32/FP64 reference, a shifted/unshifted pair, or a fixed implementation.
-5. **State scope and non-claims.** Do not allege misconduct. Do not extrapolate to rankings or published numbers without measuring that effect. Keep a verified counterexample separate from untested real-world impact.
-6. **Disclose prior art**, including upstream issues and pull requests.
-7. **AI-assisted submissions are welcome** if disclosed and independently verified by a human contributor, who has read the sources and run the reproducer.
+5. **Include numeric verification and a visual artifact (`verification.svg` or `<=1 MB` raster image).** Plot real observed values versus the matched control; embed the image in the case `README.md` and declare it in `case.json` under `evidence.visual`.
+6. **Document a data-integrity check (`evidence.data_integrity`).** Verify distinct inputs, hashes, duplicate rows, conflicting labels, or unexpected identical values across supposedly different dates, splits, or conditions (when that anomaly itself is the finding, state the exact matching records and baseline comparison).
+7. **State scope and non-claims.** Do not allege misconduct. Do not extrapolate to rankings or published numbers without measuring that effect. Keep a verified counterexample separate from untested real-world impact.
+8. **Disclose prior art**, including upstream issues and pull requests.
+9. **AI-assisted submissions are welcome** if disclosed and independently verified by a human contributor, who has read the sources and run the reproducer.
 
 ## Pull request workflow
 
@@ -43,7 +47,7 @@ Contributions from anywhere are welcome. English is preferred; Japanese is also 
 
    ```sh
    python3 scripts/validate.py --write-catalog
-   python3 scripts/validate.py --check-catalog
+   python3 scripts/validate.py --check-catalog --check-visuals
    python3 scripts/validate.py --case "Your Paper Title"
    python3 scripts/validate.py --run-torch   # if the case uses PyTorch
    ```
@@ -73,9 +77,9 @@ Reports that an entry is wrong are as useful as new findings. Security vulnerabi
 ## 日本語クイックスタート
 
 1. `templates/case-template/` を、論文名または演算名を付けた新しい最上位フォルダへコピーする。
-2. `README.md`、`case.json`、`reproduce.py`、`expected.txt` を埋める。テンプレート内の一覧へのリンクは `../../` から `../` に直す。
-3. 出典はarXivの版と式番号、40桁のコミットSHA、正確なパッケージ版のいずれかで固定する。条件をそろえた対照を入れ、主張しない範囲を明記する。
+2. `README.md`、`case.json`、`reproduce.py`、`expected.txt`、`verification.svg` を埋める。論理や前提だけの指摘は受理しない。テンプレート内の一覧へのリンクは `../../` から `../` に直す。
+3. 出典はarXivの版と式番号、40桁のコミットSHA、正確なパッケージ版のいずれかで固定する。条件をそろえた対照、実測値に基づく画像（`verification.svg` 等）、データ整合性チェック（別データ・別日・別条件での不自然な数値一致、重複、ハッシュ、ラベル矛盾等の確認）、主張しない範囲を明記する。
 4. ルートの `README.md` と `README.en.md` の両方に項目を追加する。
-5. `python3 scripts/validate.py` を実行してからプルリクエストを作る。
+5. `python3 scripts/validate.py --check-catalog --check-visuals` を実行してからプルリクエストを作る。
 
 PDF、モデル重み、1 MBを超えるファイル、ローカルのパスはコミットしない。研究不正の指摘はせず、測定していない性能値や順位への影響は述べない。AIを使った場合は明記し、人が独立に検証する。PRにせず、Issueフォームで候補の報告や既存項目への指摘を送ってもよい。

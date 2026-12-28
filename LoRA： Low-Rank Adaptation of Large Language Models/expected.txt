@@ -1,0 +1,6 @@
+angle= 0 A=(1.0000,0.0000) delta=(-1.0000,-0.0000) norm=1.0000
+angle=30 A=(0.8660,0.5000) delta=(-0.7500,-0.4330) norm=0.8660
+angle=45 A=(0.7071,0.7071) delta=(-0.5000,-0.5000) norm=0.7071
+angle=60 A=(0.5000,0.8660) delta=(-0.2500,-0.4330) norm=0.5000
+angle=90 A=(0.0000,1.0000) delta=(-0.0000,-0.0000) norm=0.0000
+check=ok same_init_norm_different_update=true

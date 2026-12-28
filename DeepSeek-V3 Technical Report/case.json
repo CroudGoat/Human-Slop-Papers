@@ -6,14 +6,20 @@
   "status": "mathematical-property",
   "upstream_links": [],
   "repro": {
-    "kind": "root-stdlib",
+    "kind": "stdlib",
     "command": [
       "python3",
-      "verify.py"
+      "reproduce.py"
     ],
     "expected_file": "expected.txt",
     "deterministic": true,
     "timeout_sec": 30,
-    "notes": "Dual-assignment bias counterexample verified in root verify.py."
+    "notes": "Biased dispatch (eq. 16) vs unbiased aux-loss count (eq. 18) with bias=0 control."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With bias=+0.03 on scores (0.51,0.49)/(0.49,0.51), dispatch becomes (2,0) while aux count stays (1,1) and aux_loss remains 1.000.",
+    "control": "At bias=0.00, dispatch and aux count agree at (1,1) with aux_loss=1.000.",
+    "data_integrity": "Exact Fraction verification confirms aux_loss invariance despite full token skew under eq. 16 vs eq. 18 separation."
   }
 }

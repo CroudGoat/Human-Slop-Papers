@@ -17,5 +17,11 @@
     "deterministic": true,
     "timeout_sec": 30,
     "notes": "Right-padding preference reversal verified analytically in root verify.py; PyTorch check in check.py."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Adding right-side PAD flips log_odds_ratio from +0.618 (width=3) to -3.104 (width=4) and turns post_eos_grad from [0.0,0.0] to [-0.346,0.093].",
+    "control": "Without right-side PAD (width=3), analytic exact value and implementation agree on positive preference (+0.618089) with zero post-EOS gradient.",
+    "data_integrity": "results.txt verifies both mask-offset preference reversal and PAD==EOS label dropping across identical underlying token probabilities."
   }
 }

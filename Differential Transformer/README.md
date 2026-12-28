@@ -18,3 +18,12 @@
 ## CPUによる照合
 
 リンク先の同じコミットから multihead_diffattn.py、multihead_flashdiff_1.py、multihead_flashdiff_2.py の拡張子を .txt に変えて配置し、[check.py](check.py)を実行。CPUのSDPAでFlashAttentionを代用した。8クエリヘッド、KVヘッド8・4・2・1、3シード。[各出力と鍵勾配の最大絶対差](results.jsonl)は、FlashDiff2を基準に通常版、ペア単位に修正した通常版、FlashDiff1の順。KVヘッド8では差が小さく、複製時だけ通常版が外れた。GPUカーネルの比較ではない。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Upstream flat key repeat deviates from FlashDiff2 by up to 0.7697 (output) and 10.1716 (key grad) at kv=1 across 3 seeds.
+- **対照条件:** At kv=8 (repeat=1) and with paired-repeat fix across all kv in {8,4,2,1}, max output diff stays <=4.8e-7.
+- **データ整合性:** results.jsonl records 12 distinct (seed, kv) runs with non-identical floating-point deltas matching upstream vs paired layouts.
+- **再生成:** `python3 scripts/generate_visuals.py`

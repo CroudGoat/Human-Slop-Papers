@@ -8,5 +8,11 @@
   "repro": {
     "kind": "external-data",
     "notes": "Requires pinned evaluate_from_apiX.py placed locally as apix.txt before running reproduce.py."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Content-blind mock API cycling A,B,C jumps from 0.25 (1/4) at retries=0 to 0.75 (3/4) at retries=2 when stopping on gold labels.",
+    "control": "Default retries=0 executes exactly one call per item (['A'] x 4) and saves AAAA without consulting gold answers.",
+    "data_integrity": "trace.jsonl records exact per-item API call lists and saved predictions, distinguishing single-shot vs gold-gated retry paths."
   }
 }

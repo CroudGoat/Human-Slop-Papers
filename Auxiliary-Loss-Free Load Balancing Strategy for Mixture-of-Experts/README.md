@@ -14,3 +14,14 @@
 2回をまとめると均等でも、各回では片方が全件を処理する。スコア差が正で2u未満なら同じ構成が成立する。実際の学習では入力と重みが変わるため、これは振動が可能な条件だけを示す。検証時には累積件数に加えてステップごとの最大負荷も見る必要がある。原論文も負荷の偏りを測るMaxVioを扱っている。[既知の解説資料（Zenodo）](https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf)も参照。
 
 [検算コード](../verify.py) · [出力](../expected.txt)
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** 6-step cumulative load is (6,6), yet every step routes 2-0 or 0-2 tokens (max_vio=0.50).
+- **対照条件:** Scores (0.51,0.49) yield balanced (1,1) load, zero bias drift, and max_vio=0.00 at every step.
+- **データ整合性:** Checks conservation of token count per step and exact Fraction bias trajectory across 6 steps.
+- **再生成:** `python3 scripts/generate_visuals.py`
+
+追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)

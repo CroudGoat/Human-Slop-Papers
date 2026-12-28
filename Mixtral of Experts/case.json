@@ -10,5 +10,11 @@
   "repro": {
     "kind": "external-data",
     "notes": "Requires pinned modeling_mixtral.py/modeling_qwen2_moe.py for native_sizes.py and transformers==5.24.1/accelerate==1.16.0 for check.py."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "BF16 aux-loss top-k selects experts [0,1] vs actual dispatch [0,2] (Mixtral); Trainer 4-chunk accumulation inflates aux gradient norm ratio to 4.00x across 4 MoE architectures.",
+    "control": "FP32 aux-loss control matches dispatch [0,2] == [0,2]; unequal-split control (unequal.txt) changes total loss (e.g. Mixtral seed 0: 3.4983 vs 3.4863) while the aux-gradient norm ratio stays ~4.00x.",
+    "data_integrity": "native.jsonl, results.txt, and unequal.txt record 3 distinct seeds per architecture (Mixtral, Qwen2-MoE, Qwen3-MoE, OLMoE) with non-identical loss/grad traces."
   }
 }

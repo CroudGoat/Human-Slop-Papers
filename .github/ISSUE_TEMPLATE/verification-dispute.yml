@@ -1,5 +1,5 @@
 name: Dispute or update an entry
-description: Report a failed reproduction, an upstream fix, a methodological correction, or prior art.
+description: Report a failed reproduction, an upstream fix, a methodological correction, a data-integrity anomaly, or prior art.
 title: "[Update] "
 labels: ["dispute / correction"]
 body:
@@ -17,14 +17,22 @@ body:
         - Reproduction failure
         - Upstream fixed
         - Methodological correction
+        - Data integrity / identical-value anomaly
         - Prior art link
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Details and evidence
-      description: What should change and why. Include pinned links, commands, and output.
+      label: Numeric details and evidence
+      description: What should change and why. Include pinned links, commands, observed vs control numbers, and exact output.
+    validations:
+      required: true
+  - type: textarea
+    id: visual
+    attributes:
+      label: Visual or data-integrity evidence
+      description: Attach a chart/screenshot or SHA-256/duplicate/cross-split check supporting the dispute or update (write "n/a" only for simple prior-art link additions).
     validations:
       required: true
   - type: textarea

@@ -15,3 +15,12 @@
 [qwen.py](qwen.py) · [qwen.jsonl](qwen.jsonl) · [revisions.txt](revisions.txt) · [hashes.txt](hashes.txt)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** On 2-token cache append with V5=105, token-4 output jumps from 2.5 to 23.0 (identical for padding_mask false/true).
+- **対照条件:** Single-token append and full-sequence evaluation keep token-4 output strictly at 2.5 regardless of V5 in {5, 105}.
+- **データ整合性:** hashes.txt confirms all 6 pinned Qwen model repos share identical SHA-256 (7482892d...daac7) across distinct commit revisions in revisions.txt.
+- **再生成:** `python3 scripts/generate_visuals.py`

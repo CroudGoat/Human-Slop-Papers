@@ -13,3 +13,14 @@
 これは論文の式を小規模化した例。主たるバッチ単位の制御と補助的な系列単位の制御は別の目的を持ちうる。実際の学習コードの誤りや、公開モデルでの過負荷を示すものではない。
 
 [検算コード](../verify.py) · [出力](../expected.txt)
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** With bias=+0.03 on scores (0.51,0.49)/(0.49,0.51), dispatch becomes (2,0) while aux count stays (1,1) and aux_loss remains 1.000.
+- **対照条件:** At bias=0.00, dispatch and aux count agree at (1,1) with aux_loss=1.000.
+- **データ整合性:** Exact Fraction verification confirms aux_loss invariance despite full token skew under eq. 16 vs eq. 18 separation.
+- **再生成:** `python3 scripts/generate_visuals.py`
+
+追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)

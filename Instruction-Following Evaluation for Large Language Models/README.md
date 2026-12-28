@@ -15,3 +15,12 @@ Python 3.12で固定版のinstruction_following_evalパッケージとinput_data
 [audit.py](audit.py) · [audit.txt](audit.txt) · [requirements.lock](requirements.lock) · [SHA256SUMS](SHA256SUMS) · [zero.csv](zero.csv) · [dot.csv](dot.csv) · [echo.csv](echo.csv) · [options.csv](options.csv)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Fixed strings '0' and '.' pass 31/31 (100%) language:response_language checks (19/31 full prompts); echo prefix passes 41/41 metadata-only repeat checks.
+- **対照条件:** Detectable multi-option response (options.csv) avoids language-detection fallback and triggers constrained_response (10/10).
+- **データ整合性:** SHA256SUMS pins audit outputs; zero.csv, dot.csv, and options.csv each contain 834 instruction rows (541 prompts) with distinct pass totals (96, 81, 66).
+- **再生成:** `python3 scripts/generate_visuals.py`

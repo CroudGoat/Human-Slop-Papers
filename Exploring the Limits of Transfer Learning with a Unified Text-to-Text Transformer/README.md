@@ -15,3 +15,12 @@
 [pretrained.py](pretrained.py) · [results.jsonl](results.jsonl) · [control.py](control.py) · [control.jsonl](control.jsonl)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Under mask=[0,0,0], changing masked inputs [1,2,3]->[1,9,12] shifts t5-small logits by 17.1009 (eager) and 17.1009 (SDPA).
+- **対照条件:** Mask=[1,0,0] gives max_difference=0.0; SDPA control replacing finite-min rows with -inf also gives max_difference=0.0.
+- **データ整合性:** results.jsonl and control.jsonl record matching torch/transformers versions with distinct eager vs SDPA outputs and non-empty top-token checks.
+- **再生成:** `python3 scripts/generate_visuals.py`

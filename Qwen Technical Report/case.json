@@ -10,5 +10,11 @@
   "repro": {
     "kind": "external-data",
     "notes": "Requires pinned modeling_qwen.py placed locally as Qwen.txt before running qwen.py."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "On 2-token cache append with V5=105, token-4 output jumps from 2.5 to 23.0 (identical for padding_mask false/true).",
+    "control": "Single-token append and full-sequence evaluation keep token-4 output strictly at 2.5 regardless of V5 in {5, 105}.",
+    "data_integrity": "hashes.txt confirms all 6 pinned Qwen model repos share identical SHA-256 (7482892d...daac7) across distinct commit revisions in revisions.txt."
   }
 }

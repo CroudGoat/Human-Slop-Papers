@@ -10,5 +10,11 @@
   "repro": {
     "kind": "external-data",
     "notes": "Requires Python 3.12, pinned instruction_following_eval package, requirements.lock, and NLTK punkt_tab."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Fixed strings '0' and '.' pass 31/31 (100%) language:response_language checks (19/31 full prompts); echo prefix passes 41/41 metadata-only repeat checks.",
+    "control": "Detectable multi-option response (options.csv) avoids language-detection fallback and triggers constrained_response (10/10).",
+    "data_integrity": "SHA256SUMS pins audit outputs; zero.csv, dot.csv, and options.csv each contain 834 instruction rows (541 prompts) with distinct pass totals (96, 81, 66)."
   }
 }

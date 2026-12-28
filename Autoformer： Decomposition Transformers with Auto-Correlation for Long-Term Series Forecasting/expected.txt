@@ -1,0 +1,5 @@
+series_u=(2, 1, 0) lag=0 means=[2.0, 1.0, 0.0]
+series_v=(0, 4, 0) lag=1 means=[0.0, 4.0, 0.0]
+batch_u_v lag=1 means=[1.0, 2.5, 0.0]
+control_homog_u_u lag=0 means=[2.0, 1.0, 0.0]
+check=ok shift_u_from_0_to_1=true

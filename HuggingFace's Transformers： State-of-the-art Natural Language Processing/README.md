@@ -13,3 +13,12 @@ Llama、Qwen2、Mistralの小型ランダムモデル各3シード。constraints
 [constraints.py](constraints.py) · [constraints.txt](constraints.txt) · [unbiased.py](unbiased.py) · [control.txt](control.txt)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Across 9 (model, seed) runs (Llama/Qwen2/Mistral x 3), EOS(=0) is selected 9/9 unpadded (100%) vs 0/9 left-padded (0%) under encoder_no_repeat_ngram_size=1.
+- **対照条件:** Removing the constraint on the same left-padded inputs restores EOS selection to 9/9 (100%); unbiased control logs raw logit max diffs <=4.5e-8.
+- **データ整合性:** constraints.txt and control.txt cover 27 distinct (model, seed, constraint) rows each with verified version headers.
+- **再生成:** `python3 scripts/generate_visuals.py`

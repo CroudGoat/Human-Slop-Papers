@@ -11,3 +11,14 @@ G=(1,0) でランク1のAを(1,0)にすると差分は(−1,0)、(0,1)ならゼ�
 [LoRA-GA](https://arxiv.org/abs/2407.05000)は初回の勾配整合を明示的に扱う。これは既知の設計上の性質で、実装ミスではない。
 
 [検算](../identities.py)
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** With B=0 and unit ||A||=1, first-step update norm decreases monotonically from 1.0000 (0 deg) through 0.7071 (45 deg) to 0.0000 (90 deg).
+- **対照条件:** Aligned initialization (0 deg) achieves full gradient projection norm 1.0000 under identical zero initial delta-W.
+- **データ整合性:** Asserts constant unit norm across all 5 orientations and strict monotonic attenuation of ||delta W_1||.
+- **再生成:** `python3 scripts/generate_visuals.py`
+
+追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)

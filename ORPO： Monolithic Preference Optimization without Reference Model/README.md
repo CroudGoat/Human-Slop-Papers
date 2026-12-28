@@ -18,3 +18,12 @@
 ## 実装による検算
 
 リンク先の orpo_trainer.py を同じフォルダに置いて [check.py](check.py) を実行する。[出力](results.txt)の post_eos_grad はEOS直後の予測に対する微分。パディングを足した場合だけ非ゼロになる。後半はPADとEOSが同じIDの場合に正例のEOSも教師ラベルから除かれる挙動を確認する。教師あり損失全体の値は計算していない。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Adding right-side PAD flips log_odds_ratio from +0.618 (width=3) to -3.104 (width=4) and turns post_eos_grad from [0.0,0.0] to [-0.346,0.093].
+- **対照条件:** Without right-side PAD (width=3), analytic exact value and implementation agree on positive preference (+0.618089) with zero post-EOS gradient.
+- **データ整合性:** results.txt verifies both mask-offset preference reversal and PAD==EOS label dropping across identical underlying token probabilities.
+- **再生成:** `python3 scripts/generate_visuals.py`

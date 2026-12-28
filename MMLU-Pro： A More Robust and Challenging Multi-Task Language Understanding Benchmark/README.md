@@ -15,3 +15,12 @@
 [reproduce.py](reproduce.py) · [trace.jsonl](trace.jsonl)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Content-blind mock API cycling A,B,C jumps from 0.25 (1/4) at retries=0 to 0.75 (3/4) at retries=2 when stopping on gold labels.
+- **対照条件:** Default retries=0 executes exactly one call per item (['A'] x 4) and saves AAAA without consulting gold answers.
+- **データ整合性:** trace.jsonl records exact per-item API call lists and saved predictions, distinguishing single-shot vs gold-gated retry paths.
+- **再生成:** `python3 scripts/generate_visuals.py`

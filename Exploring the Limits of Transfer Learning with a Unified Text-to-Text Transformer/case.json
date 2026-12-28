@@ -8,5 +8,11 @@
   "repro": {
     "kind": "external-data",
     "notes": "Requires t5-small config.json and model.safetensors plus transformers==5.24.1."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Under mask=[0,0,0], changing masked inputs [1,2,3]->[1,9,12] shifts t5-small logits by 17.1009 (eager) and 17.1009 (SDPA).",
+    "control": "Mask=[1,0,0] gives max_difference=0.0; SDPA control replacing finite-min rows with -inf also gives max_difference=0.0.",
+    "data_integrity": "results.jsonl and control.jsonl record matching torch/transformers versions with distinct eager vs SDPA outputs and non-empty top-token checks."
   }
 }

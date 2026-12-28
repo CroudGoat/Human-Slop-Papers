@@ -2,9 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/King-of-Jimoto/Human-Slop-Papers/blob/main/schema/case.schema.json",
   "title": "Human-Slop-Papers Case Manifest",
-  "description": "Metadata and reproducible verification specification for a single case folder.",
+  "description": "Metadata, reproducible verification specification, and mandatory numeric/visual/data-integrity evidence for a single case folder.",
   "type": "object",
-  "required": ["title", "category", "source_url", "pinned_ref", "status", "repro"],
+  "required": ["title", "category", "source_url", "pinned_ref", "status", "repro", "evidence"],
   "additionalProperties": false,
   "properties": {
     "title": {
@@ -86,6 +86,35 @@
         "notes": {
           "type": "string",
           "description": "Optional runtime or external-file prerequisites."
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["visual", "numeric_check", "control", "data_integrity"],
+      "additionalProperties": false,
+      "description": "Mandatory empirical evidence preventing logic-only or premise-only claims without numeric, visual, and data-integrity verification.",
+      "properties": {
+        "visual": {
+          "type": "string",
+          "minLength": 5,
+          "pattern": "\\.(svg|png|jpg|jpeg|webp)$",
+          "description": "Relative path to a rendered visual verification artifact (.svg recommended, or <=1 MB raster image) embedded in the case README.md."
+        },
+        "numeric_check": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Exact verified numeric observation comparing observed values against expected or reference values."
+        },
+        "control": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Matched control condition that isolates the defect or property."
+        },
+        "data_integrity": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Data/hash/cross-split integrity check confirming distinct inputs, unexpected identical-value anomalies, duplicates, or exact arithmetic verification."
         }
       }
     }

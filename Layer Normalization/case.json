@@ -17,5 +17,11 @@
     "deterministic": true,
     "timeout_sec": 60,
     "notes": "CPU BF16/FP32/FP64/mixed LayerNorm backward comparison (1 thread, no autocast)."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Direct CPU BF16 LayerNorm on alternating [1+1/128, 1] leaves residual input-grad L2 norms of 1,920 (w=128), 4,703 (w=768), and 10,861.2 (w=4096) despite zero output sum.",
+    "control": "FP32/upcast/mixed modes keep norm=0.0 at w=128 and <=0.00042 at w=768; shifting inputs by -1 (shift.log) eliminates residual gradients.",
+    "data_integrity": "layer.jsonl verifies 15 distinct (width, mode) runs with saved mean/inv values matching analytic prediction -2*(1/256)^2*199^3 ~= -240.5."
   }
 }

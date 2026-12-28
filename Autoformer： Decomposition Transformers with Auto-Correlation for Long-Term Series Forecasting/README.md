@@ -11,3 +11,14 @@
 付録の高速化版と[著者回答](https://github.com/thuml/Autoformer/issues/167)に記載された設計。別実装で報告された奇数長の問題については、この版の逆FFTが[長さを明示](https://github.com/thuml/Autoformer/blob/51c7d416ae120b805fd5beef2f4ccf7de496a6ff/layers/AutoCorrelation.py#L110-L113)するので同じ指摘は当てはまらない。
 
 [候補選択の検算](../identities.py)
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Series u=(2,1,0) selects lag 0 alone; paired with v=(0,4,0), batch mean (1,2.5,0) selects lag 1.
+- **対照条件:** Homogeneous batch (u,u) and per-series inference preserve lag 0 with mean (2.0,1.0,0.0).
+- **データ整合性:** Asserts u != v, matching row lengths, and exact Fraction means before comparing lag indices.
+- **再生成:** `python3 scripts/generate_visuals.py`
+
+追加証跡: [reproduce.py](reproduce.py) · [expected.txt](expected.txt)

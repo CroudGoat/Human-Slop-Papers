@@ -8,14 +8,20 @@
     "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"
   ],
   "repro": {
-    "kind": "root-stdlib",
+    "kind": "stdlib",
     "command": [
       "python3",
-      "verify.py"
+      "reproduce.py"
     ],
     "expected_file": "expected.txt",
     "deterministic": true,
     "timeout_sec": 30,
-    "notes": "Exact rational auxiliary-loss counterexample verified in root verify.py."
+    "notes": "Auxiliary-loss counterexample L=0.885 (<1.0 uniform) with exact identity verification."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Skewed routing (3,1) with probs 0.51/0.01 achieves L=0.8850 (extreme 0.501/0.001 achieves 0.8760), strictly below uniform L=1.0000.",
+    "control": "Uniform allocation (2,2) gives f_A=0.500, P_A=0.500, L=1.0000; identity L=1+4(f_A-0.5)(P_A-0.5) holds exactly.",
+    "data_integrity": "Exact Fraction checks confirm positive softmax-realizable probabilities and algebraic identity agreement on all 3 cases."
   }
 }

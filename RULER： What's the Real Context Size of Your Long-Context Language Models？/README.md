@@ -15,3 +15,14 @@
 [audit.py](audit.py)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** Position-only seed-42 extraction hits 100.0% (500/500 set_equal) on both cwe and fwe in 4096.csv and 8192.csv.
+- **対照条件:** Wrong-seed control (seed 43) drops cwe to 49.68% (4096) / 20.14% (8192) and fwe to 0.00% (4096) / 19.33% (8192). On niah/vt tasks seed 43 matches seed 42 (seed-independent).
+- **データ整合性:** Cross-split check confirms 4096.csv (4,500 rows) and 8192.csv (1,000 rows) differ in seed-43 distributions (cwe: only 7/500 equal; fwe: 210/500 shared zeros).
+- **再生成:** `python3 scripts/generate_visuals.py`
+
+追加証跡: [4096.csv](4096.csv) · [8192.csv](8192.csv)

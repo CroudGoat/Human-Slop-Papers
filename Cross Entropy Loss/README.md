@@ -15,3 +15,12 @@ CPUの直接BF16ではsを0、1、2と変えると勾配が順に正、ゼロ、
 [ce.py](ce.py) · [ce.log](ce.log) · [reduce.py](reduce.py) · [reduce.jsonl](reduce.jsonl)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+## 検証画像・データ整合性
+
+![Verification plot](verification.svg)
+
+- **数値検証:** At gap=6, BF16 gradient flips sign across common shifts s=0,1,2 (+0.00247, 0.0, -0.00247); FP16 zero-logit mean overflows to 0.0/nan at 65,520 rows.
+- **対照条件:** FP64 reference stays invariant near -0.0024726 across shifts; casting inputs to FP32 preserves loss=0.69315/3.46574 and nonzero gradients.
+- **データ整合性:** Cross-checks ce.log (48 shift/dtype rows) and reduce.jsonl (20 batch-size/cast rows) with unique parameters and no duplicate records.
+- **再生成:** `python3 scripts/generate_visuals.py`
