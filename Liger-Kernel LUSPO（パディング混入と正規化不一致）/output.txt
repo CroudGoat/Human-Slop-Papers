@@ -1,0 +1,4 @@
+isl=sequence beta=0.0: liger=0.229579 trl=0.229579 diff=+0.000000
+isl=sequence beta=0.04: liger=0.294224 trl=0.330138 diff=-0.035914
+isl=token    beta=0.0: liger=0.199082 trl=0.227969 diff=-0.028887
+isl=token    beta=0.04: liger=0.263728 trl=0.328529 diff=-0.064801

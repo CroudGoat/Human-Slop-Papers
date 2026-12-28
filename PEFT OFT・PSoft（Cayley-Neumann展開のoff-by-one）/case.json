@@ -1,0 +1,29 @@
+{
+  "title": "PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）",
+  "category": "math",
+  "source_url": "https://github.com/huggingface/peft/blob/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af/src/peft/tuners/oft/layer.py#L145-L158",
+  "pinned_ref": "peft@ffbece50fa9bb146853a28e92e5cc4cb9f4a31af",
+  "status": "unreported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "For num_neumann_terms=5 on live peft@ffbece50 (skew std 0.1), |R^T R - I| = 0.023721 vs 5.424e-5 for the true 5-term product (437x larger); t=3 and t=4 yield identical matrices.",
+    "control": "True 5-term Neumann product (I+Q)(I+Q+Q^2+Q^3+Q^4) cancels the O(||Q||^4) error term; exact Cayley solve gives 2.38e-7 (FP32).",
+    "data_integrity": "Mirrors oft/layer.py:145-158 and psoft/layer.py:137-155 exactly; separately verified against live OFTRotationModule and OrthLayer."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "use_cayley_neumann=True with num_neumann_terms=t computes the t-term product (I+Q) sum_{k=0}^{t-1} Q^k.",
+    "corrected_statement": "range(3, t - 1) drops one power of Q, so t=3 and t=4 produce identical matrices and t=5 yields the 4-term polynomial I+2Q+2Q^2+2Q^3+Q^4."
+  }
+}

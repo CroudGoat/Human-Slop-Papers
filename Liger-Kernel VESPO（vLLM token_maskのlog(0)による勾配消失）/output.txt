@@ -1,0 +1,3 @@
+phi_seq ref (masked zeros):   [0.9225105047225952, 0.9523125290870667]
+phi_seq liger (unmasked log): [2.5173681549543877e-15, 8.857073864027324e-24]
+total loss: liger=0.00000000  ref=0.08274014

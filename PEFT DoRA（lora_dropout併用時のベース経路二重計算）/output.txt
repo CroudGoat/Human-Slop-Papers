@@ -1,0 +1,2 @@
+dropout active (p=0.5): max |actual - correct| = 1.020454
+no dropout control:     max |actual - correct| = 1.110e-16

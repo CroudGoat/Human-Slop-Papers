@@ -1,0 +1,32 @@
+{
+  "title": "PEFT DoRA（lora_dropout併用時のベース経路二重計算）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/peft/blob/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af/src/peft/tuners/lora/variants.py#L241-L247",
+  "pinned_ref": "peft@ffbece50fa9bb146853a28e92e5cc4cb9f4a31af",
+  "status": "unreported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With lora_dropout=0.5 (training) and post-init magnitude, live PEFT max|actual - correct DoRA| = 0.605240 (logic mirror prints exact FP64 mismatch on matched inputs).",
+    "control": "With dropout disabled (x_drop == x), actual and correct DoRA agree to <1e-12.",
+    "data_integrity": "Mirrors variants.py:241-247 and dora.py:155-165 (base_result=None path); separately executed on live peft@ffbece50."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "DoRA with lora_dropout > 0 applies dropout only to the LoRA adapter branch while preserving the undropped base weight scaling.",
+    "corrected_statement": "PEFT sets base_result=None when dropout is active, causing DoraLinearLayer to scale base_layer(x_drop) while Linear.forward still adds undropped base_layer(x)."
+  },
+  "upstream_links": [
+    "https://github.com/huggingface/peft/issues/4381"
+  ]
+}

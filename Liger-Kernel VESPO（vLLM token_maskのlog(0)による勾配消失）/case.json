@@ -1,0 +1,32 @@
+{
+  "title": "Liger-Kernel VESPO（vLLM token_maskのlog(0)による勾配消失）",
+  "category": "implementation",
+  "source_url": "https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/chunked_loss/grpo_loss.py#L42-L44",
+  "pinned_ref": "linkedin/Liger-Kernel@b8acbbef029e0ee1de00a2b04c4c858d924387cf",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Zeroed vllm_is_ratio token drives phi_seq from 0.922511 / 0.952313 down to 2.517e-15 / 8.857e-24; total loss collapses to 0.00000000 vs expected 0.08274014.",
+    "control": "Masking out zero-ratio tokens before log() restores phi_seq=[0.922511, 0.952313] and loss=0.08274014.",
+    "data_integrity": "Mirrors grpo_loss.py:42-44,175-198; identical values verified on live LigerFusedLinearGRPOFunction.ppo_loss_fn."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "VESPO with vLLM token_mask excludes zeroed tokens from the sequence importance-sampling weight.",
+    "corrected_statement": "get_gamma_weights takes log(vllm_is_ratio) without masking zero entries, clamping them to log(1e-8) and collapsing the entire sequence gradient."
+  },
+  "upstream_links": [
+    "https://github.com/linkedin/Liger-Kernel/issues/1783"
+  ]
+}

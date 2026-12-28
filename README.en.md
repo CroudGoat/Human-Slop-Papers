@@ -95,6 +95,13 @@ Individual case write-ups are in Japanese.
 - [Transformers Assisted Decoding（mm_token_type_ids未拡張）](Transformers%20Assisted%20Decoding%EF%BC%88mm_token_type_ids%E6%9C%AA%E6%8B%A1%E5%BC%B5%EF%BC%89/) — `_prepare_token_type_ids` omits `mm_token_type_ids` / `moe_mm_token_type_ids` in assisted decoding.
 - [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/) — `pad_token_id=0` evaluates falsy, filling finished beam rows with EOS (reported #50857).
 
+- [PEFT DoRA（lora_dropout併用時のベース経路二重計算）](PEFT%20DoRA%EF%BC%88lora_dropout%E4%BD%B5%E7%94%A8%E6%99%82%E3%81%AE%E3%83%99%E3%83%BC%E3%82%B9%E7%B5%8C%E8%B7%AF%E4%BA%8C%E9%87%8D%E8%A8%88%E7%AE%97%EF%BC%89/) — With `lora_dropout > 0` during training, DoRA recomputes `base_layer(x_drop)` while still adding undropped `base_layer(x)`.
+- [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT%E3%83%BBPSoft%EF%BC%88Cayley-Neumann%E5%B1%95%E9%96%8B%E3%81%AEoff-by-one%EF%BC%89/) — Loop `range(3, num_neumann_terms - 1)` drops one term (`t=5` gives 4-term polynomial, `t=3 == t=4`), inflating orthogonality error 437x.
+- [verl（rollout_rs K1棄却サンプリングの境界反転）](verl%EF%BC%88rollout_rs%20K1%E6%A3%84%E5%8D%B4%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%AE%E5%A2%83%E7%95%8C%E5%8F%8D%E8%BB%A2%EF%BC%89/) — `-log_ratio` is compared directly against `[log(lower), log(upper)]`, inverting asymmetric ratio thresholds (even doc example `0.6_1.4`).
+- [Liger-Kernel LUSPO（パディング混入と正規化不一致）](Liger-Kernel%20LUSPO%EF%BC%88%E3%83%91%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E6%B7%B7%E5%85%A5%E3%81%A8%E6%AD%A3%E8%A6%8F%E5%8C%96%E4%B8%8D%E4%B8%80%E8%87%B4%EF%BC%89/) — LUSPO multiplies `per_token_loss` by sequence length without applying `attention_mask`, leaking padding for token-level IS or `beta != 0` (#1710).
+- [Liger-Kernel VESPO（vLLM token_maskのlog(0)による勾配消失）](Liger-Kernel%20VESPO%EF%BC%88vLLM%20token_mask%E3%81%AElog%280%29%E3%81%AB%E3%82%88%E3%82%8B%E5%8B%BE%E9%85%8D%E6%B6%88%E5%A4%B1%EF%BC%89/) — Unmasked `log(vllm_is_ratio)` clamps zeroed tokens to `log(1e-8)` and sums them, collapsing `phi_seq` to `~1e-15` and loss to `0.0` (#1783).
+- [Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）](Liger-Kernel%20FusedLinearCrossEntropy%EF%BC%88%E5%87%8D%E7%B5%90%E5%85%A5%E5%8A%9B%E3%81%A7%E3%81%AE%E5%8B%BE%E9%85%8D%E6%B6%88%E5%A4%B1%EF%BC%89/) — Weight and bias gradients are gated on `_input.requires_grad` rather than `weight.requires_grad`, returning `weight.grad = None` silently (#1644).
+
 ## Quick Verification
 
 Requires Python 3.10 or later. Run from the repository root.

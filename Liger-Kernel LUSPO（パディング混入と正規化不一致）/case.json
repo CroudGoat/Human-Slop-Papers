@@ -1,0 +1,32 @@
+{
+  "title": "Liger-Kernel LUSPO（パディング混入と正規化不一致）",
+  "category": "implementation",
+  "source_url": "https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/chunked_loss/grpo_loss.py#L246-L249",
+  "pinned_ref": "linkedin/Liger-Kernel@b8acbbef029e0ee1de00a2b04c4c858d924387cf",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Diff vs TRL: sequence+beta=0.04 is -0.035914; token+beta=0.0 is -0.028887; token+beta=0.04 is -0.064801.",
+    "control": "sequence+beta=0.0 matches TRL exactly (diff=0.000000) because per_token_loss is broadcast (B,1).",
+    "data_integrity": "Mirrors grpo_loss.py:246-249; identical numbers verified on live LigerFusedLinearGRPOFunction.ppo_loss_fn."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Liger-Kernel loss_type='luspo' matches TRL exactly for all importance_sampling_level and beta settings.",
+    "corrected_statement": "Without multiplying per_token_loss by attention_mask, padded tokens leak whenever per_token_loss has shape (B,T) (token-level IS or beta != 0)."
+  },
+  "upstream_links": [
+    "https://github.com/linkedin/Liger-Kernel/issues/1710"
+  ]
+}

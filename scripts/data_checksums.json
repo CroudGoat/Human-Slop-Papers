@@ -32,6 +32,9 @@
   "Instruction-Following Evaluation for Large Language Models/zero.csv": "546fec2c094c4670b26864905d3e0f77f696b4c641c697f78e77470dcd4c0186",
   "Layer Normalization/layer.jsonl": "f4fca113777d5c79d813fbd2fef4da1e4743f5fbff9fc737c0fbc5ca3121ed98",
   "Layer Normalization/shift.log": "889b3bbba1923db25821e7d123f720beef0f25758c65f674ad513ae5b5af964a",
+  "Liger-Kernel FusedLinearCrossEntropy\uff08\u51cd\u7d50\u5165\u529b\u3067\u306e\u52fe\u914d\u6d88\u5931\uff09/output.txt": "6a35e0d9d266c147686991bd34313b165afbb09bcf456058ad10dc5777695457",
+  "Liger-Kernel LUSPO\uff08\u30d1\u30c7\u30a3\u30f3\u30b0\u6df7\u5165\u3068\u6b63\u898f\u5316\u4e0d\u4e00\u81f4\uff09/output.txt": "6bedb720b4124959b1a6b3980ef2490f4b6137e5fd44c887648a08ab097b105d",
+  "Liger-Kernel VESPO\uff08vLLM token_mask\u306elog(0)\u306b\u3088\u308b\u52fe\u914d\u6d88\u5931\uff09/output.txt": "71bd33b56357928b2c55cb11ab86ecdeb6fcbb407161c09ebeefbcfbb515f4d8",
   "LiveCodeBench\uff08\u5165\u529b\u30a8\u30b3\u30fc\u9664\u5916\u306b\u3088\u308b\u5206\u6bcd\u7e2e\u5c0f\u30fbpass@k\u672a\u30ac\u30fc\u30c9\uff09/output.txt": "4bf566070e69f4bc898a04f54c3752e2fe16807b5bf10f3ef1c89ba518aaa577",
   "Llama 2\uff1a Open Foundation and Fine-Tuned Chat Models/output.txt": "33c66c4564214fe18c1a8d3fb12e461290df5e96fa12b344f880b50075e70d97",
   "Llama 4\uff08NoPE\u6e29\u5ea6\u8abf\u6574\u306e\u4f4d\u7f6eID\u7121\u8996\uff09/output.txt": "54c5526e1f1470404b3e86d999be54a85bb7c233c9870edd7c6667276e9698f5",
@@ -53,6 +56,8 @@
   "On the difficulty of training Recurrent Neural Networks/matrix.json": "5bc650598a20418553494a0938a7e8e2d6d01f467a35de6ce1b19397963b3f51",
   "On the difficulty of training Recurrent Neural Networks/result.json": "97550421e732dbdb3762b8d682b9dde4f0ae0e0b25603cd1a7676faa3c9766f1",
   "On the difficulty of training Recurrent Neural Networks/threads.json": "97d0fab30342aa1cd69536fa78ffa2842cb1154282d14a1c04bb4db3515ab57f",
+  "PEFT DoRA\uff08lora_dropout\u4f75\u7528\u6642\u306e\u30d9\u30fc\u30b9\u7d4c\u8def\u4e8c\u91cd\u8a08\u7b97\uff09/output.txt": "30b493e43bb2d654380de8cbe5f10e9a449c306e08edfcbaafe76f202f4b5527",
+  "PEFT OFT\u30fbPSoft\uff08Cayley-Neumann\u5c55\u958b\u306eoff-by-one\uff09/output.txt": "af3382eb7f0295a534c44469594ff9719d8c32b03853ae641a19b4e8644ac6eb",
   "Phi-4-multimodal\uff08\u97f3\u58f0\u30a8\u30f3\u30b3\u30fc\u30c0\u306e\u30de\u30b9\u30af\u7834\u68c4\uff09/output.txt": "7c0d5a410f04579a5eed4843777c8468f9d2b26e1ecfdc50c3cabff9da1f4b87",
   "Provably Robust DPO\uff08rDPO\u640d\u5931\u306e\u975e\u6709\u754c\u6027\uff09/output.txt": "8da16e335a27767f05f8df4dbaaf402ecf8a0427eb0309be281fdc967b860172",
   "PyTorch CPU Fused Adam\u30fbAdamW\uff08\u975e\u9023\u7d9a\u30c6\u30f3\u30bd\u30eb\uff09/output.txt": "ef5205fa50803142715489f2fb8565747dcf7c0663454daad1696f124aa1444b",
@@ -83,5 +88,6 @@
   "bitsandbytes Triton 8-bit \u6700\u9069\u5316\u5668\uff08Lion\u30fbAdagrad\u306e\u6e1b\u8870\u5165\u308c\u66ff\u308f\u308a\uff09/output.txt": "b74b09a1d75c48d762b2ca94d051d7c89f28c9d0d69c499518a745baa3bcd1a9",
   "expected.txt": "ba187752cca3d371d3df67aff25b764241a225f8f850b39daa4fe968f242bc40",
   "identities.txt": "a1b4369fc3cca4cc665908808e39c99e6b5553d2561ba295b7acb1d53dce36de",
-  "schema/case.schema.json": "81fff97c7433022adf911d614d53579b9f78438ee6f9ee2eb952a6a7f5d8169f"
+  "schema/case.schema.json": "81fff97c7433022adf911d614d53579b9f78438ee6f9ee2eb952a6a7f5d8169f",
+  "verl\uff08rollout_rs K1\u68c4\u5374\u30b5\u30f3\u30d7\u30ea\u30f3\u30b0\u306e\u5883\u754c\u53cd\u8ee2\uff09/output.txt": "050c5dab61b5a2c72d6e524dfcea075a3e3bf08dff34a38c40f24e47a8630217"
 }

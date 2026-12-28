@@ -1,0 +1,29 @@
+{
+  "title": "verl（rollout_rs K1棄却サンプリングの境界反転）",
+  "category": "implementation",
+  "source_url": "https://github.com/volcengine/verl/blob/5b337616684d54adbecea4186599725c6c9ce13b/verl/trainer/ppo/rollout_corr_helper.py#L264-L352",
+  "pinned_ref": "volcengine/verl@5b337616684d54adbecea4186599725c6c9ce13b",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "For threshold '0.6_1.6', rho=0.61 is rejected and rho=1.62 is kept; for doc example '0.6_1.4', the effective kept interval is [0.7143, 1.6667] instead of [0.6, 1.4].",
+    "control": "Ratio rho=1.0 is kept identically under both original and inverted bounds.",
+    "data_integrity": "Pure stdlib math mirror of rollout_corr_helper.py:265,303-304,315-319,326-333,345-352; separately executed via stubbed live module."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "rollout_rs='token_k1' (and seq_sum_k1 / seq_mean_k1) with threshold 'lower_upper' keeps tokens/sequences where lower <= pi_train/pi_rollout <= upper.",
+    "corrected_statement": "Comparing token_k1 = -log(pi_train/pi_rollout) against [log(lower), log(upper)] actually enforces 1/upper <= pi_train/pi_rollout <= 1/lower."
+  }
+}

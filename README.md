@@ -12,7 +12,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で調べ
 
 **数値計算の検証**　[LayerNorm](Layer%20Normalization/) · [RMSNorm](Root%20Mean%20Square%20Layer%20Normalization/) · [PyTorch RMSNorm](PyTorch%20RMSNorm%EF%BC%88%E4%BA%8C%E4%B9%97%E5%92%8C%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%95%E3%83%AD%E3%83%BC%EF%BC%89/) · [Gradient Clipping](On%20the%20difficulty%20of%20training%20Recurrent%20Neural%20Networks/) · [Cross Entropy](Cross%20Entropy%20Loss/) · [AdamW](Decoupled%20Weight%20Decay%20Regularization/)
 
-[検算手順と対象バージョン](REPRODUCE.md) · `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims` で全60件・検証画像・SHA-256改ざん検知・数値主張アサーション・標準ライブラリ検算を一括検証できる。さらに GitHub Actions の [Formal Verify](.github/workflows/formal-verify.yml) で **Lean 4.36.0**（`formal/lean/` 25ファイル・`sorry` ゼロ・標準公理のみ）、**Rocq / Coq**（`formal/rocq/` 12ファイル・公理ゼロ）、**Z3 SMT**（`formal/z3/verify_all.py`）が自動実行され、全60件に明示的な `verdict`（`lean4-verified` 24件 / `empirical-only` 36件）を必須化している。探索的な検証記録。後年のライブラリに生じる現象、既報、論文の仮定・掲載表に関する反例を含む。個々の事例から研究不正、実運用での頻度、論文の性能値への影響は判断しない。
+[検算手順と対象バージョン](REPRODUCE.md) · `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims` で全66件・検証画像・SHA-256改ざん検知・数値主張アサーション・標準ライブラリ検算を一括検証できる。さらに GitHub Actions の [Formal Verify](.github/workflows/formal-verify.yml) で **Lean 4.36.0**（`formal/lean/` 25ファイル・`sorry` ゼロ・標準公理のみ）、**Rocq / Coq**（`formal/rocq/` 12ファイル・公理ゼロ）、**Z3 SMT**（`formal/z3/verify_all.py`）が自動実行され、全66件に明示的な `verdict`（`lean4-verified` 24件 / `empirical-only` 42件）を必須化している。探索的な検証記録。後年のライブラリに生じる現象、既報、論文の仮定・掲載表に関する反例を含む。個々の事例から研究不正、実運用での頻度、論文の性能値への影響は判断しない。
 
 ## 正規化・損失・最適化
 
@@ -27,6 +27,8 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で調べ
 - [bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）](bitsandbytes%20Triton%208-bit%20%E6%9C%80%E9%81%A9%E5%8C%96%E5%99%A8%EF%BC%88Lion%E3%83%BBAdagrad%E3%81%AE%E6%B8%9B%E8%A1%B0%E5%85%A5%E3%82%8C%E6%9B%BF%E3%82%8F%E3%82%8A%EF%BC%89/) — `OPTIMIZER_ID == 2` の誤記でLionとAdagradの重み減衰が入れ替わる。
 - [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) — docstringの特異値範囲 `Uniform(0.5, 1.5)` が自身の5ステップ反復で不成立。
 
+- [Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）](Liger-Kernel%20FusedLinearCrossEntropy%EF%BC%88%E5%87%8D%E7%B5%90%E5%85%A5%E5%8A%9B%E3%81%A7%E3%81%AE%E5%8B%BE%E9%85%8D%E6%B6%88%E5%A4%B1%EF%BC%89/) — `grad_weight` / `grad_bias` が `weight.requires_grad` ではなく `_input.requires_grad` でゲートされ、凍結特徴上のヘッド学習で勾配が `None` になる。
+
 ## Attention・位置表現・適応
 
 - [GQA](GQA%EF%BC%9A%20Training%20Generalized%20Multi-Query%20Transformer%20Models%20from%20Multi-Head%20Checkpoints/) — 機能が同じ2つのモデルでも、鍵の平均化後に出力が変わる。
@@ -40,6 +42,9 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で調べ
 - [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE%E3%83%BBGPT-OSS%EF%BC%88%E3%83%91%E3%83%83%E3%82%AF%E7%B3%BB%E5%88%97%E3%81%AE%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/) — `position_ids` 未渡しによりパック系列で文書境界を越えて注意が漏れる（関連 #51072）。
 
 - [PyTorch MultiheadAttention（need_weightsによるNaN・0反転）](PyTorch%20MultiheadAttention%EF%BC%88need_weights%E3%81%AB%E3%82%88%E3%82%8BNaN%E3%83%BB0%E5%8F%8D%E8%BB%A2%EF%BC%89/) — `need_weights` の切り替えで全マスク行の出力が `NaN` と `0.0` に反転する。
+
+- [PEFT DoRA（lora_dropout併用時のベース経路二重計算）](PEFT%20DoRA%EF%BC%88lora_dropout%E4%BD%B5%E7%94%A8%E6%99%82%E3%81%AE%E3%83%99%E3%83%BC%E3%82%B9%E7%B5%8C%E8%B7%AF%E4%BA%8C%E9%87%8D%E8%A8%88%E7%AE%97%EF%BC%89/) — 訓練時に `lora_dropout > 0` を指定すると、DoRA が `base_layer(x_drop)` を再計算しつつ未ドロップの `base_layer(x)` を加算する。
+- [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT%E3%83%BBPSoft%EF%BC%88Cayley-Neumann%E5%B1%95%E9%96%8B%E3%81%AEoff-by-one%EF%BC%89/) — `range(3, num_neumann_terms - 1)` の off-by-one により、`t=5` が4次多項式になり直交性誤差が約437倍に悪化する。
 
 ## マルチモーダル・音声
 
@@ -78,6 +83,10 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で調べ
 - [Differential Transformer](Differential%20Transformer/) — 鍵の複製順で差分の相手が変わる。
 - [ORPO](ORPO%EF%BC%9A%20Monolithic%20Preference%20Optimization%20without%20Reference%20Model/) — 右端にPADを足すだけで選好の順序が逆転する。
 - [DeepScaleR / verl](DeepScaleR%EF%BC%9A%20Surpassing%20O1-Preview%20with%20a%201.5B%20Model%20by%20Scaling%20RL/) — 分割に依存する勾配。
+
+- [verl（rollout_rs K1棄却サンプリングの境界反転）](verl%EF%BC%88rollout_rs%20K1%E6%A3%84%E5%8D%B4%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%AE%E5%A2%83%E7%95%8C%E5%8F%8D%E8%BB%A2%EF%BC%89/) — `token_k1 = -log_ratio` を `[log(lower), log(upper)]` と直接比較するため、非対称な比の閾値が逆数側へ反転する。
+- [Liger-Kernel LUSPO（パディング混入と正規化不一致）](Liger-Kernel%20LUSPO%EF%BC%88%E3%83%91%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E6%B7%B7%E5%85%A5%E3%81%A8%E6%AD%A3%E8%A6%8F%E5%8C%96%E4%B8%8D%E4%B8%80%E8%87%B4%EF%BC%89/) — `loss_type="luspo"` が `per_token_loss` に `attention_mask` を掛けず、`token` レベルや `beta != 0` でパディングが混入する。
+- [Liger-Kernel VESPO（vLLM token_maskのlog(0)による勾配消失）](Liger-Kernel%20VESPO%EF%BC%88vLLM%20token_mask%E3%81%AElog%280%29%E3%81%AB%E3%82%88%E3%82%8B%E5%8B%BE%E9%85%8D%E6%B6%88%E5%A4%B1%EF%BC%89/) — `vllm_is_ratio == 0` のトークンをマスクせず `log()` に通すため、系列全体の `phi_seq` と損失がゼロに崩壊する。
 
 ## ベンチマーク・採点
 

@@ -1,0 +1,32 @@
+{
+  "title": "Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）",
+  "category": "implementation",
+  "source_url": "https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/ops/fused_linear_cross_entropy.py#L89-L124",
+  "pinned_ref": "linkedin/Liger-Kernel@b8acbbef029e0ee1de00a2b04c4c858d924387cf",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Real Triton kernel (TRITON_INTERPRET=1): frozen input gives correct loss (3.55316162 vs ref 3.55316138) but weight.grad is None.",
+    "control": "With input.requires_grad=True, loss=2.46544027 and |weight.grad| matches ref within 2.980e-08.",
+    "data_integrity": "Mirrors fused_linear_cross_entropy.py:89-90,114-124; live kernel verified separately via TRITON_INTERPRET=1."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "FusedLinearCrossEntropy computes weight/bias gradients whenever weight.requires_grad=True.",
+    "corrected_statement": "The backward path gates grad_weight/grad_bias on input_requires_grad, silently returning None when training only the head on frozen features."
+  },
+  "upstream_links": [
+    "https://github.com/linkedin/Liger-Kernel/issues/1644"
+  ]
+}

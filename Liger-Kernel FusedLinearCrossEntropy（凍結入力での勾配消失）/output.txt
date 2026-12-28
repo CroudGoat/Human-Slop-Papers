@@ -1,0 +1,3 @@
+frozen input, trainable head  : grad_weight=None     grad_bias=None    
+normal input, trainable head  : grad_weight=computed grad_bias=computed
+trainable input, frozen head  : grad_weight=None     grad_bias=None    

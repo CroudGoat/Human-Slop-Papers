@@ -13,7 +13,7 @@
 - [scripts/validate.py](scripts/validate.py): Zero-dependency repository and reproducer validator
 - [scripts/new_case.py](scripts/new_case.py): CLI scaffolding helper for new cases
 
-## Cases (60)
+## Cases (66)
 - [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE・GPT-OSS（パック系列の文書間リーク）/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/51072
 - [Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting](Autoformer%EF%BC%9A%20Decomposition%20Transformers%20with%20Auto-Correlation%20for%20Long-Term%20Series%20Forecasting/README.md) [implementation | known-limitation | stdlib] — https://arxiv.org/abs/2106.13008
 - [Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts](Auxiliary-Loss-Free%20Load%20Balancing%20Strategy%20for%20Mixture-of-Experts/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2408.15664
@@ -36,6 +36,9 @@
 - [HuggingFace's Transformers: State-of-the-art Natural Language Processing](HuggingFace%27s%20Transformers%EF%BC%9A%20State-of-the-art%20Natural%20Language%20Processing/README.md) [implementation | upstream-reported | external-data] — https://arxiv.org/abs/1910.03771
 - [Instruction-Following Evaluation for Large Language Models](Instruction-Following%20Evaluation%20for%20Large%20Language%20Models/README.md) [benchmark | upstream-reported | external-data] — https://arxiv.org/abs/2311.07911
 - [Layer Normalization](Layer%20Normalization/README.md) [numerics | upstream-reported | torch-cpu] — https://arxiv.org/abs/1607.06450
+- [Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）](Liger-Kernel%20FusedLinearCrossEntropy（凍結入力での勾配消失）/README.md) [implementation | upstream-reported | stdlib] — https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/ops/fused_linear_cross_entropy.py#L89-L124
+- [Liger-Kernel LUSPO（パディング混入と正規化不一致）](Liger-Kernel%20LUSPO（パディング混入と正規化不一致）/README.md) [implementation | upstream-reported | torch-cpu] — https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/chunked_loss/grpo_loss.py#L246-L249
+- [Liger-Kernel VESPO（vLLM token_maskのlog(0)による勾配消失）](Liger-Kernel%20VESPO（vLLM%20token_maskのlog(0)による勾配消失）/README.md) [implementation | upstream-reported | torch-cpu] — https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/chunked_loss/grpo_loss.py#L42-L44
 - [LiveCodeBench（入力エコー除外による分母縮小・pass@k未ガード）](LiveCodeBench（入力エコー除外による分母縮小・pass@k未ガード）/README.md) [benchmark | upstream-reported | external-data] — https://github.com/LiveCodeBench/LiveCodeBench/issues/158
 - [Llama 2： Open Foundation and Fine-Tuned Chat Models](Llama%202%EF%BC%9A%20Open%20Foundation%20and%20Fine-Tuned%20Chat%20Models/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2307.09288
 - [Llama 4（NoPE温度調整の位置ID無視）](Llama%204（NoPE温度調整の位置ID無視）/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/llama4/modeling_llama4.py#L360-L367
@@ -51,6 +54,8 @@
 - [Nemotron ASR Streaming（チャンク0有効フレーム欠落・マスク反転）](Nemotron%20ASR%20Streaming（チャンク0有効フレーム欠落・マスク反転）/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/pull/48817
 - [ORPO: Monolithic Preference Optimization without Reference Model](ORPO%EF%BC%9A%20Monolithic%20Preference%20Optimization%20without%20Reference%20Model/README.md) [implementation | upstream-reported | root-stdlib] — https://arxiv.org/abs/2403.07691
 - [On the difficulty of training Recurrent Neural Networks](On%20the%20difficulty%20of%20training%20Recurrent%20Neural%20Networks/README.md) [numerics | upstream-reported | torch-cpu] — https://arxiv.org/abs/1211.5063
+- [PEFT DoRA（lora_dropout併用時のベース経路二重計算）](PEFT%20DoRA（lora_dropout併用時のベース経路二重計算）/README.md) [implementation | unreported | torch-cpu] — https://github.com/huggingface/peft/blob/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af/src/peft/tuners/lora/variants.py#L241-L247
+- [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT・PSoft（Cayley-Neumann展開のoff-by-one）/README.md) [math | unreported | torch-cpu] — https://github.com/huggingface/peft/blob/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af/src/peft/tuners/oft/layer.py#L145-L158
 - [Phi-4-multimodal（音声エンコーダのマスク破棄）](Phi-4-multimodal（音声エンコーダのマスク破棄）/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/phi4_multimodal/modeling_phi4_multimodal.py#L1029
 - [Provably Robust DPO（rDPO損失の非有界性）](Provably%20Robust%20DPO（rDPO損失の非有界性）/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2403.00409
 - [PyTorch CPU Fused Adam・AdamW（非連続テンソル）](PyTorch%20CPU%20Fused%20Adam・AdamW（非連続テンソル）/README.md) [implementation | upstream-reported | torch-cpu] — https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html
@@ -74,3 +79,4 @@
 - [Universal Speculative Decoding（LM Head置換とID空間混在）](Universal%20Speculative%20Decoding（LM%20Head置換とID空間混在）/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/candidate_generator.py#L724-L740
 - [WizardLM： Empowering Large Pre-Trained Language Models to Follow Complex Instructions](WizardLM%EF%BC%9A%20Empowering%20Large%20Pre-Trained%20Language%20Models%20to%20Follow%20Complex%20Instructions/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2304.12244
 - [bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）](bitsandbytes%20Triton%208-bit%20最適化器（Lion・Adagradの減衰入れ替わり）/README.md) [implementation | unreported | stdlib] — https://github.com/bitsandbytes-foundation/bitsandbytes/blob/43bbf8bdef94f0120dba1a7180fd4baa9e077f04/bitsandbytes/backends/triton/kernels_optim.py
+- [verl（rollout_rs K1棄却サンプリングの境界反転）](verl（rollout_rs%20K1棄却サンプリングの境界反転）/README.md) [implementation | unreported | stdlib] — https://github.com/volcengine/verl/blob/5b337616684d54adbecea4186599725c6c9ce13b/verl/trainer/ppo/rollout_corr_helper.py#L264-L352

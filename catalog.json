@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 60,
+  "count": 66,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -257,6 +257,42 @@
       "repro_kind": "torch-cpu"
     },
     {
+      "folder": "Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）",
+      "title": "Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）",
+      "category": "implementation",
+      "status": "upstream-reported",
+      "source_url": "https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/ops/fused_linear_cross_entropy.py#L89-L124",
+      "pinned_ref": "linkedin/Liger-Kernel@b8acbbef029e0ee1de00a2b04c4c858d924387cf",
+      "upstream_links": [
+        "https://github.com/linkedin/Liger-Kernel/issues/1644"
+      ],
+      "repro_kind": "stdlib"
+    },
+    {
+      "folder": "Liger-Kernel LUSPO（パディング混入と正規化不一致）",
+      "title": "Liger-Kernel LUSPO（パディング混入と正規化不一致）",
+      "category": "implementation",
+      "status": "upstream-reported",
+      "source_url": "https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/chunked_loss/grpo_loss.py#L246-L249",
+      "pinned_ref": "linkedin/Liger-Kernel@b8acbbef029e0ee1de00a2b04c4c858d924387cf",
+      "upstream_links": [
+        "https://github.com/linkedin/Liger-Kernel/issues/1710"
+      ],
+      "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "Liger-Kernel VESPO（vLLM token_maskのlog(0)による勾配消失）",
+      "title": "Liger-Kernel VESPO（vLLM token_maskのlog(0)による勾配消失）",
+      "category": "implementation",
+      "status": "upstream-reported",
+      "source_url": "https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/chunked_loss/grpo_loss.py#L42-L44",
+      "pinned_ref": "linkedin/Liger-Kernel@b8acbbef029e0ee1de00a2b04c4c858d924387cf",
+      "upstream_links": [
+        "https://github.com/linkedin/Liger-Kernel/issues/1783"
+      ],
+      "repro_kind": "torch-cpu"
+    },
+    {
       "folder": "LiveCodeBench（入力エコー除外による分母縮小・pass@k未ガード）",
       "title": "LiveCodeBench（入力エコー除外による分母縮小・pass@k未ガード）",
       "category": "benchmark",
@@ -424,6 +460,28 @@
         "https://github.com/pytorch/pytorch/issues/169237",
         "https://github.com/pytorch/pytorch/issues/193006"
       ],
+      "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "PEFT DoRA（lora_dropout併用時のベース経路二重計算）",
+      "title": "PEFT DoRA（lora_dropout併用時のベース経路二重計算）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/peft/blob/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af/src/peft/tuners/lora/variants.py#L241-L247",
+      "pinned_ref": "peft@ffbece50fa9bb146853a28e92e5cc4cb9f4a31af",
+      "upstream_links": [
+        "https://github.com/huggingface/peft/issues/4381"
+      ],
+      "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）",
+      "title": "PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/peft/blob/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af/src/peft/tuners/oft/layer.py#L145-L158",
+      "pinned_ref": "peft@ffbece50fa9bb146853a28e92e5cc4cb9f4a31af",
+      "upstream_links": [],
       "repro_kind": "torch-cpu"
     },
     {
@@ -679,6 +737,16 @@
       "upstream_links": [
         "https://github.com/bitsandbytes-foundation/bitsandbytes/issues/1992"
       ],
+      "repro_kind": "stdlib"
+    },
+    {
+      "folder": "verl（rollout_rs K1棄却サンプリングの境界反転）",
+      "title": "verl（rollout_rs K1棄却サンプリングの境界反転）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/volcengine/verl/blob/5b337616684d54adbecea4186599725c6c9ce13b/verl/trainer/ppo/rollout_corr_helper.py#L264-L352",
+      "pinned_ref": "volcengine/verl@5b337616684d54adbecea4186599725c6c9ce13b",
+      "upstream_links": [],
       "repro_kind": "stdlib"
     }
   ]
