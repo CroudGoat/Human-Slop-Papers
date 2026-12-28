@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 57,
+  "count": 60,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -595,6 +595,16 @@
       "repro_kind": "stdlib"
     },
     {
+      "folder": "Transformers Assisted Decoding（mm_token_type_ids未拡張）",
+      "title": "Transformers Assisted Decoding（mm_token_type_ids未拡張）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/candidate_generator.py#L1744",
+      "pinned_ref": "transformers==5.24.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
       "folder": "Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）",
       "title": "Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）",
       "category": "implementation",
@@ -604,6 +614,18 @@
       "upstream_links": [
         "https://github.com/huggingface/transformers/issues/48039",
         "https://github.com/huggingface/transformers/issues/50051"
+      ],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Transformers Beam Search（pad_token_id=0のfalsy誤判定）",
+      "title": "Transformers Beam Search（pad_token_id=0のfalsy誤判定）",
+      "category": "implementation",
+      "status": "upstream-reported",
+      "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/utils.py#L3680",
+      "pinned_ref": "transformers==5.24.1",
+      "upstream_links": [
+        "https://github.com/huggingface/transformers/issues/50857"
       ],
       "repro_kind": "external-data"
     },
@@ -623,6 +645,16 @@
       "category": "implementation",
       "status": "unreported",
       "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/utils.py#L3038-L3120",
+      "pinned_ref": "transformers==5.24.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Universal Speculative Decoding（LM Head置換とID空間混在）",
+      "title": "Universal Speculative Decoding（LM Head置換とID空間混在）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/candidate_generator.py#L724-L740",
       "pinned_ref": "transformers==5.24.1",
       "upstream_links": [],
       "repro_kind": "external-data"

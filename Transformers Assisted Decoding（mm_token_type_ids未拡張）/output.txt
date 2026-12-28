@@ -1,0 +1,10 @@
+======================================================================
+F1: mm_token_type_ids not extended in assisted decoding
+======================================================================
+  forward input_ids (1, 4) mm_token_type_ids (1, 4)
+  forward input_ids (1, 1) mm_token_type_ids (1, 1)
+  non-assisted control OK [[1, 2, 3, 4, 5, 5]]
+  forward input_ids (1, 4) mm_token_type_ids (1, 4)
+  forward input_ids (1, 5) mm_token_type_ids (1, 4)
+  assisted FAILED shape assertion: (torch.Size([1, 4]), torch.Size([1, 5]))
+  _prepare_token_type_ids left mm shape (1, 4) moe_mm shape (1, 4) expected (1,7)

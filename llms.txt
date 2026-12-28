@@ -13,7 +13,7 @@
 - [scripts/validate.py](scripts/validate.py): Zero-dependency repository and reproducer validator
 - [scripts/new_case.py](scripts/new_case.py): CLI scaffolding helper for new cases
 
-## Cases (57)
+## Cases (60)
 - [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE・GPT-OSS（パック系列の文書間リーク）/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/51072
 - [Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting](Autoformer%EF%BC%9A%20Decomposition%20Transformers%20with%20Auto-Correlation%20for%20Long-Term%20Series%20Forecasting/README.md) [implementation | known-limitation | stdlib] — https://arxiv.org/abs/2106.13008
 - [Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts](Auxiliary-Loss-Free%20Load%20Balancing%20Strategy%20for%20Mixture-of-Experts/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2408.15664
@@ -66,8 +66,11 @@
 - [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](Switch%20Transformers%EF%BC%9A%20Scaling%20to%20Trillion%20Parameter%20Models%20with%20Simple%20and%20Efficient%20Sparsity/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2101.03961
 - [SynthID Text Watermark（Assisted Decodingでの透かし崩壊）](SynthID%20Text%20Watermark（Assisted%20Decodingでの透かし崩壊）/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/50051
 - [Top-H Decoding： Adapting the Creativity and Coherence with Bounded Entropy in Text Generation](Top-H%20Decoding%EF%BC%9A%20Adapting%20the%20Creativity%20and%20Coherence%20with%20Bounded%20Entropy%20in%20Text%20Generation/README.md) [implementation | unreported | stdlib] — https://arxiv.org/abs/2509.02510
+- [Transformers Assisted Decoding（mm_token_type_ids未拡張）](Transformers%20Assisted%20Decoding（mm_token_type_ids未拡張）/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/candidate_generator.py#L1744
 - [Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）](Transformers%20Assisted%20Decoding（stop_strings超過・Prompt%20Lookup候補禁止）/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/48039
+- [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search（pad_token_id=0のfalsy誤判定）/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/utils.py#L3680
 - [Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）](Transformers%20SDPA%20Backend（s_aux%20Attention%20Sinkの無警告破棄）/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/integrations/sdpa_attention.py
 - [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing（BOS→PAD未復元）/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/utils.py#L3038-L3120
+- [Universal Speculative Decoding（LM Head置換とID空間混在）](Universal%20Speculative%20Decoding（LM%20Head置換とID空間混在）/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/candidate_generator.py#L724-L740
 - [WizardLM： Empowering Large Pre-Trained Language Models to Follow Complex Instructions](WizardLM%EF%BC%9A%20Empowering%20Large%20Pre-Trained%20Language%20Models%20to%20Follow%20Complex%20Instructions/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2304.12244
 - [bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）](bitsandbytes%20Triton%208-bit%20最適化器（Lion・Adagradの減衰入れ替わり）/README.md) [implementation | unreported | stdlib] — https://github.com/bitsandbytes-foundation/bitsandbytes/blob/43bbf8bdef94f0120dba1a7180fd4baa9e077f04/bitsandbytes/backends/triton/kernels_optim.py

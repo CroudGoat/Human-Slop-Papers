@@ -1,0 +1,5 @@
+generated sequence: [[0, 1, 0, 4, 4, 4]]
+_MapInputEmbedding.forward calls (input_ids, map_before): [([[5]], False), ([[3, 5]], False)]
+pruned index -> original assistant id: {0: 5, 1: 3, 2: 2, 3: 1}
+multi-token call input [[3, 5]] had map_before=False; token 3 is a pruned index,
+  but map=False embeds original row 3 instead of mapped assistant id 1

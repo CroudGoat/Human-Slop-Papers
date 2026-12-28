@@ -1,0 +1,27 @@
+{
+  "title": "Transformers Beam Search（pad_token_id=0のfalsy誤判定）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/utils.py#L3680",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "upstream-reported",
+  "upstream_links": [
+    "https://github.com/huggingface/transformers/issues/50857"
+  ],
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires transformers==5.24.1 not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With pad_token_id=0 and eos_token_id=2, early-finished row0 becomes [1,2,2,2,2] (trailing EOS=2 instead of PAD=0).",
+    "control": "With pad_token_id=7, identical beam run produces [1,2,7,7,7] as expected.",
+    "data_integrity": "output.txt records sequences and beam_indices for both pad_token_id=0 and pad_token_id=7."
+  }
+}

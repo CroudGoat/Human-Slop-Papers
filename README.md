@@ -11,7 +11,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で調べ
 
 **数値計算の検証**　[LayerNorm](Layer%20Normalization/) · [RMSNorm](Root%20Mean%20Square%20Layer%20Normalization/) · [PyTorch RMSNorm](PyTorch%20RMSNorm%EF%BC%88%E4%BA%8C%E4%B9%97%E5%92%8C%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%95%E3%83%AD%E3%83%BC%EF%BC%89/) · [Gradient Clipping](On%20the%20difficulty%20of%20training%20Recurrent%20Neural%20Networks/) · [Cross Entropy](Cross%20Entropy%20Loss/) · [AdamW](Decoupled%20Weight%20Decay%20Regularization/)
 
-[検算手順と対象バージョン](REPRODUCE.md) · `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims` でリポジトリ全体・検証画像・SHA-256改ざん検知・標準ライブラリ検算を一括検証できる。全57件に数値検証・対照条件・実データ駆動の `verification.svg`・データ整合性チェック（`evidence` フィールド）を収録している。探索的な検証記録。後年のライブラリに生じる現象、既報、論文の仮定・掲載表に関する反例を含む。個々の事例から研究不正、実運用での頻度、論文の性能値への影響は判断しない。
+[検算手順と対象バージョン](REPRODUCE.md) · `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims` でリポジトリ全体・検証画像・SHA-256改ざん検知・標準ライブラリ検算を一括検証できる。全60件に数値検証・対照条件・実データ駆動の `verification.svg`・データ整合性チェック（`evidence` フィールド）を収録している。探索的な検証記録。後年のライブラリに生じる現象、既報、論文の仮定・掲載表に関する反例を含む。個々の事例から研究不正、実運用での頻度、論文の性能値への影響は判断しない。
 
 ## 正規化・損失・最適化
 
@@ -63,6 +63,10 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で調べ
 - [Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）](Transformers%20Assisted%20Decoding%EF%BC%88stop_strings%E8%B6%85%E9%81%8E%E3%83%BBPrompt%20Lookup%E5%80%99%E8%A3%9C%E7%A6%81%E6%AD%A2%EF%BC%89/) — ブロック途中の `stop_strings` 無視（既報 #48039）と偽ロジットによる候補禁止。
 - [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/) — BOS を PAD に置換したまま復元せず空白も削除する。
 - [SynthID Text Watermark（Assisted Decodingでの透かし崩壊）](SynthID%20Text%20Watermark%EF%BC%88Assisted%20Decoding%E3%81%A7%E3%81%AE%E9%80%8F%E3%81%8B%E3%81%97%E5%B4%A9%E5%A3%8A%EF%BC%89/) — 棄却ドラフトが透かし履歴を汚染する（既報 #50051）。
+
+- [Universal Speculative Decoding（LM Head置換とID空間混在）](Universal%20Speculative%20Decoding%EF%BC%88LM%20Head%E7%BD%AE%E6%8F%9B%E3%81%A8ID%E7%A9%BA%E9%96%93%E6%B7%B7%E5%9C%A8%EF%BC%89/) — 剪定済み LM head の置換と `_MapInputEmbedding` のID空間混在で無損失性が崩れる。
+- [Transformers Assisted Decoding（mm_token_type_ids未拡張）](Transformers%20Assisted%20Decoding%EF%BC%88mm_token_type_ids%E6%9C%AA%E6%8B%A1%E5%BC%B5%EF%BC%89/) — assisted decoding で `mm_token_type_ids` が未拡張のまま渡され形状不一致になる。
+- [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/) — `pad_token_id=0` が falsy 判定され終了済み系列が EOS で埋まる（既報 #50857）。
 
 ## MoE・学習処理
 

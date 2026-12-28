@@ -1,0 +1,24 @@
+{
+  "title": "Universal Speculative Decoding（LM Head置換とID空間混在）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/candidate_generator.py#L724-L740",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro_usd.py"
+    ],
+    "expected_file": "usd.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires transformers==5.24.1 not installed in default CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Mapped target logits are [1.0, 3.0, 2.0, -inf, 4.0] vs expected [1.0, 2.0, 3.0, -inf, 4.0], causing TV=0.146691 (up to 0.38-0.45 depending on hash order). _MapInputEmbedding drops (1,2)->(1,1,4) and embeds wrong row 3 instead of mapped id 1.",
+    "control": "Direct target-id order yields exact [1.0, 2.0, 3.0, -inf, 4.0] with TV=0.0; standard _speculative_sampling math itself is exact.",
+    "data_integrity": "usd.txt and e2e.txt capture both direct mapping checks and end-to-end mixed-ID embedding calls."
+  }
+}
