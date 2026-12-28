@@ -11,8 +11,9 @@
       "repro.py"
     ],
     "expected_file": "output.txt",
-    "deterministic": true,
-    "timeout_sec": 60
+    "deterministic": false,
+    "timeout_sec": 60,
+    "notes": "FP64 unmasked-row max diff (~1e-16) varies slightly across CPU BLAS/PyTorch builds; script asserts NaN/0.0 flip and <1e-12 control."
   },
   "evidence": {
     "visual": "verification.svg",
