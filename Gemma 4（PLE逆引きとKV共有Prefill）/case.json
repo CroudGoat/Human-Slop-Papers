@@ -28,7 +28,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Nonzero pad row triggers RuntimeError on inputs_embeds path; KV-shared PLE-less prefill triggers TypeError: 'NoneType' object is not subscriptable.",
-    "corrected_statement": "Control condition isolating the expected behavior: Zero pad row control succeeds on the identical inputs_embeds call."
+    "false_statement": "Gemma 4 in Transformers 5.24.1 accepts inputs_embeds with any pad-embedding row, and runs a KV-shared prefill with per-layer embeddings disabled (hidden_size_per_layer_input=0).",
+    "corrected_statement": "The PLE reverse lookup must compare against the same scaled pad embedding that the inputs_embeds path carries, and KV-shared layers must not subscript per_layer_inputs when it is None; with a zero pad row the identical inputs_embeds call succeeds."
   }
 }

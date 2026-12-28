@@ -362,9 +362,9 @@
     "PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）": {
       "section": "attn_sae",
       "label_ja": "PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）",
-      "summary_ja": "`range(3, num_neumann_terms - 1)` の off-by-one により、`t=5` が4次多項式になり直交性誤差が約437倍に悪化する。",
+      "summary_ja": "`range(3, num_neumann_terms - 1)` の off-by-one により、`t=5` が4次多項式になり直交性誤差が正しい5項積の約27倍になる。",
       "label_en": "PEFT OFT/PSoft (Cayley-Neumann off-by-one)",
-      "summary_en": "Loop `range(3, num_neumann_terms - 1)` drops one term (`t=5` gives a 4-term polynomial, `t=3 == t=4`), inflating orthogonality error 437x."
+      "summary_en": "Loop `range(3, num_neumann_terms - 1)` drops one term (`t=5` gives a 4-term polynomial, `t=3 == t=4`), raising orthogonality error about 27x in the minimal repro."
     },
     "Phi-4-multimodal（音声エンコーダのマスク破棄）": {
       "section": "multimodal",

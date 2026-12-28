@@ -6,8 +6,7 @@
 
 `huggingface/peft`（commit `ffbece50`）の `variants.py:241-247` は、訓練かつ `lora_dropout` 有効時に `x = dropout(x)` として `base_result = None` を `DoraLinearLayer`（`dora.py:155-165`）へ渡す。その結果、`DoraLinearLayer` が `(mag_norm_scale - 1) * F.linear(x_drop, W)` を返す一方、`Linear.forward` 側は未ドロップの `base_layer(x)`（バイアス込み）を加算する。`ConvNd` 側（`variants.py:451-465`）も同じ構造。
 
-- 実ライブラリ実行（`peft@ffbece50`, `lora_dropout=0.5`, 学習後の `magnitude` 模擬）: 正しい DoRA との最大差 **`0.605240`**
-- 同梱の `repro.py` は上記ロジックの FP64 最小反例であり、ドロップアウト無効対照では `< 1e-12` で一致する。
+`repro.py`（上記ロジックの FP64 最小反例、`p=0.5` の固定マスク）では、正しい DoRA との最大差が **`1.020454`**。ドロップアウト無効の対照は `< 1e-12` で一致する。
 
 隣接する open issue `#4381` は Conv の bf16/fp16 型クラッシュのみを報告しており、本数式不一致は調査時点で未報告。
 

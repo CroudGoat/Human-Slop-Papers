@@ -28,7 +28,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: expand_size=2 yields 0 video feature groups (expected 2) for both glm46v and glm4v.",
-    "corrected_statement": "Control condition isolating the expected behavior: Image features yield 2 groups; video with video_token_id placeholder also yields 2 groups."
+    "false_statement": "GLM-4V and GLM-4.6V beam expansion preserves video features as it does image features.",
+    "corrected_statement": "Expansion must count the placeholder id actually present in input_ids: video frames use image_token_id, so counting video_token_id yields 0 feature groups, while counting a placeholder that occurs yields the expected 2."
   }
 }

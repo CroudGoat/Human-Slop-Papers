@@ -23,7 +23,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Legacy BitLinear (default linear_class='bitlinear') and GGUF F16/F32 converter invert absmean quantization by dividing by weight_scale.",
-    "corrected_statement": "Because absmean scale s multiplies ternary weights during dequantization, dividing by s introduces an exact 1/s^2 scaling error."
+    "false_statement": "The legacy BitLinear (linear_class='bitlinear') and the BitNet GGUF F16/F32 converter dequantize ternary weights with the same weight_scale convention as AutoBitLinear and the GPU kernel.",
+    "corrected_statement": "An absmean weight_scale s must multiply the ternary weights (or output) on dequantization; dividing by s leaves a factor of 1/s^2 (0.25 for s=2)."
   }
 }

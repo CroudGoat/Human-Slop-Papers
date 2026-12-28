@@ -23,8 +23,8 @@
   "verdict": {
     "result": "benchmark-bug-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "Expected invariant fails empirically: 6/9 probes invert: 'CORRECT'->NOT_ATTEMPTED, 'INCORRECT'->NOT_ATTEMPTED, 'NOT_ATTEMPTED'->CORRECT.",
-    "corrected_statement": "Control condition isolating the expected behavior: Single-letter inputs 'A', 'B', 'C' map accurately (3/3 OK).",
+    "false_statement": "openai/simple-evals maps each grader reply to the grade that the reply states.",
+    "corrected_statement": "The grade must be parsed as a whole token, not as the first A, B or C character anywhere in the reply; single-letter replies parse correctly while word replies such as 'CORRECT' are misgraded.",
     "formal_lean": "formal/lean/SimpleQARegex.lean"
   }
 }

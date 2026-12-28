@@ -1,21 +1,34 @@
 ======================================================================
 F2: USD pruned lm-head maps logits to wrong target tokens
 ======================================================================
-target get_vocab order: {'d': 3, 'b': 1, '<unk>': 4, 'c': 2, 'a': 0}
-assistant get_vocab order: {'b': 3, '<unk>': 5, 'a': 1, 'c': 2, 'f': 4, 'e': 0}
-pruned col -> assistant id: [1, 5, 2, 3]
-pruned col -> target id   : [0, 4, 2, 1]
-true target logits (expected): [1.0, 4.0, 3.0, -inf, 2.0]
+target get_vocab order: {'a': 0, 'b': 1, 'c': 2, 'd': 3, '<unk>': 4}
+assistant get_vocab order: {'<unk>': 5, 'b': 3, 'a': 1, 'c': 2, 'e': 0, 'f': 4}
+pruned col -> assistant id: [5, 3, 1, 2]
+pruned col -> target id   : [4, 1, 0, 2]
+true target logits (expected): [3.0, 2.0, 4.0, -inf, 1.0]
 mapped target logits (actual): [1.0, 3.0, 2.0, -inf, 4.0]
 mapping correct? False
 p_target        : [0.4, 0.2, 0.15, 0.05, 0.2]
-output dist (TV): [0.154759, 0.543656, 0.257844, 0.016674, 0.027067] TV= 0.4515
+output dist (TV): [0.26418, 0.073576, 0.648577, 0.003709, 0.009957] TV= 0.498577
+
+-- control: assistant get_vocab order sorted by id --
+assistant get_vocab order: {'e': 0, 'a': 1, 'c': 2, 'b': 3, 'f': 4, '<unk>': 5}
+pruned col -> assistant id: [1, 2, 3, 5]
+pruned col -> target id   : [0, 2, 1, 4]
+true target logits (expected): [1.0, 3.0, 2.0, -inf, 4.0]
+mapped target logits (actual): [1.0, 3.0, 2.0, -inf, 4.0]
+mapping correct? True
+p_target        : [0.4, 0.2, 0.15, 0.05, 0.2]
+output dist (TV): [0.4, 0.2, 0.15, 0.05, 0.2] TV= 0.0
+
+-- sweep: all 24 iteration orders of the 4 shared tokens --
+orders with TV>0: 23 of 24 ; TV range over those: 0.055086 to 0.517038
 
 ======================================================================
 F3: _MapInputEmbedding drops tokens and mis-indexes original assistant ids
 ======================================================================
 after translator init, assistant embedding type: _MapInputEmbedding map flag: False
-map=False input [[0]] -> row 0.0 ; true assistant id for pruned col 0 is 1
-map=True input shape (1, 2) -> embedding output shape (1, 1, 4) (expected [1,2,4]); last-token-only row 2.0
+map=False input [[0]] -> row 0.0 ; true assistant id for pruned col 0 is 5
+map=True input shape (1, 2) -> embedding output shape (1, 1, 4) (expected [1,2,4]); last-token-only row 1.0
 original assistant id 5 with map=True -> IndexError index 5 is out of bounds for dimension 0 with size 4
-overlap mapping tensor length 4 values [1, 5, 2, 3]
+overlap mapping tensor length 4 values [5, 3, 1, 2]

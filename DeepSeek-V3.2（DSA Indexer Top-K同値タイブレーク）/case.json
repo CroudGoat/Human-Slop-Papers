@@ -11,20 +11,20 @@
       "repro.py"
     ],
     "expected_file": "output.txt",
-    "deterministic": true,
+    "deterministic": false,
     "timeout_sec": 60,
-    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI. CPU BLAS/SIMD builds shift values by about 1e-7 (last printed digits); the script asserts the defect threshold and control bound."
   },
   "evidence": {
     "visual": "verification.svg",
     "numeric_check": "Full vs 1-tok cache (L=16): 6.080e-2; chunk2 (L=16): 6.080e-2; chunk3 (L=15): 6.124e-2.",
-    "control": "Setting index_topk=999 (disabling truncation) reduces error to 1.490e-8.",
-    "data_integrity": "output.txt logs 12 same-length seeds plus cache, chunk2, chunk3, and no-truncation control."
+    "control": "With index_topk=999 (truncation disabled) the same cached and chunked comparisons stay below 1e-6 (8.9e-8, 7.5e-8, 8.9e-8).",
+    "data_integrity": "output.txt logs 12 same-length seeds, the cache, chunk2 and chunk3 comparisons, and their matched no-truncation control."
   },
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Full vs 1-tok cache (L=16): 6.080e-2; chunk2 (L=16): 6.080e-2; chunk3 (L=15): 6.124e-2.",
-    "corrected_statement": "Control condition isolating the expected behavior: Setting index_topk=999 (disabling truncation) reduces error to 1.490e-8."
+    "false_statement": "DeepSeek-V3.2 logits for a given prefix do not depend on how it is fed: one pass, token-by-token cached decoding and chunked cached decoding agree.",
+    "corrected_statement": "The DSA indexer must select the same top-k keys for a prefix however it is chunked (for example by a deterministic tie-break over the zero scores left by ReLU); with truncation disabled (index_topk=999) cached and chunked paths match the full forward within 1e-6."
   }
 }

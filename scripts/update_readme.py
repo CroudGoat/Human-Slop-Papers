@@ -11,6 +11,11 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
+if __package__:
+    from .audit_claims import collect_evidence_files
+else:
+    from audit_claims import collect_evidence_files
+
 SYSTEM_DIRS = frozenset({
     ".git",
     ".github",
@@ -112,8 +117,8 @@ def compute_counts(root: Path, cases: list[dict], replications: list[dict]) -> d
     verdicts = collections.Counter(c["verdict"]["result"] for c in cases)
     formal_status = collections.Counter(c["verdict"].get("formal_status", "empirical-only") for c in cases)
     rep_outcomes = collections.Counter(r["outcome"] for r in replications)
-    lean_files = sorted((root / "formal" / "lean").glob("*.lean")) if (root / "formal" / "lean").is_dir() else []
-    rocq_files = sorted((root / "formal" / "rocq").glob("*.v")) if (root / "formal" / "rocq").is_dir() else []
+    lean_files = sorted((root / "formal" / "lean").rglob("*.lean")) if (root / "formal" / "lean").is_dir() else []
+    rocq_files = sorted((root / "formal" / "rocq").rglob("*.v")) if (root / "formal" / "rocq").is_dir() else []
     z3_cases = sum(1 for c in cases if c["verdict"].get("formal_z3"))
     z3_script = root / "formal" / "z3" / "verify_all.py"
     if z3_script.is_file():
@@ -127,6 +132,7 @@ def compute_counts(root: Path, cases: list[dict], replications: list[dict]) -> d
     linked_rocq = sum(1 for c in cases if c["verdict"].get("formal_rocq"))
     return {
         "total": len(cases),
+        "checksums": len(collect_evidence_files(root)),
         "cats": cats,
         "statuses": statuses,
         "repros": repros,
@@ -310,18 +316,21 @@ def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
 def replace_block(text: str, start: str, end: str, replacement: str) -> str:
     si = text.find(start)
     ei = text.find(end)
-    if si == -1 or ei == -1 or ei < si:
-        raise ValueError(f"missing marker pair: {start} ... {end}")
+    if text.count(start) != 1 or text.count(end) != 1 or ei < si:
+        raise ValueError(f"missing or invalid marker pair: {start} ... {end}")
     return text[:si] + replacement + text[ei + len(end):]
 
 
 def render_readme(readme_path: Path, cases: list[dict], replications: list[dict], counts: dict, meta: dict, lang: str) -> str:
+    if not readme_path.is_file():
+        raise ValueError(f"missing README: {readme_path.name}")
     text = readme_path.read_text(encoding="utf-8")
     text = replace_block(text, STATS_START, STATS_END, render_stats_block(counts, lang))
     text = replace_block(text, CATALOG_START, CATALOG_END, render_catalog_block(cases, replications, lang))
-    if SECTIONS_START in text and SECTIONS_END in text:
-        text = replace_block(text, SECTIONS_START, SECTIONS_END, render_sections_block(cases, meta, lang))
-    return text
+    text = replace_block(text, SECTIONS_START, SECTIONS_END, render_sections_block(cases, meta, lang))
+    if lang == "ja":
+        return re.sub(r"全\d+出力ファイルの SHA-256", f"全{counts['checksums']}出力ファイルの SHA-256", text)
+    return re.sub(r"\d+ committed evidence SHA-256 checksums", f"{counts['checksums']} committed evidence SHA-256 checksums", text)
 
 
 def sync_readmes(root: Path, check_only: bool) -> list[str]:
@@ -330,28 +339,25 @@ def sync_readmes(root: Path, check_only: bool) -> list[str]:
     counts = compute_counts(root, cases, replications)
     meta = load_section_meta(root)
     targets = ((root / "README.md", "ja"), (root / "README.en.md", "en"))
-    stale: list[str] = []
+    updates = {}
     for path, lang in targets:
-        if not path.is_file():
-            continue
-        current = path.read_text(encoding="utf-8")
-        updated = render_readme(path, cases, replications, counts, meta, lang)
-        if updated != current:
-            if check_only:
-                stale.append(path.name)
-            else:
-                path.write_text(updated, encoding="utf-8")
+        updates[path] = render_readme(path, cases, replications, counts, meta, lang)
 
     rep_readme = root / "replications" / "README.md"
-    if rep_readme.is_file():
-        current_rep = rep_readme.read_text(encoding="utf-8")
-        if REPLICATIONS_START in current_rep and REPLICATIONS_END in current_rep:
-            updated_rep = replace_block(current_rep, REPLICATIONS_START, REPLICATIONS_END, render_replications_table(replications))
-            if updated_rep != current_rep:
-                if check_only:
-                    stale.append("replications/README.md")
-                else:
-                    rep_readme.write_text(updated_rep, encoding="utf-8")
+    if not rep_readme.is_file():
+        raise ValueError("missing README: replications/README.md")
+    updates[rep_readme] = replace_block(
+        rep_readme.read_text(encoding="utf-8"), REPLICATIONS_START, REPLICATIONS_END,
+        render_replications_table(replications),
+    )
+
+    stale: list[str] = []
+    for path, updated in updates.items():
+        if updated != path.read_text(encoding="utf-8"):
+            if check_only:
+                stale.append(path.relative_to(root).as_posix())
+            else:
+                path.write_text(updated, encoding="utf-8")
     return stale
 
 

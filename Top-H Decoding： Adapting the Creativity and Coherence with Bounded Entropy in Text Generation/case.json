@@ -27,7 +27,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Uniform-1000 alpha=0.873 keeps 415 tokens (41.5% mass) in paper vs 87 (8.7%) in HF/official; coef=1.0 triggers IndexError in 115/200 (57.5%) trials.",
-    "corrected_statement": "Control condition isolating the expected behavior: p=(0.99,0.009,0.001), alpha=0.875 keeps [0,1] (0.9990) in paper vs [0] (0.9900) in HF/official; uniform-100 alpha=0.99 keeps 95 vs 98."
+    "false_statement": "The official Top-H repository and Transformers' TopHLogitsWarper implement Algorithm 1 of arXiv:2509.02510.",
+    "corrected_statement": "A conforming implementation compares the renormalized entropy of the selected set with alpha*H(p_full), removes the violating token and never reads past the top-n slice; both implementations keep 87 tokens instead of 415 on a uniform 1000-way distribution, and the official code can raise IndexError at coef=1.0."
   }
 }

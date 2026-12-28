@@ -7,7 +7,8 @@
 - Result: <!-- counterexample-proven / impl-mismatch-proven / numeric-boundary-proven / benchmark-bug-proven / n/a -->
 - False/mismatched statement: <!-- Exact claim refuted -->
 - Corrected statement: <!-- Positive theorem/invariant holding under explicit assumptions -->
-- Formal verification files: <!-- formal/lean/<Name>.lean, formal/rocq/<Name>.v, formal/z3/verify_all.py -->
+- Formal status (both accepted) — `empirical-only` or `lean4-verified`. For empirical findings, explain why formalization is out of scope.
+- Formal verification files, if applicable: <!-- formal/lean/<Name>.lean, formal/rocq/<Name>.v, formal/z3/verify_all.py -->
 
 ## Category and status
 
@@ -20,7 +21,7 @@
 
 ## Verification output
 
-<!-- Paste the output of `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme` and `python3 scripts/check_formal_axioms.py` (add `--run-torch --strict-torch-diff` for PyTorch cases). -->
+<!-- Paste the output of `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme` and, for proof changes, `python3 scripts/check_formal_axioms.py` (add `--run-torch --strict-torch-diff` for PyTorch cases). -->
 
 ```text
 ```
@@ -33,8 +34,8 @@
 
 For changes that do not add or alter a case, mark inapplicable items "n/a".
 
-- [ ] Explicit `verdict` block (`result`, `false_statement`, `corrected_statement`, `formal_lean`) is declared in `case.json` and passes CI.
-- [ ] Formal proof(s) pass GitHub Actions (`Lean 4` zero `sorry`/`native_decide`, `Rocq/Coq` zero axioms, `Z3` checks).
+- [ ] Explicit `verdict` block (`result`, `false_statement`, `corrected_statement`, `formal_status`) is declared in `case.json` and passes CI.
+- [ ] For `lean4-verified`, `verdict.formal_lean` links a proof unique to the case. Any submitted formal proofs pass GitHub Actions (`Lean 4` zero `sorry`/`native_decide`, `Rocq/Coq` zero axioms, `Z3` checks).
 - [ ] Backed by concrete numeric verification (not logic-only or premise-only criticism).
 - [ ] A matched control is included in both `reproduce.py` and `case.json` (`evidence.control`).
 - [ ] A visual verification artifact (`verification.svg` or `<=1 MB` raster image) is embedded in `README.md` and declared in `evidence.visual`.

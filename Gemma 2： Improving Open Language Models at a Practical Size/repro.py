@@ -27,6 +27,7 @@ cols = {
 }
 print("Recompute mean of displayed 8 scores vs reported Average (8):")
 print(f"{'model':13} {'reported':>8} {'exact mean':>11} {'bounds [mean-0.05, mean+0.05]':>32}  verdict")
+bad = []
 for m, (vals, rep) in cols.items():
     vals = [F(v) for v in vals]
     mean = sum(vals) / len(vals)
@@ -35,6 +36,8 @@ for m, (vals, rep) in cols.items():
     # a reported value r is consistent iff r is the 1-decimal rounding of some
     # value in [lo, hi], i.e. r-0.05 <= hi and r+0.05 > lo (generous closed bounds)
     ok = (rep - F(1, 20)) <= hi and (rep + F(1, 20)) >= lo
+    if not ok:
+        bad.append(m)
     print(f"{m:13} {float(rep):8.1f} {float(mean):11.4f} "
           f"[{float(lo):.3f}, {float(hi):.3f}]  "
           f"{'MATCH' if ok else '*** VIOLATION (reported value unattainable) ***'}")
@@ -45,3 +48,4 @@ print("\nFocus: Gemma-2 2B sum = " +
       str(sum(F(v) for v in cols['Gemma-2 2B'][0]) / 8) +
       " = 50.125; any value rounding to 50.0 must be < 50.05,")
 print("but input rounding bounds force the true mean >= 50.075 -> 50.0 is impossible; 50.1 required.")
+assert bad == ["Gemma-2 2B"]

@@ -11,9 +11,9 @@
       "repro_afmoe.py"
     ],
     "expected_file": "afmoe.txt",
-    "deterministic": true,
+    "deterministic": false,
     "timeout_sec": 60,
-    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI. CPU BLAS/SIMD builds shift values by about 1e-7 (last printed digits); the script asserts the defect threshold and control bound."
   },
   "evidence": {
     "visual": "verification.svg",
@@ -27,7 +27,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: AFMoE doc-B leak across 3 seeds: 0.4088, 0.4229, 0.5486; GPT-OSS doc-B leak: 0.083378 (packed loss 4.864902 vs 4.858781).",
-    "corrected_statement": "Control condition isolating the expected behavior: Explicit block-diagonal mask on AFMoE yields 8.94e-8..2.09e-7; Llama control yields 1.19e-7."
+    "false_statement": "AFMoE and GPT-OSS in Transformers 5.24.1 keep packed documents isolated when position_ids restarts at 0 per document (use_cache=False, no explicit mask), so a later document's logits equal its standalone logits.",
+    "corrected_statement": "create_causal_mask can only detect document boundaries if mask_kwargs forwards position_ids; a block-diagonal causal mask isolates the documents (AFMoE document-B logits then match the standalone run within 2.1e-7)."
   }
 }

@@ -17,7 +17,7 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "For 6 generated tokens, plain makes 6 processor calls vs assisted 13 calls; final context [[19,19,8,23]] vs true suffix [19,8,23,23].",
+    "numeric_check": "For 6 generated tokens, plain decoding makes 6 processor calls and assisted decoding 13; the assisted final context [19,19,8,23] never occurs in the output [30,6,19,8,23,23].",
     "control": "Non-assisted decoding records exactly 1 call per generated token with exact suffix context.",
     "data_integrity": "output.txt logs generated ids, processor call counts, and post-generation n-gram context."
   },
@@ -27,7 +27,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: For 6 generated tokens, plain makes 6 processor calls vs assisted 13 calls; final context [[19,19,8,23]] vs true suffix [19,8,23,23].",
-    "corrected_statement": "Control condition isolating the expected behavior: Non-assisted decoding records exactly 1 call per generated token with exact suffix context."
+    "false_statement": "SynthID watermarking keeps the same n-gram context history under assisted decoding as under plain decoding, with one update per generated token.",
+    "corrected_statement": "Stateful processor history must advance only for committed tokens; for 6 generated tokens plain decoding makes 6 processor calls, while assisted decoding makes 13 and ends with a context that never occurs in its output."
   }
 }

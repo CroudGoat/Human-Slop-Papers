@@ -97,7 +97,9 @@ for (m, n) in [(64, 64), (256, 256), (1024, 1024)]:
     frac_below = (s < 0.5).float().mean().item()
     print(f"{m}x{n}: S' min={s.min():.4f}  max={s.max():.4f}  mean={s.mean():.4f}"
           f"  frac(S' < 0.5)={frac_below:.3f}")
+    assert s.min().item() < 0.5
 print()
 print("tiny singular value lambda0=1e-8 after 5 steps:",
       f"{1e-8 * (A*A)**5:.2e}  (per-step growth ~ a^2 = {A*A:.2f};")
 print("  nowhere near the [0.5,1.5] band — small directions are passed through)")
+assert traj[1] < 0.5 and fp2 > 1.5

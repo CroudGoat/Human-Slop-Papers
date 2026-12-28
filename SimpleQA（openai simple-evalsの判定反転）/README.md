@@ -20,4 +20,4 @@
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
 
-- **形式検証（Lean 4）:** [Lean 4](../formal/lean/SimpleQARegex.lean)
+- **形式検証（Lean 4）:** [Lean 4](../formal/lean/SimpleQARegex.lean)（`"CORRECT"` が `NOT_ATTEMPTED` に判定されることと、1文字入力を読む修正版のみを証明。他の入力は `repro.py` による）

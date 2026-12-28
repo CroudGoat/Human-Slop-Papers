@@ -23,7 +23,7 @@
     "data_integrity": "Exact Fraction verification confirms aux_loss invariance despite full token skew under eq. 16 vs eq. 18 separation."
   },
   "verdict": {
-    "result": "impl-mismatch-proven",
+    "result": "counterexample-proven",
     "false_statement": "Unbiased auxiliary loss L=1 guarantees balanced biased actual token dispatch.",
     "corrected_statement": "When routing bias is zero, actual dispatch counts equal auxiliary-loss counts.",
     "formal_lean": "formal/lean/DeepSeekV3.lean",

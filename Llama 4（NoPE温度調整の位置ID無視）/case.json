@@ -11,9 +11,9 @@
       "repro.py"
     ],
     "expected_file": "output.txt",
-    "deterministic": true,
+    "deterministic": false,
     "timeout_sec": 60,
-    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI. CPU BLAS/SIMD builds shift values by about 1e-7 (last printed digits); the script asserts the defect threshold and control bound."
   },
   "evidence": {
     "visual": "verification.svg",
@@ -24,7 +24,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Left-padded row vs standalone: max|diff|=2.656020e-4 with attn_temperature_tuning=True.",
-    "corrected_statement": "Control condition isolating the expected behavior: With attn_temperature_tuning=False the identical comparison drops to 5.960464e-8 (~4456x smaller)."
+    "false_statement": "With attn_temperature_tuning, Llama 4 NoPE layers give a left-padded row the same logits as the same sequence run alone.",
+    "corrected_statement": "The temperature scale must be derived from each row's position_ids instead of arange(q_len) + cache_len; with tuning disabled the same comparison agrees within 6e-8."
   }
 }

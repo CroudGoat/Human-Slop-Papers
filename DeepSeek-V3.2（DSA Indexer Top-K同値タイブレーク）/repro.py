@@ -44,9 +44,13 @@ def chunk_diff(c, L):
 for L in (9, 16, 24):
     ds = [causal_diff(L, s) for s in range(12)]
     print(f"L={L:2d}: max={max(ds):.3e} mean={sum(ds)/12:.3e} violations(>1e-3)={sum(d>1e-3 for d in ds)}/12")
-print(f"cache_diff(L=16)={cache_diff(16):.3e}  chunk2(L=16)={chunk_diff(2,16):.3e}  chunk3(L=15)={chunk_diff(3,15):.3e}")
+defect = (cache_diff(16), chunk_diff(2,16), chunk_diff(3,15))
+print(f"cache_diff(L=16)={defect[0]:.3e}  chunk2(L=16)={defect[1]:.3e}  chunk3(L=15)={defect[2]:.3e}")
 
 for mod in m.modules():
     if type(mod).__name__ == "DeepseekV32Indexer":
         mod.index_topk = 999
 print(f"index_topk=999 control: L=16 seed=0 diff={causal_diff(16, 0):.3e}")
+matched = (cache_diff(16), chunk_diff(2, 16), chunk_diff(3, 15))
+print(f"index_topk=999 matched: cache_diff(L=16)={matched[0]:.3e}  chunk2(L=16)={matched[1]:.3e}  chunk3(L=15)={matched[2]:.3e}")
+assert min(defect) > 1e-2 and max(matched) < 1e-6

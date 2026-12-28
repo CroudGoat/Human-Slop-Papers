@@ -15,7 +15,7 @@ from pathlib import Path
 
 DATA_SUFFIXES = frozenset({".json", ".jsonl", ".csv", ".log", ".txt"})
 SKIP_FILES = frozenset({"catalog.json", "llms.txt", "case.json"})
-SKIP_DIRS = frozenset({".git", "__pycache__", "replications", "scripts", "tests", "templates"})
+SKIP_DIRS = frozenset({".git", "__pycache__", "schema", "scripts", "tests", "templates"})
 CHECKSUM_FILE = Path("scripts/data_checksums.json")
 
 

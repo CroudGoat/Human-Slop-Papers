@@ -1,6 +1,6 @@
 {
   "title": "PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）",
-  "category": "math",
+  "category": "implementation",
   "source_url": "https://github.com/huggingface/peft/blob/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af/src/peft/tuners/oft/layer.py#L145-L158",
   "pinned_ref": "peft@ffbece50fa9bb146853a28e92e5cc4cb9f4a31af",
   "status": "unreported",
@@ -16,15 +16,15 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "For num_neumann_terms=5 on live peft@ffbece50 (skew std 0.1), |R^T R - I| = 0.023721 vs 5.424e-5 for the true 5-term product (437x larger); t=3 and t=4 yield identical matrices.",
-    "control": "True 5-term Neumann product (I+Q)(I+Q+Q^2+Q^3+Q^4) cancels the O(||Q||^4) error term; exact Cayley solve gives 2.38e-7 (FP32).",
-    "data_integrity": "Mirrors oft/layer.py:145-158 and psoft/layer.py:137-155 exactly; separately verified against live OFTRotationModule and OrthLayer."
+    "numeric_check": "FP64, H=8, num_neumann_terms=5: |R^T R - I| = 2.123429e-1 for the loop as written vs 7.746618e-3 for the 5-term product (27.41x); t=3 and t=4 yield identical matrices.",
+    "control": "The true 5-term product (I+Q)(I+Q+Q^2+Q^3+Q^4) has the smaller truncation error; the exact Cayley inverse gives 4.44e-16.",
+    "data_integrity": "Mirrors oft/layer.py:145-158 and psoft/layer.py:137-155."
   },
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "use_cayley_neumann=True with num_neumann_terms=t computes the t-term product (I+Q) sum_{k=0}^{t-1} Q^k.",
-    "corrected_statement": "range(3, t - 1) drops one power of Q, so t=3 and t=4 produce identical matrices and t=5 yields the 4-term polynomial I+2Q+2Q^2+2Q^3+Q^4.",
+    "false_statement": "PEFT OFT/PSoft with use_cayley_neumann=True and num_neumann_terms=t computes the t-term product (I+Q) sum_{k=0}^{t-1} Q^k.",
+    "corrected_statement": "The loop must run range(3, t) so that t terms are summed; range(3, t - 1) drops one term for t >= 4, so t=4 equals t=3 and t=5 yields the 4-term polynomial I+2Q+2Q^2+2Q^3+Q^4.",
     "formal_lean": "formal/lean/PEFTCayleyOffByOne.lean"
   }
 }

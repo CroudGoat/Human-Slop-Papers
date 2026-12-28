@@ -23,8 +23,8 @@
   "verdict": {
     "result": "benchmark-bug-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "Expected invariant fails empirically: 24/30 two-decimal GSM8K values admit no integer k with round(100*k/1319, 2) equal to printed value.",
-    "corrected_statement": "Control condition isolating the expected behavior: 6/30 sister values match k/1319 exactly (e.g., 37.15 = 490/1319 = 37.1494%).",
+    "false_statement": "Every two-decimal GSM8K accuracy in arXiv:2304.12244 is attainable by the stated greedy-decoding evaluation on the 1,319-problem test set, i.e. rounds from k/1319 for some integer k.",
+    "corrected_statement": "A single greedy pass can only report k/1319, and 24 of the 30 values (e.g. 35.81) match no integer k; all 30 would need a different denominator or an average over n >= 8 passes, which the stated greedy protocol does not describe. How the values were produced is not established.",
     "formal_lean": "formal/lean/WizardLMGRIM.lean"
   }
 }

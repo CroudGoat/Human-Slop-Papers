@@ -21,4 +21,4 @@
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
 
-- **形式検証（Lean 4）:** [Lean 4](../formal/lean/Llama2Table4.lean)
+- **形式検証（Lean 4）:** [Lean 4](../formal/lean/Llama2Table4.lean)（Llama 2 7B の記載値 `14.6` が平均 `8.55` の許容差外であることと、対照の MPT 7B のみを証明。13B と他の行は `repro.py` による）

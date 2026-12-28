@@ -1,6 +1,6 @@
 {
   "title": "DeepScaleR: Surpassing O1-Preview with a 1.5B Model by Scaling RL",
-  "category": "benchmark",
+  "category": "implementation",
   "source_url": "https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview",
   "pinned_ref": "agentica-project/verl@b76a6826d151e632d6aafbf94e8a6cebb55c6d8b",
   "status": "upstream-reported",

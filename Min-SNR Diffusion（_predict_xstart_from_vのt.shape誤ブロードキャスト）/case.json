@@ -16,14 +16,14 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "B=2, 64x64 raises RuntimeError; B=4, 4x4 silently broadcasts along width (sample 0 col 3 gets 0.024489 instead of 0.029985).",
+    "numeric_check": "B=2, 64x64 raises RuntimeError; B=4, 4x4 runs silently (sample 0 col 3 of the first term is 0.024489 instead of 0.029985) and the full v-prediction formula differs from the x_t.shape reference by max 1.889433.",
     "control": "Passing x_t.shape (matching line 390 _predict_xstart_from_eps) broadcasts cleanly along the batch axis.",
-    "data_integrity": "Mirrors gaussian_diffusion.py:393-398 verbatim; live repo test also confirms max_abs_diff=0.109924 on full v-prediction formula."
+    "data_integrity": "Mirrors gaussian_diffusion.py:393-398 and _extract_into_tensor with a seeded full-formula comparison."
   },
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "_predict_xstart_from_v scales each sample b in x_t by alpha_cumprod[t_b].",
-    "corrected_statement": "Passing t.shape to _extract_into_tensor crashes when B!=W and silently mixes alpha[t_j] across columns when B==W."
+    "false_statement": "Min-SNR's _predict_xstart_from_v scales each sample b of x_t and v by the schedule values at its own timestep t[b].",
+    "corrected_statement": "_extract_into_tensor must broadcast to x_t.shape, as _predict_xstart_from_eps does; broadcasting to t.shape raises when B != W and applies the coefficients of t[j] along width column j when B == W."
   }
 }

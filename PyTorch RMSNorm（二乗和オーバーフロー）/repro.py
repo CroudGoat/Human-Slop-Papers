@@ -34,6 +34,8 @@ for x in [1e17, 1e18, 1.8e19, 2e19]:
     exact = xb.double() * torch.rsqrt(xb.double().pow(2).mean(-1, keepdim=True) + 1e-6)
     print(f'fp32 rms_norm x={x:.3e}: out_absmax={out.abs().max().item():.6e} '
           f'exact={exact.abs().max().item():.1f} SILENT_ZERO={out.abs().max().item() == 0.0}')
+    got = out.abs().max().item()
+    assert got == 0.0 if x > 1e18 else abs(got - 1.0) < 1e-5
 
 p = torch.full((1, C), 1e19, dtype=torch.float32, requires_grad=True)
 rn32(p).sum().backward()
@@ -41,3 +43,5 @@ print('fp32 x=1e19 backward: grad_absmax =', p.grad.abs().max().item(), '(0.0 = 
 
 ln = nn.LayerNorm(C, dtype=torch.float32)
 print('fp32 layer_norm x=1e19 finite:', bool(torch.isfinite(ln(torch.full((1, C), 1e19))).all()))
+assert p.grad.abs().max().item() == 0.0
+assert torch.isfinite(ln(torch.full((1, C), 1e19))).all()

@@ -24,7 +24,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Removing compressor shifts eager by 0.1423 (CSA) / 0.1113 (HCA) vs SDPA 0.000; pad-ID change shifts 0.1812 / 0.1143; +100 position shift moves 0.2828 / 0.2204.",
-    "corrected_statement": "Control condition isolating the expected behavior: Eager path includes the compressor bias and drops to 0 only when compressor=None."
+    "false_statement": "DeepSeek-V4 compressed attention contributes identically under SDPA and eager, and its compressed entries respect attention_mask and position_ids.",
+    "corrected_statement": "The compressed-slot block bias must also apply on the SDPA is_causal path (attention_mask=None), and the compressor must exclude padding and take RoPE positions from position_ids; removing the compressor currently changes eager output (0.14 / 0.11) but not SDPA output (0.0)."
   }
 }

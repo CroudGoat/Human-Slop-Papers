@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import ast
 import csv
+import datetime as dt
 import difflib
 import hashlib
 import json
@@ -87,6 +88,11 @@ VALID_VERDICT_RESULTS = frozenset({
 })
 VALID_REPLICATION_OUTCOMES = frozenset({"reproduced", "partial", "not-reproduced", "upstream-fixed"})
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+RUN_URL_RE = re.compile(r"https://[^\s/?#]+(?:[/?#]\S*)?")
+PLACEHOLDER_RE = re.compile(
+    r"\breplace\s+with\b|^\s*(?:expected invariant fails empirically:|control condition isolating\b)",
+    re.IGNORECASE,
+)
 VALID_REPRO_KINDS = frozenset({"stdlib", "root-stdlib", "torch-cpu", "external-data"})
 
 # Match leaked local filesystem paths outside generic placeholder docs.
@@ -387,6 +393,13 @@ def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tup
             if isinstance(t, bool) or not isinstance(t, int) or not (1 <= t <= 300):
                 errors.append("repro.timeout_sec must be an integer in [1, 300]")
 
+    for section in ("evidence", "verdict"):
+        fields = data.get(section)
+        if isinstance(fields, dict):
+            for key, value in fields.items():
+                if isinstance(value, str) and PLACEHOLDER_RE.search(value):
+                    errors.append(f"{section}.{key} contains placeholder or boilerplate text")
+
     evidence = data.get("evidence")
     if not isinstance(evidence, dict):
         errors.append("evidence must be an object with visual, numeric_check, control, and data_integrity")
@@ -452,16 +465,18 @@ def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tup
     return data, errors
 
 
-def run_repro_command(
+def execute_repro(
     case_dir: Path,
     command: list[str],
     expected_file: str | None,
     output_file: str | None,
-    deterministic: bool,
     timeout_sec: int,
-    strict_diff: bool,
-) -> tuple[str, str]:
-    """Execute a case reproducer in an isolated temporary directory."""
+) -> tuple[str, str | None]:
+    """Run in a clean copy and return observed output and the original baseline."""
+    for filename in (expected_file, output_file):
+        if filename and (Path(filename).is_absolute() or ".." in Path(filename).parts):
+            raise ValueError(f"reproducer file must stay inside its directory: {filename}")
+    expected = (case_dir / expected_file).read_text(encoding="utf-8") if expected_file else None
     resolved_cmd = list(command)
     if resolved_cmd[0] in {"python", "python3"}:
         resolved_cmd[0] = sys.executable
@@ -473,62 +488,65 @@ def run_repro_command(
 
     with tempfile.TemporaryDirectory() as tmp:
         work_dir = Path(tmp) / "case"
-        shutil.copytree(case_dir, work_dir, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-        if expected_file:
-            # Remove expected baseline from the execution sandbox so scripts cannot read and echo it.
-            stale_expected = work_dir / expected_file
-            if stale_expected.exists():
-                stale_expected.unlink()
-        if output_file:
-            # Remove pre-existing baseline copy so the script must actually produce output_file.
-            stale = work_dir / output_file
-            if stale.exists():
-                stale.unlink()
-        try:
-            proc = subprocess.run(
-                resolved_cmd,
-                cwd=work_dir,
-                env=env,
-                capture_output=True,
-                text=True,
-                timeout=timeout_sec,
-                check=False,
-            )
-        except subprocess.TimeoutExpired:
-            return "fail", f"timed out after {timeout_sec}s"
+        shutil.copytree(case_dir, work_dir, ignore=shutil.ignore_patterns(".git", "__pycache__", ".venv", "venv"))
+        for filename in (expected_file, output_file):
+            if filename:
+                (work_dir / filename).unlink(missing_ok=True)
+        proc = subprocess.run(
+            resolved_cmd,
+            cwd=work_dir,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=timeout_sec,
+            check=False,
+        )
         if proc.returncode != 0:
             err = (proc.stderr or proc.stdout).strip().splitlines()
             tail = " | ".join(err[-3:]) if err else f"exit code {proc.returncode}"
-            return "fail", f"exit {proc.returncode}: {tail}"
+            raise RuntimeError(f"exit {proc.returncode}: {tail}")
+        if not output_file:
+            return proc.stdout, expected
+        actual_path = work_dir / output_file
+        if not actual_path.is_file() or not actual_path.resolve().is_relative_to(work_dir):
+            raise RuntimeError(f"expected output file not created inside case: {output_file}")
+        return actual_path.read_text(encoding="utf-8"), expected
 
-        if not expected_file:
-            return "pass", "exited 0"
 
-        expected_text = (case_dir / expected_file).read_text(encoding="utf-8")
-        if output_file:
-            actual_path = work_dir / output_file
-            if not actual_path.is_file():
-                return "fail", f"expected output file not created: {output_file}"
-            actual_text = actual_path.read_text(encoding="utf-8")
-        else:
-            actual_text = proc.stdout
+def run_repro_command(
+    case_dir: Path,
+    command: list[str],
+    expected_file: str | None,
+    output_file: str | None,
+    deterministic: bool,
+    timeout_sec: int,
+    strict_diff: bool,
+) -> tuple[str, str]:
+    """Execute a case reproducer in an isolated temporary directory."""
+    try:
+        actual_text, expected_text = execute_repro(case_dir, command, expected_file, output_file, timeout_sec)
+    except subprocess.TimeoutExpired:
+        return "fail", f"timed out after {timeout_sec}s"
+    except (OSError, ValueError, RuntimeError) as exc:
+        return "fail", str(exc)
+    if expected_text is None:
+        return "pass", "exited 0"
+    if actual_text == expected_text:
+        return "pass", f"matched {expected_file}"
 
-        if actual_text == expected_text:
-            return "pass", f"matched {expected_file}"
-
-        diff = list(
-            difflib.unified_diff(
-                expected_text.splitlines(),
-                actual_text.splitlines(),
-                fromfile=expected_file,
-                tofile="actual",
-                lineterm="",
-            )
+    diff = list(
+        difflib.unified_diff(
+            expected_text.splitlines(),
+            actual_text.splitlines(),
+            fromfile=expected_file,
+            tofile="actual",
+            lineterm="",
         )
-        preview = " | ".join(diff[:8])
-        if deterministic and strict_diff:
-            return "fail", f"output mismatch vs {expected_file}: {preview}"
-        return "warn", f"exited 0, output differed from {expected_file} (non-deterministic/env-dependent): {preview}"
+    )
+    preview = " | ".join(diff[:8])
+    if deterministic and strict_diff:
+        return "fail", f"output mismatch vs {expected_file}: {preview}"
+    return "warn", f"exited 0, output differed from {expected_file} (non-deterministic/env-dependent): {preview}"
 
 
 def check_root_stdlib_scripts(root: Path, report: Report) -> None:
@@ -574,6 +592,7 @@ def check_manifests(
             return
         report.add("torch-runtime", "pass", f"torch {probe.stdout.strip()}")
 
+    proof_owners: dict[str, Path] = {}
     for manifest_path in manifest_paths:
         rel_dir = manifest_path.parent.relative_to(root)
         name = f"case:{rel_dir}"
@@ -582,30 +601,27 @@ def check_manifests(
             report.add(name, "fail", "; ".join(errors))
             continue
 
+        proof = data["verdict"].get("formal_lean")
+        if proof and proof_owners.setdefault(proof, rel_dir) != rel_dir:
+            report.add(name, "fail", f"duplicate verdict.formal_lean {proof} also used by {proof_owners[proof]}")
+            continue
         repro = data["repro"]
         kind = repro["kind"]
         if kind == "external-data":
             report.add(name, "pass", "manifest valid (external-data repro not run in CI)")
-            continue
-        if kind == "root-stdlib":
-            script_name = repro["command"][-1]
-            if not (root / script_name).is_file():
-                report.add(name, "fail", f"root script not found: {script_name}")
-            else:
-                report.add(name, "pass", f"manifest valid (verified via root {script_name})")
             continue
         if kind == "torch-cpu" and not run_torch:
             report.add(name, "skip", "manifest valid (pass --run-torch to execute)")
             continue
 
         status, details = run_repro_command(
-            case_dir=manifest_path.parent,
+            case_dir=root if kind == "root-stdlib" else manifest_path.parent,
             command=repro["command"],
             expected_file=repro.get("expected_file"),
             output_file=repro.get("output_file"),
             deterministic=repro.get("deterministic", True),
             timeout_sec=repro.get("timeout_sec", 60),
-            strict_diff=(kind == "stdlib") or strict_torch_diff,
+            strict_diff=(kind in {"stdlib", "root-stdlib"}) or strict_torch_diff,
         )
         report.add(name, status, details)
 
@@ -773,6 +789,16 @@ def check_claims_audit(root: Path, report: Report) -> None:
     report.add("claims-audit", "pass" if proc.returncode == 0 else "fail", detail)
 
 
+def valid_date(value: object) -> bool:
+    if not isinstance(value, str) or not DATE_RE.fullmatch(value):
+        return False
+    try:
+        dt.date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
 def check_replications(root: Path, case_dirs: list[Path], report: Report) -> None:
     rep_dir = root / "replications"
     if not rep_dir.is_dir():
@@ -790,8 +816,9 @@ def check_replications(root: Path, case_dirs: list[Path], report: Report) -> Non
         "observed_output",
         "matches_baseline",
         "ai_assisted",
+        "repo_commit",
     }
-    allowed = required | {"notes"}
+    allowed = required | {"notes", "run_url"}
     for path in rep_files:
         rel = path.relative_to(root)
         try:
@@ -808,13 +835,17 @@ def check_replications(root: Path, case_dirs: list[Path], report: Report) -> Non
             issues.append(f"{rel}: missing fields {missing}")
         if extra:
             issues.append(f"{rel}: unknown fields {extra}")
-        if data.get("case") not in valid_cases:
+        if not isinstance(data.get("case"), str) or data["case"] not in valid_cases:
             issues.append(f"{rel}: unknown case folder {data.get('case')!r}")
-        if not isinstance(data.get("date"), str) or not DATE_RE.match(data["date"]):
-            issues.append(f"{rel}: date must match YYYY-MM-DD")
+        if not valid_date(data.get("date")):
+            issues.append(f"{rel}: date must be a valid YYYY-MM-DD calendar date")
+        if not isinstance(data.get("repo_commit"), str) or not re.fullmatch(r"[0-9a-f]{40}", data["repo_commit"]):
+            issues.append(f"{rel}: repo_commit must be a full git SHA")
+        if "run_url" in data and (not isinstance(data["run_url"], str) or not RUN_URL_RE.fullmatch(data["run_url"])):
+            issues.append(f"{rel}: run_url must be an HTTPS URL")
         if not isinstance(data.get("verifier"), str) or len(data["verifier"].strip()) < 2:
             issues.append(f"{rel}: verifier must be >=2 chars")
-        if data.get("outcome") not in VALID_REPLICATION_OUTCOMES:
+        if not isinstance(data.get("outcome"), str) or data["outcome"] not in VALID_REPLICATION_OUTCOMES:
             issues.append(f"{rel}: invalid outcome {data.get('outcome')!r}")
         env = data.get("environment")
         if not isinstance(env, dict):

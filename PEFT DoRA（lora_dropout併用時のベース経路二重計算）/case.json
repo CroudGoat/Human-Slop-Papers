@@ -17,15 +17,15 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "With lora_dropout=0.5 (training) and post-init magnitude, live PEFT max|actual - correct DoRA| = 0.605240 (logic mirror prints exact FP64 mismatch on matched inputs).",
+    "numeric_check": "With a fixed p=0.5 dropout mask, FP64 max|actual - correct DoRA| = 1.020454.",
     "control": "With dropout disabled (x_drop == x), actual and correct DoRA agree to <1e-12.",
-    "data_integrity": "Mirrors variants.py:241-247 and dora.py:155-165 (base_result=None path); separately executed on live peft@ffbece50."
+    "data_integrity": "Pure-tensor mirror of variants.py:241-247 and dora.py:155-165 (base_result=None path)."
   },
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "DoRA with lora_dropout > 0 applies dropout only to the LoRA adapter branch while preserving the undropped base weight scaling.",
-    "corrected_statement": "PEFT sets base_result=None when dropout is active, causing DoraLinearLayer to scale base_layer(x_drop) while Linear.forward still adds undropped base_layer(x)."
+    "false_statement": "With lora_dropout > 0 in training, PEFT DoRA drops out only the LoRA branch and applies the DoRA magnitude to the undropped base output.",
+    "corrected_statement": "The base term must be computed from the undropped input (scale * W x + bias), with dropout confined to the LoRA branch; PEFT instead adds (scale - 1) * W x_drop to W x. Without dropout the two agree within 1e-12."
   },
   "upstream_links": [
     "https://github.com/huggingface/peft/issues/4381"

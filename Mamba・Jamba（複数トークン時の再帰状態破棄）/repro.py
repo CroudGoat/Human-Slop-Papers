@@ -19,6 +19,7 @@ from transformers.models.mamba.modeling_mamba import mamba_selective_scan
 
 print("mamba_selective_scan params:", list(inspect.signature(mamba_selective_scan).parameters))
 print("has 'initial_state':", "initial_state" in inspect.signature(mamba_selective_scan).parameters)
+assert "initial_state" not in inspect.signature(mamba_selective_scan).parameters
 
 V = 64
 torch.manual_seed(0)
@@ -47,12 +48,14 @@ def run(prefill, steps):
 
 
 print("\n=== 1-token decode (works) ===")
-report("  prefill 12 + 1 tok ", run(12, 1), ref)
+assert report("  prefill 12 + 1 tok ", run(12, 1), ref) < 1e-5
 print("\n=== multi-token forwards with a cache (state discarded) ===")
 for pre, st in [(12, 2), (11, 3), (9, 2), (9, 3)]:
     got = run(pre, st)
     mx = report(f"  prefill {pre} + {st} tok", got, ref)
     print("     per-pos diff:", per_pos(got, ref)[max(0, pre - 1):])
+    # 13 tokens: (12, 2) leaves a single new token, so it matches.
+    assert mx < 1e-5 if pre == 12 else mx > 1e-4
 
 # show the effect is 'context forgotten': first token of a multi-token chunk
 print("\n=== the first token of a warm multi-token chunk ===")

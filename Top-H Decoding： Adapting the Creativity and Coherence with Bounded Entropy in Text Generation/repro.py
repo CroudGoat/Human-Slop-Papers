@@ -160,6 +160,7 @@ S_off = toph_official(p, alpha)
 print(f"paper    keeps: {S_paper}   (mass {sum(p[i] for i in S_paper):.4f})")
 print(f"HF       keeps: {S_hf}   (mass {sum(p[i] for i in S_hf):.4f})")
 print(f"official keeps: {S_off}   (mass {sum(p[i] for i in S_off):.4f})")
+assert (S_paper, S_hf, S_off) == ([0, 1], [0], [0])
 
 print()
 print("=" * 78)
@@ -176,6 +177,7 @@ print(f"paper    keeps {len(S_paper)} tokens (closed form 1000^alpha = {j_paper:
       f"mass {len(S_paper)/10:.1f}% of distribution")
 print(f"HF       keeps {len(S_hf)} tokens; mass {len(S_hf)/10:.1f}%")
 print(f"official keeps {len(S_off)} tokens; mass {len(S_off)/10:.1f}%")
+assert (len(S_paper), len(S_hf), len(S_off)) == (415, 87, 87)
 print("-> the paper's rule keeps ~4.7x more probability mass than either "
       "implementation on this input")
 
@@ -209,6 +211,8 @@ print(f"coef=1.0 on {trials} seeded random 100-token distributions:")
 print(f"  out-of-bounds IndexError in {crashes}/{trials} cases ({crashes/trials:.1%})")
 if example is not None:
     print(f"  example error: {example[1]}")
+    # The crash count depends on float rounding, so only its existence is checked.
+    assert crashes > 0
 print("For any coef < 1 the break always fires at loop iteration 98, i.e. the")
 print("keep/drop decision for every token uses the entropy of the NEXT token too.")
 
@@ -231,3 +235,4 @@ j_paper = 2 ** (0.99 * math.log2(100))
 print(f"paper    keeps {len(S_paper)} tokens (log2(j) <= {alpha}*log2(100) -> j <= {j_paper:.2f})")
 print(f"official keeps {len(S_off)} tokens (last one has H(q_S) = "
       f"{h_bits([1/len(S_off)]*len(S_off)):.4f} > paper tau {alpha*H_p:.4f}: the violating token is retained)")
+assert (len(S_paper), len(S_off)) == (95, 98)

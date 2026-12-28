@@ -14,16 +14,15 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "Replace with exact measured discrepancy vs expected/reference value.",
-    "control": "Replace with matched control condition isolating the cause.",
-    "data_integrity": "Replace with duplicate/hash/cross-split or exact arithmetic integrity check."
+    "numeric_check": "The mean of 1/2 and 1/4 is 3/8, while the pooled rate is 2/6 = 1/3.",
+    "control": "Pool the same two groups by weighting each rate by its denominator.",
+    "data_integrity": "Fraction arithmetic compares the two rates exactly without rounding."
   },
   "verdict": {
     "result": "counterexample-proven",
-    "formal_status": "lean4-verified",
-    "false_statement": "Replace with the exact claim or implicit invariant refuted.",
-    "corrected_statement": "Replace with the positive theorem holding under explicit assumptions.",
-    "formal_lean": "formal/lean/SwitchTransformers.lean",
+    "formal_status": "empirical-only",
+    "false_statement": "The unweighted mean of group rates always equals the pooled rate.",
+    "corrected_statement": "For equal positive group sizes, the unweighted mean equals the pooled rate.",
     "formal_z3": false
   }
 }

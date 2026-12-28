@@ -37,3 +37,5 @@ for tk,d in AssistantVocabTranslatorCache._cache.items():
         first=call[0][0][0]
         print(f"multi-token call input {call[0]} had map_before={call[1]}; token {first} is a pruned index,")
         print(f"  but map=False embeds original row {first} instead of mapped assistant id {int(tr.assistant_overlap_token_ids[first])}")
+        assert not call[1] and int(tr.assistant_overlap_token_ids[first]) != first
+assert AssistantVocabTranslatorCache._cache

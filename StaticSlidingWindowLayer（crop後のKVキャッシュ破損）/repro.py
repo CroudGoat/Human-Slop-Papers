@@ -40,6 +40,7 @@ with torch.no_grad():
     cache.crop(-3)  # rollback 3 rejected draft tokens: cum 10 -> 7 (crosses fill boundary)
     layer = cache.layers[0]
     print(f"after crop: cum_int={layer.cumulative_length_int} tensor={layer.cumulative_length.item()}")
+    assert (layer.cumulative_length_int, layer.cumulative_length.item()) == (7, 2)
     out_c = model(input_ids=ids[:, 7:8], cache=cache, use_cache=True)  # verify token at position 7
 
 logit_gap = (out_c.logits[0, -1] - ref).abs().max().item()
@@ -64,3 +65,5 @@ with torch.no_grad():
 with torch.no_grad():
     ref2 = model(input_ids=ids[:, :9]).logits[0, -1]
 print(f"max |logit gap| StaticCache no-crop vs full forward: {(out_e.logits[0,-1]-ref2).abs().max().item():.6e}")
+assert logit_gap > 1e-2 and gap_dyn < 1e-6
+assert (out_e.logits[0, -1] - ref2).abs().max().item() < 1e-6

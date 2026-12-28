@@ -21,6 +21,7 @@ def zeropower_via_newtonschulz5(G, steps=5):
         X = X.mT
     return X
 
+outputs = {}
 for scale in [1.0, 1e-3, 1e-6, 1e-7, 1e-8, 1e-12, 1e-20]:
     G = torch.eye(4, dtype=torch.float32) * scale
     X = G.bfloat16()
@@ -28,6 +29,9 @@ for scale in [1.0, 1e-3, 1e-6, 1e-7, 1e-8, 1e-12, 1e-20]:
     out = zeropower_via_newtonschulz5(G)
     sv = torch.linalg.svdvals(out.float())
     print(f"scale={scale:.0e} bf16_norm={norm_bf16:.6e} out_singular_values={sv.tolist()}")
+    outputs[scale] = sv[0].item()
 
 ref = torch.linalg.svdvals(zeropower_via_newtonschulz5(torch.eye(4)).float())[0].item()
 print(f"If Ortho(cG)=Ortho(G) held, all singular values would equal the scale=1 output ({ref}).")
+assert outputs[1.0] == outputs[1e-3] == ref
+assert all(abs(outputs[s] - ref) > 0.1 for s in (1e-6, 1e-7, 1e-8, 1e-12, 1e-20))

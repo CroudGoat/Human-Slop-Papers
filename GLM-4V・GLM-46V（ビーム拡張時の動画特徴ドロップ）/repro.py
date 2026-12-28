@@ -64,6 +64,7 @@ def cfg_for(name, video_token_id, image_token_id):
 
 if __name__ == "__main__":
     IMG, VID = 1500, 1501
+    groups = {}
     for name in ["glm46v", "glm4v"]:
         cfg = cfg_for(name, VID, IMG)
         print(f"--- {name}: image_token_id={cfg.image_token_id} video_token_id={cfg.video_token_id}")
@@ -85,6 +86,7 @@ if __name__ == "__main__":
                 po = out[modality].pooler_output
                 n = po.shape[0] if isinstance(po, torch.Tensor) else len(po)
                 print(f"  expand(video features, expand_size=2) -> {n} groups (expected 2)")
+                groups[name, "video"] = n
             except Exception as exc:  # noqa: BLE001
                 print(f"  expand(video features, expand_size=2) -> {type(exc).__name__}: {exc}")
 
@@ -95,6 +97,7 @@ if __name__ == "__main__":
             po = out["image"].pooler_output
             n = po.shape[0] if isinstance(po, torch.Tensor) else len(po)
             print(f"  expand(image features, expand_size=2) -> {n} groups (expected 2)")
+            groups[name, "image"] = n
         except Exception as exc:  # noqa: BLE001
             print(f"  expand(image features, expand_size=2) -> {type(exc).__name__}: {exc}")
 
@@ -106,5 +109,8 @@ if __name__ == "__main__":
             po = out["video"].pooler_output
             n = po.shape[0] if isinstance(po, torch.Tensor) else len(po)
             print(f"  expand(video, ids containing video_token_id) -> {n} groups (expected 2)")
+            groups[name, "placeholder"] = n
         except Exception as exc:  # noqa: BLE001
             print(f"  expand(video, ids containing video_token_id) -> {type(exc).__name__}: {exc}")
+    assert groups == {(m, k): 0 if k == "video" else 2
+                      for m in ("glm46v", "glm4v") for k in ("video", "image", "placeholder")}

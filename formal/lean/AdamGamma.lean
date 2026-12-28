@@ -55,6 +55,8 @@ theorem monotone_v_implies_gamma_nonneg (v : Nat → Rat) (t : Nat)
     rw [hcast]; grind
   grind
 
+#print axioms gg_bound
+#print axioms vv_rec
 #print axioms adam_gamma_false
 #print axioms monotone_v_implies_gamma_nonneg
 

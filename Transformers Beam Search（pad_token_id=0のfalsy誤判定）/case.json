@@ -27,8 +27,8 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "Expected invariant fails empirically: With pad_token_id=0 and eos_token_id=2, early-finished row0 becomes [1,2,2,2,2] (trailing EOS=2 instead of PAD=0).",
-    "corrected_statement": "Control condition isolating the expected behavior: With pad_token_id=7, identical beam run produces [1,2,7,7,7] as expected.",
+    "false_statement": "Transformers beam search pads finished sequences with pad_token_id whenever it is set, including pad_token_id=0.",
+    "corrected_statement": "The fill value must be chosen by an explicit None check; `pad_token_id or eos_token_id[0]` treats a tensor 0 as unset and fills with EOS, while pad_token_id=7 pads correctly.",
     "formal_lean": "formal/lean/BeamPadFalsy.lean"
   }
 }

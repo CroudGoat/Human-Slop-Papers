@@ -39,6 +39,7 @@ for lt, label in [("compressed_sparse_attention", "CSA"), ("heavily_compressed_a
     sn = run_out(m, "sdpa", input_ids=ids, attention_mask=ms)
     att.compressor = sv
     print(f"{label}: eager(with vs without)={(e-en).abs().max():.3e}  sdpa(with vs without)={(s-sn).abs().max():.3e}  eager_vs_sdpa={(e-s).abs().max():.3e}")
+    assert (e-en).abs().max() > 1e-2 and (s-sn).abs().max() < 1e-6
 
 print("\n=== Compressor ignores attention_mask and position_ids ===")
 for lt, label in [("compressed_sparse_attention", "CSA"), ("heavily_compressed_attention", "HCA")]:
@@ -52,3 +53,4 @@ for lt, label in [("compressed_sparse_attention", "CSA"), ("heavily_compressed_a
     a = run_out(m, "eager", input_ids=ii, position_ids=p0)
     b = run_out(m, "eager", input_ids=ii, position_ids=p0 + 100)
     print(f"{label}: pad_content_leak={(la[:,2:]-lb[:,2:]).abs().max():.3e}  position_offset_leak={(a-b).abs().max():.3e}")
+    assert (la[:,2:]-lb[:,2:]).abs().max() > 1e-2 and (a-b).abs().max() > 1e-2

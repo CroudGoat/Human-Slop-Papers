@@ -24,7 +24,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Prompt [BOS=2, 'a', 'b', ' '] ([2, 3, 6, 7]) becomes [PAD=1, 'a', 'b'] ([1, 3, 6], '<pad>ab').",
-    "corrected_statement": "Control condition isolating the expected behavior: Original prompt preserves BOS=2 and trailing space token 7."
+    "false_statement": "heal_tokens returns the prompt unchanged for rows that need no healing.",
+    "corrected_statement": "Rows without a healing candidate must be returned as given, without leaving BOS replaced by PAD or stripping trailing whitespace; [2,3,6,7] currently becomes [1,3,6]."
   }
 }

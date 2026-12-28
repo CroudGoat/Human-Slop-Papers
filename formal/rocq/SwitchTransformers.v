@@ -35,7 +35,8 @@ Qed.
 Print Assumptions loss_below_one.
 
 (* Corrected statement: if the realized and target fractions agree, the
-   loss is at least 1, with equality exactly at fA = pA = 1/2. *)
+   loss is at least 1. By the identity above, the loss equals 1 whenever
+   fA = 1/2 or pA = 1/2, not only when both do. *)
 Theorem matched_loss_ge_one :
   forall fA pA : Q, fA == pA -> 1 <= switch_loss fA pA.
 Proof.

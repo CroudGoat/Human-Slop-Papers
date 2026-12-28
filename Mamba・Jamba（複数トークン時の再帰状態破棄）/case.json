@@ -11,9 +11,9 @@
       "repro.py"
     ],
     "expected_file": "output.txt",
-    "deterministic": true,
+    "deterministic": false,
     "timeout_sec": 60,
-    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI. CPU BLAS/SIMD builds shift values by about 1e-7 (last printed digits); the script asserts the defect threshold and control bound."
   },
   "evidence": {
     "visual": "verification.svg",
@@ -27,7 +27,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: has initial_state=False; prefill 11 + 3 tok yields max_abs_diff=1.716375e-3.",
-    "corrected_statement": "Control condition isolating the expected behavior: 1-token cached decode (prefill 12 + 1 tok) yields max_abs_diff=4.768372e-7."
+    "false_statement": "A cached Mamba forward of two or more new tokens continues from the cached recurrent state.",
+    "corrected_statement": "mamba_selective_scan must accept and use an initial recurrent state for multi-token calls; 1-token cached decoding matches the full forward (4.8e-7), but an 11-token prefill followed by a multi-token chunk differs by 1.7e-3."
   }
 }

@@ -23,8 +23,8 @@
   "verdict": {
     "result": "benchmark-bug-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "Expected invariant fails empirically: Natural Questions (NQ): Mistral 7B = 28.8 (144/5) vs Llama 2 13B = 29.0 (29, bolded as column best).",
-    "corrected_statement": "Control condition isolating the expected behavior: Other 11/12 metrics in Table 2 favor Mistral 7B.",
+    "false_statement": "Mistral 7B outperforms Llama 2 13B on all metrics reported in Table 2 of arXiv:2310.06825.",
+    "corrected_statement": "Mistral 7B is higher on 11 of the 12 Table 2 metrics but lower on Natural Questions (28.8 vs 29.0), so the caption needs that exception.",
     "formal_lean": "formal/lean/Mistral7BTable2.lean"
   }
 }

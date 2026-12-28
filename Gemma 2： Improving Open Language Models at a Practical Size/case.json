@@ -23,8 +23,8 @@
   "verdict": {
     "result": "benchmark-bug-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "Expected invariant fails empirically: Gemma-2 2B sum=401 over 8 scores -> exact mean 50.125 (rounding interval [50.075, 50.175]), printed 50.0.",
-    "corrected_statement": "Control condition isolating the expected behavior: All 6 sibling models in the same row satisfy [mean-0.05, mean+0.05] exactly.",
+    "false_statement": "The Average (8) value 50.0 printed for Gemma-2 2B in arXiv:2408.00118 is the mean of its eight listed benchmark scores.",
+    "corrected_statement": "The listed scores sum to 401.0 (mean 50.125, rounding interval [50.075, 50.175]), so the cell cannot round to 50.0 if the listed scores are correct; the other six columns of the row are consistent.",
     "formal_lean": "formal/lean/Gemma2TableAverage.lean"
   }
 }

@@ -26,3 +26,5 @@ for reply, expected in cases:
     wrong += not ok
     print(f"{reply!r:24s} -> {got:14s} (expected {expected:14s}) {'OK' if ok else 'INVERTED'}")
 print(f"mismatches: {wrong}/{len(cases)}")
+assert wrong == 6
+assert all(CHOICE_LETTER_TO_STRING[extract_grade(r)] == e for r, e in cases if len(r) == 1)

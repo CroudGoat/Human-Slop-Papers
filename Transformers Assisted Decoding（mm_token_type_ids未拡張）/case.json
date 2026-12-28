@@ -24,7 +24,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Assisted forward receives input_ids=(1,5) with mm_token_type_ids=(1,4); direct _prepare_token_type_ids leaves mm_token_type_ids and moe_mm_token_type_ids at (1,4) instead of expected (1,7).",
-    "corrected_statement": "Control condition isolating the expected behavior: Non-assisted generate control completes cleanly with matching (1,4) and (1,1) shapes."
+    "false_statement": "Assisted decoding extends every per-token type-id tensor, including mm_token_type_ids and moe_mm_token_type_ids, to the candidate length.",
+    "corrected_statement": "_prepare_token_type_ids must extend mm_token_type_ids and moe_mm_token_type_ids like token_type_ids; otherwise assisted decoding passes (1,4) type ids with (1,5) input_ids, while non-assisted generation stays aligned."
   }
 }

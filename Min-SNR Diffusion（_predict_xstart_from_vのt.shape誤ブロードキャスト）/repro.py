@@ -28,3 +28,20 @@ print(f"Case B (B=4, 4x4): max_abs_diff={float((buggy - correct).abs().max()):.6
 print(f"sample 0 buggy:   {buggy[0, 0, 0].tolist()}")
 print(f"sample 0 correct: {correct[0, 0, 0].tolist()}")
 assert float((buggy - correct).abs().max()) > 0.005
+
+# Case C: full _predict_xstart_from_v formula (gaussian_diffusion.py:393-398), B == W
+torch.manual_seed(0)
+x_t = torch.randn(4, 4, 4, 4)
+v = torch.randn(4, 4, 4, 4)
+
+def predict_xstart_from_v(shape_of):
+    return (extract_into_tensor(sqrt_alpha, t_b, shape_of) * x_t
+            - extract_into_tensor(sqrt_one_minus, t_b, shape_of) * v)
+
+full_buggy = predict_xstart_from_v(t_b.shape)
+full_correct = predict_xstart_from_v(x_t.shape)
+by_width = sqrt_alpha.view(1, 1, 1, 4) * x_t - sqrt_one_minus.view(1, 1, 1, 4) * v
+full_diff = float((full_buggy - full_correct).abs().max())
+print(f"Case C (full formula, seed 0, B=4 C=4 4x4): max_abs_diff={full_diff:.6f}")
+print(f"buggy == coefficients applied along width: {torch.equal(full_buggy, by_width)}")
+assert full_diff > 0.1 and torch.equal(full_buggy, by_width)

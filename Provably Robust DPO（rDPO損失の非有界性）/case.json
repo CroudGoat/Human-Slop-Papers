@@ -26,8 +26,8 @@
   "verdict": {
     "result": "counterexample-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "Expected invariant fails empirically: At beta=0.1, eps=0.1: rDPO(20)=-0.1231, rDPO(40)=-0.4819, rDPO(80)=-0.9997 with negative derivative everywhere.",
-    "corrected_statement": "Control condition isolating the expected behavior: cDPO mixture (+eps) remains strictly positive: cDPO(20)=0.3269, cDPO(40)=0.4181, cDPO(80)=0.8003.",
+    "false_statement": "The rDPO loss, an unbiased estimator of the clean DPO loss under label-flip noise, is non-negative for every sample.",
+    "corrected_statement": "Unbiasedness holds only in expectation: for eps > 0 the per-sample loss is unbounded below. A non-negative per-sample objective is the +eps mixture (cDPO), which is a different, biased estimator.",
     "formal_lean": "formal/lean/RDPOUnbounded.lean"
   }
 }

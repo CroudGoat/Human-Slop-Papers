@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scaffold a new verified case folder with valid manifest and relative links."""
+"""Scaffold a draft case with evidence fields for the contributor to complete."""
 
 from __future__ import annotations
 
@@ -91,10 +91,9 @@ def build_manifest(
         },
         "verdict": {
             "result": "counterexample-proven",
-            "formal_status": "lean4-verified",
+            "formal_status": "empirical-only",
             "false_statement": "Replace with the exact claim or implicit invariant refuted.",
             "corrected_statement": "Replace with the positive theorem holding under explicit assumptions.",
-            "formal_lean": "formal/lean/SwitchTransformers.lean",
             "formal_z3": False,
         },
     }
@@ -193,8 +192,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Created {case_dir.name}/")
     print("Next steps:")
     print(f"  1. Add to README.md and README.en.md: - [{args.title}]({encoded}/) — {args.summary}")
-    print("  2. Edit README.md, reproduce.py, and expected.txt inside the new folder.")
-    print("  3. Run: python3 scripts/validate.py --write-catalog && python3 scripts/validate.py --check-catalog")
+    print("  2. Complete case.json, README.md, reproduce.py, expected.txt, and verification.svg.")
+    print("  3. Run: python3 scripts/validate.py --write-catalog && python3 scripts/audit_claims.py --write-checksums")
+    print("  4. Run: python3 scripts/update_readme.py && python3 scripts/validate.py --check-catalog")
     return 0
 
 

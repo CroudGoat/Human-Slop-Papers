@@ -34,11 +34,14 @@ rows = [
 
 print(f"{'model':8} {'size':4} {'reported':>9} {'avg(GSM8K,MATH)':>16} "
       f"{'dev':>6}  verdict  (tolerance 0.05)")
+violations = []
 for m, s, rep, g, mh in rows:
     rep, g, mh = F(rep), F(g), F(mh)
     avg = (g + mh) / 2
     dev = rep - avg
     ok = abs(dev) <= F(1, 20)
+    if not ok:
+        violations.append((m, s))
     note = ""
     if m == "Llama2" and s in ("7B", "13B") and rep == g:
         note = "  <-- equals GSM8K-only score, not the average"
@@ -58,3 +61,5 @@ for m, s, rep, he, mbpp in code:
     avg = (he + mbpp) / 2
     print(f"{m:8} {s:4} reported={float(rep):5.2f} avg={float(avg):6.3f} "
           f"{'MATCH' if abs(rep-avg) <= F(1,20) else '*** VIOLATION ***'}")
+assert violations == [("Llama2", "7B"), ("Llama2", "13B")]
+assert all(abs(F(r) - (F(h) + F(b)) / 2) <= F(1, 20) for _, _, r, h, b in code)

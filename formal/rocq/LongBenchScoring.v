@@ -1,135 +1,128 @@
-(* LongBench token-level F1 scoring. The harness strips comment lines
-   (starting with #, //, or a backtick) from the prediction only. A gold
-   answer consisting entirely of comment lines is reproduced exactly, yet
-   the prediction side is emptied and scores 0; symmetric preprocessing
-   keeps the perfect-match score. *)
+(* LongBench code_sim_score (LongBench@2e00731f): the first prediction line
+   without '#', '//' or a backtick is scored against the unfiltered gold.
+   A gold line such as "x = 1  # comment" is dropped from the prediction, so
+   the exact gold answer mismatches itself. *)
 
-From Coq Require Import QArith Lqa List Lia Bool.
+From Coq Require Import List Lia Bool Arith.
 Import ListNotations.
-Local Open Scope Q_scope.
 
-(* Line marks: the three comment prefixes and plain code. *)
-Inductive mark : Type := Hash | Slash | Backtick | Plain.
+(* Characters that matter to the filter, plus any other character. *)
+Inductive char : Type := Hash | Slash | Backtick | Other (n : nat).
 
-(* A document: a list of lines, each with a mark and its tokens. *)
-Definition document : Type := list (mark * list nat).
+Definition char_eq_dec : forall x y : char, {x = y} + {x <> y}.
+Proof. decide equality. apply Nat.eq_dec. Defined.
 
-(* The sanitizer drops lines carrying a comment prefix. *)
-Definition is_comment (m : mark) : bool :=
-  match m with Plain => false | _ => true end.
+Definition line : Type := list char.
+Definition line_eq_dec : forall x y : line, {x = y} + {x <> y} :=
+  list_eq_dec char_eq_dec.
+Definition lines_eq_dec : forall x y : list line, {x = y} + {x <> y} :=
+  list_eq_dec line_eq_dec.
 
-Definition sanitize (d : document) : document :=
-  filter (fun l => negb (is_comment (fst l))) d.
-
-(* Token sequence of a document (comment text included). *)
-Definition doc_tokens (d : document) : list nat := concat (map snd d).
-
-(* Multiset intersection size: walk the gold tokens, consuming one matched
-   prediction occurrence per gold token. *)
-Fixpoint rem1 (t : nat) (xs : list nat) : list nat :=
-  match xs with
-  | [] => []
-  | x :: xs' => if Nat.eqb t x then xs' else x :: rem1 t xs'
+(* Substring test: a marker counts at any position in the line. *)
+Fixpoint has_marker (l : line) : bool :=
+  match l with
+  | [] => false
+  | Hash :: _ => true
+  | Backtick :: _ => true
+  | Slash :: ((Slash :: _) as _r) => true
+  | _ :: r => has_marker r
   end.
 
-Fixpoint overlap (p g : list nat) : nat :=
-  match g with
-  | [] => 0%nat
-  | t :: g' => (if existsb (fun x => Nat.eqb t x) p then 1%nat else 0%nat)
-               + overlap (rem1 t p) g'
+Definition code_lines (ls : list line) : list line :=
+  filter (fun l => negb (has_marker l)) ls.
+
+(* The scorer keeps the first unmarked line, or the empty line if none. *)
+Definition buggy_prediction (pred : list line) : line := hd [] (code_lines pred).
+
+(* Exact-match reading of the scorer: the gold is not filtered. *)
+Definition buggy_match (pred gold : list line) : bool :=
+  if lines_eq_dec [buggy_prediction pred] gold then true else false.
+
+(* Corrected scorer: filter both sides, and compare raw lines when the gold
+   has no code line. *)
+Definition fixed_match (pred gold : list line) : bool :=
+  match code_lines gold with
+  | [] => if lines_eq_dec pred gold then true else false
+  | g => if lines_eq_dec (code_lines pred) g then true else false
   end.
 
-Definition qn (n : nat) : Q := Qmake (Z.of_nat n) 1%positive.
-
-(* Token-level F1; two empty token lists count as perfect agreement. *)
-Definition f1_score (p g : list nat) : Q :=
-  if andb (Nat.eqb (length p) 0%nat) (Nat.eqb (length g) 0%nat) then 1
-  else qn ((2 * overlap p g)%nat) / qn ((length p + length g)%nat).
-
-Lemma Qeq_le : forall x y : Q, x == y -> x <= y.
+(* A marker is found after any prefix, so trailing comments count. *)
+Lemma marker_after_prefix :
+  forall pre l : line, has_marker l = true -> has_marker (pre ++ l) = true.
 Proof.
-  intros x y H. unfold Qle, Qeq in *. rewrite H. lia.
+  induction pre as [| c pre IH]; intros l H.
+  - exact H.
+  - specialize (IH l H). simpl.
+    destruct c; try reflexivity; try exact IH.
+    destruct (pre ++ l) as [| [] r]; try reflexivity; exact IH.
 Qed.
-Print Assumptions Qeq_le.
+Print Assumptions marker_after_prefix.
 
-Lemma Qdiv_same : forall x : Q, ~ x == 0 -> x / x == 1.
-Proof.
-  intros x H. unfold Qdiv. apply Qmult_inv_r. exact H.
-Qed.
-Print Assumptions Qdiv_same.
+(* A code token followed by a trailing comment. *)
+Definition code_with_comment : line := [Other 1; Hash; Other 2].
 
-Lemma qn_nonzero : forall a : nat, a <> 0%nat -> ~ (qn a == 0).
-Proof.
-  intros a Ha H0. unfold qn, Qeq in H0. cbn in H0. lia.
-Qed.
-Print Assumptions qn_nonzero.
-
-(* Multiset self-overhead: the intersection of a multiset with itself is
-   its full size. *)
-Lemma overlap_self : forall p : list nat, overlap p p = length p.
-Proof.
-  induction p as [| t p IH].
-  - reflexivity.
-  - simpl. rewrite (Nat.eqb_refl t). simpl. rewrite IH. reflexivity.
-Qed.
-Print Assumptions overlap_self.
-
-(* Basic property: an exact match scores 1, whatever the tokens. *)
-Theorem exact_match_scores_one : forall p : list nat, f1_score p p == 1.
-Proof.
-  intros p. destruct p as [| t p'].
-  - vm_compute. reflexivity.
-  - unfold f1_score. cbn [length Nat.eqb andb].
-    rewrite overlap_self.
-    change (length (t :: p')) with (S (length p')).
-    assert (Hlen : (2 * S (length p'))%nat = (S (length p') + S (length p'))%nat)
-      by lia.
-    rewrite Hlen.
-    apply Qdiv_same.
-    assert (H2 : (S (length p') + S (length p'))%nat <> 0%nat) by lia.
-    apply qn_nonzero. exact H2.
-Qed.
-Print Assumptions exact_match_scores_one.
-
-(* A gold answer made entirely of comment lines. *)
-Definition witness_doc : document :=
-  [(Hash, [1%nat]); (Slash, [2%nat])].
-
-Lemma sanitize_empties : sanitize witness_doc = [].
+Lemma commented_line_dropped : code_lines [code_with_comment] = [].
 Proof. reflexivity. Qed.
-Print Assumptions sanitize_empties.
+Print Assumptions commented_line_dropped.
 
-Lemma buggy_prediction_tokens : doc_tokens (sanitize witness_doc) = [].
-Proof. reflexivity. Qed.
-Print Assumptions buggy_prediction_tokens.
-
-Lemma gold_tokens_nonempty : doc_tokens witness_doc <> [].
+(* Negative statement: a nonempty gold line does not always match itself. *)
+Theorem gold_code_can_score_zero :
+  ~ (forall gold : line, gold <> [] -> buggy_match [gold] [gold] = true).
 Proof.
-  intro H. vm_compute in H. discriminate H.
+  intro H.
+  assert (Hne : code_with_comment <> []) by discriminate.
+  specialize (H code_with_comment Hne). vm_compute in H. discriminate H.
 Qed.
-Print Assumptions gold_tokens_nonempty.
+Print Assumptions gold_code_can_score_zero.
 
-(* The unsanitized exact copy of the gold would score 1. *)
-Lemma exact_copy_scores_one :
-  f1_score (doc_tokens witness_doc) (doc_tokens witness_doc) == 1.
-Proof. apply exact_match_scores_one. Qed.
-Print Assumptions exact_copy_scores_one.
-
-(* Negative statement: under the asymmetric sanitize-the-prediction-only
-   pipeline, the exact copy of the gold answer scores 0, not 1. *)
-Theorem asymmetric_sanitize_zeroes_score :
-  ~ (f1_score (doc_tokens (sanitize witness_doc)) (doc_tokens witness_doc) == 1).
+(* Every marked line fails against itself, whatever its other content. *)
+Theorem marked_gold_never_matches_itself :
+  forall gold : line, has_marker gold = true -> buggy_match [gold] [gold] = false.
 Proof.
-  intro H. vm_compute in H. discriminate H.
+  intros gold H. unfold buggy_match, buggy_prediction, code_lines.
+  cbn [filter]. rewrite H. cbn [negb hd].
+  match goal with
+  | |- context [lines_eq_dec ?p ?g] => destruct (lines_eq_dec p g) as [E | _]
+  end; [| reflexivity].
+  injection E as E. rewrite <- E in H. discriminate H.
 Qed.
-Print Assumptions asymmetric_sanitize_zeroes_score.
+Print Assumptions marked_gold_never_matches_itself.
 
-(* Corrected statement: with the same sanitization applied to both sides,
-   every document still agrees perfectly with itself. *)
-Theorem symmetric_sanitize_preserves_perfect :
-  forall d : document,
-    f1_score (doc_tokens (sanitize d)) (doc_tokens (sanitize d)) == 1.
+(* Control: an unmarked gold line matches itself. *)
+Theorem unmarked_gold_matches_itself :
+  forall gold : line, has_marker gold = false -> buggy_match [gold] [gold] = true.
 Proof.
-  intros d. apply exact_match_scores_one.
+  intros gold H. unfold buggy_match, buggy_prediction, code_lines.
+  cbn [filter]. rewrite H. cbn [negb hd].
+  match goal with
+  | |- context [lines_eq_dec ?p ?g] => destruct (lines_eq_dec p g) as [_ | N]
+  end; [reflexivity |].
+  exfalso. apply N. reflexivity.
 Qed.
-Print Assumptions symmetric_sanitize_preserves_perfect.
+Print Assumptions unmarked_gold_matches_itself.
+
+(* Corrected statement: every gold answer matches itself. *)
+Theorem symmetric_filter_matches_gold :
+  forall gold : list line, fixed_match gold gold = true.
+Proof.
+  intros gold. unfold fixed_match.
+  destruct (code_lines gold) as [| g gs].
+  - destruct (lines_eq_dec gold gold) as [_ | N]; [reflexivity |].
+    exfalso. apply N. reflexivity.
+  - destruct (lines_eq_dec (g :: gs) (g :: gs)) as [_ | N]; [reflexivity |].
+    exfalso. apply N. reflexivity.
+Qed.
+Print Assumptions symmetric_filter_matches_gold.
+
+(* Corrected statement: a gold answer with no code line is matched only by
+   itself, so distinct comment-only answers are not scored as equal. *)
+Theorem comment_only_gold_needs_equality :
+  forall pred gold : list line,
+    code_lines gold = [] -> (fixed_match pred gold = true <-> pred = gold).
+Proof.
+  intros pred gold H. unfold fixed_match. rewrite H.
+  destruct (lines_eq_dec pred gold) as [E | N]; split; intro A;
+    try reflexivity; try exact E; try discriminate A.
+  exfalso. exact (N A).
+Qed.
+Print Assumptions comment_only_gold_needs_equality.

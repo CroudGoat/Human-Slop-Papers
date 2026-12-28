@@ -28,7 +28,7 @@
   "verdict": {
     "result": "benchmark-bug-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Sole correct '25' with stdin '5' scores pass@1=0.000; 1/2 correct ['30','25'] scores 1.000 instead of 0.500; n=10,c=0,k=25 returns 1.000.",
-    "corrected_statement": "Control condition isolating the expected behavior: Non-colliding 1/2 correct ['30','999'] scores 0.500; n=10,c=0,k=10 returns 0.000."
+    "false_statement": "LiveCodeBench's code-execution metric scores every prediction, and its pass@k estimator returns 0 when no sample is correct.",
+    "corrected_statement": "A prediction must not be skipped because stdin is a substring of it, and pass@k must be rejected for k > n: a sole correct '25' for stdin '5' should score 1, ['30','25'] should score 0.5, and zero correct samples must never score 1.0."
   }
 }

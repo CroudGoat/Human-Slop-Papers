@@ -28,7 +28,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: With time_step_limit=(0.5, inf), 13 prefill + 1 decode vs full differs by 7.506030e-2 (rel 4.613e-2).",
-    "corrected_statement": "Control condition isolating the expected behavior: With (0.0, inf) and (0.001, inf) the same test yields 3.576e-7 and 2.831e-7."
+    "false_statement": "Mamba2 applies time_step_limit identically in the chunked forward and in single-token cached decoding.",
+    "corrected_statement": "The single-token update must clamp dt with the same dt_limit; with (0.5, inf) prefill plus decode differs from the full forward by 7.5e-2, while non-binding limits (0.0, inf) and (0.001, inf) agree within 3.6e-7."
   }
 }

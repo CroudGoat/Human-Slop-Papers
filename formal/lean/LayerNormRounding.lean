@@ -16,7 +16,7 @@ theorem zero_mean_error_gives_zero_residual (invStd : Rat) :
 def RoundingAlwaysKeepsZeroGrad : Prop :=
   ∀ delta invStd : Rat, 0 < invStd → residualGrad delta invStd = 0
 
-/-- Witness matches LayerNorm w=128 BF16: delta=1/256, invStd=199 -> -240.4985... != 0. -/
+/-- Witness matches LayerNorm w=128 BF16: delta=1/256, invStd=199 -> -240.4968... != 0. -/
 theorem bf16_mean_rounding_leaves_nonzero_grad : ¬ RoundingAlwaysKeepsZeroGrad := by
   intro h
   have h1 := h (1/256) 199 (by grind)

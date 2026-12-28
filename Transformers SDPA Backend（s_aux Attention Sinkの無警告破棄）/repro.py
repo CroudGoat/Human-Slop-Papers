@@ -26,8 +26,10 @@ def run(impl):
 
 base = {k: run(k) for k in ("eager", "sdpa")}
 print(f"sinks=0.0 (init): eager_vs_sdpa={(base['eager']-base['sdpa']).abs().max():.3e}")
+assert (base['eager']-base['sdpa']).abs().max() > 1e-2
 for v in (2.0, -3.0):
     for layer in m.model.layers:
         layer.self_attn.sinks.data.fill_(v)
     cur = {k: run(k) for k in ("eager", "sdpa")}
     print(f"sinks={v:+.1f}: eager_delta={(cur['eager']-base['eager']).abs().max():.3e}  sdpa_delta={(cur['sdpa']-base['sdpa']).abs().max():.3e}")
+    assert (cur['eager']-base['eager']).abs().max() > 1e-2 and (cur['sdpa']-base['sdpa']).abs().max() < 1e-6

@@ -26,3 +26,7 @@ print("float -inf mask:")
 print(f"  need_weights=True  row2 all-NaN = {bool(torch.isnan(ow_flt[:, 2]).all())}")
 print(f"  need_weights=False row2 all-0.0 = {bool((onw_flt[:, 2] == 0).all())}")
 print(f"  unmasked rows max diff          = {(ow_flt[:, ok_rows] - onw_flt[:, ok_rows]).abs().max().item():.3e}")
+assert torch.isnan(ow_bool[:, 2]).all() and torch.isnan(ow_flt[:, 2]).all()
+assert (onw_flt[:, 2] == 0).all() and not (onw_bool[:, 2] == 0).all()
+assert (ow_bool[:, ok_rows] - onw_bool[:, ok_rows]).abs().max() < 1e-12
+assert (ow_flt[:, ok_rows] - onw_flt[:, ok_rows]).abs().max() < 1e-12

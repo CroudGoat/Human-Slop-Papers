@@ -1,6 +1,7 @@
 import torch, itertools
 from transformers import Gemma4TextConfig, Gemma4ForCausalLM
 
+errors = []
 for n_layers, n_shared, lts in [
     (4, 2, ["full_attention", "full_attention", "full_attention", "full_attention"]),
     (4, 2, ["full_attention", "sliding_attention", "full_attention", "sliding_attention"]),
@@ -19,3 +20,5 @@ for n_layers, n_shared, lts in [
         print(f"layers={n_layers} shared={n_shared} lts={lts}: OK {tuple(out.logits.shape)}")
     except Exception as e:
         print(f"layers={n_layers} shared={n_shared} lts={lts is not None}: {type(e).__name__}: {str(e)[:90]}")
+        errors.append(type(e).__name__)
+assert errors[:2] == ["TypeError", "TypeError"]

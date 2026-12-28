@@ -78,6 +78,7 @@ if __name__ == "__main__":
         allow_b = b[0, 0] == 0
         allow_c = c[0, 0] == 0
         diff = (allow_b != allow_c)
+        assert int((allow_b & ~allow_c).sum()) == (6 if key == "full_attention" else 0)
         print(f"  {key}: entries where forward allows but generate forbids = {int((allow_b & ~allow_c).sum())}, "
               f"vice versa = {int((allow_c & ~allow_b).sum())} (of {allow_b.numel()})")
         if diff.any():
@@ -112,6 +113,7 @@ if __name__ == "__main__":
             for k in captured["out"]
         )
         print("forward()'s mask equals generate()'s mask:", same)
+        assert not same
 
     # --- numeric consequence: logits differ ---
     model_fwd = M.Gemma4UnifiedForConditionalGeneration(cfg).eval()
@@ -126,6 +128,7 @@ if __name__ == "__main__":
     d = (lb - lf).abs()
     print(f"\nlogits: max|diff|={d.max().item():.3e} scale={lf.abs().max().item():.3e} "
           f"mean|diff|={d.mean().item():.3e}")
+    assert d.max().item() > 1e-3
 
     # --- gradient leakage: an image token t gets gradient from image token t+1 ---
     model_fwd.zero_grad()

@@ -23,8 +23,8 @@
   "verdict": {
     "result": "benchmark-bug-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "Expected invariant fails empirically: Mbpp/164 returns True for exact_match=False; Mbpp/295 returns True for exact_match=False, out=0.",
-    "corrected_statement": "Control condition isolating the expected behavior: Mbpp/295 with out=1 returns False (properly rejected).",
+    "false_statement": "EvalPlus's special oracles for Mbpp/164 and Mbpp/295 pass a solution only when its output is correct.",
+    "corrected_statement": "The pass flag must not be OR-ed with a condition that ignores correctness: Mbpp/164 must keep exact_match as computed, and Mbpp/295 must not accept a constant 0 through out == 0.",
     "formal_lean": "formal/lean/EvalPlusTautology.lean"
   }
 }

@@ -20,6 +20,7 @@ with torch.no_grad():
 ids = torch.randint(1, 64, (1, 6))
 ids[0, 2] = 60  # image placeholder id
 
+failed = None
 with torch.no_grad():
     _ = model(input_ids=ids)  # input_ids path works
     emb = model.get_input_embeddings()(ids)  # scaled embeddings incl. scaled pad row at pos 2
@@ -28,13 +29,19 @@ with torch.no_grad():
         print("inputs_embeds path: OK")
     except Exception as e:
         print(f"inputs_embeds path FAILED: {type(e).__name__}: {str(e)[:180]}")
+        failed = type(e).__name__
+
+assert failed == "RuntimeError"
 
 # control: zero pad row (unscaled == scaled pad row) -> reverse lookup works
+control_ok = False
 with torch.no_grad():
     model.language_model.embed_tokens.weight[0].zero_()
     emb = model.get_input_embeddings()(ids)
     try:
         out = model(inputs_embeds=emb)
         print("control (zero pad row): inputs_embeds path OK")
+        control_ok = True
     except Exception as e:
         print(f"control FAILED: {type(e).__name__}: {str(e)[:120]}")
+assert control_ok

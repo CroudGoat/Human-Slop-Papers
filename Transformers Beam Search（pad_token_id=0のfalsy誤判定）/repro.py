@@ -45,7 +45,11 @@ table[1,2]=10.0    # prompt token1 -> EOS=2 quickly
 table[4,3]=10.0; table[3,3]=10.0; table[2,3]=10.0; table[0,3]=10.0; table[5:,3]=10.0
 model=ToyModel(table)
 prompts=torch.tensor([[1],[4]])
+rows={}
 for pad in [0,7]:
     out=model.generate(prompts, num_beams=2, max_new_tokens=4, do_sample=False, early_stopping=False, length_penalty=0.0, use_cache=False, eos_token_id=2, pad_token_id=pad, return_dict_in_generate=True)
     print(f"  pad_token_id={pad}: sequences={out.sequences.tolist()} beam_indices={out.beam_indices.tolist()}")
+    rows[pad]=out.sequences[0].tolist()
 print("  expected row0 padding tokens = pad_token_id (0); actual at pad=0 are EOS=2")
+assert kept == [0] and kept1 == 100
+assert rows == {0: [1, 2, 2, 2, 2], 7: [1, 2, 7, 7, 7]}

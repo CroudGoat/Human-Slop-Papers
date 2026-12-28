@@ -23,8 +23,8 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Liger-Kernel loss_type='luspo' matches TRL exactly for all importance_sampling_level and beta settings.",
-    "corrected_statement": "Without multiplying per_token_loss by attention_mask, padded tokens leak whenever per_token_loss has shape (B,T) (token-level IS or beta != 0)."
+    "false_statement": "Liger-Kernel loss_type='luspo' matches TRL for every importance_sampling_level and beta.",
+    "corrected_statement": "per_token_loss must be masked before reduction, (per_token_loss * attention_mask).sum(-1).mean(); only the sequence-level beta=0 case, where per_token_loss has shape (B,1), currently matches."
   },
   "upstream_links": [
     "https://github.com/linkedin/Liger-Kernel/issues/1710"

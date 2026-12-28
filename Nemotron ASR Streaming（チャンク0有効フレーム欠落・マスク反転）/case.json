@@ -28,7 +28,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Chunk 0 T=49, k=3, s=2 reports 24 frames instead of 25 (1 valid frame zeroed); eager mask inversion yields masked_fraction=1.000 and all-NaN output.",
-    "corrected_statement": "Control condition isolating the expected behavior: Chunk 1 matches 24/24; SDPA bool mask gives masked_fraction=0.000 and zero NaNs."
+    "false_statement": "Nemotron ASR Streaming's output_length(streaming=True) matches the convolution's frame count on chunk 0, and its eager encoder applies the attention mask with the correct polarity.",
+    "corrected_statement": "Chunk 0 must use left_pad_init = kernel - 1 (T=49 gives 25 frames, not 24), and the additive eager mask must not be inverted with logical_not(), which masks every allowed position and yields all-NaN output."
   }
 }

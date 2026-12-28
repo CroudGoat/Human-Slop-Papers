@@ -18,13 +18,13 @@
   "evidence": {
     "visual": "verification.svg",
     "numeric_check": "With float -inf mask: need_weights=True yields row2 all-NaN=True; need_weights=False yields row2 all-0.0=True (bool mask: True->True, False->False).",
-    "control": "All unmasked rows (0,1,3,4,5) match between need_weights=True and False to <=1.2e-16.",
+    "control": "Unmasked rows (0,1,3,4,5) match between need_weights=True and False within 1e-12.",
     "data_integrity": "output.txt records both bool and float -inf masks on identical FP64 module, inputs, and seed."
   },
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: With float -inf mask: need_weights=True yields row2 all-NaN=True; need_weights=False yields row2 all-0.0=True (bool mask: True->True, False->False).",
-    "corrected_statement": "Control condition isolating the expected behavior: All unmasked rows (0,1,3,4,5) match between need_weights=True and False to <=1.2e-16."
+    "false_statement": "need_weights in nn.MultiheadAttention only controls whether attention weights are returned and does not change the output, including fully masked rows.",
+    "corrected_statement": "Both paths must apply one rule to fully masked query rows; with a float -inf mask need_weights=True returns NaN and need_weights=False returns 0.0, while unmasked rows agree within 1e-12."
   }
 }

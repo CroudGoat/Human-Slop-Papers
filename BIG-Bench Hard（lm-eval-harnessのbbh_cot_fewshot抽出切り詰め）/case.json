@@ -26,8 +26,8 @@
   "verdict": {
     "result": "benchmark-bug-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "Expected invariant fails empirically: Only 'So the answer is 123.' scores 1; '123'->'12' (0), '123. '->'123.' (0), capitalized 'The answer is'->'[invalid]' (0).",
-    "corrected_statement": "Control condition isolating the expected behavior: Exact trailing period without whitespace matches gold '123' cleanly.",
+    "false_statement": "The bbh_cot_fewshot regex (?<=the answer is )(.*)(?=.) extracts the complete answer from a correct response regardless of trailing punctuation, whitespace, or capitalization.",
+    "corrected_statement": "Extraction must capture the full answer up to the end of the text and then normalize case and punctuation, as the zeroshot template does; the current regex scores 'So the answer is 123.' as 1 but '...123', '...123. ' and 'The answer is 123.' as 0.",
     "formal_lean": "formal/lean/BBHTruncation.lean"
   }
 }

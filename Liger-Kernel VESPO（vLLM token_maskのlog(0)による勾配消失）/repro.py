@@ -36,3 +36,5 @@ loss_bug = (-phi_bug * adv.unsqueeze(1) * per * mask).sum() / mask.sum()
 print(f"phi_seq ref (masked zeros):   {phi_ref.squeeze(-1).tolist()}")
 print(f"phi_seq liger (unmasked log): {phi_bug.squeeze(-1).tolist()}")
 print(f"total loss: liger={loss_bug.item():.8f}  ref={loss_ref.item():.8f}")
+assert phi_ref.min().item() > 0.9 and phi_bug.max().item() < 1e-10
+assert loss_bug.item() < 1e-8 and loss_ref.item() > 0.05

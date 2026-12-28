@@ -24,7 +24,7 @@
     "result": "impl-mismatch-proven",
     "formal_status": "lean4-verified",
     "false_statement": "FlowMatchEulerDiscreteScheduler.step with per_token_timesteps takes the same Euler step direction as the standard branch.",
-    "corrected_statement": "Line 505 computes dt = current_sigma - next_sigma (positive), flipping the sign of prev_sample = sample + dt * model_output.",
+    "corrected_statement": "Both branches must use dt = sigma_next - sigma (negative while denoising); the per-token branch computes current_sigma - next_sigma, the exact negation.",
     "formal_lean": "formal/lean/DiffusersFlowMatchSign.lean"
   }
 }

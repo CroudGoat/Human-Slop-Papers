@@ -32,6 +32,7 @@ def check(attn_indices):
             )
         errs[explicit] = (ref - torch.stack(outs, 1)).abs().max().item()
     print(f"attn_layer_indices={attn_indices}: default_pos={errs[False]:.3e}  explicit_pos={errs[True]:.3e}")
+    assert errs[False] > 1e-4 and errs[True] < 1e-6
 
 for idx in ([0], [1], [0, 2]):
     check(idx)

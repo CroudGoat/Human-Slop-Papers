@@ -16,4 +16,4 @@
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
 
-- **形式検証（Lean 4）:** [Lean 4](../formal/lean/EvalPlusTautology.lean)
+- **形式検証（Lean 4）:** [Lean 4](../formal/lean/EvalPlusTautology.lean)（`Mbpp/164` の `exact_match or True` が常に真になることのみを証明。`Mbpp/295` は対象外で、`repro.py` で確認）

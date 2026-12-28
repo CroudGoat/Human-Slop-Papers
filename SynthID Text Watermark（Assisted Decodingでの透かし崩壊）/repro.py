@@ -25,3 +25,7 @@ out2=target.generate(prompt, generation_config=copy.deepcopy(gc), assistant_mode
 print("assist out", out2[0].tolist(), "proc num_calls", proc2.state.num_calls if proc2.state else None)
 print("proc context after", proc2.state.context.tolist() if proc2.state else None)
 print("num generated tokens", out2.shape[1]-prompt.shape[1])
+assert proc.state.num_calls == out1.shape[1] - prompt.shape[1] == 6
+assert proc2.state.num_calls > out2.shape[1] - prompt.shape[1]
+context = proc2.state.context[0].tolist()
+assert all(out2[0, i:i + len(context)].tolist() != context for i in range(out2.shape[1]))

@@ -26,7 +26,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: On stride-2 FP64 view big[::2], fused yields [0.0495, 0.149, 0.3485, 0.4, 0.5, 0.6] vs reference [0.0495, 0.249, 0.2485, 0.348, 0.5475, 0.547] (max diff 0.10).",
-    "corrected_statement": "Control condition isolating the expected behavior: Loop and foreach paths produce identical correct updates and leave odd parent slots untouched."
+    "false_statement": "torch.optim.Adam and AdamW with fused=True on CPU apply the same update as the loop path for any parameter layout and touch only the parameter's own elements.",
+    "corrected_statement": "The CPU fused kernel must honor strides or reject non-contiguous parameters; on a stride-2 FP64 view it writes skipped parent slots and diverges from the loop path, which leaves those slots at zero."
   }
 }

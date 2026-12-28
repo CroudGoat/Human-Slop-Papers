@@ -23,7 +23,7 @@
   "verdict": {
     "result": "counterexample-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: One step sends lambda=1.0 -> 0.4914 (<0.5); positive fixed points are 0.75347 and 1.59701 (>1.5); 1024x1024 singular values span [0.002, 1.202].",
-    "corrected_statement": "Control condition isolating the expected behavior: Claimed Uniform(0.5, 1.5) floor is 0.500 and ceiling is 1.500."
+    "false_statement": "After five Newton-Schulz steps, the singular values of Muon's update lie in Uniform(0.5, 1.5), as the docstring states.",
+    "corrected_statement": "The five-step map does not confine singular values to [0.5, 1.5]: lambda=1 maps to 0.4914 after one step, the upper fixed point is 1.59701, and a 1024x1024 input keeps singular values down to 0.002; the documented spectrum must reflect this."
   }
 }

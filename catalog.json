@@ -112,7 +112,7 @@
     {
       "folder": "DeepScaleR： Surpassing O1-Preview with a 1.5B Model by Scaling RL",
       "title": "DeepScaleR: Surpassing O1-Preview with a 1.5B Model by Scaling RL",
-      "category": "benchmark",
+      "category": "implementation",
       "status": "upstream-reported",
       "source_url": "https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview",
       "pinned_ref": "agentica-project/verl@b76a6826d151e632d6aafbf94e8a6cebb55c6d8b",
@@ -527,7 +527,7 @@
     {
       "folder": "PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）",
       "title": "PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）",
-      "category": "math",
+      "category": "implementation",
       "status": "unreported",
       "source_url": "https://github.com/huggingface/peft/blob/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af/src/peft/tuners/oft/layer.py#L145-L158",
       "pinned_ref": "peft@ffbece50fa9bb146853a28e92e5cc4cb9f4a31af",

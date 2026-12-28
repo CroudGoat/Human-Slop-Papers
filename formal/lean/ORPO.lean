@@ -5,9 +5,9 @@ Verdict: IMPLEMENTATION MISMATCH (off-by-one mask scores post-EOS PAD token). -/
 
 namespace ORPO
 
-/-- Buggy response mask from unshifted subtraction `mask[i] - prompt_mask[i]`. -/
+/-- `attention_mask[:-1] - prompt_mask[1:]`: only the prompt mask is shifted to targets. -/
 def buggyMask (totalMask promptMask : List Nat) : List Nat :=
-  (List.zipWith (· - ·) totalMask promptMask).dropLast
+  List.zipWith (· - ·) totalMask.dropLast promptMask.tail
 
 /-- Corrected mask shifted to target positions (drop first total element). -/
 def fixedMask (totalMask promptMask : List Nat) : List Nat :=
@@ -16,11 +16,15 @@ def fixedMask (totalMask promptMask : List Nat) : List Nat :=
 def BuggyMatchesFixed : Prop :=
   ∀ tm pm : List Nat, buggyMask tm pm = fixedMask tm pm
 
+/-- For prompt, response, EOS, PAD the buggy mask also scores the PAD target. -/
+theorem mask_witness :
+    buggyMask [1, 1, 1, 0] [1, 0, 0, 0] = [1, 1, 1] ∧
+    fixedMask [1, 1, 1, 0] [1, 0, 0, 0] = [1, 1, 0] := by
+  decide
+
 theorem mask_offset_includes_pad : ¬ BuggyMatchesFixed := by
   intro h
-  have h1 := h [1, 1, 1, 0] [1, 0, 0, 0]
-  simp only [buggyMask, fixedMask, List.tail, List.zipWith, List.dropLast] at h1
-  contradiction
+  exact absurd (h [1, 1, 1, 0] [1, 0, 0, 0]) (by decide)
 
 def PreferenceOrderPreserved : Prop :=
   ∀ (pA pB padA padB : Rat),
@@ -38,6 +42,7 @@ theorem equal_pad_preserves_preference (pA pB pad : Rat) (hpad : 0 < pad) (hgt :
     pB * pad < pA * pad :=
   (Rat.mul_lt_mul_right hpad).mpr hgt
 
+#print axioms mask_witness
 #print axioms mask_offset_includes_pad
 #print axioms right_pad_reverses_preference
 #print axioms equal_pad_preserves_preference

@@ -15,10 +15,10 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 <!-- AUTO-STATS:START -->
 | 項目 | 件数・内訳 |
 |---|---|
-| 総ケース数 | **72**（`implementation`: 44 / `benchmark`: 13 / `math`: 9 / `numerics`: 6） |
-| 判定内訳 (`verdict.result`) | `impl-mismatch-proven`: 47 / `benchmark-bug-proven`: 12 / `counterexample-proven`: 7 / `numeric-boundary-proven`: 6 |
+| 総ケース数 | **72**（`implementation`: 46 / `benchmark`: 12 / `math`: 8 / `numerics`: 6） |
+| 判定内訳 (`verdict.result`) | `impl-mismatch-proven`: 46 / `benchmark-bug-proven`: 12 / `counterexample-proven`: 8 / `numeric-boundary-proven`: 6 |
 | 形式検証ステータス | `lean4-verified`: **39** / `empirical-only`: 33 |
-| 形式検証ファイル | Lean 4: **40** ファイル（ケース連携 39） / Rocq・Coq: **12** ファイル（ケース連携 11） / Z3 SMT: **13** テーマ・**23** 検査（ケース連携 12） |
+| 形式検証ファイル | Lean 4: **40** ファイル（ケース連携 39） / Rocq・Coq: **12** ファイル（ケース連携 11） / Z3 SMT: **13** テーマ・**30** 検査（ケース連携 12） |
 | 再現種別 (`repro.kind`) | `external-data`: 32 / `stdlib`: 21 / `torch-cpu`: 16 / `root-stdlib`: 3 |
 | 上流状況 (`status`) | `upstream-reported`: 26 / `unreported`: 34 / `mathematical-property`: 7 / `known-limitation`: 5 / `upstream-fixed`: 0 |
 | 独立追試ログ ([`replications/`](replications/README.md)) | **2 件**（対象 2 ケース：`reproduced`: 2 / `partial`: 0 / `not-reproduced`: 0 / `upstream-fixed`: 0） |
@@ -39,8 +39,8 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 | 7 | [BitNet（weight_scale逆量子化方向の反転）](BitNet%EF%BC%88weight_scale%E9%80%86%E9%87%8F%E5%AD%90%E5%8C%96%E6%96%B9%E5%90%91%E3%81%AE%E5%8F%8D%E8%BB%A2%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `torch-cpu` | `unreported` |
 | 8 | [Cross Entropy Loss](Cross%20Entropy%20Loss/) | `numerics` | `numeric-boundary-proven` | [Lean](formal/lean/CrossEntropyShift.lean) | — | `torch-cpu` | `upstream-reported` |
 | 9 | [Decoupled Weight Decay Regularization](Decoupled%20Weight%20Decay%20Regularization/) | `numerics` | `numeric-boundary-proven` | [Lean](formal/lean/AdamWDecay.lean) · [Z3](formal/z3/verify_all.py) | — | `torch-cpu` | `upstream-reported` |
-| 10 | [DeepScaleR: Surpassing O1-Preview with a 1.5B Model by Scaling RL](DeepScaleR%EF%BC%9A%20Surpassing%20O1-Preview%20with%20a%201.5B%20Model%20by%20Scaling%20RL/) | `benchmark` | `impl-mismatch-proven` | [Lean](formal/lean/DeepScaleR.lean) · [Rocq](formal/rocq/DeepScaleR.v) · [Z3](formal/z3/verify_all.py) | — | `root-stdlib` | `upstream-reported` |
-| 11 | [DeepSeek-V3 Technical Report](DeepSeek-V3%20Technical%20Report/) | `math` | `impl-mismatch-proven` | [Lean](formal/lean/DeepSeekV3.lean) · [Rocq](formal/rocq/DeepSeekV3.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | `mathematical-property` |
+| 10 | [DeepScaleR: Surpassing O1-Preview with a 1.5B Model by Scaling RL](DeepScaleR%EF%BC%9A%20Surpassing%20O1-Preview%20with%20a%201.5B%20Model%20by%20Scaling%20RL/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/DeepScaleR.lean) · [Rocq](formal/rocq/DeepScaleR.v) · [Z3](formal/z3/verify_all.py) | — | `root-stdlib` | `upstream-reported` |
+| 11 | [DeepSeek-V3 Technical Report](DeepSeek-V3%20Technical%20Report/) | `math` | `counterexample-proven` | [Lean](formal/lean/DeepSeekV3.lean) · [Rocq](formal/rocq/DeepSeekV3.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | `mathematical-property` |
 | 12 | [DeepSeek-V3.2（DSA Indexer Top-K同値タイブレーク）](DeepSeek-V3.2%EF%BC%88DSA%20Indexer%20Top-K%E5%90%8C%E5%80%A4%E3%82%BF%E3%82%A4%E3%83%96%E3%83%AC%E3%83%BC%E3%82%AF%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
 | 13 | [DeepSeek-V4（圧縮AttentionとSDPA・パディング）](DeepSeek-V4%EF%BC%88%E5%9C%A7%E7%B8%AEAttention%E3%81%A8SDPA%E3%83%BB%E3%83%91%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
 | 14 | [Differential Transformer](Differential%20Transformer/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/DifferentialTransformer.lean) · [Rocq](formal/rocq/DifferentialTransformer.v) | — | `root-stdlib` | `known-limitation` |
@@ -76,7 +76,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 | 44 | [ORPO: Monolithic Preference Optimization without Reference Model](ORPO%EF%BC%9A%20Monolithic%20Preference%20Optimization%20without%20Reference%20Model/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/ORPO.lean) · [Rocq](formal/rocq/ORPO.v) · [Z3](formal/z3/verify_all.py) | — | `root-stdlib` | `upstream-reported` |
 | 45 | [On the difficulty of training Recurrent Neural Networks](On%20the%20difficulty%20of%20training%20Recurrent%20Neural%20Networks/) | `numerics` | `numeric-boundary-proven` | [Lean](formal/lean/GradientClipping.lean) · [Z3](formal/z3/verify_all.py) | — | `torch-cpu` | `upstream-reported` |
 | 46 | [PEFT DoRA（lora_dropout併用時のベース経路二重計算）](PEFT%20DoRA%EF%BC%88lora_dropout%E4%BD%B5%E7%94%A8%E6%99%82%E3%81%AE%E3%83%99%E3%83%BC%E3%82%B9%E7%B5%8C%E8%B7%AF%E4%BA%8C%E9%87%8D%E8%A8%88%E7%AE%97%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `torch-cpu` | `unreported` |
-| 47 | [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT%E3%83%BBPSoft%EF%BC%88Cayley-Neumann%E5%B1%95%E9%96%8B%E3%81%AEoff-by-one%EF%BC%89/) | `math` | `impl-mismatch-proven` | [Lean](formal/lean/PEFTCayleyOffByOne.lean) | — | `torch-cpu` | `unreported` |
+| 47 | [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT%E3%83%BBPSoft%EF%BC%88Cayley-Neumann%E5%B1%95%E9%96%8B%E3%81%AEoff-by-one%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/PEFTCayleyOffByOne.lean) | — | `torch-cpu` | `unreported` |
 | 48 | [Phi-4-multimodal（音声エンコーダのマスク破棄）](Phi-4-multimodal%EF%BC%88%E9%9F%B3%E5%A3%B0%E3%82%A8%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%80%E3%81%AE%E3%83%9E%E3%82%B9%E3%82%AF%E7%A0%B4%E6%A3%84%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
 | 49 | [Provably Robust DPO（rDPO損失の非有界性）](Provably%20Robust%20DPO%EF%BC%88rDPO%E6%90%8D%E5%A4%B1%E3%81%AE%E9%9D%9E%E6%9C%89%E7%95%8C%E6%80%A7%EF%BC%89/) | `math` | `counterexample-proven` | [Lean](formal/lean/RDPOUnbounded.lean) | — | `stdlib` | `mathematical-property` |
 | 50 | [PyTorch CPU Fused Adam・AdamW（非連続テンソル）](PyTorch%20CPU%20Fused%20Adam%E3%83%BBAdamW%EF%BC%88%E9%9D%9E%E9%80%A3%E7%B6%9A%E3%83%86%E3%83%B3%E3%82%BD%E3%83%AB%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `torch-cpu` | `upstream-reported` |
@@ -106,7 +106,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 </details>
 <!-- AUTO-CATALOG:END -->
 
-**検証スコープ:** 全件に `case.json`（`verdict` / `evidence`）、実測値または厳密有理計算に基づく `verification.svg`、対照条件、データ整合性チェック（SHA-256）を収録している。`--check-visuals` は初期24件の SVG 生成一致（全72件の SVG 安全性・埋め込みは常時検査）、`--audit-claims` は全97出力ファイルの SHA-256・初期24件の深層数値アサーション・全72フォルダの不変条件を検証する。`external-data` 対象はモデル重み・著作権付きデータセットの非同梱規約（1 MB 上限・ライセンス制約）により、保存済み出力の SHA-256・構造・アサーション検証と固定版手順の公開で担保している。探索的な検証記録であり、個々の事例から研究不正、実運用での発生頻度、公開性能値への影響は判断しない。
+**検証スコープ:** 全件に `case.json`（`verdict` / `evidence`）、実測値または厳密有理計算に基づく `verification.svg`、対照条件、データ整合性チェック（SHA-256）を収録している。`--check-visuals` は初期24件の SVG 生成一致（全72件の SVG 安全性・埋め込みは常時検査）、`--audit-claims` は全98出力ファイルの SHA-256・初期24件の深層数値アサーション・全72フォルダの不変条件を検証する。`external-data` 対象はモデル重み・著作権付きデータセットの非同梱規約（1 MB 上限・ライセンス制約）により、保存済み出力の SHA-256・構造・アサーション検証と固定版手順の公開で担保している。探索的な検証記録であり、個々の事例から研究不正、実運用での発生頻度、公開性能値への影響は判断しない。
 
 <!-- AUTO-SECTIONS:START -->
 ## 正規化・損失・最適化（13）
@@ -138,7 +138,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 - [LoRA](LoRA%EF%BC%9A%20Low-Rank%20Adaptation%20of%20Large%20Language%20Models/)（Lean 4 · 数理的性質） — 初期出力が同一でも最初の更新は初期行列の向きに依存する。
 - [Min-SNR Diffusion（_predict_xstart_from_vのt.shape誤ブロードキャスト）](Min-SNR%20Diffusion%EF%BC%88_predict_xstart_from_v%E3%81%AEt.shape%E8%AA%A4%E3%83%96%E3%83%AD%E3%83%BC%E3%83%89%E3%82%AD%E3%83%A3%E3%82%B9%E3%83%88%EF%BC%89/)（未報告） — `_predict_xstart_from_v` が `x_t.shape` ではなく `t.shape` でブロードキャストし、`B != W` でクラッシュ、`B == W` でサイレント誤計算を起こす。
 - [PEFT DoRA（lora_dropout併用時のベース経路二重計算）](PEFT%20DoRA%EF%BC%88lora_dropout%E4%BD%B5%E7%94%A8%E6%99%82%E3%81%AE%E3%83%99%E3%83%BC%E3%82%B9%E7%B5%8C%E8%B7%AF%E4%BA%8C%E9%87%8D%E8%A8%88%E7%AE%97%EF%BC%89/)（未報告） — 訓練時に `lora_dropout > 0` を指定すると、DoRA が `base_layer(x_drop)` を再計算しつつ未ドロップの `base_layer(x)` を加算する。
-- [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT%E3%83%BBPSoft%EF%BC%88Cayley-Neumann%E5%B1%95%E9%96%8B%E3%81%AEoff-by-one%EF%BC%89/)（Lean 4 · 未報告） — `range(3, num_neumann_terms - 1)` の off-by-one により、`t=5` が4次多項式になり直交性誤差が約437倍に悪化する。
+- [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT%E3%83%BBPSoft%EF%BC%88Cayley-Neumann%E5%B1%95%E9%96%8B%E3%81%AEoff-by-one%EF%BC%89/)（Lean 4 · 未報告） — `range(3, num_neumann_terms - 1)` の off-by-one により、`t=5` が4次多項式になり直交性誤差が正しい5項積の約27倍になる。
 - [PyTorch MultiheadAttention（need_weightsによるNaN・0反転）](PyTorch%20MultiheadAttention%EF%BC%88need_weights%E3%81%AB%E3%82%88%E3%82%8BNaN%E3%83%BB0%E5%8F%8D%E8%BB%A2%EF%BC%89/)（未報告） — `need_weights` の切り替えで全マスク行の出力が `NaN` と `0.0` に反転する。
 - [RoFormer / RoPE](RoFormer%EF%BC%9A%20Enhanced%20Transformer%20with%20Rotary%20Position%20Embedding/)（Lean 4 · 既報） — 保存重みが一致しても再読込で回転周波数が変わる。
 - [SAELens JumpReLU（論文のReLU前活性化の欠落）](SAELens%20JumpReLU%EF%BC%88%E8%AB%96%E6%96%87%E3%81%AEReLU%E5%89%8D%E6%B4%BB%E6%80%A7%E5%8C%96%E3%81%AE%E6%AC%A0%E8%90%BD%EF%BC%89/)（Lean 4 · 未報告） — `JumpReLU` / `Step` の前に論文 Appendix J の `relu(...)` がなく、負の前活性化で閾値勾配がゼロになる。

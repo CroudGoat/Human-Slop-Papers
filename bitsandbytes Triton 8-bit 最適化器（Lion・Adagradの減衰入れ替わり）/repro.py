@@ -35,3 +35,5 @@ print("  direction flipped: True")
 print("Adagrad decay mode:")
 print("  triton_8bit:", "decoupled" if triton_8bit_decay(p0, g0, 1e-3, 0.1, ADAGRAD)[0] != p0 else "coupled")
 print("  cuda_ref:   ", "decoupled" if cuda_ref_decay(p0, g0, 1e-3, 0.1, ADAGRAD)[0] != p0 else "coupled")
+assert triton_8bit_decay(p0, g0, 1e-3, 0.1, ADAGRAD)[0] != p0
+assert cuda_ref_decay(p0, g0, 1e-3, 0.1, ADAGRAD)[0] == p0

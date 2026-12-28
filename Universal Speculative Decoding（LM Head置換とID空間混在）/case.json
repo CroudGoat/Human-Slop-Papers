@@ -17,14 +17,14 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "Mapped target logits are [1.0, 3.0, 2.0, -inf, 4.0] vs expected [1.0, 2.0, 3.0, -inf, 4.0], causing TV=0.146691 (up to 0.38-0.45 depending on hash order). _MapInputEmbedding drops (1,2)->(1,1,4) and embeds wrong row 3 instead of mapped id 1.",
-    "control": "Direct target-id order yields exact [1.0, 2.0, 3.0, -inf, 4.0] with TV=0.0; standard _speculative_sampling math itself is exact.",
-    "data_integrity": "usd.txt and e2e.txt capture both direct mapping checks and end-to-end mixed-ID embedding calls."
+    "numeric_check": "With get_vocab() order <unk>, b, a, c, mapped target logits are [1.0, 3.0, 2.0, -inf, 4.0] vs expected [3.0, 2.0, 4.0, -inf, 1.0], TV=0.498577. Over all 24 orders of the 4 shared tokens, 23 give TV>0 (0.055086 to 0.517038). _MapInputEmbedding returns (1,1,4) for a (1,2) input and embeds pruned index 3 as raw id 3 instead of 1.",
+    "control": "get_vocab() sorted by id yields mapped == expected and TV=0.0 through the same translator code.",
+    "data_integrity": "usd.txt pins the vocab order, control and order sweep; e2e.txt captures the mixed-id embedding call inside generate()."
   },
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Mapped target logits are [1.0, 3.0, 2.0, -inf, 4.0] vs expected [1.0, 2.0, 3.0, -inf, 4.0], causing TV=0.146691 (up to 0.38-0.45 depending on hash order). _MapInputEmbedding drops (1,2)->(1,1,4) and embeds wrong row 3 instead of mapped id 1.",
-    "corrected_statement": "Control condition isolating the expected behavior: Direct target-id order yields exact [1.0, 2.0, 3.0, -inf, 4.0] with TV=0.0; standard _speculative_sampling math itself is exact."
+    "false_statement": "Universal speculative decoding's pruned assistant head maps every assistant logit to the matching target token, and embeds every token with its assistant-space id, for any tokenizer get_vocab() iteration order.",
+    "corrected_statement": "assistant_overlap_token_ids must be sorted by assistant id, the order get_target_logits writes into, and _MapInputEmbedding must map every pruned index before lookup; with get_vocab() sorted by id the logit mapping is exact (TV=0.0), while the order <unk>, b, a, c gives TV=0.498577."
   }
 }

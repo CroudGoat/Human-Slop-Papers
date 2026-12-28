@@ -5,26 +5,39 @@ Verdict: BENCHMARK/TABLE BUG (NQ column 28.8 < 29.0 contradicts "outperforms on 
 
 namespace Mistral7BTable2
 
-/-- (Mistral 7B, Llama 2 13B) scores for NQ (28.8 vs 29.0) and MMLU (60.1 vs 55.6). -/
-def table2Pairs : List (Rat × Rat) :=
-  [(601/10, 278/5), (144/5, 29)]
+/-- The twelve benchmark columns of Table 2. -/
+inductive Metric where
+  | mmlu | hellaSwag | winoG | piqa | arcE | arcC | nq | triviaQA | humanEval | mbpp | math | gsm8k
+  deriving DecidableEq, Repr
 
-def OutperformsAll (pairs : List (Rat × Rat)) : Prop :=
-  ∀ p ∈ pairs, p.2 < p.1
+def mistral : Metric → Rat
+  | .mmlu => 601/10 | .hellaSwag => 813/10 | .winoG => 753/10 | .piqa => 830/10
+  | .arcE => 800/10 | .arcC => 555/10 | .nq => 288/10 | .triviaQA => 699/10
+  | .humanEval => 305/10 | .mbpp => 475/10 | .math => 131/10 | .gsm8k => 522/10
 
-theorem caption_contradicted_by_nq : ¬ OutperformsAll table2Pairs := by
+def llama13b : Metric → Rat
+  | .mmlu => 556/10 | .hellaSwag => 807/10 | .winoG => 729/10 | .piqa => 808/10
+  | .arcE => 752/10 | .arcC => 488/10 | .nq => 290/10 | .triviaQA => 696/10
+  | .humanEval => 189/10 | .mbpp => 354/10 | .math => 60/10 | .gsm8k => 343/10
+
+/-- Caption: "Mistral 7B outperforms Llama 2 13B on all metrics". -/
+def OutperformsOnAllMetrics : Prop := ∀ m, mistral m > llama13b m
+
+theorem nq_is_lower : mistral .nq = 288/10 ∧ llama13b .nq = 29 ∧ mistral .nq < llama13b .nq := by
+  decide +kernel
+
+theorem caption_contradicted_by_nq : ¬ OutperformsOnAllMetrics := by
   intro h
-  have hnq := h (144/5, 29) (by simp [table2Pairs])
+  have h1 := h .nq
+  have h2 := nq_is_lower.2.2
   grind
 
-/-- Control: excluding NQ (e.g. MMLU alone), Mistral outperforms Llama 2 13B. -/
-theorem mmlu_outperforms_control : OutperformsAll [(601/10, 278/5)] := by
-  intro p hp
-  simp at hp
-  rw [hp]
-  grind
+/-- Corrected theorem: Mistral 7B is ahead on a metric exactly when that metric is not NQ. -/
+theorem outperforms_iff_not_nq (m : Metric) : mistral m > llama13b m ↔ m ≠ .nq := by
+  cases m <;> decide +kernel
 
+#print axioms nq_is_lower
 #print axioms caption_contradicted_by_nq
-#print axioms mmlu_outperforms_control
+#print axioms outperforms_iff_not_nq
 
 end Mistral7BTable2

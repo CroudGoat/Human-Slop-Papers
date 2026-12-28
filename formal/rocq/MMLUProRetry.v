@@ -1,13 +1,10 @@
-(* MMLU-Pro style evaluation with "retry until correct" scoring. The grader
-   appends a fixed, content-independent answer sequence (A, B, C) to the
-   model's own answer and stops at the first candidate matching the gold.
-   With four questions whose gold answers are A, B, C, D and first answers
-   A, D, D, C, only one first answer is correct, yet the retry mechanism
-   scores three of the four. *)
+(* MMLU-Pro evaluation with a retry option gated on the gold label
+   (MMLU-Pro@f418b116). A content-blind mock API answers A, B, C on calls 1,
+   2, 3 for every question. With golds A, B, C, D, zero retries save AAAA
+   (1 of 4 correct) and two retries save ABCC (3 of 4 correct). *)
 
-From Coq Require Import QArith Lqa List Lia Bool.
+From Coq Require Import List Lia Bool Arith.
 Import ListNotations.
-Local Open Scope Q_scope.
 
 Inductive option_letter : Type := A | B | C | D.
 
@@ -21,129 +18,88 @@ Lemma opt_eqb_refl : forall x : option_letter, opt_eqb x x = true.
 Proof. intros x. destruct x; reflexivity. Qed.
 Print Assumptions opt_eqb_refl.
 
-Lemma opt_eqb_eq : forall x y : option_letter, opt_eqb x y = true -> x = y.
-Proof.
-  intros x y H. destruct x; destruct y; try discriminate H; reflexivity.
-Qed.
-Print Assumptions opt_eqb_eq.
+(* The mock answer depends on the call index only, never on the question. *)
+Definition mock_api (call : nat) : option_letter :=
+  match call with 0 => A | 1 => B | _ => C end.
 
-Lemma opt_eqb_sym :
-  forall x y : option_letter, opt_eqb x y = opt_eqb y x.
-Proof. intros x y. destruct x; destruct y; reflexivity. Qed.
-Print Assumptions opt_eqb_sym.
+(* Saved answer: stop at the gold label, otherwise use a remaining retry. *)
+Fixpoint run (api : nat -> option_letter) (gold : option_letter)
+    (call retries : nat) : option_letter :=
+  match retries with
+  | 0 => api call
+  | S r => if opt_eqb (api call) gold then api call else run api gold (S call) r
+  end.
 
-(* Four questions; gold answers and the model's first answers. *)
+Definition saved (api : nat -> option_letter) (retries : nat)
+    (golds : list option_letter) : list option_letter :=
+  map (fun g => run api g 0 retries) golds.
+
+Definition score (api : nat -> option_letter) (retries : nat)
+    (golds : list option_letter) : nat :=
+  length (filter (fun g => opt_eqb (run api g 0 retries) g) golds).
+
 Definition golds : list option_letter := [A; B; C; D].
-Definition raw_answers : list option_letter := [A; D; D; C].
-Definition questions : list nat := [0%nat; 1%nat; 2%nat; 3%nat].
 
-(* The content-independent retry sequence appended by the grader. *)
-Definition retry_sequence : list option_letter := [A; B; C].
+(* Recorded trace at retries = 0. *)
+Lemma saved_without_retries : saved mock_api 0 golds = [A; A; A; A].
+Proof. reflexivity. Qed.
+Print Assumptions saved_without_retries.
 
-(* First-try correctness: the raw answer matches the gold answer. *)
-Definition first_try_correct (q : nat) : bool :=
-  opt_eqb (nth q raw_answers A) (nth q golds A).
+(* Recorded trace at retries = 2. *)
+Lemma saved_with_two_retries : saved mock_api 2 golds = [A; B; C; C].
+Proof. reflexivity. Qed.
+Print Assumptions saved_with_two_retries.
 
-(* Retry correctness: some candidate in (raw answer, then A, B, C) matches
-   the gold answer - "stop at the first correct candidate". *)
-Definition retry_correct (q : nat) : bool :=
-  existsb (opt_eqb (nth q golds A)) (nth q raw_answers A :: retry_sequence).
+Lemma score_without_retries : score mock_api 0 golds = 1.
+Proof. reflexivity. Qed.
+Print Assumptions score_without_retries.
 
-(* Parametric version: k extra candidates (k = 0 means no retries). *)
-Definition retry_correct_k (k : nat) (q : nat) : bool :=
-  existsb (opt_eqb (nth q golds A))
-          (nth q raw_answers A :: firstn k retry_sequence).
+Lemma score_with_two_retries : score mock_api 2 golds = 3.
+Proof. reflexivity. Qed.
+Print Assumptions score_with_two_retries.
 
-(* Number of correct answers over a question list. *)
-Definition count_true (f : nat -> bool) (qs : list nat) : nat :=
-  fold_right (fun q acc => ((if f q then 1%nat else 0%nat) + acc)%nat) 0%nat qs.
-
-(* Basic property: counting correct answers is monotone under pointwise
-   implication of the per-question correctness flags. *)
-Lemma count_true_le :
-  forall (f g : nat -> bool) (qs : list nat),
-    (forall q, f q = true -> g q = true) ->
-      (count_true f qs <= count_true g qs)%nat.
+(* Negative statement: gold-gated retries change the score of an API that
+   never reads the question. *)
+Theorem retry_inflates_blind_api :
+  ~ (forall gs : list option_letter, score mock_api 2 gs = score mock_api 0 gs).
 Proof.
-  intros f g qs H. induction qs as [| q qs IH]; simpl.
-  - lia.
-  - assert (Hq := H q).
-    destruct (f q) eqn:Hf; destruct (g q) eqn:Hg; simpl.
-    + lia.
-    + exfalso. specialize (Hq eq_refl). discriminate Hq.
-    + lia.
-    + lia.
+  intro H. specialize (H golds).
+  rewrite score_with_two_retries, score_without_retries in H. discriminate H.
 Qed.
-Print Assumptions count_true_le.
+Print Assumptions retry_inflates_blind_api.
 
-(* Retrying with additional candidates never un-scores a question that the
-   first answer already got right. *)
-Lemma first_implies_retry :
-  forall q : nat, first_try_correct q = true -> retry_correct q = true.
+(* A correct first answer is kept for any retry budget. *)
+Lemma first_correct_kept :
+  forall (api : nat -> option_letter) (gold : option_letter) (call retries : nat),
+    opt_eqb (api call) gold = true -> run api gold call retries = api call.
 Proof.
-  intros q H. unfold first_try_correct in H.
-  apply opt_eqb_eq in H.
-  unfold retry_correct. rewrite <- H.
-  cbn [existsb]. rewrite opt_eqb_refl. apply orb_true_l.
+  intros api gold call retries H. destruct retries as [| r]; simpl.
+  - reflexivity.
+  - rewrite H. reflexivity.
 Qed.
-Print Assumptions first_implies_retry.
+Print Assumptions first_correct_kept.
 
-(* Basic property: the retry score is an upper bound of the first-try
-   score. *)
+(* Retries never lower the score, for any API and any gold labels. *)
 Theorem retry_never_lowers :
-  (count_true first_try_correct questions
-   <= count_true retry_correct questions)%nat.
+  forall (api : nat -> option_letter) (retries : nat) (gs : list option_letter),
+    score api 0 gs <= score api retries gs.
 Proof.
-  apply count_true_le. exact first_implies_retry.
+  intros api retries gs. unfold score.
+  induction gs as [| g gs IH]; [apply Nat.le_refl |].
+  cbn [filter]. change (run api g 0 0) with (api 0).
+  destruct (opt_eqb (api 0) g) eqn:H.
+  - rewrite (first_correct_kept api g 0 retries H), H. cbn [length]. lia.
+  - destruct (opt_eqb (run api g 0 retries) g); cbn [length]; lia.
 Qed.
 Print Assumptions retry_never_lowers.
 
-Definition first_try_score : nat := count_true first_try_correct questions.
-Definition retry_score : nat := count_true retry_correct questions.
-
-(* Witness computations: 1 of 4 first answers is correct; the retry
-   mechanism scores 3 of 4. *)
-Lemma first_try_score_one : first_try_score = 1%nat.
-Proof. vm_compute. reflexivity. Qed.
-Print Assumptions first_try_score_one.
-
-Lemma retry_score_three : retry_score = 3%nat.
-Proof. vm_compute. reflexivity. Qed.
-Print Assumptions retry_score_three.
-
-(* Negative statement: the content-independent retry sequence changes the
-   reported score (1 -> 3 out of 4), so the retry protocol does not measure
-   the model's first answers. *)
-Theorem retry_inflates_score : ~ (first_try_score = retry_score).
+(* Corrected statement: with zero retries the saved answers are the first
+   answer for every question, independent of the gold labels. *)
+Theorem zero_retries_ignore_gold :
+  forall (api : nat -> option_letter) (gs : list option_letter),
+    saved api 0 gs = repeat (api 0) (length gs).
 Proof.
-  intro H. vm_compute in H. discriminate H.
+  intros api gs. unfold saved. induction gs as [| g gs IH]; [reflexivity |].
+  cbn [map length repeat]. rewrite IH. reflexivity.
 Qed.
-Print Assumptions retry_inflates_score.
-
-(* Corrected statement: with zero retries the per-question flags coincide
-   with the first-try flags, so only first answers are scored. *)
-Theorem zero_retries_first_try_only :
-  forall q : nat, retry_correct_k 0%nat q = first_try_correct q.
-Proof.
-  intros q. unfold retry_correct_k, first_try_correct.
-  cbn [firstn existsb]. rewrite orb_false_r. apply opt_eqb_sym.
-Qed.
-Print Assumptions zero_retries_first_try_only.
-
-Lemma count_true_ext :
-  forall (f g : nat -> bool) (qs : list nat),
-    (forall q, f q = g q) -> count_true f qs = count_true g qs.
-Proof.
-  intros f g qs H. induction qs as [| q qs IH]; simpl.
-  - reflexivity.
-  - rewrite (H q), IH. reflexivity.
-Qed.
-Print Assumptions count_true_ext.
-
-Corollary zero_retries_score_unchanged :
-  count_true (fun q => retry_correct_k 0%nat q) questions = first_try_score.
-Proof.
-  unfold first_try_score. apply count_true_ext.
-  intros q. apply zero_retries_first_try_only.
-Qed.
-Print Assumptions zero_retries_score_unchanged.
+Print Assumptions zero_retries_ignore_gold.

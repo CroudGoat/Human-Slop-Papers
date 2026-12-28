@@ -28,7 +28,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: stop_strings=['cd']: plain stops at 4 new tokens, prompt-lookup emits all 20; TopP(0.5) on fake torch.ones masks 16/32 ids, truncating [5,6,16,17] -> [5,6].",
-    "corrected_statement": "Control condition isolating the expected behavior: Empty warper list keeps [5,6,16,17]; NoBadWords([[1]]) crops precisely at id 1."
+    "false_statement": "Prompt-lookup assisted decoding stops at the same stop string as plain decoding and drops only candidates that a logits processor actually forbids.",
+    "corrected_statement": "Accepted blocks must be cropped at the first completed stop string, as is done for EOS, and forbidden-token detection must not run sampling warpers on fake uniform logits; 20 new tokens are emitted instead of 4, and TopP(0.5) truncates candidates [5,6,16,17] to [5,6]."
   }
 }

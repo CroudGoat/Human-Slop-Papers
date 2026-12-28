@@ -24,7 +24,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Changing sinks to +2.0/-3.0 shifts eager by 0.1679 / 0.05379 vs SDPA 0.000; at init sinks=0.0 eager vs SDPA differs by 0.05740.",
-    "corrected_statement": "Control condition isolating the expected behavior: Eager attention applies s_aux properly and reflects sink magnitude changes."
+    "false_statement": "Transformers SDPA attention applies s_aux attention sinks as eager attention does.",
+    "corrected_statement": "The SDPA path must implement s_aux (as flash attention does) or raise; it discards the argument, so changing the sinks moves eager logits (0.17 / 0.054) and leaves SDPA logits unchanged."
   }
 }

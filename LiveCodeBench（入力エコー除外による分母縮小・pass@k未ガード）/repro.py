@@ -23,6 +23,7 @@ def eval_case(stdin, true_stdout, preds):
     p1 = estimate_pass_at_k([n], [c], 1)[0]
     return res, c, n, float(p1)
 
+scores = []
 print("=== input-echo substring drop ===")
 for label, stdin, truth, preds in [
     ("sole correct", "5", "25", ["25"]),
@@ -32,8 +33,12 @@ for label, stdin, truth, preds in [
 ]:
     res, c, n, p1 = eval_case(stdin, truth, preds)
     print(f"{label:28s}: res={str(res):14s} c={c} n={n} pass@1={p1:.3f}")
+    scores.append(p1)
 
 print("\n=== unguarded pass@k for k > n ===")
 for k in (1, 5, 10, 25):
     print(f"n=10, c=0, k={k:2d} -> pass@k={estimate_pass_at_k([10], [0], k)[0]:.3f}")
 print(f"totals=[10,10,3,10], corrects=[0,0,0,0], k=5 -> mean={estimate_pass_at_k([10,10,3,10],[0,0,0,0],5).mean():.3f}")
+assert scores == [0.0, 0.5, 0.0, 1.0]
+assert estimate_pass_at_k([10], [0], 25)[0] == 1.0 and estimate_pass_at_k([10], [0], 10)[0] == 0.0
+assert estimate_pass_at_k([10, 10, 3, 10], [0, 0, 0, 0], 5).mean() == 0.25

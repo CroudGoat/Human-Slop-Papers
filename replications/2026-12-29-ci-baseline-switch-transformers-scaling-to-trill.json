@@ -1,6 +1,7 @@
 {
   "case": "Switch Transformers： Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
   "date": "2026-12-29",
+  "repo_commit": "10c97064cdc5a050fa6bf7b2a2294b17e5016b81",
   "verifier": "ci-baseline",
   "outcome": "reproduced",
   "environment": {

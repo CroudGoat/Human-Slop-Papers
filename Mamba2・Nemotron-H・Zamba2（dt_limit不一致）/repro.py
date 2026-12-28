@@ -29,5 +29,6 @@ for limit in [(0.0, float("inf")), (0.001, float("inf")), (0.5, float("inf"))]:
     ref = logits_full(m, ids)
     got = logits_cached(m, ids, prefill_len=13)  # 13 prefill + 1 decode
     print(f"\n== time_step_limit={limit} : 13 prefill + 1 decode ==")
-    report("  prefill+decode vs full", got, ref)
+    gap = report("  prefill+decode vs full", got, ref)
     print("  per-pos:", per_pos(got, ref)[-4:])
+    assert gap > 1e-2 if limit[0] == 0.5 else gap < 1e-5

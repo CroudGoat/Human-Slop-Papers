@@ -3,15 +3,22 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+import audit_claims  # noqa: E402
+import check_formal_axioms as formal  # noqa: E402
+import log_replication  # noqa: E402
 import new_case  # noqa: E402
+import update_readme  # noqa: E402
 import validate  # noqa: E402
 
 
@@ -136,6 +143,8 @@ class ValidateTests(unittest.TestCase):
         data, errors = validate.validate_case_manifest(template_dir / "case.json")
         self.assertEqual(errors, [])
         self.assertIsNotNone(data)
+        self.assertEqual(data["verdict"]["formal_status"], "empirical-only")
+        self.assertNotIn("formal_lean", data["verdict"])
         status, details = validate.run_repro_command(
             case_dir=template_dir,
             command=data["repro"]["command"],
@@ -196,13 +205,10 @@ class ValidateTests(unittest.TestCase):
             self.assertEqual(status, "fail")
             self.assertIn("not created", details)
 
-    def test_new_case_scaffolds_valid_folder_and_catalog(self) -> None:
+    def test_empirical_scaffold_requires_completed_evidence_before_validation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write_minimal_repo(root)
-            (root / "formal" / "lean" / "SwitchTransformers.lean").write_text(
-                "theorem ok : True := trivial\n", encoding="utf-8"
-            )
             rc = new_case.main(
                 [
                     "--root",
@@ -219,7 +225,16 @@ class ValidateTests(unittest.TestCase):
             )
             self.assertEqual(rc, 0)
             folder = "Example： New Paper？"
-            self.assertTrue((root / folder / "case.json").is_file())
+            path = root / folder / "case.json"
+            manifest, errors = validate.validate_case_manifest(path, root=root)
+            self.assertEqual(manifest["verdict"]["formal_status"], "empirical-only")
+            self.assertNotIn("formal_lean", manifest["verdict"])
+            self.assertTrue(errors and all("placeholder" in error for error in errors))
+            sample = json.loads((root / "Sample Case/case.json").read_text())
+            manifest["evidence"] = sample["evidence"]
+            for key in ("false_statement", "corrected_statement"):
+                manifest["verdict"][key] = sample["verdict"][key]
+            path.write_text(json.dumps(manifest))
             for index_name in ("README.md", "README.en.md"):
                 p = root / index_name
                 p.write_text(
@@ -311,11 +326,10 @@ class ValidateTests(unittest.TestCase):
                 p.write_text(
                     p.read_text(encoding="utf-8")
                     + "\n<!-- AUTO-STATS:START -->\n<!-- AUTO-STATS:END -->\n"
-                    + "<!-- AUTO-CATALOG:START -->\n<!-- AUTO-CATALOG:END -->\n",
+                    + "<!-- AUTO-CATALOG:START -->\n<!-- AUTO-CATALOG:END -->\n"
+                    + "<!-- AUTO-SECTIONS:START -->\n<!-- AUTO-SECTIONS:END -->\n",
                     encoding="utf-8",
                 )
-            sys.path.insert(0, str(REPO_ROOT / "scripts"))
-            import update_readme  # noqa: E402
 
             self.assertEqual(
                 update_readme.sync_readmes(root, check_only=True),
@@ -335,6 +349,11 @@ class ValidateTests(unittest.TestCase):
             paren_dir.mkdir()
             for fn in ("README.md", "reproduce.py", "expected.txt", "verification.svg", "case.json"):
                 (paren_dir / fn).write_text((root / "Sample Case" / fn).read_text(encoding="utf-8"), encoding="utf-8")
+            path = paren_dir / "case.json"
+            data = json.loads(path.read_text())
+            data["verdict"]["formal_status"] = "empirical-only"
+            del data["verdict"]["formal_lean"]
+            path.write_text(json.dumps(data))
             for idx_name in ("README.md", "README.en.md"):
                 p = root / idx_name
                 p.write_text(
@@ -347,12 +366,11 @@ class ValidateTests(unittest.TestCase):
             report = validate.run_validation(root, check_catalog=True)
             self.assertEqual(report.errors, [])
 
-    def test_replications_validation_and_cli(self) -> None:
+    @patch.object(log_replication, "repo_commit", return_value="a" * 40)
+    def test_replications_validation_and_cli(self, _commit) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             write_minimal_repo(root)
-            sys.path.insert(0, str(REPO_ROOT / "scripts"))
-            import log_replication  # noqa: E402
 
             rc = log_replication.main(
                 [
@@ -397,6 +415,335 @@ class ValidateTests(unittest.TestCase):
             report_bad = validate.run_validation(root)
             self.assertTrue(any("replications" in e and "unknown case folder" in e for e in report_bad.errors))
             self.assertTrue(any("replications" in e and "invalid outcome" in e for e in report_bad.errors))
+
+
+class AuditTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.case = write_minimal_repo(self.root)
+        self.path = self.case / "case.json"
+        self.manifest = json.loads(self.path.read_text())
+
+    def test_schema_requirements_and_runtime_agree(self):
+        schema = json.loads((REPO_ROOT / "schema/case.schema.json").read_text())
+        repro = schema["properties"]["repro"]
+        self.assertEqual(repro["properties"]["command"]["minItems"], 1)
+        self.assertNotIn("minLength", repro["properties"]["command"])
+        rule = repro["allOf"][0]
+        self.assertEqual(rule["then"]["required"], ["command"])
+        self.assertCountEqual(rule["if"]["properties"]["kind"]["enum"], ["stdlib", "root-stdlib", "torch-cpu"])
+        for kind in ("stdlib", "root-stdlib", "torch-cpu"):
+            for invalid in ({"kind": kind}, {"kind": kind, "command": []}):
+                self.path.write_text(json.dumps({**self.manifest, "repro": invalid}))
+                _, errors = validate.validate_case_manifest(self.path, self.root)
+                self.assertIn("repro.command", " ".join(errors))
+        rule = schema["properties"]["verdict"]["allOf"][0]
+        self.assertEqual(rule["if"]["properties"]["formal_status"]["const"], "lean4-verified")
+        self.assertEqual(rule["then"]["required"], ["formal_lean"])
+        del self.manifest["verdict"]["formal_lean"]
+        self.path.write_text(json.dumps(self.manifest))
+        _, errors = validate.validate_case_manifest(self.path, self.root)
+        self.assertIn("verdict.formal_lean", " ".join(errors))
+        schema = json.loads((REPO_ROOT / "schema/replication.schema.json").read_text())
+        self.assertIn("repo_commit", schema["required"])
+        self.assertIn("run_url", schema["properties"])
+        self.assertNotIn("run_url", schema["required"])
+
+    def test_rejects_incomplete_evidence_and_verdict(self):
+        for section, field, value in (
+            ("verdict", "corrected_statement", "Replace with a conclusion"),
+            ("verdict", "false_statement", " Expected invariant fails empirically: x"),
+            ("evidence", "numeric_check", "Please replace WITH actual observations"),
+            ("evidence", "control", "Control condition isolating x"),
+        ):
+            with self.subTest(field=field):
+                fields = {**self.manifest[section], field: value}
+                self.path.write_text(json.dumps({**self.manifest, section: fields}))
+                _, errors = validate.validate_case_manifest(self.path, self.root)
+                self.assertTrue(any(f"{section}.{field} contains" in e for e in errors), errors)
+
+    def test_duplicate_lean_proofs_fail_across_cases(self):
+        other = shutil.copytree(self.case, self.root / "Other")
+        report = validate.Report()
+        validate.check_manifests(self.root, [self.path, other / "case.json"], False, False, report)
+        self.assertIn("duplicate verdict.formal_lean", " ".join(report.errors))
+
+    def test_single_root_stdlib_case_executes_and_compares(self):
+        for script, baseline in (("verify.py", "expected.txt"), ("identities.py", "identities.txt")):
+            with self.subTest(script=script):
+                self.manifest["repro"].update(kind="root-stdlib", command=["python3", script], expected_file=baseline)
+                self.path.write_text(json.dumps(self.manifest))
+                (self.root / baseline).write_text("expected result\n")
+                (self.root / script).write_text("print('wrong result')\n")
+                report = validate.run_validation(self.root, only_case=self.case.name)
+                self.assertIn(f"output mismatch vs {baseline}", " ".join(report.errors))
+                (self.root / script).write_text("print('expected result')\n")
+                report = validate.run_validation(self.root, only_case=self.case.name)
+                self.assertEqual(report.errors, [])
+                self.assertIn(f"matched {baseline}", [c.details for c in report.checks])
+
+    def test_replication_uses_fresh_outputs_and_preserves_originals(self):
+        repro = self.manifest["repro"]
+        for output in ("expected.txt", "result.txt"):
+            with self.subTest(output=output):
+                repro["output_file"] = output
+                (self.case / output).write_text("original content")
+                (self.case / "expected.txt").write_text("original content")
+                (self.case / "reproduce.py").write_text(
+                    "from pathlib import Path\n"
+                    "assert not Path('expected.txt').exists()\n"
+                    f"assert not Path({output!r}).exists()\n"
+                    "Path('expected.txt').write_text('changed content')\n"
+                    f"Path({output!r}).write_text('changed content')\n"
+                )
+                observed, matches, _ = log_replication.run_case(self.root, self.case.name, self.manifest)
+                self.assertEqual(observed, "changed content")
+                self.assertFalse(matches)
+                for path in (output, "expected.txt"):
+                    self.assertEqual((self.case / path).read_text(), "original content")
+                (self.case / "reproduce.py").write_text("pass\n")
+                with self.assertRaisesRegex(RuntimeError, "not created"):
+                    log_replication.run_case(self.root, self.case.name, self.manifest)
+
+    def test_root_replication_and_path_confinement(self):
+        self.manifest["repro"].update(kind="root-stdlib", command=["python3", "verify.py"])
+        (self.root / "verify.py").write_text(
+            "from pathlib import Path\nassert not Path('expected.txt').exists()\n"
+            "Path('marker').touch()\nprint('original content')\n"
+        )
+        (self.root / "expected.txt").write_text("original content\n")
+        _, matches, _ = log_replication.run_case(self.root, self.case.name, self.manifest)
+        self.assertTrue(matches)
+        self.assertFalse((self.root / "marker").exists())
+        for filename in ("../expected.txt", str(self.root / "expected.txt")):
+            self.manifest["repro"]["output_file"] = filename
+            with self.assertRaises(ValueError):
+                log_replication.run_case(self.root, self.case.name, self.manifest)
+        self.assertEqual((self.root / "expected.txt").read_text(), "original content\n")
+
+    def test_jsonl_keeps_whole_records(self):
+        line = json.dumps({"values": [12] * 400})
+        self.assertEqual(log_replication.observed_snippet(line), line)
+        snippet = log_replication.observed_snippet((line + "\n") * 10)
+        self.assertLessEqual(len(snippet), 8192)
+        self.assertEqual(snippet.splitlines()[-1], "... [truncated]")
+        self.assertEqual(set(snippet.splitlines()[:-1]), {line})
+        self.assertEqual(log_replication.observed_snippet("a" * 9000), "... [truncated]")
+
+    @patch.object(log_replication, "repo_commit", return_value="b" * 40)
+    def test_manual_status_commit_url_and_no_overwrite(self, _commit):
+        base = ["--root", str(self.root), "--case", self.case.name, "--verifier", "@tester",
+                "--date", "2024-02-29", "--command", "python3 reproduce.py",
+                "--output", "observed output", "--run-url", "https://example.org/run/1"]
+        for status, flag in (("not-reproduced", []), ("partial", []), ("reproduced", []),
+                             ("partial", ["--matches-baseline"]), ("reproduced", ["--differs-baseline"])):
+            self.assertEqual(log_replication.main([*base, "--status", status, *flag]), 0)
+        for suffix, expected in zip(("", "-2", "-3", "-4", "-5"), (False, False, True, True, False)):
+            path = self.root / "replications" / f"2024-02-29-tester-sample-case{suffix}.json"
+            record = json.loads(path.read_text())
+            self.assertEqual(record["repo_commit"], "b" * 40)
+            self.assertEqual(record["run_url"], "https://example.org/run/1")
+            self.assertIs(record["matches_baseline"], expected)
+
+    @patch.object(log_replication, "repo_commit", return_value="c" * 40)
+    def test_run_compares_full_output_before_truncating(self, _commit):
+        line = json.dumps({"value": "1234567890"})
+        (self.case / "expected.txt").write_text((line + "\n") * 500)
+        (self.case / "reproduce.py").write_text(f"for i in range(501): print({line!r})\n")
+        args = ["--root", str(self.root), "--case", self.case.name, "--verifier", "@tester",
+                "--run", "--status", "partial"]
+        self.assertEqual(log_replication.main(args), 0)
+        record = json.loads(next((self.root / "replications").glob("*.json")).read_text())
+        self.assertFalse(record["matches_baseline"])
+        self.assertTrue(record["observed_output"].endswith("\n... [truncated]"))
+        self.assertEqual(record["command"], "python3 reproduce.py")
+
+    def test_replication_schema_rejects_bad_fields_without_crashing(self):
+        folder = self.root / "replications"
+        folder.mkdir()
+        good = json.loads(next((REPO_ROOT / "replications").glob("*.json")).read_text())
+        good["case"] = self.case.name
+        for key, value in (("case", []), ("date", "2026-02-31"), ("date", "2026-2-01"),
+                           ("repo_commit", "bad"), ("run_url", "http://example.org"), ("run_url", [])):
+            with self.subTest(key=key, value=value):
+                (folder / "log.json").write_text(json.dumps({**good, key: value}))
+                report = validate.Report()
+                validate.check_replications(self.root, [self.case], report)
+                self.assertIn(key, " ".join(report.errors))
+
+    def test_evidence_includes_logs_excludes_schemas_and_refreshes_counts(self):
+        for folder in ("replications", "schema"):
+            (self.root / folder).mkdir()
+            (self.root / folder / "sample.json").write_text("{}")
+        checksums = audit_claims.compute_checksums(self.root)
+        self.assertEqual(set(checksums), {"replications/sample.json", "Sample Case/expected.txt"})
+        counts = update_readme.compute_counts(self.root, [], [])
+        self.assertEqual(counts["checksums"], 2)
+        for lang, phrase in (("ja", "全99出力ファイルの SHA-256"), ("en", "99 committed evidence SHA-256 checksums")):
+            path = self.root / "README.md"
+            path.write_text(phrase + self.markers("STATS", "CATALOG", "SECTIONS"))
+            rendered = update_readme.render_readme(path, [], [], counts, {}, lang)
+            self.assertIn(phrase.replace("99", "2"), rendered)
+
+    @staticmethod
+    def markers(*names):
+        return "".join(f"\n<!-- AUTO-{name}:START -->\n<!-- AUTO-{name}:END -->\n" for name in names)
+
+    def test_missing_readmes_and_markers_fail_before_writes(self):
+        (self.root / "replications").mkdir()
+        targets = {
+            "README.md": ("STATS", "CATALOG", "SECTIONS"),
+            "README.en.md": ("STATS", "CATALOG", "SECTIONS"),
+            "replications/README.md": ("REPLICATIONS",),
+        }
+        for name, markers in targets.items():
+            (self.root / name).write_text(self.markers(*markers))
+        for name, markers in targets.items():
+            path = self.root / name
+            original = path.read_text()
+            path.unlink()
+            with self.assertRaisesRegex(ValueError, "missing README"):
+                update_readme.sync_readmes(self.root, check_only=True)
+            for marker in markers:
+                for side in ("START", "END"):
+                    with self.subTest(name=name, marker=marker, side=side):
+                        path.write_text(original.replace(f"AUTO-{marker}:{side}", "removed"))
+                        before = (self.root / "README.md").read_text()
+                        with self.assertRaisesRegex(ValueError, marker):
+                            update_readme.sync_readmes(self.root, check_only=False)
+                        self.assertEqual((self.root / "README.md").read_text(), before)
+            path.write_text(original)
+
+
+class ProofTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.lean = self.root / "formal/lean/nested/Sample.lean"
+        self.rocq = self.root / "formal/rocq/nested/Sample.v"
+        for path in (self.lean, self.rocq):
+            path.parent.mkdir(parents=True)
+        self.runner = patch.object(formal.subprocess, "run")
+        self.run = self.runner.start()
+        self.addCleanup(self.runner.stop)
+        self.run.return_value = subprocess.CompletedProcess([], 0, "", "")
+
+    def test_forbidden_lean_constructs_in_nested_file(self):
+        for construct in (
+            "by sorry", "by admit", "by native_decide", "by decide +native", "by decide /- x -/ +native",
+            "@[implemented_by unsafeFn]", '@[extern "fn"]', "set_option warn.sorry false",
+            "set_option\ndebug.skipKernelTC true", "set_option debug.other true",
+            "axiom", "private axiom", "@[simp] axiom", "protected axiom", "unsafe axiom",
+        ):
+            with self.subTest(construct=construct):
+                self.lean.write_text(f"{construct} bad : True\n")
+                count, errors = formal.check_lean(self.root)
+                self.assertEqual(count, 1)
+                self.assertIn("forbidden Lean", " ".join(errors))
+        self.run.assert_not_called()
+
+    def test_every_lean_declaration_needs_its_own_output(self):
+        self.lean.write_text(
+            "/- -- theorem bogus /- sorry -/ axiom bogus -/\n"
+            "namespace A\n@[simp] theorem ok : True := trivial\n#print axioms ok\nend A\n"
+            "namespace B\nlemma ok : True := trivial\n#print axioms ok\nend B\n"
+        )
+        self.run.return_value.stdout = "'A.ok' does not depend on any axioms\n" * 2
+        self.assertIn("B.ok", " ".join(formal.check_lean(self.root)[1]))
+        self.run.return_value.stdout += "'B.ok' depends on axioms: [propext, Classical.choice,\n Quot.sound]\n"
+        self.assertEqual(formal.check_lean(self.root), (1, []))
+
+    def test_private_theorem_requires_a_real_print_command(self):
+        code = "namespace A\nprivate theorem t : True := trivial\n"
+        self.run.return_value.stdout = "'_private.Sample.0.A.t' does not depend on any axioms\n"
+        self.lean.write_text(code + "-- #print axioms t\nend A\n")
+        self.assertTrue(formal.check_lean(self.root)[1])
+        self.lean.write_text(code + "#print axioms t\nend A\n")
+        self.assertEqual(formal.check_lean(self.root), (1, []))
+
+    def test_lean_allows_only_standard_axioms(self):
+        self.lean.write_text("theorem ok : True := trivial\n#print axioms ok\n")
+        for axiom in ("Custom", "sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler", "_native.decide.1"):
+            with self.subTest(axiom=axiom):
+                self.run.return_value.stdout = f"'ok' depends on axioms: [propext, {axiom}]\n"
+                self.assertIn(axiom, " ".join(formal.check_lean(self.root)[1]))
+        for output in ("", "'ok' depends on axioms: [propext", "'ok' does not depend on any axioms\nwarning: unused"):
+            self.run.return_value.stdout = output
+            self.assertTrue(formal.check_lean(self.root)[1])
+
+    def test_forbidden_rocq_constructs_in_nested_file(self):
+        for construct in (
+            "Admitted.", "Axiom x : True.", "Parameters x : Prop.", "Conjecture x : True.",
+            "Variable x : Prop.", "Hypothesis x : True.", "Hypotheses x : True.",
+            "Unset Guard Checking.", "Unset Universe\nChecking.", "Require Coq.Logic.Classical.",
+            "From Coq Require Import\nArith Logic.Classical_Prop.", "Require Export Classical.",
+        ):
+            with self.subTest(construct=construct):
+                self.rocq.write_text(construct)
+                count, errors = formal.check_rocq(self.root)
+                self.assertEqual(count, 1)
+                self.assertIn("forbidden Rocq", " ".join(errors))
+        self.run.assert_not_called()
+
+    def test_rocq_counts_declarations_and_rejects_assumptions(self):
+        code = (
+            "(* Lemma hidden (* Admitted. *) *)\n"
+            "Theorem t : True. Proof. exact I. Qed.\nPrint Assumptions t.\n"
+            "Lemma l : True. Proof. exact I. Qed.\nPrint Assumptions l.\n"
+            "Corollary c : True. Proof. exact I. Qed.\nPrint Assumptions c.\n"
+        )
+        self.rocq.write_text(code)
+        closed = "Closed under the global context\n"
+        for output in (closed, closed * 4, closed * 3 + "Axioms:\nX : True\n"):
+            self.run.return_value.stdout = output
+            self.assertTrue(formal.check_rocq(self.root)[1])
+        self.run.return_value.stdout = closed * 3
+        self.assertEqual(formal.check_rocq(self.root), (1, []))
+        self.assertEqual(self.run.call_args.args[0][-1], "nested/Sample.v")
+        self.rocq.write_text(code.replace("Assumptions c", "Assumptions t"))
+        self.assertTrue(formal.check_rocq(self.root)[1])
+
+
+class WorkflowTests(unittest.TestCase):
+    def test_contributor_docs_describe_both_formal_statuses_and_checksum_refresh(self):
+        for name in ("CONTRIBUTING.md", "AGENTS.md", ".github/PULL_REQUEST_TEMPLATE.md"):
+            text = (REPO_ROOT / name).read_text()
+            self.assertIn("empirical-only", text)
+            self.assertIn("lean4-verified", text)
+        guide = (REPO_ROOT / "CONTRIBUTING.md").read_text()
+        self.assertGreaterEqual(guide.count("python3 scripts/audit_claims.py --write-checksums"), 2)
+
+    def test_formal_workflow_uses_bash_and_pinned_installer(self):
+        text = (REPO_ROOT / ".github/workflows/formal-verify.yml").read_text()
+        self.assertIn("defaults:\n  run:\n    shell: bash", text)
+        self.assertNotIn("/master/", text)
+        self.assertRegex(text, r"/elan/releases/download/v[\d.]+/")
+        self.assertIn("sha256sum --check", text)
+
+    @unittest.skipUnless(shutil.which("bash"), "workflow shell requires bash")
+    def test_sync_recomputes_after_conflict_and_fails_after_retries(self):
+        text = (REPO_ROOT / ".github/workflows/auto-update-readme.yml").read_text()
+        step = text.split("        run: |\n")[-1]
+        fake_commands = """
+        pushes=0
+        git() {
+          echo "$1"
+          case "$1" in
+            diff) return 1 ;;
+            push) pushes=$((pushes + 1)); test "$pushes" = "$success" ;;
+          esac
+        }
+        python() { echo "$1"; }
+        """
+        for success, attempts, expected in ((2, 2, 0), (4, 3, 1)):
+            script = f"success={success}\n" + fake_commands + step
+            proc = subprocess.run(["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True)
+            self.assertEqual(proc.returncode, expected, proc.stderr)
+            for command in ("fetch", "checkout", "scripts/validate.py", "scripts/update_readme.py", "push"):
+                self.assertEqual(proc.stdout.splitlines().count(command), attempts)
 
 
 if __name__ == "__main__":

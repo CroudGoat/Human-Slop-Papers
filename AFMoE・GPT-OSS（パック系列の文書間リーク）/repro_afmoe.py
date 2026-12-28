@@ -32,3 +32,4 @@ for seed in (0, 1, 2):
         mask[0, 0, 5+i, 5:5+i+1] = 0.0
     fixed = m(input_ids=packed, position_ids=pos, attention_mask=mask, use_cache=False).logits[:, 5:]
     print(f"seed={seed}: default_packed_vs_solo={(got-solo).abs().max():.3e}  explicit_block_mask_vs_solo={(fixed-solo).abs().max():.3e}")
+    assert (got-solo).abs().max() > 0.1 and (fixed-solo).abs().max() < 1e-6

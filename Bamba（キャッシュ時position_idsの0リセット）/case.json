@@ -27,7 +27,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: Default vs full max_abs_diff: 4.322e-4 ([0]), 5.838e-4 ([1]), 1.817e-3 ([0, 2]).",
-    "corrected_statement": "Control condition isolating the expected behavior: Passing explicit position_ids drops all 3 configs to 8.941e-8..1.416e-7 (~10^4x lower)."
+    "false_statement": "Bamba's default cached position_ids assign each new token its absolute sequence position, so token-by-token cached decoding matches the full forward.",
+    "corrected_statement": "Default position_ids must be offset by past_seen_tokens; passing absolute positions explicitly reduces the full-vs-cached gap from 4.3e-4..1.8e-3 to at most 1.5e-7 in all three layer layouts."
   }
 }

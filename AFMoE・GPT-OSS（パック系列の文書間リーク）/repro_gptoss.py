@@ -35,3 +35,5 @@ with torch.no_grad():
     lA = gmodel(input_ids=ids[:, :6], position_ids=pos[:, :6], labels=ids[:, :6], use_cache=False).loss
     lB = gmodel(input_ids=ids[:, 6:], position_ids=pos[:, 6:], labels=ids[:, 6:], use_cache=False).loss
 print(f"gpt_oss packed loss={out_a.item():.6f} vs mean of per-doc losses={(lA.item()+lB.item())/2:.6f}")
+assert packed_gap(gmodel) > 1e-2 and packed_gap(lmodel) < 1e-6
+assert abs(out_a.item() - (lA.item() + lB.item()) / 2) > 1e-3

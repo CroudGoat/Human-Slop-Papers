@@ -30,3 +30,4 @@ for isl in ("sequence", "token"):
     for beta in (0.0, 0.04):
         l, t = run_case(per, mask, adv, ref, old, beta, isl)
         print(f"isl={isl:8s} beta={beta}: liger={l:.6f} trl={t:.6f} diff={l - t:+.6f}")
+        assert abs(l - t) < 1e-6 if (isl, beta) == ("sequence", 0.0) else l - t < -0.01

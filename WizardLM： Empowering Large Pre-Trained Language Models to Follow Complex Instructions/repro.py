@@ -96,3 +96,5 @@ ok_ns = [n for n in range(1, 51)
 print(f"Averaging n sampling passes on the 1319-question set explains all values "
       f"only for n in {ok_ns} (greedy decoding is deterministic, so any n>1 "
       "contradicts the paper's stated protocol).")
+assert n_bad == 24 and len(vals) == 30
+assert good[0] == 7822 and mult[0] == 10552 and ok_ns[0] == 8

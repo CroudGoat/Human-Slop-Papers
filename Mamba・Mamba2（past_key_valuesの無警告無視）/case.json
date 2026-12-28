@@ -11,9 +11,9 @@
       "repro.py"
     ],
     "expected_file": "output.txt",
-    "deterministic": true,
+    "deterministic": false,
     "timeout_sec": 60,
-    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI. CPU BLAS/SIMD builds shift values by about 1e-7 (last printed digits); the script asserts the defect threshold and control bound."
   },
   "evidence": {
     "visual": "verification.svg",
@@ -24,7 +24,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: mamba: cache=9.54e-7 vs past_key_values=3.22e-1 (0 warnings); mamba2: 5.96e-7 vs 1.76e+0 (0 warnings).",
-    "corrected_statement": "Control condition isolating the expected behavior: nemotron_h/zamba2/qwen3_next emit 2 warnings and match both paths within 2.09e-7."
+    "false_statement": "Mamba and Mamba2 forward() either honors past_key_values= or warns or raises when it is passed.",
+    "corrected_statement": "The legacy name must be mapped to cache= (or rejected) with a warning, as nemotron_h, zamba2 and qwen3_next do; mamba and mamba2 silently ignore it and lose recurrent context (errors 0.32 and 1.76)."
   }
 }

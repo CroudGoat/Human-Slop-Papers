@@ -1,93 +1,98 @@
-(* DeepSeek-V3 style auxiliary-loss-free routing: a constant additive bias
-   on expert A's score. Two experts with equal scores; a two-token batch is
-   dispatched by argmax of (score + bias), with round-robin tie-breaking.
-   A nonzero constant bias collapses the batch onto one expert even though
-   the auxiliary-loss-based reference dispatch is balanced. *)
+(* DeepSeek-V3 (arXiv:2412.19437, eqs. 16-20): tokens are dispatched by
+   score + bias, while the auxiliary loss counts selections from the unbiased
+   scores. With scores (51/100, 49/100) and (49/100, 51/100), a bias of 3/100
+   on expert A sends both tokens to A, yet the auxiliary loss still sees one
+   token per expert and keeps its balanced value 1. *)
 
 From Coq Require Import QArith Lqa List Lia Bool.
 Import ListNotations.
 Local Open Scope Q_scope.
 
-Definition qlt_bool (x y : Q) : bool := Qle_bool x y && negb (Qeq_bool x y).
+(* A token is its pair of routing scores for experts A and B. *)
+Definition token : Type := (Q * Q)%type.
 
-Lemma qlt_false : forall x y : Q, x == y -> qlt_bool x y = false.
-Proof.
-  intros x y H. unfold qlt_bool.
-  rewrite (Qeq_eq_bool _ _ H). destruct (Qle_bool x y); reflexivity.
-Qed.
-Print Assumptions qlt_false.
+(* Expert A wins only with a strictly larger biased score. *)
+Definition picks_A (bias : Q) (t : token) : bool :=
+  negb (Qle_bool (fst t + bias) (snd t)).
 
-(* Expert scores (equal) and the constant bias added to expert A. *)
-Definition score_A : Q := 1#2.
-Definition score_B : Q := 1#2.
-Definition bias : Q := 3#100.
+Definition count (f : token -> bool) (ts : list token) : nat :=
+  length (filter f ts).
 
-(* Batch of two tokens; token i routes to expert 0 if score_A + b wins,
-   to expert 1 if score_B wins, and alternates on a tie. *)
-Definition route_expert (b : Q) (i : nat) : nat :=
-  if qlt_bool score_B (score_A + b) then 0%nat
-  else if qlt_bool (score_A + b) score_B then 1%nat
-  else match i with 0%nat => 0%nat | 1%nat => 1%nat | _ => 0%nat end.
+(* Loads (A, B) under a given bias on expert A. *)
+Definition loads (bias : Q) (ts : list token) : nat * nat :=
+  (count (picks_A bias) ts, count (fun t => negb (picks_A bias t)) ts).
 
-Definition batch : list nat := [0%nat; 1%nat].
+(* Eq. 16: actual dispatch uses the biased scores. *)
+Definition dispatch (bias : Q) (ts : list token) : nat * nat := loads bias ts.
 
-Definition dispatch (b : Q) : nat * nat :=
-  let routes := map (route_expert b) batch in
-  (count_occ Nat.eq_dec routes 0%nat, count_occ Nat.eq_dec routes 1%nat).
+(* Eq. 18: the auxiliary count uses the original scores only. *)
+Definition aux_count (ts : list token) : nat * nat :=
+  (count (fun t => negb (Qle_bool (fst t) (snd t))) ts,
+   count (fun t => Qle_bool (fst t) (snd t)) ts).
 
-(* Reference: the auxiliary-loss-balanced dispatch splits the batch. *)
-Definition aux_balanced : nat * nat := (1%nat, 1%nat).
-
-(* Rational embedding of the load counts. *)
 Definition qn (n : nat) : Q := Qmake (Z.of_nat n) 1%positive.
+Definition qsum (xs : list Q) : Q := fold_right Qplus 0 xs.
 
-(* Fraction of tokens sent to expert A; its squared deviation from 1/2 is
-   the auxiliary balance loss. *)
-Definition frac_A (d : nat * nat) : Q := qn (fst d) / (qn (fst d) + qn (snd d)).
-Definition aux_loss (f : Q) : Q := (2*f - 1) * (2*f - 1).
+(* Eq. 17 for two experts and alpha = 1: 2 * sum_i f_i * mean(p_i). *)
+Definition aux_loss (ts : list token) : Q :=
+  let n := qn (length ts) in
+  2 * (qn (fst (aux_count ts)) / n * (qsum (map fst ts) / n)
+       + qn (snd (aux_count ts)) / n * (qsum (map snd ts) / n)).
 
-(* Basic property: the balance loss is symmetric in the two experts. *)
-Theorem aux_loss_symmetry : forall f : Q, aux_loss f == aux_loss (1 - f).
-Proof. intros f. unfold aux_loss. ring. Qed.
-Print Assumptions aux_loss_symmetry.
+Definition batch : list token := [(51#100, 49#100); (49#100, 51#100)].
 
-(* Witness: with bias = 3/100 every token goes to expert A. *)
-Lemma biased_dispatch_witness : dispatch (3#100) = (2%nat, 0%nat).
+(* Both tokens go to expert A under bias 3/100. *)
+Lemma biased_dispatch_witness : dispatch (3#100) batch = (2%nat, 0%nat).
 Proof. vm_compute. reflexivity. Qed.
 Print Assumptions biased_dispatch_witness.
 
-(* The biased dispatch realizes the maximal auxiliary loss 1. *)
-Lemma biased_aux_loss : aux_loss (frac_A (dispatch (3#100))) == 1.
-Proof.
-  rewrite biased_dispatch_witness. vm_compute. reflexivity.
-Qed.
-Print Assumptions biased_aux_loss.
-
-(* The balanced dispatch realizes auxiliary loss 0. *)
-Lemma balanced_aux_loss : aux_loss (frac_A aux_balanced) == 0.
+(* The auxiliary count of the same batch is balanced. *)
+Lemma aux_count_witness : aux_count batch = (1%nat, 1%nat).
 Proof. vm_compute. reflexivity. Qed.
-Print Assumptions balanced_aux_loss.
+Print Assumptions aux_count_witness.
 
-(* Negative statement: a nonzero constant bias does NOT reproduce the
-   auxiliary-loss-balanced dispatch (witness: bias = 3/100). *)
-Theorem biased_dispatch_not_balanced :
-  ~ (dispatch (3#100) = aux_balanced).
-Proof.
-  intro H. vm_compute in H. discriminate H.
-Qed.
-Print Assumptions biased_dispatch_not_balanced.
+(* The auxiliary loss of the same batch is 1, its balanced value. *)
+Lemma aux_loss_witness : aux_loss batch == 1.
+Proof. vm_compute. reflexivity. Qed.
+Print Assumptions aux_loss_witness.
 
-(* Corrected statement: with zero bias the dispatch is balanced. *)
-Theorem zero_bias_dispatch_balanced :
-  forall b : Q, b == 0 -> dispatch b = aux_balanced.
+(* Negative statement: aux loss 1 does not imply a balanced dispatch. *)
+Theorem aux_loss_blind_to_bias :
+  ~ (forall (bias : Q) (ts : list token),
+       aux_loss ts == 1 -> fst (dispatch bias ts) = snd (dispatch bias ts)).
 Proof.
-  intros b Hb.
-  assert (He : score_A + b == score_A) by (unfold score_A; rewrite Hb; ring).
-  assert (H1 : qlt_bool score_B (score_A + b) = false)
-    by (apply qlt_false; apply Qeq_sym; exact He).
-  assert (H2 : qlt_bool (score_A + b) score_B = false)
-    by (apply qlt_false; exact He).
-  unfold dispatch, route_expert, aux_balanced, batch.
-  rewrite H1, H2. reflexivity.
+  intro H. specialize (H (3#100) batch aux_loss_witness).
+  rewrite biased_dispatch_witness in H. discriminate H.
 Qed.
-Print Assumptions zero_bias_dispatch_balanced.
+Print Assumptions aux_loss_blind_to_bias.
+
+Lemma count_ext :
+  forall (f g : token -> bool) (ts : list token),
+    (forall t, f t = g t) -> count f ts = count g ts.
+Proof.
+  intros f g ts H. unfold count. rewrite (filter_ext f g H ts). reflexivity.
+Qed.
+Print Assumptions count_ext.
+
+Lemma picks_A_zero_bias :
+  forall (bias : Q) (t : token),
+    bias == 0 -> picks_A bias t = negb (Qle_bool (fst t) (snd t)).
+Proof.
+  intros bias t Hb. unfold picks_A.
+  assert (E : fst t + bias == fst t) by (rewrite Hb; ring).
+  rewrite E. reflexivity.
+Qed.
+Print Assumptions picks_A_zero_bias.
+
+(* Corrected statement: with zero bias, dispatch equals the auxiliary count
+   for every batch and every score. *)
+Theorem zero_bias_dispatch_eq_aux :
+  forall (bias : Q) (ts : list token),
+    bias == 0 -> dispatch bias ts = aux_count ts.
+Proof.
+  intros bias ts Hb. unfold dispatch, loads, aux_count. f_equal.
+  - apply count_ext. intros t. apply picks_A_zero_bias. exact Hb.
+  - apply count_ext. intros t. rewrite (picks_A_zero_bias bias t Hb).
+    apply negb_involutive.
+Qed.
+Print Assumptions zero_bias_dispatch_eq_aux.

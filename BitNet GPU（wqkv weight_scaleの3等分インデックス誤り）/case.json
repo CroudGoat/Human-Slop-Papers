@@ -23,8 +23,8 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "ladder_int8xint2_kernel with ws_num=3 maps rows of wqkv (2560/640/640) to [s_q, s_k, s_v] correctly.",
-    "corrected_statement": "ws_idx = out_idx / (N / ws_num) partitions N=3840 into equal thirds of 1280, mis-scaling half of Q and all of K.",
+    "false_statement": "ladder_int8xint2_kernel with ws_num=3 applies s_q, s_k and s_v to the Q, K and V rows of the concatenated wqkv matrix (2560/640/640 rows).",
+    "corrected_statement": "Scale selection must follow the Q/K/V row boundaries (0..2559, 2560..3199, 3200..3839); the equal-thirds index out_idx / 1280 gives 1920 of 3840 rows (1280..3199) the wrong scale.",
     "formal_lean": "formal/lean/BitNetWQKVIndex.lean"
   }
 }

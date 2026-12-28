@@ -59,6 +59,7 @@ if __name__ == "__main__":
               f" | mass_on_disallowed buggy={w_bug[~allowed].sum().item():.4f}"
               f" correct={w_ok[~allowed].sum().item():.4f}"
               f" | max_single_pad_weight={w_bug[~allowed].max().item():.4f}")
+        assert w_bug[~allowed].sum().item() > 0.5 and w_ok[~allowed].sum().item() == 0.0
 
     print("\n=== 2. batch padding leakage into valid frames ===")
     for seed in [0, 1, 2]:
@@ -80,6 +81,7 @@ if __name__ == "__main__":
         scale = base.abs().max().item()
         print(f"  seed={seed}: max|d| valid frames item0={d0:.3e} item1={d1:.3e} "
               f"output_scale={scale:.3e} ratio_item0={d0 / scale:.3f}")
+        assert d0 / scale > 1.0
 
     print("\n=== 3. streaming chunk mask is inert (lookahead past the window) ===")
     for seed in [0, 1, 2]:

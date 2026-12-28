@@ -23,8 +23,8 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "VESPO with vLLM token_mask excludes zeroed tokens from the sequence importance-sampling weight.",
-    "corrected_statement": "get_gamma_weights takes log(vllm_is_ratio) without masking zero entries, clamping them to log(1e-8) and collapsing the entire sequence gradient."
+    "false_statement": "VESPO with a vLLM token_mask excludes zero-ratio tokens from the sequence importance-sampling weight.",
+    "corrected_statement": "Zero vllm_is_ratio entries must be masked out before log(); unmasked, they clamp to log(1e-8), phi_seq collapses from about [0.92, 0.95] to [2.5e-15, 8.9e-24], and the loss becomes 0."
   },
   "upstream_links": [
     "https://github.com/linkedin/Liger-Kernel/issues/1783"

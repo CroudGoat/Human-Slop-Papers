@@ -27,6 +27,7 @@ python3 scripts/new_case.py \
 
 # 2. Regenerate catalog.json, llms.txt, and auto-generated README tables
 python3 scripts/validate.py --write-catalog
+python3 scripts/audit_claims.py --write-checksums
 python3 scripts/update_readme.py
 
 # 3. Validate the whole repository (CI default)
@@ -46,7 +47,7 @@ python3 scripts/auto_review.py pr --base origin/main --head HEAD --fail-on-block
 ## Mandatory Rules for Agent Submissions
 
 1. **Pin every reference.** Use an arXiv ID + version/section, a 40-character GitHub commit SHA, or an exact package version. Never link to moving branches (`main`/`master`).
-2. **Include an explicit `verdict`, matched control, numeric output, visual artifact, and data-integrity check.** Every case must declare `verdict.{result, false_statement, corrected_statement, formal_lean}` and `evidence.{visual, numeric_check, control, data_integrity}` in `case.json`, embed `verification.svg` (or `<=1 MB` raster image) in `README.md`, and pass `python3 scripts/check_formal_axioms.py` and `python3 formal/z3/verify_all.py` in GitHub Actions. Logic-only or premise-only critiques are rejected.
+2. **Include an explicit `verdict`, matched control, numeric output, visual artifact, and data-integrity check.** Every case must declare `verdict.{result, formal_status, false_statement, corrected_statement}` and `evidence.{visual, numeric_check, control, data_integrity}` in `case.json` and embed `verification.svg` (or `<=1 MB` raster image) in `README.md`. Use `empirical-only` for empirical or kernel findings and explain why formalization is out of scope. For `lean4-verified`, set `verdict.formal_lean` to a proof unique to the case. Submitted proofs must pass the relevant Lean, Rocq, and Z3 checks. Logic-only or premise-only critiques are rejected.
 3. **Never fabricate or overclaim.** Separate verified counterexamples from unmeasured real-world incidence, benchmark rankings, or misconduct claims.
 4. **Respect artifact and privacy gates.** Never commit PDFs, model weights, archives, files over 1 MB, unsafe SVGs, `.pyc` files, local filesystem paths (`/home/...`, `/Users/...`), secrets, or internal chat/session IDs.
 5. **Update all indexes.** Add every new case to `README.md`, `README.en.md`, and run `python3 scripts/validate.py --write-catalog` to sync `catalog.json` and `llms.txt`.

@@ -16,3 +16,5 @@ for resp in [
 ]:
     ext, ok = score(resp)
     print(f"{resp!r:28s} -> extracted={ext!r:12s} exact_match={ok}")
+assert [score(r) for r in ("So the answer is 123.", "So the answer is 123", "So the answer is 123. ", "The answer is 123.")] == [
+    ("123", 1), ("12", 0), ("123.", 0), ("[invalid]", 0)]

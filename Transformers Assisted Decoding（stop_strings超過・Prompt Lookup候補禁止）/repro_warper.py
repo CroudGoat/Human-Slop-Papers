@@ -46,3 +46,6 @@ print("with TopP(0.5) warper ->", cand_with, " <- silently cropped, no error/war
 from transformers.generation.logits_process import NoBadWordsLogitsProcessor
 lp_bad = LogitsProcessorList([NoBadWordsLogitsProcessor(bad_words_ids=[[1]])])
 print("with NoBadWords([[1]]) ->", run(lp_bad), "(expected [5,6,0]: crop AT 1)")
+assert run(None) == run(LogitsProcessorList()) == [5, 6, 0, 1]
+assert run(None, input_b) == [5, 6, 16, 17] and run(lp_half, input_b) == [5, 6]
+assert run(lp_bad) == [5, 6, 0]

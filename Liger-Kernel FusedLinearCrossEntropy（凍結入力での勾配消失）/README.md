@@ -6,10 +6,13 @@
 
 `linkedin/Liger-Kernel`（commit `b8acbbef`）の `ops/fused_linear_cross_entropy.py:89-90, 114-124` は、`input_requires_grad` が `False` のとき `weight.requires_grad=True` でも `grad_weight = None`、`grad_bias = None` を無警告で返す。
 
-`TRITON_INTERPRET=1` での実カーネル実行結果（`BT=8, H=4, V=7`）：
+`repro.py`（勾配ゲートの純Pythonミラー、2入力・3クラス・2トークン）の出力：
 
-- 凍結入力（`requires_grad=False`）: 損失 `3.55316162`（参照 `3.55316138`）、**`weight.grad is None`**
-- 通常入力（`requires_grad=True`）: 損失 `2.46544027`（参照と一致）、`weight.grad` 最大差 `2.980e-08`
+- 凍結入力（`input.requires_grad=False`、`weight.requires_grad=True`）: 損失 `1.28190435`、**`grad_weight=None`**、`grad_bias=None`
+- 通常入力（対照）: 同じ損失で、参照の `grad_weight`（最大絶対値 `0.79018209`）・`grad_bias` と一致
+- 通常入力・凍結ヘッド: `grad_weight=None`、`grad_bias` は計算される
+
+この再現は Triton カーネル自体を実行しない。
 
 既報 issue `#1644`（open）。
 

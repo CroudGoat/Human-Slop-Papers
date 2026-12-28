@@ -1,3 +1,12 @@
-frozen input, trainable head  : grad_weight=None     grad_bias=None    
-normal input, trainable head  : grad_weight=computed grad_bias=computed
-trainable input, frozen head  : grad_weight=None     grad_bias=None    
+reference loss        : 1.28190435
+reference grad_weight : [[-0.49402644, -0.79018209], [+0.15051280, +0.78770917], [+0.34351364, +0.00247292]]
+reference grad_bias   : [-0.33572981, +0.53985966, -0.20412984]
+frozen input, trainable head: loss=1.28190435
+  grad_weight=None
+  grad_bias  =None
+normal input, trainable head: loss=1.28190435
+  grad_weight=[[-0.49402644, -0.79018209], [+0.15051280, +0.78770917], [+0.34351364, +0.00247292]]
+  grad_bias  =[-0.33572981, +0.53985966, -0.20412984]
+trainable input, frozen head: loss=1.28190435
+  grad_weight=None
+  grad_bias  =[-0.33572981, +0.53985966, -0.20412984]

@@ -72,6 +72,7 @@ if __name__ == "__main__":
         masked = m.logical_not()
         print(f"        after logical_not -> masked fraction={masked.float().mean().item():.3f} "
               f"(should be {(m < 0).float().mean().item():.3f})")
+        assert masked.float().mean().item() == (1.0 if impl == "eager" else 0.0)
 
     print("\n--- end-to-end encoder output ---")
     for impl in ["eager", "sdpa"]:
@@ -86,6 +87,8 @@ if __name__ == "__main__":
                 print(f"  seed={seed} impl={impl:5s} T={T}: frames={h.shape[1]} "
                       f"nan_frames={torch.isnan(h).any(-1).sum().item()} "
                       f"all_nan={bool(torch.isnan(h).all())}")
+                assert bool(torch.isnan(h).all()) == (impl == "eager")
+                assert impl == "eager" or not torch.isnan(h).any()
 
     print("\n--- sibling parakeet encoder (same logical_not pattern, line 324) ---")
     for impl in ["eager", "sdpa"]:

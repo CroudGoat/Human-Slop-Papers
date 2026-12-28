@@ -3,3 +3,4 @@ L=16: max=8.941e-08 mean=3.229e-08 violations(>1e-3)=0/12
 L=24: max=3.725e-08 mean=2.421e-08 violations(>1e-3)=0/12
 cache_diff(L=16)=6.080e-02  chunk2(L=16)=6.080e-02  chunk3(L=15)=6.124e-02
 index_topk=999 control: L=16 seed=0 diff=1.490e-08
+index_topk=999 matched: cache_diff(L=16)=8.941e-08  chunk2(L=16)=7.451e-08  chunk3(L=15)=8.941e-08

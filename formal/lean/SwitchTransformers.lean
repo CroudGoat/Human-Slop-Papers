@@ -65,6 +65,8 @@ theorem auxLoss_ge_one_when_aligned (fA pA : Rat) (h : fA = pA) :
   grind
 
 #print axioms auxLoss_identity
+#print axioms witness_valid
+#print axioms witness_loss
 #print axioms uniform_not_global_min
 #print axioms auxLoss_ge_one_when_aligned
 

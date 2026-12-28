@@ -11,9 +11,9 @@
       "repro.py"
     ],
     "expected_file": "output.txt",
-    "deterministic": true,
+    "deterministic": false,
     "timeout_sec": 60,
-    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI."
+    "notes": "Requires pinned extra package (transformers==5.24.1 or numpy) not installed in default CI. CPU BLAS/SIMD builds shift values by about 1e-7 (last printed digits); the script asserts the defect threshold and control bound."
   },
   "evidence": {
     "visual": "verification.svg",
@@ -24,7 +24,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: After crop: cum_int=7 vs tensor=2; StaticCache-rollback vs full max |logit gap| = 0.133611.",
-    "corrected_statement": "Control condition isolating the expected behavior: DynamicCache-rollback gives 1.154840e-7; StaticCache without crop gives 6.146729e-8."
+    "false_statement": "StaticSlidingWindowLayer.crop() after the window has filled restores the cache state of the shorter sequence.",
+    "corrected_statement": "Every update branch must advance the tensor cumulative_length together with cumulative_length_int; after crop they read 2 and 7 and the next logits differ by 0.134, whereas DynamicCache rollback matches within 1.2e-7."
   }
 }

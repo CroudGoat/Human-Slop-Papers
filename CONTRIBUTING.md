@@ -13,9 +13,9 @@ Contributions from anywhere are welcome. English is preferred; Japanese is also 
 
 ## Evidence rules
 
-Every submission must declare an explicit pass/fail `verdict` (what is refuted/mismatched and what holds under added assumptions) and stand on concrete empirical and formal evidence. Logic-only or premise-only criticism without verifiable checks is not accepted.
+Every submission must declare an explicit pass/fail `verdict` (what is refuted/mismatched and what holds under added assumptions) and include concrete numeric evidence and a matched control. Logic-only or premise-only criticism without verifiable checks is not accepted.
 
-1. **Declare an explicit verdict (`verdict` in `case.json` and Issue/PR forms).** State `result`, `false_statement`, `corrected_statement`, and link a verified formal proof (`formal/lean/*.lean`, plus `formal/rocq/*.v` and `formal/z3/verify_all.py` when applicable). GitHub Actions runs Lean 4.36.0, Rocq/Coq, and Z3 automatically.
+1. **Declare an explicit verdict (`verdict` in `case.json` and Issue/PR forms).** State `result`, `false_statement`, `corrected_statement`, and `formal_status`. For `empirical-only` findings, explain why formal verification is out of scope. For `lean4-verified`, set `formal_lean` to the dedicated proof for that case. GitHub Actions runs Lean 4.36.0, Rocq/Coq, and Z3 automatically.
 2. **Pin exact sources.** Use an arXiv ID with version and equation or section, a GitHub permalink with a 40-character commit SHA, or an exact package version. Branch links such as `main` are not pinned.
 3. **Provide a minimal, self-contained reproducer.** Prefer the pure Python standard library. CPU-only PyTorch is allowed.
 4. **Do not commit** copyrighted PDFs, model weights, datasets or other files larger than 1 MB, unsafe SVGs (`<script>`, event handlers, external URLs), or local filesystem paths.
@@ -48,6 +48,7 @@ Every submission must declare an explicit pass/fail `verdict` (what is refuted/m
 
    ```sh
    python3 scripts/validate.py --write-catalog
+   python3 scripts/audit_claims.py --write-checksums
    python3 scripts/update_readme.py
    python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme
    python3 scripts/auto_review.py pr --base origin/main --head HEAD --fail-on-block
@@ -83,9 +84,9 @@ Reports that an entry is wrong are as useful as new findings. Security vulnerabi
 ## 日本語クイックスタート
 
 1. `templates/case-template/` を、論文名または演算名を付けた新しい最上位フォルダへコピーする。
-2. `README.md`、`case.json`、`reproduce.py`、`expected.txt`、`verification.svg` を埋める。論理や前提だけの指摘は受理しない。テンプレート内の一覧へのリンクは `../../` から `../` に直す。
+2. `README.md`、`case.json`、`reproduce.py`、`expected.txt`、`verification.svg` を埋める。`empirical-only` では形式化が範囲外の理由を説明し、`lean4-verified` ではこのケース専用の証明を `formal_lean` に指定する。テンプレート内の一覧へのリンクは `../../` から `../` に直す。
 3. 出典はarXivの版と式番号、40桁のコミットSHA、正確なパッケージ版のいずれかで固定する。条件をそろえた対照、実測値に基づく画像（`verification.svg` 等）、データ整合性チェック（別データ・別日・別条件での不自然な数値一致、重複、ハッシュ、ラベル矛盾等の確認）、主張しない範囲を明記する。
 4. ルートの `README.md` と `README.en.md` の両方に項目を追加する。
-5. `python3 scripts/validate.py --write-catalog && python3 scripts/update_readme.py && python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme` を実行してからプルリクエストを作る。
+5. `python3 scripts/validate.py --write-catalog && python3 scripts/audit_claims.py --write-checksums && python3 scripts/update_readme.py && python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme` を実行してからプルリクエストを作る。
 
 PDF、モデル重み、1 MBを超えるファイル、ローカルのパスはコミットしない。研究不正の指摘はせず、測定していない性能値や順位への影響は述べない。AIを使った場合は明記し、人が独立に検証する。PRにせず、Issueフォームで候補の報告や既存項目への指摘を送ってもよい。

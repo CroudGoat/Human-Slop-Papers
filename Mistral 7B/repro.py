@@ -38,3 +38,4 @@ for b, (m, l) in tab.items():
 print(f"\nMetrics where Mistral does NOT outperform Llama 2 13B: {viol}")
 print("The table's own bolding marks Llama 2 13B's 29.0% as the NQ column best,")
 print("so the authors' own formatting already contradicts the caption's 'all metrics'.")
+assert len(tab) == 12 and viol == ["NQ"]

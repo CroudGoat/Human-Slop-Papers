@@ -2,28 +2,28 @@
 <rect width="720" height="340" fill="#ffffff" rx="8"/>
 <rect x="1" y="1" width="718" height="338" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
 <text x="24" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">PEFT OFT/PSoft Orthogonality Error |R^T R - I| (t=5)</text>
-<text x="24" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#475569">Live peft@ffbece50 (skew std 0.1): off-by-one leaves O(||Q||^4) term</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#475569">repro.py, FP64, H=8: loop as written is 27.41x the 5-term product</text>
 <line x1="24" y1="62" x2="696" y2="62" stroke="#e2e8f0" stroke-width="1"/>
 <rect x="84" y="84" width="604" height="184" fill="#f8fafc" stroke="#e2e8f0"/>
 <line x1="84" y1="268.0" x2="688" y2="268.0" stroke="#e2e8f0"/>
 <text x="76" y="272.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0</text>
 <line x1="84" y1="222.0" x2="688" y2="222.0" stroke="#e2e8f0"/>
-<text x="76" y="226.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.00593</text>
+<text x="76" y="226.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.0531</text>
 <line x1="84" y1="176.0" x2="688" y2="176.0" stroke="#e2e8f0"/>
-<text x="76" y="180.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.0119</text>
+<text x="76" y="180.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.106</text>
 <line x1="84" y1="130.0" x2="688" y2="130.0" stroke="#e2e8f0"/>
-<text x="76" y="134.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.0178</text>
+<text x="76" y="134.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.159</text>
 <line x1="84" y1="84.0" x2="688" y2="84.0" stroke="#e2e8f0"/>
-<text x="76" y="88.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.0237</text>
+<text x="76" y="88.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.212</text>
 <text x="20" y="176.0" transform="rotate(-90 20 176.0)" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">max |R^T R - I|</text>
 <rect x="139.7" y="84.0" width="90.0" height="184.0" fill="#dc2626" rx="2"/>
-<text x="184.7" y="78.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">2.37e-2</text>
+<text x="184.7" y="78.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">2.123429e-01</text>
 <text x="184.7" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">code t=5 (4-term)</text>
-<rect x="341.0" y="266.0" width="90.0" height="2.0" fill="#0d9488" rx="2"/>
-<text x="386.0" y="260.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">5.42e-5</text>
+<rect x="341.0" y="261.3" width="90.0" height="6.7" fill="#0d9488" rx="2"/>
+<text x="386.0" y="255.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">7.746618e-03</text>
 <text x="386.0" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">true 5-term</text>
-<rect x="542.3" y="266.0" width="90.0" height="2.0" fill="#2563eb" rx="2"/>
-<text x="587.3" y="260.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">2.38e-7</text>
-<text x="587.3" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">exact solve</text>
-<text x="696" y="326" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">source: peft@ffbece50</text>
+<rect x="542.3" y="266.5" width="90.0" height="1.5" fill="#2563eb" rx="2"/>
+<text x="587.3" y="260.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">4.440892e-16</text>
+<text x="587.3" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">exact inverse</text>
+<text x="696" y="326" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">source: peft@ffbece50 logic mirror</text>
 </svg>

@@ -24,7 +24,7 @@
   "verdict": {
     "result": "impl-mismatch-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: At S=8 (4-token image block), 6/64 full_attention entries allow future tokens forbidden by generate(); e.g. query 1 -> key 2.",
-    "corrected_statement": "Control condition isolating the expected behavior: create_masks_for_vision_model (used by gemma3/gemma4 and generate()) forbids those entries."
+    "false_statement": "Gemma4UnifiedModel.forward builds the same vision attention mask as generate().",
+    "corrected_statement": "forward() should compose masks with create_masks_for_vision_model so full-attention layers stay causal; the generic create_masks_for_generate allows 6 of 64 full_attention entries (e.g. query 1 -> key 2) that generate() forbids."
   }
 }

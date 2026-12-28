@@ -36,3 +36,5 @@ e_rdpo = (1 - p_clean) * rdpo(40.0, eps=p_clean) + p_clean * rdpo(-40.0, eps=p_c
 assert abs(e_rdpo - r_clean) < 1e-12
 print(f"\nExpectation check at delta=40, eps=0.1: E[rDPO]={e_rdpo:.6f} == clean={r_clean:.6f}")
 print("Note: unbiased in expectation, yet pointwise negative and unbounded below as delta -> +inf.")
+assert rdpo(80.0) < rdpo(40.0) < rdpo(20.0) < 0
+assert all(cdpo(d) > 0 for d in (0.0, 5.0, 10.0, 20.0, 40.0, 80.0))

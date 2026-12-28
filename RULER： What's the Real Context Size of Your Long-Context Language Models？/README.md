@@ -30,6 +30,6 @@
 ## 形式検証・判定（Verdict）
 
 - **判定:** `benchmark-bug-proven`
-- **誤り／不一致の命題:** An arbitrary wrong shuffle seed recovers the same target list as the generating seed.
-- **修正版の正の定理:** Exact inverse permutation recovers targets without counting; wrong seed control fails.
+- **誤り／不一致の命題:** RULER's CWE and FWE tasks require reading and counting the words in the context; their answers cannot be recovered from fixed positions alone.
+- **修正版の正の定理:** A frequency task measures counting only if answer positions cannot be reconstructed from the public generator and seed; inverting the seed-42 shuffle recovers the reference set on 500/500 rows per task from fixed positions, while the wrong seed 43 does not.
 - **検証コード:** [Lean 4](../formal/lean/RULERPosition.lean)

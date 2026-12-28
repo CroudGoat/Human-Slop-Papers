@@ -23,7 +23,7 @@
   "verdict": {
     "result": "numeric-boundary-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Expected invariant fails empirically: At C=16 FP32, |x|=1.8e19 and 2.0e19 return out_absmax=0.0 and backward grad_absmax=0.0 (exact result 1.0).",
-    "corrected_statement": "Control condition isolating the expected behavior: At |x|=1.0e17 and 1.0e18 RMSNorm returns 0.9999999; nn.LayerNorm stays finite at |x|=1.0e19."
+    "false_statement": "PyTorch RMSNorm returns a correctly normalized output and gradient for any finite FP32 input.",
+    "corrected_statement": "The mean square must be computed without overflow (for example by rescaling by max|x|); once C*x^2 exceeds the FP32 range, rsqrt(inf)=0 silently zeroes output and gradient, while inputs up to 1e18 (C=16) normalize correctly."
   }
 }

@@ -64,6 +64,7 @@ def run(m, name):
 
 
 print(f"{'model':<12} {'cache= err':>12} {'past_key_values= err':>22}  warnings")
+checked = []
 for name, fn in builders().items():
     try:
         m = fn()
@@ -80,3 +81,9 @@ for name, fn in builders().items():
             print(f"{name:<12} {d_new:12.2e}  ERROR {type(e).__name__}: {str(e)[:60]}"); continue
     nw = len([x for x in w if "past_key_values" in str(x.message)])
     print(f"{name:<12} {d_new:12.2e} {d_old:22.2e}  {nw}")
+    if name in ("mamba", "mamba2"):
+        assert d_new < 1e-5 and d_old > 0.05 and nw == 0
+    elif name != "bamba":
+        assert d_new < 1e-5 and d_old < 1e-5 and nw > 0
+    checked.append(name)
+assert checked == list(builders())

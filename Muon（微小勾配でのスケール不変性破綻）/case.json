@@ -23,7 +23,7 @@
   "verdict": {
     "result": "numeric-boundary-proven",
     "formal_status": "empirical-only",
-    "false_statement": "Muon's Newton-Schulz normalization X / (X.norm() + 1e-7) preserves Ortho(cG) = Ortho(G) across small gradient scales.",
-    "corrected_statement": "Adding fixed 1e-7 in the denominator shrinks small-norm matrices before the quintic iteration, violating scale invariance below ~1e-6."
+    "false_statement": "Muon's Newton-Schulz orthogonalization is scale invariant: Ortho(cG) = Ortho(G) for any c > 0.",
+    "corrected_statement": "Normalization must be relative to the gradient scale: a fixed 1e-7 added to the norm shrinks small inputs, so singular values match the unit-scale 0.71875 at s=1e-3 but not at s <= 1e-6."
   }
 }

@@ -7,7 +7,7 @@
   "upstream_links": [],
   "repro": {
     "kind": "external-data",
-    "notes": "Requires pinned LongBench data.zip, metrics.py (as metrics.txt), and fuzzywuzzy==0.18.0."
+    "notes": "Requires LongBench data.zip at dataset revision 5e628be450b7e67fb7ae6e201bd6d8f7056f7672, metrics.py (as metrics.txt), and fuzzywuzzy==0.18.0."
   },
   "evidence": {
     "visual": "verification.svg",

@@ -16,12 +16,16 @@ prompt=torch.tensor([[1,2,3,4]]); mm=torch.tensor([[0,0,0,0]])
 # non-assisted control works
 out=target.generate(prompt, mm_token_type_ids=mm.clone(), do_sample=False, max_new_tokens=2, use_cache=True)
 print("  non-assisted control OK", out.tolist())
+failed = False
 try:
     target.generate(prompt, mm_token_type_ids=mm.clone(), assistant_model=assistant, do_sample=False, max_new_tokens=4, num_assistant_tokens=2, use_cache=True)
     print("  assisted UNEXPECTEDLY OK")
 except AssertionError as e:
     print("  assisted FAILED shape assertion:", e)
+    failed = True
 from transformers.generation.candidate_generator import _prepare_token_type_ids
 kw={"mm_token_type_ids":torch.zeros(1,4,dtype=torch.long), "moe_mm_token_type_ids":torch.zeros(1,4,dtype=torch.long)}
 _prepare_token_type_ids(kw, 7)
 print("  _prepare_token_type_ids left mm shape", tuple(kw["mm_token_type_ids"].shape), "moe_mm shape", tuple(kw["moe_mm_token_type_ids"].shape), "expected (1,7)")
+assert failed
+assert all(tuple(v.shape) == (1, 4) for v in kw.values())

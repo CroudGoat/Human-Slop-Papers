@@ -36,3 +36,4 @@ print("BOS still present?  ", (healed[0] == 2).any().item())
 print("PAD where BOS was?  ", healed[0, 0].item() == 1)
 print("trailing space kept?", 7 in healed[0].tolist())
 print("decoded healed      :", repr(fast.decode(healed[0])))
+assert orig[0].tolist() == [2, 3, 6, 7] and healed[0].tolist() == [1, 3, 6]

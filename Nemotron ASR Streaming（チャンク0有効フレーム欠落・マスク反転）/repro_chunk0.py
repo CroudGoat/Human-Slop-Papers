@@ -59,6 +59,7 @@ if __name__ == "__main__":
     reported_off = conv_in.output_length(lengths, streaming=False)
     print(f"  streaming(chunk0) real frames={out_stream.shape[2]}  output_length(streaming)= {reported.tolist()}"
           f"  -> {int(out_stream.shape[2] - reported[0])} valid frame(s) get zeroed")
+    assert out_stream.shape[2] - int(reported[0]) == 1
     print(f"  offline           real frames={conv_in(x, padding_cache=None).shape[2]}"
           f"  output_length(offline)={reported_off.tolist()}")
 
@@ -67,6 +68,7 @@ if __name__ == "__main__":
     out_stream2 = conv_in(x2, padding_cache=cache)
     print(f"  streaming(chunk1) real frames={out_stream2.shape[2]} reported={reported.tolist()}"
           f"  -> {int(out_stream2.shape[2] - reported[0])} zeroed")
+    assert out_stream2.shape[2] == int(reported[0])
 
     print("\n=== full subsampler: which frames are zeroed? ===")
     for T in [49, 105, 161, 201]:
@@ -121,3 +123,4 @@ if __name__ == "__main__":
         zero_buggy = int((buggy[0].abs().sum(-1) == 0).sum())
         print(f"  T={T:4d} frames={buggy.shape[1]:3d} max|buggy-fixed|={d:.3e} relative={rel:.3f} "
               f"zeroed_frames_buggy={zero_buggy}")
+        assert d > 1e-2

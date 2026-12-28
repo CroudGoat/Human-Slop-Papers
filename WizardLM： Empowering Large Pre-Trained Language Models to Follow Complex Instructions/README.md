@@ -16,4 +16,4 @@
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
 
-- **形式検証（Lean 4）:** [Lean 4](../formal/lean/WizardLMGRIM.lean)
+- **形式検証（Lean 4）:** [Lean 4](../formal/lean/WizardLMGRIM.lean)（`35.81` がどの `k/1319` からも丸められないことと、対照の `37.15 = 490/1319` のみを証明。24/30 の集計は `repro.py` による）

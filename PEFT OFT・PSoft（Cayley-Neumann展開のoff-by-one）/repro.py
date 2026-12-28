@@ -40,4 +40,12 @@ print(f"t=5 code == exact 4-term: {torch.allclose(R5, exact_neumann(Q, 4), atol=
 print(f"orthogonality err |R^T R - I| (t=5 code):  {(R5.T @ R5 - I).abs().max().item():.6e}")
 print(f"orthogonality err |R^T R - I| (t=5 exact): {(R5_ok.T @ R5_ok - I).abs().max().item():.6e}")
 print(f"orthogonality err |R^T R - I| (exact inv): {(R_exact.T @ R_exact - I).abs().max().item():.6e}")
+
+def orth_err(R):
+    return (R.T @ R - I).abs().max().item()
+
+ratio = orth_err(R5) / orth_err(R5_ok)
+print(f"orthogonality err ratio (t=5 code / t=5 exact): {ratio:.2f}x")
 assert torch.equal(R3, R4)
+assert torch.allclose(R5, exact_neumann(Q, 4), atol=1e-12)
+assert ratio > 10 and orth_err(R_exact) < 1e-12

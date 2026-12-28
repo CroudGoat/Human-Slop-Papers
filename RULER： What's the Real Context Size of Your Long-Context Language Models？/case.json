@@ -17,8 +17,8 @@
   },
   "verdict": {
     "result": "benchmark-bug-proven",
-    "false_statement": "An arbitrary wrong shuffle seed recovers the same target list as the generating seed.",
-    "corrected_statement": "Exact inverse permutation recovers targets without counting; wrong seed control fails.",
+    "false_statement": "RULER's CWE and FWE tasks require reading and counting the words in the context; their answers cannot be recovered from fixed positions alone.",
+    "corrected_statement": "A frequency task measures counting only if answer positions cannot be reconstructed from the public generator and seed; inverting the seed-42 shuffle recovers the reference set on 500/500 rows per task from fixed positions, while the wrong seed 43 does not.",
     "formal_lean": "formal/lean/RULERPosition.lean",
     "formal_z3": false,
     "formal_status": "lean4-verified"

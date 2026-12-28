@@ -38,3 +38,4 @@ gap_off = (batch2[1, 5:] - alone2[0]).abs().max().item()
 
 print(f"attn_temperature_tuning=True:  padded-row vs alone max|diff| = {gap_tuned:.6e}")
 print(f"attn_temperature_tuning=False: padded-row vs alone max|diff| = {gap_off:.6e}")
+assert gap_tuned > 5e-5 and gap_off < 1e-6
