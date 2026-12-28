@@ -1,0 +1,21 @@
+{
+  "title": "ORPO: Monolithic Preference Optimization without Reference Model",
+  "category": "implementation",
+  "source_url": "https://arxiv.org/abs/2403.07691",
+  "pinned_ref": "xfactlab/orpo@208d2d648068e700cbb1ae0e8320b1dc99b014ec",
+  "status": "upstream-reported",
+  "upstream_links": [
+    "https://github.com/xfactlab/orpo/issues/35"
+  ],
+  "repro": {
+    "kind": "root-stdlib",
+    "command": [
+      "python3",
+      "verify.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30,
+    "notes": "Right-padding preference reversal verified analytically in root verify.py; PyTorch check in check.py."
+  }
+}

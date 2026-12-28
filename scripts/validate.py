@@ -71,7 +71,7 @@ VALID_STATUSES = frozenset({
     "mathematical-property",
     "known-limitation",
 })
-VALID_REPRO_KINDS = frozenset({"stdlib", "torch-cpu", "external-data"})
+VALID_REPRO_KINDS = frozenset({"stdlib", "root-stdlib", "torch-cpu", "external-data"})
 
 # Match leaked local filesystem paths outside generic placeholder docs.
 LEAKED_PATH_RE = re.compile(
@@ -183,6 +183,8 @@ def check_case_structure(root: Path, case_dirs: list[Path], report: Report) -> N
             issues.append(f"{case_dir.name}: README.md is too short")
         if not URL_RE.search(content):
             issues.append(f"{case_dir.name}: README.md has no https:// reference URL")
+        if not (case_dir / "case.json").is_file():
+            issues.append(f"{case_dir.name}: missing case.json")
     if issues:
         report.add("case-structure", "fail", "; ".join(issues[:10]))
     else:
@@ -261,7 +263,7 @@ def check_hygiene(root: Path, files: list[Path], report: Report) -> None:
         report.add("artifact-hygiene", "pass", f"checked {len(files)} files (no blobs or leaked paths)")
 
 
-def validate_case_manifest(manifest_path: Path) -> tuple[dict | None, list[str]]:
+def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tuple[dict | None, list[str]]:
     """Validate a case.json file against the repository contract."""
     errors: list[str] = []
     try:
@@ -310,15 +312,17 @@ def validate_case_manifest(manifest_path: Path) -> tuple[dict | None, list[str]]
         kind = repro.get("kind")
         if kind not in VALID_REPRO_KINDS:
             errors.append(f"invalid repro.kind: {kind!r}")
-        if kind in {"stdlib", "torch-cpu"}:
+        if kind in {"stdlib", "root-stdlib", "torch-cpu"}:
             cmd = repro.get("command")
             if not isinstance(cmd, list) or not cmd or not all(isinstance(c, str) and c for c in cmd):
                 errors.append("repro.command must be a non-empty list of strings")
         if "expected_file" in repro:
             if not isinstance(repro["expected_file"], str) or not repro["expected_file"]:
                 errors.append("repro.expected_file must be a non-empty string")
-            elif not (manifest_path.parent / repro["expected_file"]).is_file():
-                errors.append(f"repro.expected_file not found: {repro['expected_file']}")
+            else:
+                base_dir = root if (kind == "root-stdlib" and root is not None) else manifest_path.parent
+                if not (base_dir / repro["expected_file"]).is_file():
+                    errors.append(f"repro.expected_file not found: {repro['expected_file']}")
         if "output_file" in repro and (not isinstance(repro["output_file"], str) or not repro["output_file"]):
             errors.append("repro.output_file must be a non-empty string")
         if "deterministic" in repro and not isinstance(repro["deterministic"], bool):
@@ -452,7 +456,7 @@ def check_manifests(
     for manifest_path in manifest_paths:
         rel_dir = manifest_path.parent.relative_to(root)
         name = f"case:{rel_dir}"
-        data, errors = validate_case_manifest(manifest_path)
+        data, errors = validate_case_manifest(manifest_path, root=root)
         if errors or data is None:
             report.add(name, "fail", "; ".join(errors))
             continue
@@ -461,6 +465,13 @@ def check_manifests(
         kind = repro["kind"]
         if kind == "external-data":
             report.add(name, "pass", "manifest valid (external-data repro not run in CI)")
+            continue
+        if kind == "root-stdlib":
+            script_name = repro["command"][-1]
+            if not (root / script_name).is_file():
+                report.add(name, "fail", f"root script not found: {script_name}")
+            else:
+                report.add(name, "pass", f"manifest valid (verified via root {script_name})")
             continue
         if kind == "torch-cpu" and not run_torch:
             report.add(name, "skip", "manifest valid (pass --run-torch to execute)")
@@ -508,11 +519,96 @@ def collect_repo_files(root: Path, scope_dirs: list[Path] | None = None) -> list
     return found
 
 
+def build_catalog(root: Path, case_dirs: list[Path]) -> dict:
+    """Build deterministic machine-readable catalog from all top-level case manifests."""
+    entries = []
+    for case_dir in case_dirs:
+        manifest_path = case_dir / "case.json"
+        if not manifest_path.is_file():
+            continue
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        entries.append(
+            {
+                "folder": case_dir.name,
+                "title": data["title"],
+                "category": data["category"],
+                "status": data["status"],
+                "source_url": data["source_url"],
+                "pinned_ref": data["pinned_ref"],
+                "upstream_links": data.get("upstream_links", []),
+                "repro_kind": data["repro"]["kind"],
+            }
+        )
+    return {
+        "schema_version": 1,
+        "count": len(entries),
+        "cases": entries,
+    }
+
+
+def render_llms_txt(catalog: dict) -> str:
+    """Render llms.txt discovery index from catalog entries."""
+    lines = [
+        "# Human-Slop-Papers",
+        "",
+        "> Minimal reproducible counterexamples for AI papers, reference implementations, numerical kernels, and evaluation harnesses.",
+        "",
+        "## Core Entry Points",
+        "- [README (English)](README.en.md): English index and quick verification commands",
+        "- [README (Japanese)](README.md): Primary Japanese index",
+        "- [AGENTS.md](AGENTS.md): Instructions for AI coding agents and automated verifiers",
+        "- [CONTRIBUTING.md](CONTRIBUTING.md): Evidence rules, PR workflow, and Issue forms",
+        "- [REPRODUCE.md](REPRODUCE.md): Verification commands and pinned versions",
+        "- [catalog.json](catalog.json): Machine-readable catalog of all cases",
+        "- [schema/case.schema.json](schema/case.schema.json): JSON Schema for per-case manifests",
+        "- [scripts/validate.py](scripts/validate.py): Zero-dependency repository and reproducer validator",
+        "- [scripts/new_case.py](scripts/new_case.py): CLI scaffolding helper for new cases",
+        "",
+        f"## Cases ({catalog['count']})",
+    ]
+    for entry in catalog["cases"]:
+        encoded = entry["folder"].replace("%", "%25").replace(" ", "%20").replace("：", "%EF%BC%9A").replace("？", "%EF%BC%9F").replace("'", "%27").replace(",", "%2C")
+        lines.append(
+            f"- [{entry['title']}]({encoded}/README.md) "
+            f"[{entry['category']} | {entry['status']} | {entry['repro_kind']}] — {entry['source_url']}"
+        )
+    lines.append("")
+    return "\n".join(lines)
+
+
+def write_catalog_files(root: Path, case_dirs: list[Path]) -> None:
+    catalog = build_catalog(root, case_dirs)
+    (root / "catalog.json").write_text(
+        json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    (root / "llms.txt").write_text(render_llms_txt(catalog), encoding="utf-8")
+
+
+def check_catalog_files(root: Path, case_dirs: list[Path], report: Report) -> None:
+    catalog = build_catalog(root, case_dirs)
+    expected_json = json.dumps(catalog, indent=2, ensure_ascii=False) + "\n"
+    expected_llms = render_llms_txt(catalog)
+    stale: list[str] = []
+    for filename, expected in (("catalog.json", expected_json), ("llms.txt", expected_llms)):
+        path = root / filename
+        if not path.is_file() or path.read_text(encoding="utf-8") != expected:
+            stale.append(filename)
+    if stale:
+        report.add(
+            "catalog-sync",
+            "fail",
+            f"out of date ({', '.join(stale)}); run: python3 scripts/validate.py --write-catalog",
+        )
+    else:
+        report.add("catalog-sync", "pass", f"catalog.json and llms.txt in sync ({catalog['count']} cases)")
+
+
 def run_validation(
     root: Path,
     only_case: str | None = None,
     run_torch: bool = False,
     strict_torch_diff: bool = False,
+    check_catalog: bool = False,
 ) -> Report:
     report = Report()
     case_dirs = iter_case_dirs(root, only_case=only_case)
@@ -535,6 +631,9 @@ def run_validation(
     if manifest_paths:
         check_manifests(root, manifest_paths, run_torch=run_torch, strict_torch_diff=strict_torch_diff, report=report)
 
+    if check_catalog and not only_case and not report.errors:
+        check_catalog_files(root, case_dirs, report)
+
     return report
 
 
@@ -548,16 +647,26 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Fail when torch-cpu deterministic outputs differ from saved baselines.",
     )
+    parser.add_argument("--write-catalog", action="store_true", help="Regenerate catalog.json and llms.txt.")
+    parser.add_argument("--check-catalog", action="store_true", help="Fail if catalog.json or llms.txt is stale.")
     parser.add_argument("--json-report", type=Path, default=None, help="Write machine-readable JSON report.")
     parser.add_argument("--markdown-summary", type=Path, default=None, help="Write Markdown summary table.")
     args = parser.parse_args(argv)
 
+    root = args.root.resolve()
+    if args.write_catalog:
+        case_dirs = iter_case_dirs(root)
+        write_catalog_files(root, case_dirs)
+        print(f"Updated catalog.json and llms.txt ({len(case_dirs)} cases)")
+        return 0
+
     try:
         report = run_validation(
-            root=args.root.resolve(),
+            root=root,
             only_case=args.case,
             run_torch=args.run_torch,
             strict_torch_diff=args.strict_torch_diff,
+            check_catalog=args.check_catalog,
         )
     except FileNotFoundError as exc:
         print(f"[FAIL] {exc}", file=sys.stderr)

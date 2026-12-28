@@ -2,12 +2,17 @@
   "title": "Layer Normalization",
   "category": "numerics",
   "source_url": "https://arxiv.org/abs/1607.06450",
-  "pinned_ref": "torch==2.15.0+cu132",
-  "status": "unreported",
-  "upstream_links": [],
+  "pinned_ref": "torch==2.15.0+cu132 (also reproduced on torch==2.16.0+cpu)",
+  "status": "upstream-reported",
+  "upstream_links": [
+    "https://github.com/pytorch/pytorch/issues/211381"
+  ],
   "repro": {
     "kind": "torch-cpu",
-    "command": ["python3", "layer.py"],
+    "command": [
+      "python3",
+      "layer.py"
+    ],
     "expected_file": "layer.jsonl",
     "deterministic": true,
     "timeout_sec": 60,

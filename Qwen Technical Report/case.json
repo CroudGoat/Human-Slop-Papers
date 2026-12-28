@@ -1,0 +1,14 @@
+{
+  "title": "Qwen Technical Report",
+  "category": "implementation",
+  "source_url": "https://arxiv.org/abs/2309.16609",
+  "pinned_ref": "Qwen/Qwen-7B@ef3c5c9c57b252f3149c1408daf4d649ec8b6c85",
+  "status": "upstream-reported",
+  "upstream_links": [
+    "https://github.com/QwenLM/Qwen/issues/979"
+  ],
+  "repro": {
+    "kind": "external-data",
+    "notes": "Requires pinned modeling_qwen.py placed locally as Qwen.txt before running qwen.py."
+  }
+}

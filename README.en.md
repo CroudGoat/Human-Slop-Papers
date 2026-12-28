@@ -7,7 +7,7 @@ English | [日本語](README.md)
 
 Small counterexamples that examine equations in AI papers, public implementations, and evaluators. Each folder is named after a paper or technical report. Colons and question marks in folder names are written as fullwidth characters. Cross entropy is not attributed to a single paper, so its folder is named after the operation.
 
-[Contributing](CONTRIBUTING.md) · [Reproduction steps and target versions (Japanese)](REPRODUCE.md) · [Case template](templates/case-template/)
+[Contributing](CONTRIBUTING.md) · [Reproduction steps and target versions (Japanese)](REPRODUCE.md) · [Agent guide (`AGENTS.md`)](AGENTS.md) · [`catalog.json`](catalog.json) · [`llms.txt`](llms.txt) · [Case template](templates/case-template/)
 
 **Scope:** these are exploratory verification records. They include behavior arising in later libraries, previously reported issues, and counterexamples concerning paper assumptions. No individual case supports a judgment about research misconduct, frequency in real-world use, or effect on published performance numbers.
 

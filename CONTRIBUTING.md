@@ -23,10 +23,14 @@ Contributions from anywhere are welcome. English is preferred; Japanese is also 
 
 ## Pull request workflow
 
-1. Copy `templates/case-template/` to a new top-level folder named after the paper or operator. Replace `:`, `?`, and `/` with fullwidth `：`, `？`, `／`, or use a clean ASCII name.
+1. Scaffold a new top-level folder with `scripts/new_case.py` (recommended for both humans and AI agents; handles `:`, `?`, `/` sanitization and relative links automatically), or copy `templates/case-template/`:
 
    ```sh
-   cp -r templates/case-template "Your Paper Title"
+   python3 scripts/new_case.py \
+     --title "Your Paper Title" \
+     --category math \
+     --source-url "https://arxiv.org/abs/0000.00000" \
+     --pinned-ref "arXiv:0000.00000v1"
    ```
 
 2. Fill in the folder:
@@ -35,13 +39,16 @@ Contributions from anywhere are welcome. English is preferred; Japanese is also 
    - `reproduce.py`: assert both the discrepancy and the control.
    - `expected.txt`: saved output, or a documented log.
 3. Add the entry to both [`README.md`](README.md) and [`README.en.md`](README.en.md). If you cannot write Japanese, add an English line to `README.md` and say so in the pull request.
-4. Validate locally, then open a pull request.
+4. Regenerate the machine-readable catalog and validate locally before opening a pull request:
 
    ```sh
-   python3 scripts/validate.py
+   python3 scripts/validate.py --write-catalog
+   python3 scripts/validate.py --check-catalog
    python3 scripts/validate.py --case "Your Paper Title"
    python3 scripts/validate.py --run-torch   # if the case uses PyTorch
    ```
+
+   For AI coding agents, see [`AGENTS.md`](AGENTS.md) and [`llms.txt`](llms.txt).
 
    For a PyTorch case, `--run-torch` can be combined with `--case`.
 
@@ -50,7 +57,7 @@ Contributions from anywhere are welcome. English is preferred; Japanese is also 
 | Field | Values |
 |---|---|
 | `status` | `unreported`, `upstream-reported`, `upstream-fixed`, `mathematical-property`, `known-limitation` |
-| `repro.kind` | `stdlib`, `torch-cpu`, `external-data` |
+| `repro.kind` | `stdlib`, `root-stdlib`, `torch-cpu`, `external-data` |
 
 `external-data` reproducers are not executed in CI. Describe the required files and pinned versions in the case `README.md`.
 

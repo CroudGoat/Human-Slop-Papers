@@ -1,0 +1,12 @@
+{
+  "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+  "category": "implementation",
+  "source_url": "https://arxiv.org/abs/2212.04356",
+  "pinned_ref": "openai/whisper@86098128c0b4f24f0e2aa2994de830614b474227",
+  "status": "known-limitation",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "notes": "Requires pinned whisper/model.py placed locally as model.py.txt before running verify.py."
+  }
+}

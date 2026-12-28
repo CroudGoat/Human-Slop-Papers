@@ -1,0 +1,12 @@
+{
+  "title": "Instruction-Following Evaluation for Large Language Models",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2311.07911",
+  "pinned_ref": "google-research/google-research@b58316bfe718ba898b4a6f332624186b17140061",
+  "status": "known-limitation",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "notes": "Requires Python 3.12, pinned instruction_following_eval package, requirements.lock, and NLTK punkt_tab."
+  }
+}

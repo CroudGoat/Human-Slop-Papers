@@ -1,0 +1,19 @@
+{
+  "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2408.15664",
+  "pinned_ref": "arXiv:2408.15664",
+  "status": "mathematical-property",
+  "upstream_links": [],
+  "repro": {
+    "kind": "root-stdlib",
+    "command": [
+      "python3",
+      "verify.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30,
+    "notes": "Oscillating per-step imbalance counterexample verified in root verify.py."
+  }
+}

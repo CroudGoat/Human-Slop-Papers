@@ -1,0 +1,21 @@
+{
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2106.09685",
+  "pinned_ref": "arXiv:2106.09685",
+  "status": "mathematical-property",
+  "upstream_links": [
+    "https://arxiv.org/abs/2407.05000"
+  ],
+  "repro": {
+    "kind": "root-stdlib",
+    "command": [
+      "python3",
+      "identities.py"
+    ],
+    "expected_file": "identities.txt",
+    "deterministic": true,
+    "timeout_sec": 30,
+    "notes": "First-step update orientation dependence checked in root identities.py."
+  }
+}

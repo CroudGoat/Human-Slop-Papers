@@ -1,0 +1,19 @@
+{
+  "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2101.03961",
+  "pinned_ref": "arXiv:2101.03961",
+  "status": "mathematical-property",
+  "upstream_links": [],
+  "repro": {
+    "kind": "root-stdlib",
+    "command": [
+      "python3",
+      "verify.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30,
+    "notes": "Exact rational auxiliary-loss counterexample verified in root verify.py."
+  }
+}

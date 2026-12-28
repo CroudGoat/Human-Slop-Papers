@@ -1,0 +1,19 @@
+{
+  "title": "DeepSeek-V3 Technical Report",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2412.19437",
+  "pinned_ref": "arXiv:2412.19437",
+  "status": "mathematical-property",
+  "upstream_links": [],
+  "repro": {
+    "kind": "root-stdlib",
+    "command": [
+      "python3",
+      "verify.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30,
+    "notes": "Dual-assignment bias counterexample verified in root verify.py."
+  }
+}

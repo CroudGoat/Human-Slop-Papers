@@ -33,6 +33,7 @@ jobs:
       - name: Validate repository and stdlib reproducers
         run: |
           python scripts/validate.py \
+            --check-catalog \
             --json-report validation-report.json \
             --markdown-summary validation-summary.md
 

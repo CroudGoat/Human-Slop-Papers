@@ -1,0 +1,21 @@
+{
+  "title": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting",
+  "category": "implementation",
+  "source_url": "https://arxiv.org/abs/2106.13008",
+  "pinned_ref": "thuml/Autoformer@51c7d416ae120b805fd5beef2f4ccf7de496a6ff",
+  "status": "known-limitation",
+  "upstream_links": [
+    "https://github.com/thuml/Autoformer/issues/167"
+  ],
+  "repro": {
+    "kind": "root-stdlib",
+    "command": [
+      "python3",
+      "identities.py"
+    ],
+    "expected_file": "identities.txt",
+    "deterministic": true,
+    "timeout_sec": 30,
+    "notes": "Batch-averaged lag selection counterexample verified in root identities.py."
+  }
+}

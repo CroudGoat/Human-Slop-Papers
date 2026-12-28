@@ -1,0 +1,12 @@
+{
+  "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+  "category": "implementation",
+  "source_url": "https://arxiv.org/abs/1910.10683",
+  "pinned_ref": "google-t5/t5-small@df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+  "status": "known-limitation",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "notes": "Requires t5-small config.json and model.safetensors plus transformers==5.24.1."
+  }
+}

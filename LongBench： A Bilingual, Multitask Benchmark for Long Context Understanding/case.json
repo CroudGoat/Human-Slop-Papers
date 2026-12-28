@@ -1,0 +1,12 @@
+{
+  "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2308.14508",
+  "pinned_ref": "THUDM/LongBench@2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+  "status": "known-limitation",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "notes": "Requires pinned LongBench data.zip, metrics.py (as metrics.txt), and fuzzywuzzy==0.18.0."
+  }
+}

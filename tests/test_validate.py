@@ -11,6 +11,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+import new_case  # noqa: E402
 import validate  # noqa: E402
 
 
@@ -173,6 +174,45 @@ class ValidateTests(unittest.TestCase):
             )
             self.assertEqual(status, "fail")
             self.assertIn("not created", details)
+
+    def test_new_case_scaffolds_valid_folder_and_catalog(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            rc = new_case.main(
+                [
+                    "--root",
+                    str(root),
+                    "--title",
+                    "Example: New Paper?",
+                    "--category",
+                    "math",
+                    "--source-url",
+                    "https://arxiv.org/abs/2501.00001",
+                    "--pinned-ref",
+                    "arXiv:2501.00001v1",
+                ]
+            )
+            self.assertEqual(rc, 0)
+            folder = "Example： New Paper？"
+            self.assertTrue((root / folder / "case.json").is_file())
+            for index_name in ("README.md", "README.en.md"):
+                p = root / index_name
+                p.write_text(
+                    p.read_text(encoding="utf-8")
+                    + "- [Example](Example%EF%BC%9A%20New%20Paper%EF%BC%9F/)\n",
+                    encoding="utf-8",
+                )
+            validate.write_catalog_files(root, validate.iter_case_dirs(root))
+            report = validate.run_validation(root, check_catalog=True)
+            self.assertEqual(report.errors, [])
+
+    def test_check_catalog_detects_stale_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            report = validate.run_validation(root, check_catalog=True)
+            self.assertTrue(any("catalog-sync" in e for e in report.errors))
 
 
 if __name__ == "__main__":

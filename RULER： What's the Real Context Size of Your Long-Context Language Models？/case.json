@@ -1,0 +1,12 @@
+{
+  "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2404.06654",
+  "pinned_ref": "NVIDIA/RULER@db43f92ff634bbce1c33d1fb15858aec4bba509a",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "notes": "Requires DuckDB, pinned RULER parquet splits, and constants.py placed as scoring.txt."
+  }
+}

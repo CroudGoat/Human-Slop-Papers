@@ -1,0 +1,21 @@
+{
+  "title": "Differential Transformer",
+  "category": "implementation",
+  "source_url": "https://arxiv.org/abs/2410.05258",
+  "pinned_ref": "microsoft/unilm@94f48d23a0ee53210c4f81f82432418f21724cc8",
+  "status": "known-limitation",
+  "upstream_links": [
+    "https://github.com/microsoft/unilm/blob/94f48d23a0ee53210c4f81f82432418f21724cc8/Diff-Transformer/multihead_diffattn.py#L83-L112"
+  ],
+  "repro": {
+    "kind": "root-stdlib",
+    "command": [
+      "python3",
+      "verify.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30,
+    "notes": "Key-repetition permutation check in root verify.py; full CPU comparison in check.py requires upstream source files."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+  "category": "implementation",
+  "source_url": "https://arxiv.org/abs/2104.09864",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "known-limitation",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "notes": "Requires transformers==5.24.1 and torch; compares BF16 cast vs save_pretrained/from_pretrained inv_freq dtype."
+  }
+}

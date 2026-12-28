@@ -1,0 +1,12 @@
+{
+  "title": "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2406.01574",
+  "pinned_ref": "TIGER-AI-Lab/MMLU-Pro@f418b116db00b065c2aea046518d8fcf74d39872",
+  "status": "known-limitation",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "notes": "Requires pinned evaluate_from_apiX.py placed locally as apix.txt before running reproduce.py."
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "count": 24,
+  "cases": [
+    {
+      "folder": "Autoformer： Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting",
+      "title": "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting",
+      "category": "implementation",
+      "status": "known-limitation",
+      "source_url": "https://arxiv.org/abs/2106.13008",
+      "pinned_ref": "thuml/Autoformer@51c7d416ae120b805fd5beef2f4ccf7de496a6ff",
+      "upstream_links": [
+        "https://github.com/thuml/Autoformer/issues/167"
+      ],
+      "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+      "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
+      "category": "math",
+      "status": "mathematical-property",
+      "source_url": "https://arxiv.org/abs/2408.15664",
+      "pinned_ref": "arXiv:2408.15664",
+      "upstream_links": [],
+      "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "Cross Entropy Loss",
+      "title": "Cross Entropy Loss",
+      "category": "numerics",
+      "status": "upstream-reported",
+      "source_url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+      "pinned_ref": "torch==2.15.0+cu132",
+      "upstream_links": [
+        "https://github.com/pytorch/pytorch/issues/201120",
+        "https://github.com/pytorch/pytorch/pull/202038",
+        "https://github.com/pytorch/pytorch/pull/202049"
+      ],
+      "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "Decoupled Weight Decay Regularization",
+      "title": "Decoupled Weight Decay Regularization",
+      "category": "numerics",
+      "status": "upstream-reported",
+      "source_url": "https://arxiv.org/abs/1711.05101",
+      "pinned_ref": "torch==2.15.0+cu132",
+      "upstream_links": [
+        "https://github.com/pytorch/pytorch/issues/147437",
+        "https://github.com/huggingface/transformers/issues/50581"
+      ],
+      "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "DeepScaleR： Surpassing O1-Preview with a 1.5B Model by Scaling RL",
+      "title": "DeepScaleR: Surpassing O1-Preview with a 1.5B Model by Scaling RL",
+      "category": "benchmark",
+      "status": "known-limitation",
+      "source_url": "https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview",
+      "pinned_ref": "agentica-project/verl@b76a6826d151e632d6aafbf94e8a6cebb55c6d8b",
+      "upstream_links": [
+        "https://huggingface.co/datasets/agentica-org/DeepScaleR-Preview-Dataset/tree/b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29"
+      ],
+      "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "DeepSeek-V3 Technical Report",
+      "title": "DeepSeek-V3 Technical Report",
+      "category": "math",
+      "status": "mathematical-property",
+      "source_url": "https://arxiv.org/abs/2412.19437",
+      "pinned_ref": "arXiv:2412.19437",
+      "upstream_links": [],
+      "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "Differential Transformer",
+      "title": "Differential Transformer",
+      "category": "implementation",
+      "status": "known-limitation",
+      "source_url": "https://arxiv.org/abs/2410.05258",
+      "pinned_ref": "microsoft/unilm@94f48d23a0ee53210c4f81f82432418f21724cc8",
+      "upstream_links": [
+        "https://github.com/microsoft/unilm/blob/94f48d23a0ee53210c4f81f82432418f21724cc8/Diff-Transformer/multihead_diffattn.py#L83-L112"
+      ],
+      "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+      "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+      "category": "implementation",
+      "status": "known-limitation",
+      "source_url": "https://arxiv.org/abs/1910.10683",
+      "pinned_ref": "google-t5/t5-small@df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "GQA： Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+      "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+      "category": "math",
+      "status": "mathematical-property",
+      "source_url": "https://arxiv.org/abs/2305.13245",
+      "pinned_ref": "arXiv:2305.13245",
+      "upstream_links": [],
+      "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "HuggingFace's Transformers： State-of-the-art Natural Language Processing",
+      "title": "HuggingFace's Transformers: State-of-the-art Natural Language Processing",
+      "category": "implementation",
+      "status": "upstream-reported",
+      "source_url": "https://arxiv.org/abs/1910.03771",
+      "pinned_ref": "huggingface/transformers@aeedfcfe01a2e3a893812e151563f03eac7d31de",
+      "upstream_links": [
+        "https://github.com/huggingface/transformers/pull/52033"
+      ],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Instruction-Following Evaluation for Large Language Models",
+      "title": "Instruction-Following Evaluation for Large Language Models",
+      "category": "benchmark",
+      "status": "known-limitation",
+      "source_url": "https://arxiv.org/abs/2311.07911",
+      "pinned_ref": "google-research/google-research@b58316bfe718ba898b4a6f332624186b17140061",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Layer Normalization",
+      "title": "Layer Normalization",
+      "category": "numerics",
+      "status": "upstream-reported",
+      "source_url": "https://arxiv.org/abs/1607.06450",
+      "pinned_ref": "torch==2.15.0+cu132 (also reproduced on torch==2.16.0+cpu)",
+      "upstream_links": [
+        "https://github.com/pytorch/pytorch/issues/211381"
+      ],
+      "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "LoRA： Low-Rank Adaptation of Large Language Models",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "category": "math",
+      "status": "mathematical-property",
+      "source_url": "https://arxiv.org/abs/2106.09685",
+      "pinned_ref": "arXiv:2106.09685",
+      "upstream_links": [
+        "https://arxiv.org/abs/2407.05000"
+      ],
+      "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "LongBench： A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
+      "category": "benchmark",
+      "status": "known-limitation",
+      "source_url": "https://arxiv.org/abs/2308.14508",
+      "pinned_ref": "THUDM/LongBench@2e00731f8d0bff23dc4325161044d0ed8af94c1e",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "MMLU-Pro： A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+      "title": "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+      "category": "benchmark",
+      "status": "known-limitation",
+      "source_url": "https://arxiv.org/abs/2406.01574",
+      "pinned_ref": "TIGER-AI-Lab/MMLU-Pro@f418b116db00b065c2aea046518d8fcf74d39872",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Mixtral of Experts",
+      "title": "Mixtral of Experts",
+      "category": "implementation",
+      "status": "upstream-reported",
+      "source_url": "https://arxiv.org/abs/2401.04088",
+      "pinned_ref": "huggingface/transformers@aeedfcfe01a2e3a893812e151563f03eac7d31de",
+      "upstream_links": [
+        "https://github.com/huggingface/transformers/pull/49769"
+      ],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "ORPO： Monolithic Preference Optimization without Reference Model",
+      "title": "ORPO: Monolithic Preference Optimization without Reference Model",
+      "category": "implementation",
+      "status": "upstream-reported",
+      "source_url": "https://arxiv.org/abs/2403.07691",
+      "pinned_ref": "xfactlab/orpo@208d2d648068e700cbb1ae0e8320b1dc99b014ec",
+      "upstream_links": [
+        "https://github.com/xfactlab/orpo/issues/35"
+      ],
+      "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "On the difficulty of training Recurrent Neural Networks",
+      "title": "On the difficulty of training Recurrent Neural Networks",
+      "category": "numerics",
+      "status": "upstream-reported",
+      "source_url": "https://arxiv.org/abs/1211.5063",
+      "pinned_ref": "torch==2.15.0+cu132",
+      "upstream_links": [
+        "https://github.com/pytorch/pytorch/issues/169237",
+        "https://github.com/pytorch/pytorch/issues/193006"
+      ],
+      "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "Qwen Technical Report",
+      "title": "Qwen Technical Report",
+      "category": "implementation",
+      "status": "upstream-reported",
+      "source_url": "https://arxiv.org/abs/2309.16609",
+      "pinned_ref": "Qwen/Qwen-7B@ef3c5c9c57b252f3149c1408daf4d649ec8b6c85",
+      "upstream_links": [
+        "https://github.com/QwenLM/Qwen/issues/979"
+      ],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "RULER： What's the Real Context Size of Your Long-Context Language Models？",
+      "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2404.06654",
+      "pinned_ref": "NVIDIA/RULER@db43f92ff634bbce1c33d1fb15858aec4bba509a",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "RoFormer： Enhanced Transformer with Rotary Position Embedding",
+      "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+      "category": "implementation",
+      "status": "known-limitation",
+      "source_url": "https://arxiv.org/abs/2104.09864",
+      "pinned_ref": "transformers==5.24.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "category": "implementation",
+      "status": "known-limitation",
+      "source_url": "https://arxiv.org/abs/2212.04356",
+      "pinned_ref": "openai/whisper@86098128c0b4f24f0e2aa2994de830614b474227",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Root Mean Square Layer Normalization",
+      "title": "Root Mean Square Layer Normalization",
+      "category": "math",
+      "status": "mathematical-property",
+      "source_url": "https://arxiv.org/abs/1910.07467",
+      "pinned_ref": "arXiv:1910.07467",
+      "upstream_links": [
+        "https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html"
+      ],
+      "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "Switch Transformers： Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+      "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+      "category": "math",
+      "status": "mathematical-property",
+      "source_url": "https://arxiv.org/abs/2101.03961",
+      "pinned_ref": "arXiv:2101.03961",
+      "upstream_links": [],
+      "repro_kind": "root-stdlib"
+    }
+  ]
+}

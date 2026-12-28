@@ -1,0 +1,19 @@
+{
+  "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2305.13245",
+  "pinned_ref": "arXiv:2305.13245",
+  "status": "mathematical-property",
+  "upstream_links": [],
+  "repro": {
+    "kind": "root-stdlib",
+    "command": [
+      "python3",
+      "identities.py"
+    ],
+    "expected_file": "identities.txt",
+    "deterministic": true,
+    "timeout_sec": 30,
+    "notes": "Sign-flip invariance vs key-averaging non-invariance checked in root identities.py."
+  }
+}

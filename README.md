@@ -3,7 +3,7 @@
 [![Verify](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/verify.yml/badge.svg)](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-日本語 | [English](README.en.md) · [貢献ガイド / Contributing](CONTRIBUTING.md) · [検算手順 / Reproduce](REPRODUCE.md) · [新規テンプレート / Template](templates/case-template/)
+日本語 | [English](README.en.md) · [貢献ガイド / Contributing](CONTRIBUTING.md) · [検算手順 / Reproduce](REPRODUCE.md) · [AI / Agent Guide](AGENTS.md) · [catalog.json](catalog.json) · [llms.txt](llms.txt)
 
 AI論文の式、公開実装、評価器を小さな反例で調べる。各フォルダは論文・技術報告の題名に対応する。ファイル名ではコロンと疑問符を全角にした。交差エントロピーは特定の論文に帰属しないため、演算名で独立させた。
 
