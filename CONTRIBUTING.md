@@ -82,6 +82,6 @@ Reports that an entry is wrong are as useful as new findings. Security vulnerabi
 2. `README.md`、`case.json`、`reproduce.py`、`expected.txt`、`verification.svg` を埋める。論理や前提だけの指摘は受理しない。テンプレート内の一覧へのリンクは `../../` から `../` に直す。
 3. 出典はarXivの版と式番号、40桁のコミットSHA、正確なパッケージ版のいずれかで固定する。条件をそろえた対照、実測値に基づく画像（`verification.svg` 等）、データ整合性チェック（別データ・別日・別条件での不自然な数値一致、重複、ハッシュ、ラベル矛盾等の確認）、主張しない範囲を明記する。
 4. ルートの `README.md` と `README.en.md` の両方に項目を追加する。
-5. `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims` を実行してからプルリクエストを作る。
+5. `python3 scripts/validate.py --write-catalog && python3 scripts/update_readme.py && python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme` を実行してからプルリクエストを作る。
 
 PDF、モデル重み、1 MBを超えるファイル、ローカルのパスはコミットしない。研究不正の指摘はせず、測定していない性能値や順位への影響は述べない。AIを使った場合は明記し、人が独立に検証する。PRにせず、Issueフォームで候補の報告や既存項目への指摘を送ってもよい。

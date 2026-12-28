@@ -18,9 +18,9 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 | 総ケース数 | **72**（`implementation`: 44 / `benchmark`: 13 / `math`: 9 / `numerics`: 6） |
 | 判定内訳 (`verdict.result`) | `impl-mismatch-proven`: 47 / `benchmark-bug-proven`: 12 / `counterexample-proven`: 7 / `numeric-boundary-proven`: 6 |
 | 形式検証ステータス | `lean4-verified`: **39** / `empirical-only`: 33 |
-| 形式検証ファイル | Lean 4: **40** ファイル（ケース連携 39） / Rocq・Coq: **12** ファイル（ケース連携 11） / Z3 SMT 対象: **12** ケース |
+| 形式検証ファイル | Lean 4: **40** ファイル（ケース連携 39） / Rocq・Coq: **12** ファイル（ケース連携 11） / Z3 SMT: **13** テーマ・**23** 検査（ケース連携 12） |
 | 再現種別 (`repro.kind`) | `external-data`: 32 / `stdlib`: 21 / `torch-cpu`: 16 / `root-stdlib`: 3 |
-| 上流状況 (`status`) | `upstream-reported`: 27 / `unreported`: 33 / `mathematical-property`: 7 / `known-limitation`: 5 / `upstream-fixed`: 0 |
+| 上流状況 (`status`) | `upstream-reported`: 26 / `unreported`: 34 / `mathematical-property`: 7 / `known-limitation`: 5 / `upstream-fixed`: 0 |
 <!-- AUTO-STATS:END -->
 
 <!-- AUTO-CATALOG:START -->
@@ -93,7 +93,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 | 62 | [SynthID Text Watermark（Assisted Decodingでの透かし崩壊）](SynthID%20Text%20Watermark%EF%BC%88Assisted%20Decoding%E3%81%A7%E3%81%AE%E9%80%8F%E3%81%8B%E3%81%97%E5%B4%A9%E5%A3%8A%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | `external-data` | `upstream-reported` |
 | 63 | [Top-H Decoding： Adapting the Creativity and Coherence with Bounded Entropy in Text Generation](Top-H%20Decoding%EF%BC%9A%20Adapting%20the%20Creativity%20and%20Coherence%20with%20Bounded%20Entropy%20in%20Text%20Generation/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | `stdlib` | `unreported` |
 | 64 | [Transformers Assisted Decoding（mm_token_type_ids未拡張）](Transformers%20Assisted%20Decoding%EF%BC%88mm_token_type_ids%E6%9C%AA%E6%8B%A1%E5%BC%B5%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | `external-data` | `unreported` |
-| 65 | [Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）](Transformers%20Assisted%20Decoding%EF%BC%88stop_strings%E8%B6%85%E9%81%8E%E3%83%BBPrompt%20Lookup%E5%80%99%E8%A3%9C%E7%A6%81%E6%AD%A2%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | `external-data` | `upstream-reported` |
+| 65 | [Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）](Transformers%20Assisted%20Decoding%EF%BC%88stop_strings%E8%B6%85%E9%81%8E%E3%83%BBPrompt%20Lookup%E5%80%99%E8%A3%9C%E7%A6%81%E6%AD%A2%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | `external-data` | `unreported` |
 | 66 | [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/BeamPadFalsy.lean) | `external-data` | `upstream-reported` |
 | 67 | [Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）](Transformers%20SDPA%20Backend%EF%BC%88s_aux%20Attention%20Sink%E3%81%AE%E7%84%A1%E8%AD%A6%E5%91%8A%E7%A0%B4%E6%A3%84%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | `external-data` | `unreported` |
 | 68 | [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | `external-data` | `unreported` |
@@ -105,7 +105,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 </details>
 <!-- AUTO-CATALOG:END -->
 
-**検証スコープ:** 全件に `case.json`（`verdict` / `evidence`）、実測値または厳密有理計算に基づく `verification.svg`、対照条件、データ整合性チェック（SHA-256）を収録している。`external-data` 対象はモデル重み・著作権付きデータセットの非同梱規約（1 MB 上限・ライセンス制約）により、保存済み出力の SHA-256・構造・アサーション検証と固定版手順の公開で担保している。探索的な検証記録であり、個々の事例から研究不正、実運用での発生頻度、公開性能値への影響は判断しない。
+**検証スコープ:** 全件に `case.json`（`verdict` / `evidence`）、実測値または厳密有理計算に基づく `verification.svg`、対照条件、データ整合性チェック（SHA-256）を収録している。`--check-visuals` は初期24件の SVG 生成一致（全72件の SVG 安全性・埋め込みは常時検査）、`--audit-claims` は全97出力ファイルの SHA-256・初期24件の深層数値アサーション・全72フォルダの不変条件を検証する。`external-data` 対象はモデル重み・著作権付きデータセットの非同梱規約（1 MB 上限・ライセンス制約）により、保存済み出力の SHA-256・構造・アサーション検証と固定版手順の公開で担保している。探索的な検証記録であり、個々の事例から研究不正、実運用での発生頻度、公開性能値への影響は判断しない。
 
 <!-- AUTO-SECTIONS:START -->
 ## 正規化・損失・最適化（13）
@@ -165,7 +165,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 - [SynthID Text Watermark（Assisted Decodingでの透かし崩壊）](SynthID%20Text%20Watermark%EF%BC%88Assisted%20Decoding%E3%81%A7%E3%81%AE%E9%80%8F%E3%81%8B%E3%81%97%E5%B4%A9%E5%A3%8A%EF%BC%89/)（既報） — 棄却ドラフトが透かし履歴を汚染する（#50051）。
 - [Top-H Decoding： Adapting the Creativity and Coherence with Bounded Entropy in Text Generation](Top-H%20Decoding%EF%BC%9A%20Adapting%20the%20Creativity%20and%20Coherence%20with%20Bounded%20Entropy%20in%20Text%20Generation/)（未報告） — 論文・公式コード・HF が3通りに不一致（約4.8倍の質量差・OOBクラッシュ）。
 - [Transformers Assisted Decoding（mm_token_type_ids未拡張）](Transformers%20Assisted%20Decoding%EF%BC%88mm_token_type_ids%E6%9C%AA%E6%8B%A1%E5%BC%B5%EF%BC%89/)（未報告） — assisted decoding で `mm_token_type_ids` が未拡張のまま渡され形状不一致になる。
-- [Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）](Transformers%20Assisted%20Decoding%EF%BC%88stop_strings%E8%B6%85%E9%81%8E%E3%83%BBPrompt%20Lookup%E5%80%99%E8%A3%9C%E7%A6%81%E6%AD%A2%EF%BC%89/)（既報） — ブロック途中の `stop_strings` 無視（#48039）と偽ロジットによる候補禁止。
+- [Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）](Transformers%20Assisted%20Decoding%EF%BC%88stop_strings%E8%B6%85%E9%81%8E%E3%83%BBPrompt%20Lookup%E5%80%99%E8%A3%9C%E7%A6%81%E6%AD%A2%EF%BC%89/)（未報告） — Prompt Lookupの偽ロジットによる候補禁止（未報告）と、ブロック途中の `stop_strings` 無視（#48039）。
 - [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/)（Lean 4 · 既報） — `pad_token_id=0` が falsy 判定され終了済み系列が EOS で埋まる（#50857）。
 - [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/)（未報告） — BOS を PAD に置換したまま復元せず空白も削除する。
 - [Universal Speculative Decoding（LM Head置換とID空間混在）](Universal%20Speculative%20Decoding%EF%BC%88LM%20Head%E7%BD%AE%E6%8F%9B%E3%81%A8ID%E7%A9%BA%E9%96%93%E6%B7%B7%E5%9C%A8%EF%BC%89/)（未報告） — 剪定済み LM head の置換と `_MapInputEmbedding` のID空間混在で無損失性が崩れる。
@@ -207,11 +207,11 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 Python 3.10以降で、リポジトリ直下から実行する。
 
 ```sh
-python3 scripts/validate.py --check-catalog --check-visuals --audit-claims  # 構造・画像・SHA-256・verdict・標準ライブラリ検算
-python3 scripts/check_formal_axioms.py --target lean                         # Lean 4 証明検証（sorry ゼロ・標準公理のみ）
-python3 scripts/check_formal_axioms.py --target rocq                         # Rocq/Coq 証明検証（公理ゼロ）
-python3 formal/z3/verify_all.py                                              # Z3 SMT 独立クロスチェック
-python3 scripts/validate.py --run-torch --strict-torch-diff                  # CPU版 PyTorch 検算も厳格実行
+python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme  # 構造・画像・SHA-256・README同期・標準ライブラリ検算
+python3 scripts/check_formal_axioms.py --target lean                                       # Lean 4 証明検証（sorry ゼロ・標準公理のみ）
+python3 scripts/check_formal_axioms.py --target rocq                                       # Rocq/Coq 証明検証（公理ゼロ）
+python3 formal/z3/verify_all.py                                                            # Z3 SMT 独立クロスチェック
+python3 scripts/validate.py --run-torch --strict-torch-diff                                # CPU版 PyTorch 検算も厳格実行
 ```
 
 `--run-torch` には PyTorch、`check_formal_axioms.py` / `verify_all.py` にはそれぞれ Lean 4 / Rocq / Z3 が必要。各事例の対象バージョンと外部ファイル手順は [REPRODUCE.md](REPRODUCE.md) を参照。

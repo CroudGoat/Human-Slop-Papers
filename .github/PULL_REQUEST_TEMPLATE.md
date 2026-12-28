@@ -20,7 +20,7 @@
 
 ## Verification output
 
-<!-- Paste the output of `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims` and `python3 scripts/check_formal_axioms.py` (add `--run-torch --strict-torch-diff` for PyTorch cases). -->
+<!-- Paste the output of `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme` and `python3 scripts/check_formal_axioms.py` (add `--run-torch --strict-torch-diff` for PyTorch cases). -->
 
 ```text
 ```

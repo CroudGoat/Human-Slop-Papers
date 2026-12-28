@@ -319,6 +319,26 @@ class ValidateTests(unittest.TestCase):
             report = validate.run_validation(root)
             self.assertEqual(report.errors, [])
 
+    def test_llms_txt_encodes_parentheses_in_folder_names(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            paren_dir = root / "Case log(0) test"
+            paren_dir.mkdir()
+            for fn in ("README.md", "reproduce.py", "expected.txt", "verification.svg", "case.json"):
+                (paren_dir / fn).write_text((root / "Sample Case" / fn).read_text(encoding="utf-8"), encoding="utf-8")
+            for idx_name in ("README.md", "README.en.md"):
+                p = root / idx_name
+                p.write_text(
+                    p.read_text(encoding="utf-8") + "- [Case log(0)](Case%20log%280%29%20test/)\n",
+                    encoding="utf-8",
+                )
+            validate.write_catalog_files(root, validate.iter_case_dirs(root))
+            llms = (root / "llms.txt").read_text(encoding="utf-8")
+            self.assertIn("(Case%20log%280%29%20test/README.md)", llms)
+            report = validate.run_validation(root, check_catalog=True)
+            self.assertEqual(report.errors, [])
+
 
 if __name__ == "__main__":
     unittest.main()

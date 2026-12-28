@@ -99,6 +99,14 @@ def compute_counts(root: Path, cases: list[dict]) -> dict:
     lean_files = sorted((root / "formal" / "lean").glob("*.lean")) if (root / "formal" / "lean").is_dir() else []
     rocq_files = sorted((root / "formal" / "rocq").glob("*.v")) if (root / "formal" / "rocq").is_dir() else []
     z3_cases = sum(1 for c in cases if c["verdict"].get("formal_z3"))
+    z3_script = root / "formal" / "z3" / "verify_all.py"
+    if z3_script.is_file():
+        z3_text = z3_script.read_text(encoding="utf-8")
+        z3_topics = len(re.findall(r"^\s*#\s*\d+\.\s+", z3_text, re.MULTILINE))
+        z3_checks = len(re.findall(r"^\s*check_(?:sat|valid)\(", z3_text, re.MULTILINE))
+    else:
+        z3_topics = 0
+        z3_checks = 0
     linked_lean = sum(1 for c in cases if c["verdict"].get("formal_lean"))
     linked_rocq = sum(1 for c in cases if c["verdict"].get("formal_rocq"))
     return {
@@ -113,6 +121,8 @@ def compute_counts(root: Path, cases: list[dict]) -> dict:
         "linked_lean": linked_lean,
         "linked_rocq": linked_rocq,
         "z3_cases": z3_cases,
+        "z3_topics": z3_topics,
+        "z3_checks": z3_checks,
     }
 
 
@@ -129,7 +139,7 @@ def render_stats_block(counts: dict, lang: str) -> str:
             f"| 総ケース数 | **{c['total']}**（`implementation`: {c['cats']['implementation']} / `benchmark`: {c['cats']['benchmark']} / `math`: {c['cats']['math']} / `numerics`: {c['cats']['numerics']}） |",
             f"| 判定内訳 (`verdict.result`) | `impl-mismatch-proven`: {c['verdicts']['impl-mismatch-proven']} / `benchmark-bug-proven`: {c['verdicts']['benchmark-bug-proven']} / `counterexample-proven`: {c['verdicts']['counterexample-proven']} / `numeric-boundary-proven`: {c['verdicts']['numeric-boundary-proven']} |",
             f"| 形式検証ステータス | `lean4-verified`: **{c['formal_status']['lean4-verified']}** / `empirical-only`: {c['formal_status']['empirical-only']} |",
-            f"| 形式検証ファイル | Lean 4: **{c['lean_files']}** ファイル（ケース連携 {c['linked_lean']}） / Rocq・Coq: **{c['rocq_files']}** ファイル（ケース連携 {c['linked_rocq']}） / Z3 SMT 対象: **{c['z3_cases']}** ケース |",
+            f"| 形式検証ファイル | Lean 4: **{c['lean_files']}** ファイル（ケース連携 {c['linked_lean']}） / Rocq・Coq: **{c['rocq_files']}** ファイル（ケース連携 {c['linked_rocq']}） / Z3 SMT: **{c['z3_topics']}** テーマ・**{c['z3_checks']}** 検査（ケース連携 {c['z3_cases']}） |",
             f"| 再現種別 (`repro.kind`) | `external-data`: {c['repros']['external-data']} / `stdlib`: {c['repros']['stdlib']} / `torch-cpu`: {c['repros']['torch-cpu']} / `root-stdlib`: {c['repros']['root-stdlib']} |",
             f"| 上流状況 (`status`) | `upstream-reported`: {c['statuses']['upstream-reported']} / `unreported`: {c['statuses']['unreported']} / `mathematical-property`: {c['statuses']['mathematical-property']} / `known-limitation`: {c['statuses']['known-limitation']} / `upstream-fixed`: {c['statuses']['upstream-fixed']} |",
         ]
@@ -140,7 +150,7 @@ def render_stats_block(counts: dict, lang: str) -> str:
             f"| Total cases | **{c['total']}** (`implementation`: {c['cats']['implementation']} / `benchmark`: {c['cats']['benchmark']} / `math`: {c['cats']['math']} / `numerics`: {c['cats']['numerics']}) |",
             f"| Verdicts (`verdict.result`) | `impl-mismatch-proven`: {c['verdicts']['impl-mismatch-proven']} / `benchmark-bug-proven`: {c['verdicts']['benchmark-bug-proven']} / `counterexample-proven`: {c['verdicts']['counterexample-proven']} / `numeric-boundary-proven`: {c['verdicts']['numeric-boundary-proven']} |",
             f"| Formal verification status | `lean4-verified`: **{c['formal_status']['lean4-verified']}** / `empirical-only`: {c['formal_status']['empirical-only']} |",
-            f"| Formal proof files | Lean 4: **{c['lean_files']}** files ({c['linked_lean']} linked) / Rocq/Coq: **{c['rocq_files']}** files ({c['linked_rocq']} linked) / Z3 SMT: **{c['z3_cases']}** cases |",
+            f"| Formal proof files | Lean 4: **{c['lean_files']}** files ({c['linked_lean']} linked) / Rocq/Coq: **{c['rocq_files']}** files ({c['linked_rocq']} linked) / Z3 SMT: **{c['z3_topics']}** topics / **{c['z3_checks']}** checks ({c['z3_cases']} linked) |",
             f"| Reproducer kind (`repro.kind`) | `external-data`: {c['repros']['external-data']} / `stdlib`: {c['repros']['stdlib']} / `torch-cpu`: {c['repros']['torch-cpu']} / `root-stdlib`: {c['repros']['root-stdlib']} |",
             f"| Upstream status (`status`) | `upstream-reported`: {c['statuses']['upstream-reported']} / `unreported`: {c['statuses']['unreported']} / `mathematical-property`: {c['statuses']['mathematical-property']} / `known-limitation`: {c['statuses']['known-limitation']} / `upstream-fixed`: {c['statuses']['upstream-fixed']} |",
         ]

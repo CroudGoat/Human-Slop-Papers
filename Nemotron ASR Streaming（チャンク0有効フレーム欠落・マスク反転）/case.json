@@ -1,7 +1,7 @@
 {
   "title": "Nemotron ASR Streaming（チャンク0有効フレーム欠落・マスク反転）",
   "category": "implementation",
-  "source_url": "https://github.com/huggingface/transformers/pull/48817",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/nemotron_asr_streaming/modeling_nemotron_asr_streaming.py#L296-L303",
   "pinned_ref": "transformers==5.24.1",
   "status": "unreported",
   "repro": {

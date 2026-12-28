@@ -64,6 +64,7 @@ Transformersを使う実行記録は5.24.1、Trainerの比較はAccelerate 1.16.
 
 追加した48フォルダ（合計72件）にはそれぞれ `repro.py`（複数ある場合は `repro_*.py`）と、記録環境（CPU、`CUDA_VISIBLE_DEVICES=""`、PyTorch 2.15.0+cu132、Transformers 5.24.1、Python 3.14）で再実行した保存出力（`output.txt` または `*.txt`）を同梱している。
 
-- 標準ライブラリのみ（または numpy のみ）で即再現できる例: Top-H Decoding、Provably Robust DPO、bitsandbytes 8-bit 減衰ロジック、EvalPlus、SimpleQA、LiveCodeBench、BIG-Bench Hard、Llama 2、WizardLM、Gemma 2、Mistral 7B。
-- PyTorch / Transformers を使う例は、各フォルダを作業ディレクトリとして `CUDA_VISIBLE_DEVICES="" python3 repro.py` で実行する。外部リポジトリ本体・モデル重み・評価問題文は同梱しない。
-- 一部の外部ライブラリ項目（bitsandbytes、EvalPlus、LiveCodeBench、BIG-Bench Hard）は、元の固定コミットから抽出したロジック最小反例を同梱しており、個別のREADMEに固定コミットSHAと該当行を明記している。
+- 標準ライブラリのみで即再現できる例（14件、`repro.kind = "stdlib"`）: Top-H Decoding、Provably Robust DPO、bitsandbytes Triton 8-bit、EvalPlus、SimpleQA、BIG-Bench Hard、Llama 2、WizardLM、Gemma 2、Mistral 7B、Liger-Kernel FusedLinearCrossEntropy、verl（rollout_rs K1）、BitNet GPU（wqkv）、Diffusers FlowMatchEuler。
+- CPU 版 PyTorch のみで再現できる例（12件、`repro.kind = "torch-cpu"`、`--run-torch` で CI 実行対象）: PyTorch RMSNorm、PyTorch CPU Fused Adam・AdamW、PyTorch MultiheadAttention、Muon（2件）、BitNet（weight_scale 逆量子化）、PEFT DoRA、PEFT OFT・PSoft、Liger-Kernel LUSPO、Liger-Kernel VESPO、Min-SNR Diffusion、SAELens JumpReLU。
+- 外部パッケージ（Transformers 5.24.1 または NumPy）を要する例（22件、`repro.kind = "external-data"`）: LiveCodeBench および Transformers 5.24.1 系21件。各フォルダを作業ディレクトリとして `CUDA_VISIBLE_DEVICES="" python3 repro.py` で実行する。外部リポジトリ本体・モデル重み・評価問題文は同梱しない。
+- 外部リポジトリ本体を同梱しないロジック最小反例（bitsandbytes、EvalPlus、SimpleQA、LiveCodeBench、BIG-Bench Hard、verl、PEFT、Liger-Kernel、BitNet GPU、Diffusers、Min-SNR Diffusion、SAELens 等）では、個別の README と `case.json` に元の固定コミット SHA と該当行を明記している。

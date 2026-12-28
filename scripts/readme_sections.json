@@ -488,9 +488,9 @@
     "Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）": {
       "section": "cache_gen",
       "label_ja": "Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）",
-      "summary_ja": "ブロック途中の `stop_strings` 無視（#48039）と偽ロジットによる候補禁止。",
+      "summary_ja": "Prompt Lookupの偽ロジットによる候補禁止（未報告）と、ブロック途中の `stop_strings` 無視（#48039）。",
       "label_en": "Transformers Assisted Decoding (`stop_strings` & Prompt Lookup)",
-      "summary_en": "Mid-block `stop_strings` ignored (#48039) and Prompt Lookup runs warpers on fake uniform logits."
+      "summary_en": "Prompt Lookup runs warpers on fake uniform logits (unreported) and mid-block `stop_strings` are ignored (#48039)."
     },
     "Transformers Beam Search（pad_token_id=0のfalsy誤判定）": {
       "section": "cache_gen",

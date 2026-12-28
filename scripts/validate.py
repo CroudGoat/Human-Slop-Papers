@@ -17,7 +17,7 @@ import sys
 import tempfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import quote, unquote
 
 SYSTEM_DIRS = frozenset({
     ".git",
@@ -685,7 +685,7 @@ def render_llms_txt(catalog: dict) -> str:
         f"## Cases ({catalog['count']})",
     ]
     for entry in catalog["cases"]:
-        encoded = entry["folder"].replace("%", "%25").replace(" ", "%20").replace("：", "%EF%BC%9A").replace("？", "%EF%BC%9F").replace("'", "%27").replace(",", "%2C")
+        encoded = quote(entry["folder"], safe="")
         lines.append(
             f"- [{entry['title']}]({encoded}/README.md) "
             f"[{entry['category']} | {entry['status']} | {entry['repro_kind']}] — {entry['source_url']}"
@@ -718,7 +718,26 @@ def check_catalog_files(root: Path, case_dirs: list[Path], report: Report) -> No
             f"out of date ({', '.join(stale)}); run: python3 scripts/validate.py --write-catalog",
         )
     else:
-        report.add("catalog-sync", "pass", f"catalog.json and llms.txt in sync ({catalog['count']} cases)")
+        # Also verify every case link in llms.txt parses cleanly without unencoded parentheses/spaces.
+        broken_llms: list[str] = []
+        in_cases = False
+        for line in expected_llms.splitlines():
+            if line.startswith("## Cases"):
+                in_cases = True
+                continue
+            if not in_cases or not line.startswith("- ["):
+                continue
+            m = MD_LINK_RE.search(line)
+            if not m:
+                broken_llms.append(line[:60])
+                continue
+            target = unquote(m.group(1))
+            if not (root / target).is_file():
+                broken_llms.append(m.group(1))
+        if broken_llms:
+            report.add("catalog-sync", "fail", f"broken llms.txt case links: {', '.join(broken_llms[:5])}")
+        else:
+            report.add("catalog-sync", "pass", f"catalog.json and llms.txt in sync ({catalog['count']} cases)")
 
 
 def check_visuals_sync(root: Path, report: Report) -> None:
