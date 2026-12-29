@@ -1,5 +1,8 @@
 # Understanding R1-Zero-Like Training: A Critical Perspective (Dr. GRPO)
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **グループ平均ベースラインは自分自身の報酬 `R_i` を含むため、Appendix A Eq.(6) の方策勾配推定量の期待値は `∇J` ではなく `(1 − 1/G)·∇J` になる。**
 
 [原論文](https://arxiv.org/abs/2503.20783) (arXiv:2503.20783v2, Appendix A Eq.(6)) · [一覧](../README.md)

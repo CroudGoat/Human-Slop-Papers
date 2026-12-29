@@ -1,5 +1,8 @@
 # Liger-Kernel VESPO（vLLM `token_mask` の `log(0)` による勾配消失）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`vllm_is_ratio == 0` のトークンをマスクせず `log()` に通すため、系列全体の `phi_seq` と損失がゼロに崩壊する。**
 
 [参照実装](https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/chunked_loss/grpo_loss.py#L42-L44) · [既報 #1783](https://github.com/linkedin/Liger-Kernel/issues/1783) · [一覧](../README.md)

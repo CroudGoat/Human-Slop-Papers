@@ -1,5 +1,8 @@
 # REINFORCE++: Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **Appendix A Step 3 の証明ステップ誤り（定理の結論自体は真）: 表示された 2 つの等式は偽で、N=2 で Step 3 の「0」と主張された項は −∞ に発散し（N=3 では −0.4055）、導出された恒等式の右辺も発散する一方、真の `E[A_i|ε_i] = 2Φ(1)−1 ≈ 0.6827` は有界。**
 
 [原論文](https://arxiv.org/abs/2501.03262) (arXiv:2501.03262v9, Appendix A `appendix:proof_GRPO` Step 3) · [一覧](../README.md)

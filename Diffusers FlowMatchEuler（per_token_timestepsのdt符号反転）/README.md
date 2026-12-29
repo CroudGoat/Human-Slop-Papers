@@ -1,5 +1,8 @@
 # Diffusers FlowMatchEuler（`per_token_timesteps` の `dt` 符号反転）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`per_token_timesteps` 分岐だけが `dt = current_sigma - next_sigma`（正）を計算しており、Euler 更新の符号が反転する。**
 
 [参照実装](https://github.com/huggingface/diffusers/blob/487cf6385ccf61d2bd0d957129084f4106fe4b14/src/diffusers/schedulers/scheduling_flow_match_euler_discrete.py#L495-L520) · [一覧](../README.md)

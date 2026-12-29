@@ -1,5 +1,8 @@
 # Simple and Effective Masked Diffusion Language Models
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **MDLM v1 の §6 CTMC レート行列 `R_t = α'_t (1 m^T - I)` は非対角要素が負で正規化因子 `1/α_t` も欠落しており、Eq. (2) の順過程と一致しない。**
 
 [原論文](https://arxiv.org/abs/2406.07524) · [v2修正版](https://arxiv.org/abs/2406.07524v2) · [一覧](../README.md)

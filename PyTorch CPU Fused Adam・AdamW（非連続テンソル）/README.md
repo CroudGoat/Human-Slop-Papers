@@ -1,5 +1,8 @@
 # PyTorch CPU Fused Adam・AdamW
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **CPUの `fused=True` で非連続ビューを更新すると、親バッファの未対象要素まで無警告で破壊する。**
 
 [実装の参照元](https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html) · [既報 #205497](https://github.com/pytorch/pytorch/issues/205497) · [一覧](../README.md)

@@ -1,5 +1,8 @@
 # Transformers RoPE（head_dim=Noneでのフォールバック欠落）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`dynamic`/`yarn`/`longrope` が `getattr(config, 'head_dim', ...)` で `None` をそのまま受け取り `TypeError` でクラッシュする（`linear`/`llama3` と不一致）。**
 
 [実装の参照元](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/modeling_rope_utils.py#L324) · [一覧](../README.md)

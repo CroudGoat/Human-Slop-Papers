@@ -1,5 +1,8 @@
 # Top-H Decoding
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **NeurIPS 2025論文・公式リポジトリ・HF Transformers が互いに異なる3種類のアルゴリズムを実装している。**
 
 [原論文](https://arxiv.org/abs/2509.02510) · [公式実装](https://github.com/ErfanBaghaei/Top-H-Decoding/blob/8b94d62b238ed62793627f4a2556d90188560854/logit_processor.py) · [HF関連 #50228](https://github.com/huggingface/transformers/issues/50228) · [一覧](../README.md)

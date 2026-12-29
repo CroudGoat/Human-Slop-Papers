@@ -1,5 +1,8 @@
 # Transformers SDPA Backend
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`s_aux`（attention sink）がSDPA経路で警告なしに破棄される。**
 
 [参照実装](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/integrations/sdpa_attention.py) · [一覧](../README.md)

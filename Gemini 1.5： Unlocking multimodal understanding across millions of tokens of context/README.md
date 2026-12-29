@@ -1,5 +1,8 @@
 # Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **Table `tab:coco_bias2`（Dollar Street）で Gemini 1.5 Flash と Pro の地域（region）Acc. Gap セルが相互に転置されている: `55.6-46.6=9.0` が `11.6` と、`58.7-47.1=11.6` が `9.0` と印刷され、入れ替えると両恒等式が厳密に成立する。**
 
 [原論文](https://arxiv.org/abs/2403.05530) · [一覧](../README.md)

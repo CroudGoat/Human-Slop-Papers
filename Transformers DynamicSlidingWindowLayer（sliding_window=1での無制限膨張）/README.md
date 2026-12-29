@@ -1,5 +1,8 @@
 # Transformers DynamicSlidingWindowLayer（sliding_window=1での無制限膨張）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`[-self.sliding_window + 1 :]` が `[0:]` となり切り詰めが一切効かず、キャッシュが `1→2→3→4` と膨張してマスク長 `1` と食い違う。**
 
 [実装の参照元](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/cache_utils.py#L246) · [一覧](../README.md)

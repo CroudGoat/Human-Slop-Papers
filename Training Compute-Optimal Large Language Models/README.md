@@ -1,5 +1,8 @@
 # Chinchilla（Training Compute-Optimal Large Language Models）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **Table A3（付録D.3）の Approach 3 ブロックにある 175B 行の FLOPs `1.26e+24` は、同じ行の 12.0 Trillion トークンが要求する `6ND = 1.26e+25` の 10 分の 1 であり、しかもモデルサイズに対する FLOPs 列の単調増加を破っている。**
 
 [原論文](https://arxiv.org/abs/2203.15556) · [一覧](../README.md)

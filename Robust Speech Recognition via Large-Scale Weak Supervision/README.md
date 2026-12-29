@@ -1,5 +1,8 @@
 # Robust Speech Recognition via Large-Scale Weak Supervision
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **キャッシュ追加時に参照する三角マスクの位置がずれる。**
 
 [実装の境界条件の参照元](https://arxiv.org/abs/2212.04356) · [一覧](../README.md)

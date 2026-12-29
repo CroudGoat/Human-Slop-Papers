@@ -1,5 +1,8 @@
 # Transformers Beam Search（`pad_token_id=0` の falsy 誤判定）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`pad_token_id=0` が 0次元テンソルとして falsy 評価され、終了済み系列が PAD ではなく EOS で埋められる。**
 
 [参照実装](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/utils.py#L3680) · [既報 #50857](https://github.com/huggingface/transformers/issues/50857) · [一覧](../README.md)

@@ -1,5 +1,8 @@
 # PyTorch MultiheadAttention
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`need_weights` フラグを切り替えるだけで、全マスク行の出力が `NaN` と `0.0` に反転する。**
 
 [実装の参照元](https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html) · [一覧](../README.md)

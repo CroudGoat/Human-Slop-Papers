@@ -1,5 +1,8 @@
 # DeepScaleR: Surpassing O1-Preview with a 1.5B Model by Scaling RL
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **分割に依存する勾配。**
 
 [原資料の参照元](https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview) · [一覧](../README.md)

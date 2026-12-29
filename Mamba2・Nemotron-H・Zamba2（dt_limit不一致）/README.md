@@ -1,5 +1,8 @@
 # Mamba2・Nemotron-H・Zamba2（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`time_step_limit`（`dt_limit`）がチャンク経路のみに適用され、1トークンdecode経路では未適用。**
 
 [既報 #49465](https://github.com/huggingface/transformers/issues/49465) · [既報 #50187](https://github.com/huggingface/transformers/issues/50187) · [一覧](../README.md)

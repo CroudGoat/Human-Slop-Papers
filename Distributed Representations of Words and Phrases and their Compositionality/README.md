@@ -1,5 +1,8 @@
 # Distributed Representations of Words and Phrases and their Compositionality（サブサンプリング確率の負値）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **word2vecのサブサンプリング式 Eq.(5) は、閾値未満の全語彙に対して負の「確率」を返す。**
 
 [原論文](https://arxiv.org/abs/1310.4546) · [一覧](../README.md)

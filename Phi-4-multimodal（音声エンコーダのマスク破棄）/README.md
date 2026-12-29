@@ -1,5 +1,8 @@
 # Phi-4-multimodal（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **音声エンコーダが bool マスクを `masked_fill` せず加算するため、注意質量の半分超が禁止キーへ漏れる。**
 
 [参照実装](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/phi4_multimodal/modeling_phi4_multimodal.py#L1029) · [一覧](../README.md)

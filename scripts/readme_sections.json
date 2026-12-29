@@ -40,773 +40,845 @@
     "AFMoE・GPT-OSS（パック系列の文書間リーク）": {
       "section": "attn_sae",
       "label_ja": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
-      "summary_ja": "`position_ids` 未渡しによりパック系列で文書境界を越えて注意が漏れる（関連 #51072）。",
+      "summary_ja": "`position_ids` 未渡しにより、パック系列で文書境界を越えて注意が漏れる可能性（関連 #51072）。",
       "label_en": "AFMoE / GPT-OSS (packed-sequence cross-doc leak)",
-      "summary_en": "Missing `position_ids` in `mask_kwargs` causes cross-document leakage in packed sequences (related #51072).",
+      "summary_en": "Missing `position_ids` in `mask_kwargs` may leak attention across packed documents (related #51072).",
       "severity": "critical"
     },
     "AGIEval： A Human-Centric Benchmark for Evaluating Foundation Models": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "Table 2 の zero-shot TD-003 平均（38.1）が記載 21 タスクの平均（37.67）と合わない可能性。",
+      "summary_en": "Table 2 zero-shot TD-003 average (38.1) appears inconsistent with the 21 displayed task rows (mean 37.67)."
     },
     "Adam： A Method for Stochastic Optimization": {
-      "severity": "critical"
+      "severity": "critical",
+      "summary_ja": "Theorem 4.1（平均リグレット収束）と Lemma 10.4 について、有界勾配下で反例が生じ得る（既知の議論）。",
+      "summary_en": "Under bounded gradients, Theorem 4.1 and Lemma 10.4 may admit counterexamples in the stated form (known limitation)."
     },
     "Attention Is All You Need": {
-      "severity": "low"
+      "severity": "low",
+      "summary_ja": "§3.5 の波長範囲 `2π`〜`10000·2π` は、有限の `d_model` では上限に厳密到達しない可能性。",
+      "summary_en": "Sec. 3.5 wavelength upper bound `10000·2π` may not be attained strictly for finite `d_model`."
     },
     "Auto-Encoding Variational Bayes": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "v1 のベルヌーイ・デコーダ式で `y = exp(...)` の範囲外や符号反転が生じ得る（最新版で修正済）。",
+      "summary_en": "v1 Bernoulli decoder equation may exceed `[0, 1]` and invert a sign term (addressed in a later version)."
     },
     "Autoformer： Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting": {
       "section": "attn_sae",
       "label_ja": "Autoformer",
-      "summary_ja": "訓練中の遅延選択は同じバッチの他の系列に依存する。",
+      "summary_ja": "訓練時の遅延選択が、同じバッチ内の他系列に依存して推論時とずれる可能性。",
       "label_en": "Autoformer",
-      "summary_en": "Delay selection during training depends on other series in the same batch.",
+      "summary_en": "Training-time lag selection may depend on other series in the same batch, differing from inference.",
       "severity": "medium"
     },
     "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts": {
       "section": "moe_rl",
       "label_ja": "Auxiliary-Loss-Free Load Balancing",
-      "summary_ja": "平均が均等でも各回は偏る。",
+      "summary_ja": "複数ステップ平均で均等に見えても、各ステップ単体では偏りが残り得る性質。",
       "label_en": "Auxiliary-Loss-Free Load Balancing",
-      "summary_en": "Balanced on average, yet skewed at every step.",
+      "summary_en": "Load balanced across steps on average can still remain skewed at each individual step.",
       "severity": "medium"
     },
     "BIG-Bench Hard（lm-eval-harnessのbbh_cot_fewshot抽出切り詰め）": {
       "section": "bench",
       "label_ja": "BIG-Bench Hard（lm-eval-harnessのbbh_cot_fewshot抽出切り詰め）",
-      "summary_ja": "末尾1文字要求の正規表現で `123` が `12` に切れて 0 点になる（関連 #4720）。",
+      "summary_ja": "末尾 1 文字を要求する正規表現により、正解 `123` が `12` と切り詰められる可能性（関連 #4720）。",
       "label_en": "BIG-Bench Hard (`bbh_cot_fewshot` truncation)",
-      "summary_en": "Regex `(?<=the answer is )(.*)(?=.)` requires a trailing char, truncating `123` to `12` (related #4720).",
+      "summary_en": "Extraction regex requiring a trailing character may truncate answers like `123` to `12` (related #4720).",
       "severity": "high"
     },
     "Bamba（キャッシュ時position_idsの0リセット）": {
       "section": "cache_gen",
       "label_ja": "Bamba（キャッシュ時position_idsの0リセット）",
-      "summary_ja": "毎ステップの RoPE 位置が 0 に戻る（#52145）。",
+      "summary_ja": "キャッシュ推論時の既定 `position_ids` で、毎ステップ RoPE 位置が 0 に戻る可能性（#52145）。",
       "label_en": "Bamba (cached `position_ids` reset to 0)",
-      "summary_en": "Default cached `position_ids` omits `+ past_seen_tokens`, resetting RoPE position to 0 (#52145).",
+      "summary_en": "Default cached `position_ids` appears to omit `past_seen_tokens`, resetting RoPE position to 0 (#52145).",
       "severity": "critical"
     },
     "Batch Normalization： Accelerating Deep Network Training by Reducing Internal Covariate Shift": {
-      "severity": "low"
+      "severity": "low",
+      "summary_ja": "Algorithm 1 に安定化定数 `ε > 0` があるため、§3.1 の設定だけでは厳密な恒等写像にならない可能性。",
+      "summary_en": "Because Algorithm 1 adds `ε > 0`, Sec. 3.1's `γ`/`β` choice may not recover the exact identity map."
     },
     "BitNet GPU（wqkv weight_scaleの3等分インデックス誤り）": {
       "section": "attn_sae",
-      "label_ja": "BitNet GPU（wqkv weight_scaleの3等分インデックス誤り）",
-      "summary_ja": "CUDAカーネルが `wqkv`（2560/640/640行）を1280行ずつ3等分してスケールを参照し、1920/3840行で誤ったスケールを掛ける。",
+      "label_ja": "BitNet GPU（`wqkv` `weight_scale` の 3 等分インデックス）",
+      "summary_ja": "CUDA カーネルが `wqkv` を均等 3 分割して参照し、Q/K/V の一部行で別スケールが掛かる可能性。",
       "label_en": "BitNet GPU (`wqkv` `weight_scale` misindexing)",
-      "summary_en": "CUDA kernel splits `N=3840` into thirds of `1280` instead of `2560/640/640`, mis-scaling 1920/3840 rows.",
+      "summary_en": "CUDA kernel appears to split `wqkv` evenly in thirds instead of `2560/640/640`, potentially mis-scaling rows.",
       "severity": "critical"
     },
     "BitNet（weight_scale逆量子化方向の反転）": {
       "section": "norm_opt",
       "label_ja": "BitNet（weight_scale逆量子化方向の反転）",
-      "summary_ja": "HF `transformers` の既定 `BitLinear` と `microsoft/BitNet` の GGUF F16/F32 変換器が、`weight_scale` を乗算ではなく除算している。",
+      "summary_ja": "既定 `BitLinear` や GGUF 変換器で、`weight_scale` が乗算ではなく除算になっている可能性。",
       "label_en": "BitNet (inverted weight_scale dequantization)",
-      "summary_en": "Legacy HF `BitLinear` (default) and the GGUF F16/F32 converter divide by `weight_scale` instead of multiplying (`1/s^2` error).",
+      "summary_en": "Legacy `BitLinear` and GGUF F16/F32 converter appear to divide by `weight_scale` instead of multiplying.",
       "severity": "critical"
     },
     "Contrastive Learning with Hard Negative Samples": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "証明中の対数下界とリプシッツ定数が、直後の論文自身の不等式条件と整合しない可能性。",
+      "summary_en": "Log-domain lower bound and Lipschitz constant in the proof may conflict with the paper's subsequent bound."
     },
     "Cross Entropy Loss": {
       "section": "norm_opt",
       "label_ja": "Cross Entropy（実装資料）",
-      "summary_ja": "同じ確率分布の勾配が共通シフトで逆転する。",
+      "summary_ja": "低精度計算で共通シフトを加えると、同じ確率分布でも勾配の符号が反転し得る現象。",
       "label_en": "Cross Entropy (implementation notes)",
-      "summary_en": "A common logit shift reverses the gradient for the same probability distribution.",
+      "summary_en": "Under low-precision rounding, a common logit shift can reverse gradients for the same distribution.",
       "severity": "critical"
     },
     "Decoupled Weight Decay Regularization": {
       "section": "norm_opt",
       "label_ja": "AdamW",
-      "summary_ja": "低精度で重み減衰が丸め落ちる。",
+      "summary_ja": "低精度（BF16 等）では重み減衰の更新幅が丸められ、重みが変化しない場合があり得る。",
       "label_en": "AdamW",
-      "summary_en": "Weight decay is rounded away at low precision.",
+      "summary_en": "In low precision, small weight-decay steps can round away and leave weights unchanged.",
       "severity": "medium"
     },
     "DeepScaleR： Surpassing O1-Preview with a 1.5B Model by Scaling RL": {
       "section": "moe_rl",
       "label_ja": "DeepScaleR / verl",
-      "summary_ja": "分割に依存する勾配。",
+      "summary_ja": "動的マイクロバッチの分割の仕方によって、計算される勾配が変わる可能性。",
       "label_en": "DeepScaleR / verl",
-      "summary_en": "The gradient depends on how the batch is split.",
+      "summary_en": "Computed gradients may depend on how responses are partitioned across dynamic microbatches.",
       "severity": "high"
     },
     "DeepSeek-V3 Technical Report": {
       "section": "moe_rl",
       "label_ja": "DeepSeek-V3",
-      "summary_ja": "同じ入力に二つの割り当て。",
+      "summary_ja": "バイアス項の扱いにより、補助損失が均等でも実際のトークン配分が偏り得る性質。",
       "label_en": "DeepSeek-V3",
-      "summary_en": "Two different assignments for the same input.",
+      "summary_en": "Unbiased auxiliary loss can indicate balance even when biased token dispatch remains uneven.",
       "severity": "medium"
     },
     "DeepSeek-V3.2（DSA Indexer Top-K同値タイブレーク）": {
       "section": "attn_sae",
       "label_ja": "DeepSeek-V3.2（DSA Indexer Top-K同値タイブレーク）",
-      "summary_ja": "ゼロ多発と `topk` タイブレークでキャッシュ・チャンク分割時の出力が変わる。",
+      "summary_ja": "ゼロ出力の多発と `topk` の同値処理により、キャッシュ・チャンク分割で出力がずれる可能性。",
       "label_en": "DeepSeek-V3.2 (DSA Indexer top-k tie-breaking)",
-      "summary_en": "DSA indexer `F.relu` zeros plus `topk` tie-breaking cause cache/chunk divergence.",
+      "summary_en": "Frequent zero scores and `topk` tie-breaking may cause logits to diverge across cache/chunking modes.",
       "severity": "medium"
     },
     "DeepSeek-V4（圧縮AttentionとSDPA・パディング）": {
       "section": "attn_sae",
       "label_ja": "DeepSeek-V4（圧縮AttentionとSDPA・パディング）",
-      "summary_ja": "SDPAで圧縮Attentionが無効化され、圧縮器はパディングと位置オフセットを無視する。",
+      "summary_ja": "SDPA 経路で圧縮 Attention が無効化され、パディングや位置オフセットが無視される可能性。",
       "label_en": "DeepSeek-V4 (compressed attention under SDPA & padding)",
-      "summary_en": "SDPA silently disables compressed attention (CSA/HCA), and compressors ignore padding and position offsets.",
+      "summary_en": "SDPA path may silently disable compressed attention while compressors ignore padding and offsets.",
       "severity": "high"
     },
     "Differential Transformer": {
       "section": "moe_rl",
       "label_ja": "Differential Transformer",
-      "summary_ja": "鍵の複製順で差分の相手が変わる。",
+      "summary_ja": "鍵の複製順序の違いにより、差分を取る相手のアテンションマップが変わり得る性質。",
       "label_en": "Differential Transformer",
-      "summary_en": "Key repetition order changes which attention maps are subtracted from each other.",
+      "summary_en": "Key repetition layout can change which attention maps are paired for subtraction.",
       "severity": "medium"
     },
     "Diffusers FlowMatchEuler（per_token_timestepsのdt符号反転）": {
       "section": "attn_sae",
       "label_ja": "Diffusers FlowMatchEuler（per_token_timestepsのdt符号反転）",
-      "summary_ja": "`per_token_timesteps` 分岐だけが `dt = current_sigma - next_sigma`（正）を計算しており、Euler 更新の符号が反転する。",
+      "summary_ja": "`per_token_timesteps` 経路で `dt` の符号が逆向きになり、Euler 更新が逆進する可能性。",
       "label_en": "Diffusers FlowMatchEuler (`per_token_timesteps` `dt` sign)",
-      "summary_en": "`per_token_timesteps` computes `dt = current_sigma - next_sigma` (positive) instead of `sigma_next - sigma` (negative), stepping backwards.",
+      "summary_en": "`per_token_timesteps` branch appears to invert `dt`'s sign, potentially stepping the Euler update backwards.",
       "severity": "critical"
     },
     "Direct Preference Optimization： Your Language Model is Secretly a Reward Model": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "付録 A.4 の導出で好み方向と符号が反転し、勾配重みが本文 Eq.(8) と相補になる可能性。",
+      "summary_en": "Appendix A.4 appears to differentiate an inverted preference loss with complement gradient weights vs Eq. (8)."
     },
     "Distributed Representations of Words and Phrases and their Compositionality": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "サブサンプリング式 Eq.(5) は、閾値未満の語彙に対して負の値を返す場合があり得る。",
+      "summary_en": "Subsampling Eq. (5) can yield negative values when word frequency falls below the threshold `t`."
     },
     "EvalPlus（Mbpp 164・295の恒真式パス）": {
       "section": "bench",
       "label_ja": "EvalPlus（Mbpp 164・295の恒真式パス）",
-      "summary_ja": "`exact_match or True` により `Mbpp/164` が常に通過し、`Mbpp/295` は定数 `0` で通過する。",
+      "summary_ja": "特殊オラクルの `exact_match or True` 等により、誤った解答も正解扱いになる可能性。",
       "label_en": "EvalPlus (`Mbpp/164` & `Mbpp/295` special oracles)",
-      "summary_en": "`exact_match = exact_match or True` makes `Mbpp/164` always pass; `Mbpp/295` passes on constant `0`.",
+      "summary_en": "Special oracles (`exact_match or True` / constant `0`) may pass incorrect solutions on Mbpp/164 and 295.",
       "severity": "critical"
     },
     "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer": {
       "section": "cache_gen",
       "label_ja": "T5",
-      "summary_ja": "全位置を隠した行でマスク対象の値が出力に影響する。",
+      "summary_ja": "全位置がマスクされた行でも、有限下限マスクによりマスク対象の値が残る可能性。",
       "label_en": "T5",
-      "summary_en": "In a fully masked row, masked values still affect the output.",
+      "summary_en": "In a fully masked row with finite floor values, masked tokens may still influence attention outputs.",
       "severity": "medium"
     },
     "Extending Context Window of Large Language Models via Position Interpolation": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "付録 A の補助不等式の向きにより、Theorem 2.1 の補間誤差上界が中点で超え得る可能性。",
+      "summary_en": "An inverted helper inequality in Appendix A may allow the Theorem 2.1 error bound to be exceeded at `s=0.5`."
     },
     "Flow Straight and Fast： Learning to Generate and Transfer Data with Rectified Flow": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "Theorem 3.4 証明中の式 `diff` で左辺の 2 乗が抜けており、そのままでは等式が成り立たない可能性。",
+      "summary_en": "Eq. `diff` in the Theorem 3.4 proof appears to omit a square on the left-hand side."
     },
     "GLM-4V・GLM-46V（ビーム拡張時の動画特徴ドロップ）": {
       "section": "multimodal",
       "label_ja": "GLM-4V・GLM-46V（ビーム拡張時の動画特徴ドロップ）",
-      "summary_ja": "`video_token_id` 参照不整合でビーム拡張時に動画特徴が全脱落（#49274）。",
+      "summary_ja": "トークン ID 参照の食い違いにより、ビーム拡張時に動画特徴が脱落する可能性（#49274）。",
       "label_en": "GLM-4V / GLM-46V (video features dropped on beam expand)",
-      "summary_en": "Beam expansion counts `video_token_id` while models emit `image_token_id` for video (#49274).",
+      "summary_en": "Token-ID mismatch during beam expansion may drop video features (#49274).",
       "severity": "critical"
     },
     "GPQA： A Graduate-Level Google-Proof Q&A Benchmark": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "同じ検証者精度が Table 2 と Table 5 の 6 セルで食い違っている可能性。",
+      "summary_en": "Human validator accuracies appear to differ across all 6 matching cells between Table 2 and Table 5."
     },
     "GPT-4 Technical Report": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "Table 10 の USA Biolympiad 行で、汚染率 3.00%（150 問中 4.5 問）と全体スコアが整合しない可能性。",
+      "summary_en": "Table 10 USA Biolympiad row (3.00% of 150 = 4.5 items; overall = non-contaminated) may be inconsistent."
     },
     "GQA： Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints": {
       "section": "attn_sae",
       "label_ja": "GQA",
-      "summary_ja": "機能が同じ2つのモデルでも、鍵の平均化後に出力が変わる。",
+      "summary_ja": "機能が同じ 2 つのモデルでも、鍵ヘッドの平均化後に異なる出力になり得る性質。",
       "label_en": "GQA",
-      "summary_en": "Two functionally identical models produce different outputs after key averaging.",
+      "summary_en": "Two functionally equivalent MHA models can diverge after key mean-pooling.",
       "severity": "medium"
     },
     "Gemini 1.5： Unlocking multimodal understanding across millions of tokens of context": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "Table `tab:coco_bias2` で Flash と Pro の地域別 Acc. Gap（9.0 と 11.6）が入れ替わっている可能性。",
+      "summary_en": "Region Acc. Gap cells (9.0 vs 11.6) for Gemini 1.5 Flash and Pro may be swapped in `tab:coco_bias2`."
     },
     "Gemma 2： Improving Open Language Models at a Practical Size": {
       "section": "tables",
       "label_ja": "Gemma 2： Improving Open Language Models at a Practical Size",
-      "summary_ja": "Gemma-2 2B の `Average (8)` 記載値 `50.0` が表示8値の平均 `50.125` と不一致。",
+      "summary_ja": "Gemma-2 2B の 8 項目平均（記載 50.0）が、表示 8 値の平均（50.125）とずれている可能性。",
       "label_en": "Gemma 2 (Gemma-2 2B `Average (8)`)",
-      "summary_en": "Gemma-2 2B `Average (8)` value `50.0` falls outside `[50.075, 50.175]` from its 8 displayed scores (mean `50.125`).",
+      "summary_en": "Gemma-2 2B printed `Average (8)` of 50.0 appears outside the rounding range of its 8 listed scores (50.125).",
       "severity": "medium"
     },
     "Gemma 3 Technical Report": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "Table 6 と Table 18 で、同一モデルの LiveCodeBench・HiddenMath 数値が食い違っている可能性。",
+      "summary_en": "Table 6 and Table 18 appear to report different LiveCodeBench and HiddenMath values for the same models."
     },
     "Gemma 4 Unified（forwardとgenerateの画像マスク不一致）": {
       "section": "multimodal",
       "label_ja": "Gemma 4 Unified（forwardとgenerateの画像マスク不一致）",
-      "summary_ja": "汎用マスク生成関数の誤用で未来トークン参照と窓逸脱が起きる。",
+      "summary_ja": "`forward()` と `generate()` で画像マスク生成が異なり、未来トークン参照が起きる可能性。",
       "label_en": "Gemma 4 Unified (`forward` vs `generate` vision mask)",
-      "summary_en": "`forward()` calls generic `create_masks_for_generate` with `block_sequence_ids`, allowing future image-token leakage.",
+      "summary_en": "`forward()` and `generate()` appear to construct different vision masks, risking future-token leakage.",
       "severity": "critical"
     },
     "Gemma 4（PLE逆引きとKV共有Prefill）": {
       "section": "multimodal",
       "label_ja": "Gemma 4（PLE逆引きとKV共有Prefill）",
-      "summary_ja": "非スケール pad 行参照と `NoneType` 添字で例外終了（#51857・#51578）。",
+      "summary_ja": "PLE 逆引きの pad 行参照や KV 共有 Prefill の `NoneType` 添字で例外が起きる可能性（#51857・#51578）。",
       "label_en": "Gemma 4 (PLE reverse lookup & KV-shared prefill)",
-      "summary_en": "Unscaled pad row in PLE reverse lookup and `NoneType` slicing in PLE-less KV-shared prefill (#51857, #51578).",
+      "summary_en": "Unscaled pad rows in PLE lookup and `NoneType` slicing in KV-shared prefill may raise errors (#51857, #51578).",
       "severity": "high"
     },
     "Graph Attention Networks": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "Eq.(1)–(2) の構造上、キー順位がクエリ節点に依存しない静的アテンションになり得る（既知の性質）。",
+      "summary_en": "Eqs. (1)-(2) can yield query-independent key rankings (static attention), a known structural limitation."
     },
     "How Powerful are Graph Neural Networks？": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "v1 の Lemma 4 構成は非有界な有限多重集合で非単射になり得る（v2 で条件修正済）。",
+      "summary_en": "v1 Lemma 4 construction may fail injectivity without a uniform size bound (narrowed in v2)."
     },
     "HuggingFace's Transformers： State-of-the-art Natural Language Processing": {
       "section": "cache_gen",
       "label_ja": "Transformers",
-      "summary_ja": "左パディングが生成制約でEOS禁止として働く。",
+      "summary_ja": "`PAD == EOS` の条件で左パディングを行うと、n-gram 制約が EOS を禁止する可能性。",
       "label_en": "Transformers",
-      "summary_en": "Left padding acts as an EOS ban in a generation constraint.",
+      "summary_en": "With `PAD == EOS`, left padding may trigger `encoder_no_repeat_ngram_size=1` to block EOS.",
       "severity": "medium"
     },
     "Instruction-Following Evaluation for Large Language Models": {
       "section": "bench",
       "label_ja": "IFEval",
-      "summary_ja": "言語を判定できない出力が言語指定の検査を通る。",
+      "summary_ja": "言語判定に失敗した出力が、厳格な言語指定チェックを通過してしまう可能性。",
       "label_en": "IFEval",
-      "summary_en": "Output whose language cannot be detected passes the language check.",
+      "summary_en": "Outputs whose language cannot be detected may pass strict language-constraint checks.",
       "severity": "high"
     },
     "InternLM2 Technical Report": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "Table 4 の `Ratio(%)` 合計が 99（Total 記載は 100）となり、2.17B 行の `8`（2.17/24.40≈8.89%）と食い違う可能性。",
+      "summary_en": "Table 4 `Ratio(%)` values sum to 99 vs printed Total 100; the 2.17B row prints 8% while 2.17/24.40 is ~8.89%."
     },
     "Layer Normalization": {
       "section": "norm_opt",
       "label_ja": "Layer Normalization",
-      "summary_ja": "出力和はゼロでも、BF16の逆伝播で勾配が残る。",
+      "summary_ja": "BF16 逆伝播で平均値の丸め誤差が残ると、出力和が 0 でも入力勾配が残る可能性。",
       "label_en": "Layer Normalization",
-      "summary_en": "Outputs sum to zero, yet a gradient remains in BF16 backpropagation.",
+      "summary_en": "Saved-mean rounding in BF16 backprop can leave non-zero input gradients despite zero-sum outputs.",
       "severity": "medium"
     },
     "Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）": {
       "section": "norm_opt",
       "label_ja": "Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）",
-      "summary_ja": "`grad_weight` / `grad_bias` が `_input.requires_grad` でゲートされ、凍結特徴上のヘッド学習で勾配が `None` になる（#1644）。",
+      "summary_ja": "`_input.requires_grad` で重み勾配が制御され、凍結特徴上のヘッド学習で勾配が `None` になる可能性（#1644）。",
       "label_en": "Liger-Kernel FusedLinearCrossEntropy (frozen input)",
-      "summary_en": "Weight and bias gradients are gated on `_input.requires_grad` rather than `weight.requires_grad`, returning `weight.grad = None` silently (#1644).",
+      "summary_en": "Gating weight/bias gradients on `_input.requires_grad` may return `None` gradients for frozen features (#1644).",
       "severity": "critical"
     },
     "Liger-Kernel LUSPO（パディング混入と正規化不一致）": {
       "section": "moe_rl",
       "label_ja": "Liger-Kernel LUSPO（パディング混入と正規化不一致）",
-      "summary_ja": "`loss_type=\"luspo\"` が `per_token_loss` に `attention_mask` を掛けず、`token` レベルや `beta != 0` でパディングが混入する（#1710）。",
+      "summary_ja": "`per_token_loss` に `attention_mask` が掛からず、一部条件でパディングが混入する可能性（#1710）。",
       "label_en": "Liger-Kernel LUSPO (padding leak)",
-      "summary_en": "LUSPO multiplies `per_token_loss` by sequence length without applying `attention_mask`, leaking padding for token-level IS or `beta != 0` (#1710).",
+      "summary_en": "LUSPO appears to omit `attention_mask` on `per_token_loss`, potentially leaking padding (#1710).",
       "severity": "high"
     },
     "Liger-Kernel VESPO（vLLM token_maskのlog(0)による勾配消失）": {
       "section": "moe_rl",
       "label_ja": "Liger-Kernel VESPO（vLLM token_maskのlog(0)による勾配消失）",
-      "summary_ja": "`vllm_is_ratio == 0` のトークンをマスクせず `log()` に通すため、系列全体の `phi_seq` と損失がゼロに崩壊する（#1783）。",
+      "summary_ja": "比率 0 のトークンをマスクせず `log()` に通すため、系列重みと損失がゼロ付近へ落ちる可能性（#1783）。",
       "label_en": "Liger-Kernel VESPO (unmasked `log(0)` collapse)",
-      "summary_en": "Unmasked `log(vllm_is_ratio)` clamps zeroed tokens to `log(1e-8)` and sums them, collapsing `phi_seq` to `~1e-15` and loss to `0.0` (#1783).",
+      "summary_en": "Passing masked zero ratios into `log()` may collapse sequence weights and loss near zero (#1783).",
       "severity": "critical"
     },
     "Lightning Attention-2： A Free Lunch for Handling Unlimited Sequence Lengths in LLMs": {
-      "severity": "critical"
+      "severity": "critical",
+      "summary_ja": "Eq.(9) と Algorithm 1 の減衰行列定義、および逆伝播 Eq.(16)/(18) の指数が互いに食い違う可能性。",
+      "summary_en": "Decay matrix definitions in Eq. (9) vs Algorithm 1 and backward exponents in Eqs. (16)/(18) may conflict."
     },
     "LiveCodeBench（入力エコー除外による分母縮小・pass@k未ガード）": {
       "section": "bench",
       "label_ja": "LiveCodeBench（入力エコー除外による分母縮小・pass@k未ガード）",
-      "summary_ja": "部分文字列除外で分母が縮小し pass@1 が水増し、`k > n` で `1.0` を返す（#158・#187）。",
+      "summary_ja": "部分一致除外で分母が縮小し、`k > n` でも `pass@k` が `1.0` を返す可能性（#158・#187）。",
       "label_en": "LiveCodeBench (echo drop & unguarded `pass@k`)",
-      "summary_en": "Substring check `if i in g: pass` drops valid answers and inflates `pass@1`; unguarded `pass@k` returns `1.0` for `k > n` (#158, #187).",
+      "summary_en": "Substring filtering may shrink the denominator and unguarded `pass@k` may return `1.0` when `k > n` (#158, #187).",
       "severity": "high"
     },
     "Llama 2： Open Foundation and Fine-Tuned Chat Models": {
       "section": "tables",
       "label_ja": "Llama 2： Open Foundation and Fine-Tuned Chat Models",
-      "summary_ja": "Table 4 の `Math` 列に7B・13Bのみ GSM8K 単体値（14.6 / 28.7）が入る。",
+      "summary_ja": "Table 4 の `Math` 列に、7B・13B のみ GSM8K 単体値が入っている可能性。",
       "label_en": "Llama 2 (Table 4 `Math` column)",
-      "summary_en": "Table 4 `Math` column reports GSM8K-only values (14.6 / 28.7) for 7B/13B instead of avg(GSM8K, MATH) (8.55 / 16.3).",
+      "summary_en": "Table 4 `Math` column appears to list GSM8K-only scores for 7B/13B rather than avg(GSM8K, MATH).",
       "severity": "medium"
     },
     "Llama 4（NoPE温度調整の位置ID無視）": {
       "section": "attn_sae",
       "label_ja": "Llama 4（NoPE温度調整の位置ID無視）",
-      "summary_ja": "`attn_temperature_tuning` が左パディングと `position_ids` を無視する。",
+      "summary_ja": "`attn_temperature_tuning` が行ごとの `position_ids` と左パディングを無視する可能性。",
       "label_en": "Llama 4 (NoPE temperature tuning ignores `position_ids`)",
-      "summary_en": "`attn_temperature_tuning` ignores per-row `position_ids` and left padding.",
+      "summary_en": "`attn_temperature_tuning` appears to ignore per-row `position_ids` and left padding.",
       "severity": "high"
     },
     "LoRA： Low-Rank Adaptation of Large Language Models": {
       "section": "attn_sae",
       "label_ja": "LoRA",
-      "summary_ja": "初期出力が同一でも最初の更新は初期行列の向きに依存する。",
+      "summary_ja": "初期出力が同一でも、`B=0` からの初回更新が初期行列 `A` の向きに依存し得る性質。",
       "label_en": "LoRA",
-      "summary_en": "Identical initial outputs, but the first update depends on the orientation of the initial matrix.",
+      "summary_en": "Even with identical initial outputs, the first update from `B=0` can depend on `A`'s orientation.",
       "severity": "medium"
     },
     "Locally Typical Sampling": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "§3 のタイピカル集合の記述で、補集合の確率が本来の主張と逆向きに書かれている可能性。",
+      "summary_en": "Sec. 3 appears to state convergence to `1 - ε` for the complement of the typical set rather than the set itself."
     },
     "LongBench： A Bilingual, Multitask Benchmark for Long Context Understanding": {
       "section": "bench",
       "label_ja": "LongBench",
-      "summary_ja": "正解そのものを渡してもコード採点がゼロになる。",
+      "summary_ja": "参照コードそのものを予測として渡しても、採点結果が 0 になり得る仕様制約。",
       "label_en": "LongBench",
-      "summary_en": "Code scoring returns zero even when given the reference answer itself.",
+      "summary_en": "Passing the exact gold reference code as prediction can score zero under LongBench's scorer.",
       "severity": "high"
     },
     "LongRoPE： The Context Window Extension of LLMs": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "§3.1 の NTK 補間式 `λ = s^i` が本来の指数形式と異なり、論文自身の探索上限ともずれる可能性。",
+      "summary_en": "Sec. 3.1 NTK formula `λ = s^i` appears to diverge from standard NTK scaling and the paper's search bound."
     },
     "MMLU-Pro： A More Robust and Challenging Multi-Task Language Understanding Benchmark": {
       "section": "bench",
       "label_ja": "MMLU-Pro",
-      "summary_ja": "誤答のみ再試行するオプションは正解ラベルを参照する。",
+      "summary_ja": "誤答のみ再試行するオプションが正解ラベルを参照する仕様で、評価に影響し得る。",
       "label_en": "MMLU-Pro",
-      "summary_en": "The retry-wrong-answers-only option consults the gold labels.",
+      "summary_en": "The retry-wrong-answers option consults gold labels, which can inflate scores if misused.",
       "severity": "high"
     },
     "Mamba2・Nemotron-H・Zamba2（dt_limit不一致）": {
       "section": "cache_gen",
       "label_ja": "Mamba2・Nemotron-H・Zamba2（dt_limit不一致）",
-      "summary_ja": "`dt_limit` がチャンク経路のみに適用される（#49465・#50187）。",
+      "summary_ja": "`dt_limit` がチャンク経路のみに適用され、1 トークン生成経路で省かれる可能性（#49465・#50187）。",
       "label_en": "Mamba2 / Nemotron-H / Zamba2 (`dt_limit` mismatch)",
-      "summary_en": "`dt_limit` is enforced only on the chunk path and skipped during 1-token decode (#49465, #50187).",
+      "summary_en": "`dt_limit` appears to run only on chunked forward and be skipped during 1-token decoding (#49465, #50187).",
       "severity": "high"
     },
     "Mamba・Jamba（複数トークン時の再帰状態破棄）": {
       "section": "cache_gen",
       "label_ja": "Mamba・Jamba（複数トークン時の再帰状態破棄）",
-      "summary_ja": "キャッシュありの複数トークン投入で再帰状態がゼロ初期化される（#50195）。",
+      "summary_ja": "キャッシュ付きで複数トークンを投入すると、既存の再帰状態が引き継がれない可能性（#50195）。",
       "label_en": "Mamba / Jamba (multi-token recurrent state dropped)",
-      "summary_en": "Multi-token cached forward discards `recurrent_state` and restarts from zero (#50195).",
+      "summary_en": "Multi-token cached forward may discard existing `recurrent_state` and reset from zero (#50195).",
       "severity": "critical"
     },
     "Mamba・Mamba2（past_key_valuesの無警告無視）": {
       "section": "cache_gen",
       "label_ja": "Mamba・Mamba2（past_key_valuesの無警告無視）",
-      "summary_ja": "旧引数名 `past_key_values=` を警告ゼロで無視する。",
+      "summary_ja": "旧引数 `past_key_values=` を渡しても警告なく無視される可能性。",
       "label_en": "Mamba / Mamba2 (`past_key_values=` silently ignored)",
-      "summary_en": "Legacy `past_key_values=` kwarg is silently ignored with 0 warnings on Mamba/Mamba2.",
+      "summary_en": "Legacy `past_key_values=` keyword argument may be ignored without warning on Mamba/Mamba2.",
       "severity": "medium"
     },
     "Min-SNR Diffusion（_predict_xstart_from_vのt.shape誤ブロードキャスト）": {
       "section": "attn_sae",
       "label_ja": "Min-SNR Diffusion（_predict_xstart_from_vのt.shape誤ブロードキャスト）",
-      "summary_ja": "`_predict_xstart_from_v` が `x_t.shape` ではなく `t.shape` でブロードキャストし、`B != W` でクラッシュ、`B == W` でサイレント誤計算を起こす。",
+      "summary_ja": "`x_t.shape` ではなく `t.shape` でブロードキャストし、形状不一致や誤計算が起きる可能性。",
       "label_en": "Min-SNR Diffusion (`_predict_xstart_from_v` broadcast)",
-      "summary_en": "`_predict_xstart_from_v` broadcasts using `t.shape` instead of `x_t.shape`, crashing on `B != W` and silently corrupting when `B == W`.",
+      "summary_en": "Broadcasting with `t.shape` instead of `x_t.shape` may crash on `B != W` or miscompute when `B == W`.",
       "severity": "critical"
     },
     "Mistral 7B": {
       "section": "tables",
       "label_ja": "Mistral 7B",
-      "summary_ja": "Table 2 キャプションの「全指標で勝利」が同表 NQ 列（28.8 vs 29.0）と矛盾。",
+      "summary_ja": "Table 2 キャプションの「全指標で上回る」記述が、同表 NQ 列（28.8 vs 29.0）と食い違う可能性。",
       "label_en": "Mistral 7B (Table 2 caption vs NQ)",
-      "summary_en": "Table 2 caption 'outperforms Llama 2 13B on all metrics' contradicts the NQ column (28.8 vs 29.0).",
+      "summary_en": "Table 2 caption claiming wins on all metrics appears to conflict with the NQ column (28.8 vs 29.0).",
       "severity": "high"
     },
     "Mixtral of Experts": {
       "section": "moe_rl",
       "label_ja": "Mixtral of Experts",
-      "summary_ja": "ルーターと補助損失が異なる専門家を選ぶ。",
+      "summary_ja": "BF16 丸めの影響で、ルーターと補助損失が異なる専門家を選ぶ場合があり得る。",
       "label_en": "Mixtral of Experts",
-      "summary_en": "The router and the auxiliary loss select different experts.",
+      "summary_en": "BF16 rounding can cause the router and auxiliary loss to select different top-k experts.",
       "severity": "medium"
     },
     "Muon（微小勾配でのスケール不変性破綻）": {
       "section": "norm_opt",
-      "label_ja": "Muon（微小勾配でのスケール不変性破綻）",
-      "summary_ja": "BF16の `X / (X.norm() + 1e-7)` により、微小勾配で `Ortho(cG) = Ortho(G)` が崩れる。",
+      "label_ja": "Muon（微小勾配でのスケール不変性）",
+      "summary_ja": "BF16 での `+ 1e-7` 加算により、微小勾配でスケール不変性が崩れる可能性。",
       "label_en": "Muon (small-gradient scale invariance)",
-      "summary_en": "BF16 `X / (X.norm() + 1e-7)` breaks `Ortho(cG) = Ortho(G)` for small gradients (`s=1e-7 -> 1.109`, `s=1e-12 -> 0.00485`).",
+      "summary_en": "Adding `1e-7` in BF16 can break scale invariance `Ortho(cG) = Ortho(G)` for very small gradients.",
       "severity": "medium"
     },
     "Muon： An optimizer for hidden layers in neural networks": {
       "section": "norm_opt",
       "label_ja": "Muon： An optimizer for hidden layers in neural networks",
-      "summary_ja": "docstringの特異値範囲 `Uniform(0.5, 1.5)` が自身の5ステップ反復で不成立。",
+      "summary_ja": "docstring 記載の特異値範囲 `Uniform(0.5, 1.5)` が、5 ステップ反復の実測と一致しない可能性。",
       "label_en": "Muon (Uniform(0.5, 1.5) docstring claim)",
-      "summary_en": "Docstring claim `S'_{ii} ~ Uniform(0.5, 1.5)` fails under its own 5-step Newton-Schulz iteration.",
+      "summary_en": "Docstring range `Uniform(0.5, 1.5)` may not hold under the optimizer's own 5-step iteration.",
       "severity": "low"
     },
     "Native Sparse Attention： Hardware-Aligned and Natively Trainable Sparse Attention": {
-      "severity": "critical"
+      "severity": "critical",
+      "summary_ja": "Eq.(7) の範囲や Eq.(9) の添字計算により、一部トークン欠落や重複計上が生じ得る可能性。",
+      "summary_en": "Index ranges in Eq. (7) and Eq. (9) may drop leading tokens, read negative indices, or double-count windows."
     },
     "Nemotron ASR Streaming（チャンク0有効フレーム欠落・マスク反転）": {
       "section": "multimodal",
       "label_ja": "Nemotron ASR Streaming（チャンク0有効フレーム欠落・マスク反転）",
-      "summary_ja": "チャンク0の有効フレーム欠落と、eager経路のマスク反転による全NaN（PR #48817）。",
+      "summary_ja": "チャンク 0 の有効フレーム欠落や、eager 経路のマスク反転で NaN が出る可能性（PR #48817）。",
       "label_en": "Nemotron ASR Streaming (chunk-0 drop & mask inversion)",
-      "summary_en": "Chunk-0 `output_length` drops a valid frame (unreported) and eager `logical_not` inverts the mask to all-NaN (PR #48817).",
+      "summary_en": "Chunk-0 `output_length` may drop a valid frame and eager `logical_not` may invert the mask to NaN (PR #48817).",
       "severity": "critical"
     },
     "ORPO： Monolithic Preference Optimization without Reference Model": {
       "section": "moe_rl",
       "label_ja": "ORPO",
-      "summary_ja": "右端にPADを足すだけで選好の順序が逆転する。",
+      "summary_ja": "右端パディングの扱いにより、損失の選好順序が逆転する場合があり得る。",
       "label_en": "ORPO",
-      "summary_en": "Adding only right-side padding reverses the preference order.",
+      "summary_en": "Unshifted response-mask handling can allow right-side padding to reverse preference order.",
       "severity": "critical"
     },
     "On the difficulty of training Recurrent Neural Networks": {
       "section": "norm_opt",
       "label_ja": "Gradient Clipping（勾配クリッピング）",
-      "summary_ja": "同じ勾配が分割方法によって全消失する。",
+      "summary_ja": "FP16 等では二乗和のオーバーフローにより、分割方法次第で勾配が全消失し得る。",
       "label_en": "Gradient Clipping",
-      "summary_en": "The same gradient vanishes entirely under one way of splitting it.",
+      "summary_en": "Intermediate sum-of-squares overflow in FP16 can zero out gradients depending on tensor splitting.",
       "severity": "high"
     },
     "PEFT DoRA（lora_dropout併用時のベース経路二重計算）": {
       "section": "attn_sae",
       "label_ja": "PEFT DoRA（lora_dropout併用時のベース経路二重計算）",
-      "summary_ja": "訓練時に `lora_dropout > 0` を指定すると、DoRA が `base_layer(x_drop)` を再計算しつつ未ドロップの `base_layer(x)` を加算する。",
+      "summary_ja": "`lora_dropout > 0` での訓練時、ベース層出力が二重に加算されるような挙動になる可能性。",
       "label_en": "PEFT DoRA (base-path mismatch with `lora_dropout`)",
-      "summary_en": "With `lora_dropout > 0` during training, DoRA recomputes `base_layer(x_drop)` while still adding undropped `base_layer(x)`.",
+      "summary_en": "During training with `lora_dropout > 0`, DoRA may add both `base_layer(x_drop)` and `base_layer(x)`.",
       "severity": "high"
     },
     "PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）": {
       "section": "attn_sae",
       "label_ja": "PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）",
-      "summary_ja": "`range(3, num_neumann_terms - 1)` の off-by-one により、`t=5` が4次多項式になり直交性誤差が正しい5項積の約27倍になる。",
+      "summary_ja": "ループ上限の off-by-one により展開項が 1 つ減り、直交性誤差が大きくなる可能性。",
       "label_en": "PEFT OFT/PSoft (Cayley-Neumann off-by-one)",
-      "summary_en": "Loop `range(3, num_neumann_terms - 1)` drops one term (`t=5` gives a 4-term polynomial, `t=3 == t=4`), raising orthogonality error about 27x in the minimal repro.",
+      "summary_en": "An off-by-one loop bound may drop one Neumann term, increasing orthogonality error in the tested setup.",
       "severity": "medium"
     },
     "Phi-3 Technical Report： A Highly Capable Language Model Locally on Your Device": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "6 ページ表の `Average` 行 2 箇所が、同列 20 項目の単純平均と一致しない可能性。",
+      "summary_en": "Two entries in the p.6 `Average` row appear to differ from the mean of the 20 listed benchmark scores."
     },
     "Phi-4-multimodal（音声エンコーダのマスク破棄）": {
       "section": "multimodal",
       "label_ja": "Phi-4-multimodal（音声エンコーダのマスク破棄）",
-      "summary_ja": "bool マスクを `masked_fill` せず加算し、注意質量の半分超が禁止キーへ漏れる。",
+      "summary_ja": "bool マスクを `masked_fill` せず加算し、禁止キー側へ注意重みが漏れる可能性。",
       "label_en": "Phi-4-multimodal (audio encoder mask dropped)",
-      "summary_en": "Audio encoder adds bool `hs_mask` instead of `masked_fill`, leaking >52% attention mass to disallowed keys.",
+      "summary_en": "Adding boolean `hs_mask` instead of `masked_fill` may leak attention weight onto disallowed keys.",
       "severity": "critical"
     },
     "Provably Robust DPO（rDPO損失の非有界性）": {
       "section": "norm_opt",
       "label_ja": "Provably Robust DPO（rDPO損失の非有界性）",
-      "summary_ja": "不偏推定量として定義された損失が有限標本で下に非有界になる。",
+      "summary_ja": "不偏推定量として定義された rDPO 損失が、有限標本では下に非有界になり得る性質。",
       "label_en": "Provably Robust DPO (rDPO unbounded below)",
-      "summary_en": "The unbiased rDPO loss estimator is unbounded below on finite samples (diverges negative as the margin grows).",
+      "summary_en": "The unbiased rDPO loss estimator can become unbounded below on finite samples as margins grow.",
       "severity": "critical"
     },
     "PyTorch CPU Fused Adam・AdamW（非連続テンソル）": {
       "section": "norm_opt",
       "label_ja": "PyTorch CPU Fused Adam・AdamW（非連続テンソル）",
-      "summary_ja": "CPUの `fused=True` で非連続ビューを渡すと親バッファを無警告破壊（#205497）。",
+      "summary_ja": "CPU 版 `fused=True` へ非連続ビューを渡すと、親バッファの他要素が書き換わる可能性（#205497）。",
       "label_en": "PyTorch CPU Fused Adam/AdamW (non-contiguous views)",
-      "summary_en": "CPU `fused=True` corrupts non-contiguous views and overwrites parent odd slots (#205497).",
+      "summary_en": "Passing non-contiguous views to CPU `fused=True` Adam/AdamW may overwrite unrelated parent elements (#205497).",
       "severity": "critical"
     },
     "PyTorch F.cosine_similarity（FP16既定epsアンダーフローによるNaN崩壊）": {
       "section": "norm_opt",
       "label_ja": "PyTorch `F.cosine_similarity`（FP16 既定 `eps` アンダーフロー）",
-      "summary_ja": "既定 `eps=1e-8` が FP16 で `0.0` に丸まり、ゼロベクトル入力で順伝播・逆伝播ともに `NaN` になる。",
+      "summary_ja": "既定 `eps=1e-8` が FP16 で `0.0` に丸まり、ゼロベクトル入力で `NaN` になる可能性。",
       "label_en": "PyTorch `F.cosine_similarity` (FP16 default `eps` underflow)",
-      "summary_en": "Default `eps=1e-8` underflows to `0.0` in FP16, turning zero-vector inputs into `NaN` in both forward and backward.",
+      "summary_en": "Default `eps=1e-8` underflows to `0.0` in FP16, which can produce `NaN` on zero-vector inputs.",
       "severity": "critical"
     },
     "PyTorch MultiheadAttention（need_weightsによるNaN・0反転）": {
       "section": "attn_sae",
       "label_ja": "PyTorch MultiheadAttention（need_weightsによるNaN・0反転）",
-      "summary_ja": "`need_weights` の切り替えで全マスク行の出力が `NaN` と `0.0` に反転する。",
+      "summary_ja": "`need_weights` の有無だけで、全マスク行の出力が `NaN` と `0.0` に切り替わる可能性。",
       "label_en": "PyTorch MultiheadAttention (`need_weights` NaN/0 flip)",
-      "summary_en": "Toggling `need_weights` flips fully-masked query rows between `NaN` and `0.0`.",
+      "summary_en": "Toggling `need_weights` may flip fully-masked rows between `NaN` and `0.0`.",
       "severity": "critical"
     },
     "PyTorch RMSNorm（二乗和オーバーフロー）": {
       "section": "norm_opt",
       "label_ja": "PyTorch RMSNorm（二乗和オーバーフロー）",
-      "summary_ja": "FP32・BF16の二乗和オーバーフローで出力と勾配が警告なしにゼロになる。",
+      "summary_ja": "FP32・BF16 の大きな有限入力で二乗和がオーバーフローし、出力と勾配が 0 になる可能性。",
       "label_en": "PyTorch RMSNorm (sum-of-squares overflow)",
-      "summary_en": "FP32/BF16 sum-of-squares overflow yields silent 0.0 output and 0.0 gradient.",
+      "summary_en": "Sum-of-squares overflow on large finite FP32/BF16 inputs can yield silent zero outputs and gradients.",
       "severity": "critical"
     },
     "PyTorch Wishart rsample（特異性フラグ反転と逆伝播クラッシュ）": {
       "section": "norm_opt",
       "label_ja": "PyTorch `Wishart.rsample`（特異性フラグ反転・逆伝播クラッシュ）",
-      "summary_ja": "`is_singular = self.support.check(sample)` の真偽反転により正常サンプルを再抽選し、`has_rsample=True` なのに逆伝播が常時 `RuntimeError` でクラッシュする。",
+      "summary_ja": "特異性チェックの真偽反転により正常サンプルが再抽選され、逆伝播が例外終了する可能性。",
       "label_en": "PyTorch `Wishart.rsample` (inverted flag & backward crash)",
-      "summary_en": "`is_singular = support.check(sample)` inverts validity and mutates the mask in-place, crashing every `rsample().backward()`.",
+      "summary_en": "Inverted validity check in `rsample()` may resample valid draws and raise `RuntimeError` on backward.",
       "severity": "critical"
     },
     "PyTorch clip_grad_norm_（共有勾配の√2水増しと二重縮小）": {
       "section": "norm_opt",
       "label_ja": "PyTorch `clip_grad_norm_`（共有勾配の√2水増し・二重縮小）",
-      "summary_ja": "共有 `.grad` を含むリストで総ノルムが √2 倍に水増しされ、CPU ではクリップ係数が2回掛かる（二乗縮小）。",
+      "summary_ja": "共有 `.grad` を含むリストで総ノルムが √2 倍になり、CPU で縮小係数が 2 回掛かる可能性。",
       "label_en": "PyTorch `clip_grad_norm_` (tied-grad sqrt(2) inflation & double scaling)",
-      "summary_en": "Shared `.grad` listed twice inflates total norm by sqrt(2) and applies the clip factor twice on CPU.",
+      "summary_en": "Shared `.grad` tensors may inflate the norm by sqrt(2) and apply clipping twice on CPU.",
       "severity": "critical"
     },
     "QLoRA： Efficient Finetuning of Quantized LLMs": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "§3 の NF4 定義式で端点発散が生じ得て、印刷表でも等占有・MSE 最適性が成り立たない可能性。",
+      "summary_en": "Eq. (4) appears singular at `i=0`, and the printed NF4 table may not satisfy equal-occupancy or MSE optimality."
     },
     "Qwen Technical Report": {
       "section": "cache_gen",
       "label_ja": "Qwen",
-      "summary_ja": "キャッシュに2トークン追加すると後の値が前の出力に混ざる。",
+      "summary_ja": "明示マスクなしでキャッシュへ複数トークン追加すると、未来トークンが混ざる可能性。",
       "label_en": "Qwen",
-      "summary_en": "Appending two tokens to the cache lets a later value leak into an earlier output.",
+      "summary_en": "Appending multiple tokens to the cache without an explicit causal mask may leak later tokens.",
       "severity": "high"
     },
     "Qwen2 Technical Report": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "Table 13 の GPT-3.5-Turbo-1106 平均（3.16）が、同列 10 言語スコアの平均（3.263）と異なる可能性。",
+      "summary_en": "Table 13 printed average (3.16) for GPT-3.5-Turbo-1106 appears inconsistent with its 10 language scores (3.263)."
     },
     "Qwen2.5-Math Technical Report： Toward Mathematical Expert Model via Self-Improvement": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "Table の 7B-Instruct CoT 平均（62.9）が 7 項目平均（63.29）と異なり、本文とも 0.1 ずれる可能性。",
+      "summary_en": "Table CoT average (62.9) appears to differ from its 7 benchmark cells (63.29), with a 0.1 abstract mismatch."
     },
     "REINFORCE++： Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "付録 A Step 3 の途中等式が N=2 等で発散し得る可能性（定理の結論自体は別途成立し得る）。",
+      "summary_en": "Intermediate equalities in Appendix A Step 3 may diverge for small N (even if the main conclusion holds)."
     },
     "RULER： What's the Real Context Size of Your Long-Context Language Models？": {
       "section": "bench",
       "label_ja": "RULER",
-      "summary_ja": "一部の頻度課題は単語を数えずに位置だけで解ける。",
+      "summary_ja": "一部の頻度課題が、単語を数えずに位置情報だけで解けてしまう可能性。",
       "label_en": "RULER",
-      "summary_en": "Some frequency tasks can be solved from position alone, without counting words.",
+      "summary_en": "Some frequency tasks may be solvable from position patterns alone without counting words.",
       "severity": "high"
     },
     "Representation Learning with Contrastive Predictive Coding": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "v1 付録 A.1 の点毎不等式 `p(x|c) >= p(x)` は一般には成り立たない可能性（後版で修正済）。",
+      "summary_en": "v1 Appendix A.1 pointwise inequality `p(x|c) >= p(x)` may not hold generally (addressed in later versions)."
     },
     "RoFormer： Enhanced Transformer with Rotary Position Embedding": {
       "section": "attn_sae",
       "label_ja": "RoFormer / RoPE",
-      "summary_ja": "保存重みが一致しても再読込で回転周波数が変わる。",
+      "summary_ja": "BF16 保存・再読込の過程で、非永続 `inv_freq` の精度が変わり回転周波数がずれる可能性。",
       "label_en": "RoFormer / RoPE",
-      "summary_en": "Rotary frequencies change on reload even though the saved weights match.",
+      "summary_en": "BF16 save/reload may alter non-persistent `inv_freq` dtype and shift rotary frequencies.",
       "severity": "medium"
     },
     "Robust Speech Recognition via Large-Scale Weak Supervision": {
       "section": "cache_gen",
       "label_ja": "Whisper",
-      "summary_ja": "キャッシュ追加時に参照する三角マスクの位置がずれる。",
+      "summary_ja": "キャッシュ追加時に `q_len < k_len` となると、参照する三角マスクの位置がずれる可能性。",
       "label_en": "Whisper",
-      "summary_en": "The triangular mask is misaligned when appending to a cache.",
+      "summary_en": "When `q_len < k_len` during cached decoding, the triangular causal mask offset may misalign.",
       "severity": "high"
     },
     "Root Mean Square Layer Normalization": {
       "section": "norm_opt",
       "label_ja": "RMSNorm",
-      "summary_ja": "固定のεがあると小振幅入力でスケール不変性が崩れる。",
+      "summary_ja": "固定の `ε > 0` があるため、微小振幅の入力ではスケール不変性が成り立たない場合があり得る。",
       "label_en": "RMSNorm",
-      "summary_en": "A fixed ε breaks scale invariance for small-amplitude inputs.",
+      "summary_en": "With a fixed `ε > 0`, strict scale invariance may not hold for small-amplitude inputs.",
       "severity": "medium"
     },
     "SAELens JumpReLU（論文のReLU前活性化の欠落）": {
       "section": "attn_sae",
       "label_ja": "SAELens JumpReLU（論文のReLU前活性化の欠落）",
-      "summary_ja": "`JumpReLU` / `Step` の前に論文 Appendix J の `relu(...)` がなく、負の前活性化で閾値勾配がゼロになる。",
+      "summary_ja": "論文 Appendix J の `relu(...)` が省かれており、負の前活性化で閾値勾配が 0 になる可能性。",
       "label_en": "SAELens JumpReLU (missing pre-ReLU)",
-      "summary_en": "SAELens omits the paper's `relu(...)` before JumpReLU/Step, zeroing threshold gradients at negative pre-activations.",
+      "summary_en": "Omitting Appendix J's `relu(...)` before JumpReLU/Step may zero out threshold gradients at negative inputs.",
       "severity": "high"
     },
     "SciPy orthogonal_procrustes（整数行列での回転反転・スケール崩壊）": {
       "section": "norm_opt",
       "label_ja": "SciPy `orthogonal_procrustes`（整数行列での回転反転）",
-      "summary_ja": "`B.T @ A` を整数型のまま乗算して桁溢れし、`int8` 同一行列 `M` の整列で単位行列 `+I` ではなく反転行列 `-I` と誤スケールを返す。",
+      "summary_ja": "整数行列のまま積を計算して桁溢れし、同一行列の整列で `-I` が返る可能性。",
       "label_en": "SciPy `orthogonal_procrustes` (integer overflow flips rotation to `-I`)",
-      "summary_en": "`(B.T @ conj(A)).T` wraps in integer dtype; aligning `int8` `M` to itself silently returns `R = -I` and wrong scale.",
+      "summary_en": "Integer matrix multiplication may wrap on overflow, returning `-I` when aligning an `int8` matrix to itself.",
       "severity": "critical"
     },
     "SciPy quadratic_assignment（整数行列での桁溢れによる誤割当）": {
       "section": "norm_opt",
       "label_ja": "SciPy `quadratic_assignment`（整数行列での桁溢れ誤割当）",
-      "summary_ja": "目的関数 `A * B[perm][:, perm]` を整数型のまま積算して桁溢れし、3×3 `uint8` で最適値 `5000` に対し誤割当・誤コスト `1216` を返す（7×7ランダム200問中200問で劣化）。",
+      "summary_ja": "整数型のまま目的関数を積算して桁溢れし、劣化した割当を返す可能性。",
       "label_en": "SciPy `quadratic_assignment` (integer wraparound suboptimal assignment)",
-      "summary_en": "`A * B[perm][:, perm]` wraps in integer dtype; 3x3 `uint8` returns wrong perm (`fun=1216` vs optimal `5000`), degrading 200/200 random 7x7 problems.",
+      "summary_en": "Integer objective accumulation may wrap on overflow, returning suboptimal assignments on `uint8` inputs.",
       "severity": "critical"
     },
     "Score-Based Generative Modeling through Stochastic Differential Equations": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "付録 F の SMLD 記述で `s_θ` の推定符号が `+z/σ_i` となっており、直前の損失と逆符号の可能性。",
+      "summary_en": "Appendix F describes `s_θ` as estimating `+z/σ_i`, which appears opposite in sign to the preceding loss."
     },
     "SimPER： A Minimalist Approach to Preference Alignment without Hyperparameters": {
-      "severity": "critical"
+      "severity": "critical",
+      "summary_ja": "損失が線形であるため、TV 距離の近似最小化を述べる Theorem 3.1 に反例が生じ得る可能性。",
+      "summary_en": "Because `L_SimPER` is linear, Theorem 3.1's TV-distance minimization claim may admit counterexamples."
     },
     "Simple and Effective Masked Diffusion Language Models": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "v1 §6 の CTMC レート行列で符号や `1/α_t` 係数が不足し、Eq.(2) と一致しない可能性（後版で修正済）。",
+      "summary_en": "v1 Sec. 6 CTMC rate matrix appears to omit `1/α_t` and invert signs vs Eq. (2) (fixed in later versions)."
     },
     "SimpleQA（openai simple-evalsの判定反転）": {
       "section": "bench",
       "label_ja": "SimpleQA（openai simple-evalsの判定反転）",
-      "summary_ja": "文字正規表現が単語応答に誤一致し `CORRECT` と `NOT_ATTEMPTED` が反転する。",
+      "summary_ja": "採点用正規表現が単語内の文字に誤一致し、`CORRECT` と `NOT_ATTEMPTED` が入れ替わる可能性。",
       "label_en": "SimpleQA (`openai/simple-evals` regex inversion)",
-      "summary_en": "Regex `re.search(r'(A|B|C)', ...)` grabs letters inside words, inverting `CORRECT` and `NOT_ATTEMPTED`.",
+      "summary_en": "Grader regex `re.search(r'(A|B|C)', ...)` may match letters inside words, inverting grade labels.",
       "severity": "critical"
     },
     "Spectral Normalization for Generative Adversarial Networks": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "2D リシェイプによる正規化では、畳み込み作用素の真のスペクトルノルムを過小評価し得る（既知の議論）。",
+      "summary_en": "Reshaped 2D spectral norm can underestimate the true convolutional operator norm (known limitation)."
     },
     "StaticSlidingWindowLayer（crop後のKVキャッシュ破損）": {
       "section": "cache_gen",
       "label_ja": "StaticSlidingWindowLayer（crop後のKVキャッシュ破損）",
-      "summary_ja": "満杯後の `crop()` でテンソル版 `cumulative_length` が古いまま残る。",
+      "summary_ja": "窓が満杯になった後の `crop()` で `cumulative_length` が更新されず、KV スロットがずれる可能性。",
       "label_en": "StaticSlidingWindowLayer (KV corruption after `crop()`)",
-      "summary_en": "Rolling `StaticSlidingWindowLayer` fails to update tensor `cumulative_length`, corrupting KV slots after `crop()`.",
+      "summary_en": "After the window fills, `crop()` may leave tensor `cumulative_length` stale and corrupt KV slots.",
       "severity": "critical"
     },
     "Stay on topic with Classifier-Free Guidance": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "逐次正規化定数が前置トークンに依存するため、トークン列向け Eq.(6) が厳密には成り立たない可能性。",
+      "summary_en": "Prefix-dependent per-step normalization may prevent token-level CFG Eq. (6) from holding exactly."
     },
     "Switch Transformers： Scaling to Trillion Parameter Models with Simple and Efficient Sparsity": {
       "section": "moe_rl",
       "label_ja": "Switch Transformers",
-      "summary_ja": "均等配分より小さい損失。",
+      "summary_ja": "均等配分（`L = 1`）より低い補助損失を取る非均等配分が存在し得る性質。",
       "label_en": "Switch Transformers",
-      "summary_en": "An uneven allocation attains a lower auxiliary loss than a uniform one.",
+      "summary_en": "Uneven routing allocations can achieve lower Switch auxiliary loss than uniform routing (`L = 1`).",
       "severity": "high"
     },
     "SynthID Text Watermark（Assisted Decodingでの透かし崩壊）": {
       "section": "cache_gen",
-      "label_ja": "SynthID Text Watermark（Assisted Decodingでの透かし崩壊）",
-      "summary_ja": "棄却ドラフトが透かし履歴を汚染する（#50051）。",
+      "label_ja": "SynthID Text Watermark（Assisted Decoding での透かし履歴）",
+      "summary_ja": "棄却されたドラフトトークンが透かし状態履歴を進めてしまう可能性（#50051）。",
       "label_en": "SynthID Text Watermark (assisted decoding corruption)",
-      "summary_en": "Rejected drafts advance stateful SynthID n-gram history (#50051).",
+      "summary_en": "Rejected speculative draft tokens may advance SynthID's stateful n-gram history (#50051).",
       "severity": "high"
     },
     "The Llama 3 Herd of Models": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "Table 5 の Faulty GPU 割合（30.1%）が `148/419 = 35.3%` と異なり、合計も 94.9% になる可能性。",
+      "summary_en": "Table 5 Faulty GPU share (30.1%) appears inconsistent with `148/419` (35.3%), leaving column sum at 94.9%."
     },
     "Top-H Decoding： Adapting the Creativity and Coherence with Bounded Entropy in Text Generation": {
       "section": "cache_gen",
       "label_ja": "Top-H Decoding： Adapting the Creativity and Coherence with Bounded Entropy in Text Generation",
-      "summary_ja": "論文・公式コード・HF が3通りに不一致（約4.8倍の質量差・OOBクラッシュ）。",
+      "summary_ja": "論文・公式実装・HF 実装の間でアルゴリズム挙動が 3 通りに食い違う可能性。",
       "label_en": "Top-H Decoding (3-way paper/repo/HF mismatch)",
-      "summary_en": "Paper, official repo, and HF implement 3 distinct algorithms (~4.8x mass gap on uniform-1000; OOB crash at `coef=1.0`).",
+      "summary_en": "Paper pseudocode, official repo, and Transformers implementation appear to diverge in three ways.",
       "severity": "high"
     },
     "Training Compute-Optimal Large Language Models": {
-      "severity": "medium"
+      "severity": "medium",
+      "summary_ja": "Table A3 の 175B 行 FLOPs（`1.26e+24`）が、同行トークン数からの `6ND`（`1.26e+25`）と 1 桁異なる可能性。",
+      "summary_en": "Table A3 175B row FLOPs (`1.26e+24`) appears 10x lower than `6ND` (`1.26e+25`) from its printed token count."
     },
     "Transformers Assisted Decoding（mm_token_type_ids未拡張）": {
       "section": "cache_gen",
       "label_ja": "Transformers Assisted Decoding（mm_token_type_ids未拡張）",
-      "summary_ja": "assisted decoding で `mm_token_type_ids` が未拡張のまま渡され形状不一致になる。",
+      "summary_ja": "assisted decoding で `mm_token_type_ids` が拡張されず、形状不一致が起きる可能性。",
       "label_en": "Transformers Assisted Decoding (`mm_token_type_ids` unextended)",
-      "summary_en": "`_prepare_token_type_ids` omits `mm_token_type_ids` / `moe_mm_token_type_ids` in assisted decoding.",
+      "summary_en": "`_prepare_token_type_ids` may omit `mm_token_type_ids`, causing shape mismatches in assisted decoding.",
       "severity": "high"
     },
     "Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）": {
       "section": "cache_gen",
       "label_ja": "Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）",
-      "summary_ja": "Prompt Lookupの偽ロジットによる候補禁止（未報告）と、ブロック途中の `stop_strings` 無視（#48039）。",
+      "summary_ja": "Prompt Lookup の擬似ロジット処理やブロック途中の `stop_strings` 見落としが起きる可能性（#48039）。",
       "label_en": "Transformers Assisted Decoding (`stop_strings` & Prompt Lookup)",
-      "summary_en": "Prompt Lookup runs warpers on fake uniform logits (unreported) and mid-block `stop_strings` are ignored (#48039).",
+      "summary_en": "Prompt Lookup fake logits and mid-block `stop_strings` handling may diverge from plain decoding (#48039).",
       "severity": "high"
     },
     "Transformers Beam Search（pad_token_id=0のfalsy誤判定）": {
       "section": "cache_gen",
       "label_ja": "Transformers Beam Search（pad_token_id=0のfalsy誤判定）",
-      "summary_ja": "`pad_token_id=0` が falsy 判定され終了済み系列が EOS で埋まる（#50857）。",
+      "summary_ja": "`pad_token_id=0` が偽値判定され、終了済みビームが EOS で埋められる可能性（#50857）。",
       "label_en": "Transformers Beam Search (`pad_token_id=0` falsy)",
-      "summary_en": "`pad_token_id=0` evaluates falsy, filling finished beam rows with EOS (#50857).",
+      "summary_en": "`pad_token_id=0` may evaluate falsy, causing finished beam rows to be padded with EOS (#50857).",
       "severity": "medium"
     },
     "Transformers DynamicSlidingWindowLayer（sliding_window=1での無制限膨張）": {
       "section": "cache_gen",
       "label_ja": "Transformers `DynamicSlidingWindowLayer`（`sliding_window=1` 無制限膨張）",
-      "summary_ja": "`[-self.sliding_window + 1 :]` が `[0:]` となり切り詰めが一切効かず、キャッシュが `1→2→3→4` と膨張してマスク長 `1` と食い違う。",
+      "summary_ja": "`sliding_window=1` のスライスが `[0:]` となり、キャッシュが切り詰められない可能性。",
       "label_en": "Transformers `DynamicSlidingWindowLayer` (`sliding_window=1` unbounded growth)",
-      "summary_en": "`[-self.sliding_window + 1 :]` becomes `[0:]`, never truncating keys/values while `get_mask_sizes()` still reports `kv_length=1`.",
+      "summary_en": "At `sliding_window=1`, slice `[-W+1:]` becomes `[0:]`, potentially failing to truncate cached KV entries.",
       "severity": "medium"
     },
     "Transformers RoPE（head_dim=Noneでのフォールバック欠落）": {
       "section": "attn_sae",
       "label_ja": "Transformers RoPE（`head_dim=None` フォールバック欠落）",
-      "summary_ja": "`dynamic`/`yarn`/`longrope` が `getattr(config, 'head_dim', ...)` で `None` をそのまま受け取り `TypeError` でクラッシュする（`linear`/`llama3` と不一致）。",
+      "summary_ja": "一部 RoPE 計算関数が `head_dim=None` をそのまま受け取り、`TypeError` になる可能性。",
       "label_en": "Transformers RoPE (missing `or` fallback for `head_dim=None`)",
-      "summary_en": "`dynamic`/`yarn`/`longrope` use `getattr(config, 'head_dim', ...)` without `or`, crashing with `TypeError` when `head_dim=None`.",
+      "summary_en": "Several RoPE calculators may accept `head_dim=None` without fallback and raise `TypeError`.",
       "severity": "medium"
     },
     "Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）": {
       "section": "attn_sae",
       "label_ja": "Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）",
-      "summary_ja": "`s_aux` がSDPA経路で警告なしに破棄される。",
+      "summary_ja": "SDPA 経路で `s_aux` 引数が `**kwargs` に吸収され、警告なく無視される可能性。",
       "label_en": "Transformers SDPA Backend (`s_aux` silently dropped)",
-      "summary_en": "SDPA backend silently drops `s_aux` attention sinks via `**kwargs`.",
+      "summary_en": "SDPA backend may silently ignore `s_aux` attention sinks via `**kwargs`.",
       "severity": "high"
     },
     "Transformers StopStringCriteria（トークン内部分一致による早期停止誤爆）": {
       "section": "cache_gen",
       "label_ja": "Transformers `StopStringCriteria`（トークン内部分一致による早期停止誤爆）",
-      "summary_ja": "末尾一致だけでなく最新トークン内部に停止文字列が含まれるだけで即時停止する（`'Unavailable'`＋`['b']` 等で偽陽性停止）。",
+      "summary_ja": "末尾一致でなく最新トークン内部の部分一致でも生成が早期停止する可能性。",
       "label_en": "Transformers `StopStringCriteria` (mid-token substring false stop)",
-      "summary_en": "Missing `i + 1 == overlap` check triggers immediate stop whenever the stop string appears inside a token (not at the end).",
+      "summary_en": "Missing overlap check may trigger early stopping when a stop string occurs inside a token.",
       "severity": "high"
     },
     "Transformers Whole Word Masking（バイトレベルBPEでの全文1語崩壊）": {
       "section": "moe_rl",
-      "label_ja": "Transformers `Whole Word Masking`（バイトレベルBPEでの全文1語崩壊）",
-      "summary_ja": "オフセット隙間のみで単語境界を判定するため、空白を先頭に吸収するバイトレベルBPEでは文全体が1語扱いになり「全マスクか0マスク」に崩壊する。",
+      "label_ja": "Transformers `Whole Word Masking`（バイトレベル BPE の単語境界）",
+      "summary_ja": "オフセット隙間のみで語境界を判定するため、バイトレベル BPE で全文が 1 語扱いになる可能性。",
       "label_en": "Transformers Whole Word Masking (single-word collapse on ByteLevel BPE)",
-      "summary_en": "Offset-gap word boundary check collapses gapless ByteLevel BPE sequences into one word, masking either 0% or 100% of tokens.",
+      "summary_en": "Offset-gap word boundary checks may collapse ByteLevel BPE sequences into one word (0% or 100% masked).",
       "severity": "critical"
     },
     "Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）": {
       "section": "attn_sae",
-      "label_ja": "Transformers YaRN RoPE（ネスト `rope_parameters` の `truncate` 誤参照）",
-      "summary_ja": "層別ネスト `rope_parameters` で親辞書から `truncate` を読んでしまい、層ごとの `truncate=False` が無警告無視され逆周波数が最大40.6%ズレる。",
-      "label_en": "Transformers YaRN RoPE (nested `rope_parameters` `truncate` bug)",
-      "summary_en": "`_compute_yarn_parameters` reads `truncate` from top-level `config.rope_parameters` instead of per-layer dict, shifting frequencies up to 40.6%.",
+      "label_ja": "Transformers YaRN RoPE（ネスト `rope_parameters` の `truncate` 参照先）",
+      "summary_ja": "層別ネスト辞書の `truncate=False` ではなく親辞書を参照し、逆周波数がずれる可能性。",
+      "label_en": "Transformers YaRN RoPE (nested `rope_parameters` `truncate` lookup)",
+      "summary_en": "`_compute_yarn_parameters` may read `truncate` from top-level config rather than per-layer dicts.",
       "severity": "medium"
     },
     "Transformers create_causal_mask（is_causal=Falseでのposition_ids破棄と文書間リーク）": {
       "section": "cache_gen",
       "label_ja": "Transformers `create_causal_mask`（`is_causal=False` での文書間リーク）",
-      "summary_ja": "`is_causal=False` 分岐が `position_ids` 等を `**kwargs` へ無警告破棄し、パック系列で文書境界を越えた注意リークが発生する。",
+      "summary_ja": "`is_causal=False` 経路で `position_ids` が無視され、パック系列で文書間リークが起きる可能性。",
       "label_en": "Transformers `create_causal_mask` (`is_causal=False` cross-doc leak)",
-      "summary_en": "`is_causal=False` drops `position_ids` into `**kwargs`, leaking attention across packed document boundaries.",
+      "summary_en": "`is_causal=False` path may drop `position_ids`, potentially leaking attention across packed documents.",
       "severity": "critical"
     },
     "Transformers token_healing（BOS→PAD未復元）": {
       "section": "cache_gen",
       "label_ja": "Transformers token_healing（BOS→PAD未復元）",
-      "summary_ja": "BOS を PAD に置換したまま復元せず空白も削除する。",
+      "summary_ja": "補完不要な行でも BOS が PAD に置き換わったまま戻らず、空白が落ちる可能性。",
       "label_en": "Transformers `token_healing` (BOS→PAD not restored)",
-      "summary_en": "`heal_tokens` replaces BOS with PAD and never restores it on skipped rows, stripping whitespace silently.",
+      "summary_en": "`heal_tokens` may leave BOS replaced by PAD and strip whitespace on rows needing no healing.",
       "severity": "medium"
     },
     "Tree of Thoughts： Deliberate Problem Solving with Large Language Models": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "Crosswords 結果表の 3 セルが、記載分母（500 / 200 / 20）の整数比率では到達しない可能性。",
+      "summary_en": "Three cells in the Crosswords table appear unattainable as integer counts over the stated denominators."
     },
     "Understanding R1-Zero-Like Training： A Critical Perspective": {
-      "severity": "high"
+      "severity": "high",
+      "summary_ja": "グループ平均ベースラインに自身の報酬が含まれるため、付録 Eq.(6) 期待値に `(1-1/G)` 倍の差が生じ得る。",
+      "summary_en": "Including a sample's own reward in the group mean baseline can scale the Appendix Eq. (6) expectation by `1-1/G`."
     },
     "Universal Speculative Decoding（LM Head置換とID空間混在）": {
       "section": "cache_gen",
       "label_ja": "Universal Speculative Decoding（LM Head置換とID空間混在）",
-      "summary_ja": "剪定済み LM head の置換と `_MapInputEmbedding` のID空間混在で無損失性が崩れる。",
+      "summary_ja": "剪定済み LM Head の置換や ID 空間の混在により、投機デコードの無損失性が崩れる可能性。",
       "label_en": "Universal Speculative Decoding (LM-head permutation & ID mix)",
-      "summary_en": "Pruned LM-head logit permutation breaks speculative losslessness; `_MapInputEmbedding` mixes ID spaces.",
+      "summary_en": "Pruned LM-head permutation and mixed ID spaces may break lossless speculative decoding.",
       "severity": "critical"
     },
     "WizardLM： Empowering Large Pre-Trained Language Models to Follow Complex Instructions": {
       "section": "tables",
       "label_ja": "WizardLM： Empowering Large Pre-Trained Language Models to Follow Complex Instructions",
-      "summary_ja": "greedy 指定下で小数第2位の GSM8K 30値中 24値が `k/1319` で表現不能。",
+      "summary_ja": "greedy 設定下で小数第 2 位の GSM8K 記載値 30 件中 24 件が、`k/1319` と一致しない可能性。",
       "label_en": "WizardLM (GSM8K GRIM test)",
-      "summary_en": "24 of 30 two-decimal GSM8K scores fail the GRIM test for `k/1319` under stated greedy decoding.",
+      "summary_en": "Under stated greedy decoding, 24 of 30 two-decimal GSM8K scores appear inconsistent with `k/1319`.",
       "severity": "high"
     },
     "bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）": {
       "section": "norm_opt",
       "label_ja": "bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）",
-      "summary_ja": "`OPTIMIZER_ID == 2` の誤記でLionとAdagradの重み減衰が入れ替わる。",
+      "summary_ja": "`OPTIMIZER_ID == 2` の分岐条件により、Lion と Adagrad の重み減衰が入れ替わる可能性（関連 #1992）。",
       "label_en": "bitsandbytes Triton 8-bit Optimizer (Lion/Adagrad decay swap)",
-      "summary_en": "`OPTIMIZER_ID == 2` swaps Lion and Adagrad weight decay modes in the Triton 8-bit kernel (related #1992).",
+      "summary_en": "`OPTIMIZER_ID == 2` check may swap Lion and Adagrad weight-decay modes in the Triton kernel (related #1992).",
       "severity": "critical"
     },
     "verl（rollout_rs K1棄却サンプリングの境界反転）": {
       "section": "moe_rl",
       "label_ja": "verl（rollout_rs K1棄却サンプリングの境界反転）",
-      "summary_ja": "`token_k1 = -log_ratio` を `[log(lower), log(upper)]` と直接比較するため、非対称な比の閾値が逆数側へ反転する。",
+      "summary_ja": "`-log_ratio` をそのまま閾値比較するため、非対称な棄却境界が逆数側へ反転する可能性。",
       "label_en": "verl (`rollout_rs` K1 inverted bounds)",
-      "summary_en": "`-log_ratio` is compared directly against `[log(lower), log(upper)]`, inverting asymmetric ratio thresholds (including doc example `0.6_1.4`).",
+      "summary_en": "Comparing `-log_ratio` directly to `[log(lower), log(upper)]` may invert asymmetric rejection bounds.",
       "severity": "critical"
     }
   }

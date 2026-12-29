@@ -1,5 +1,8 @@
 # GLM-4V・GLM-46V（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **動画プレースホルダーに `image_token_id` を使う一方、ビーム拡張は `video_token_id` を数えるため特徴が全脱落する。**
 
 [既報 #49274](https://github.com/huggingface/transformers/issues/49274) · [関連 PR #52199](https://github.com/huggingface/transformers/pull/52199) · [一覧](../README.md)

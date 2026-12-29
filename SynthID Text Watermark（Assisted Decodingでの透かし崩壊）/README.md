@@ -1,5 +1,8 @@
 # SynthID Text Watermark（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **assisted decoding の棄却ドラフトが状態付き透かし履歴を汚染し、生成出力と一致しない n-gram 文脈へずれる。**
 
 [既報 #50051](https://github.com/huggingface/transformers/issues/50051) · [一覧](../README.md)

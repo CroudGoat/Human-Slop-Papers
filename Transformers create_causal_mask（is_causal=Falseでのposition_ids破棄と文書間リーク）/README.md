@@ -1,5 +1,8 @@
 # Transformers create_causal_mask（is_causal=Falseでのposition_ids破棄と文書間リーク）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`is_causal=False` 分岐が `position_ids` 等を `**kwargs` へ無警告破棄し、パック系列で文書境界を越えた注意リークが発生する。**
 
 [実装の参照元](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/masking_utils.py#L944) · [一覧](../README.md)

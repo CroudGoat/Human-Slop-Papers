@@ -1,5 +1,8 @@
 # SimpleQA（openai/simple-evals）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **採点正規表現 `re.search(r"(A|B|C)", ...)` が単語応答の文字に誤一致し、判定が反転する。**
 
 [対象コード](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py#L125-L126) · [一覧](../README.md)

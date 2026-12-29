@@ -1,5 +1,8 @@
 # Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **平均が均等でも各回は偏る。**
 
 [原資料の参照元](https://arxiv.org/abs/2408.15664) · [一覧](../README.md)

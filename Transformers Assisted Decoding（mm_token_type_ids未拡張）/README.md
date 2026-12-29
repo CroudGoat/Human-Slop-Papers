@@ -1,5 +1,8 @@
 # Transformers Assisted Decoding（`mm_token_type_ids` 未拡張）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`_prepare_token_type_ids()` が `mm_token_type_ids` と `moe_mm_token_type_ids` を拡張せず、マルチモーダル assisted decoding で形状不一致が起きる。**
 
 [参照実装](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/candidate_generator.py#L1744) · [一覧](../README.md)

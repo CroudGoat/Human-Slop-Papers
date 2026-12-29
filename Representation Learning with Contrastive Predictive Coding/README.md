@@ -1,5 +1,8 @@
 # Representation Learning with Contrastive Predictive Coding
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **v1付録A.1の根拠文「p(x_{t+k}|c_t) >= p(x_{t+k})（x_{t+k} と c_t を同時分布からサンプルするとき）」は点毎に偽であり、正の確率の事象で反例が生じる。**
 
 [原論文](https://arxiv.org/abs/1807.03748) · [一覧](../README.md)

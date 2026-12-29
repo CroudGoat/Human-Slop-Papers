@@ -1,5 +1,8 @@
 # QLoRA: Efficient Finetuning of Quantized LLMs
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **§3 の NF4 定義式は `i=0` で `Q_X(0) = -∞` となり、さらに印刷された NF4 表では等占有ビン性（6.20 倍差）と情報理論的（MSE）最適性も成り立たない。**
 
 [原論文](https://arxiv.org/abs/2305.14314) · [QLoRA Issue #94](https://github.com/artidoro/qlora/issues/94) · [Yoshida (2023)](https://arxiv.org/abs/2306.06965) · [一覧](../README.md)

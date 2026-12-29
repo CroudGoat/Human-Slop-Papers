@@ -1,5 +1,8 @@
 # PyTorch Wishart rsample（特異性フラグ反転と逆伝播クラッシュ）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`is_singular = self.support.check(sample)` の真偽反転により正常サンプルを再抽選し、`has_rsample=True` なのに逆伝播が常時 `RuntimeError` でクラッシュする。**
 
 [実装の参照元](https://docs.pytorch.org/docs/stable/distributions.html#wishart) · [一覧](../README.md)

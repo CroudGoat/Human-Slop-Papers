@@ -1,5 +1,8 @@
 # Transformers token_healing（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`heal_tokens` が BOS を PAD に置換したまま復元せず、空白も無警告で削除する。**
 
 [参照実装](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/utils.py#L3038-L3120) · [一覧](../README.md)

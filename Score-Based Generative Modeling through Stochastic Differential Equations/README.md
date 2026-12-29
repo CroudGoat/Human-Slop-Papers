@@ -1,5 +1,8 @@
 # Score-Based Generative Modeling through Stochastic Differential Equations
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **Appendix F「Ancestral sampling for SMLD models」は `s_θ(x_i, i)` が `+z / σ_i` を推定すると記述しているが、直前の自身の損失関数と真の事後平均が要求する符号は `-z / σ_i` である。**
 
 [原論文](https://arxiv.org/abs/2011.13456) · [一覧](../README.md)

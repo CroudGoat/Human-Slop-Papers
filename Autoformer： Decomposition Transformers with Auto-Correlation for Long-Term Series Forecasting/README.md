@@ -1,5 +1,8 @@
 # Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **訓練中の遅延選択は同じバッチの他の系列に依存する。**
 
 [既報の参照元](https://arxiv.org/abs/2106.13008) · [一覧](../README.md)

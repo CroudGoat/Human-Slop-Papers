@@ -1,5 +1,8 @@
 # LiveCodeBench
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`if i in g: pass` の部分文字列判定で正答が脱落し、分母縮小で pass@1 が水増しされる。**
 
 [既報 #158](https://github.com/LiveCodeBench/LiveCodeBench/issues/158) · [既報 #187](https://github.com/LiveCodeBench/LiveCodeBench/issues/187) · [一覧](../README.md)

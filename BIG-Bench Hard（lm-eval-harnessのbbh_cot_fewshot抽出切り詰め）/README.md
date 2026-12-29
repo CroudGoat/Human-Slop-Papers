@@ -1,5 +1,8 @@
 # BIG-Bench Hard（lm-evaluation-harness）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`bbh_cot_fewshot` の抽出正規表現が末尾1文字を要求し、正しい応答を切り詰めて 0 点にする。**
 
 [関連 #4720](https://github.com/EleutherAI/lm-evaluation-harness/issues/4720) · [一覧](../README.md)

@@ -1,5 +1,8 @@
 # EvalPlus
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`exact_match = exact_match or True` の恒真式により、`Mbpp/164` は常に合格する。**
 
 [対象コード](https://github.com/evalplus/evalplus/blob/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e/evalplus/eval/__init__.py#L162-L165) · [一覧](../README.md)

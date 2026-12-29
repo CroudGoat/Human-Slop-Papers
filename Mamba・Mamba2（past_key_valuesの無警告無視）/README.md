@@ -1,5 +1,8 @@
 # Mamba・Mamba2（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **旧引数名 `past_key_values=` を警告ゼロで無視し、ステートレスに生成する。**
 
 [参照実装](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/mamba2/modeling_mamba2.py) · [一覧](../README.md)

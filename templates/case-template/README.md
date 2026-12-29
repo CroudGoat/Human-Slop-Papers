@@ -1,6 +1,9 @@
 # Example Paper or Operator Title
 
-**One-sentence summary of the verified counterexample or boundary condition.**
+> [!WARNING]
+> **AI-generated / not human-reviewed (not a definitive claim):** Treat this write-up, interpretation, and reproducer as a candidate lead to verify against the primary source.
+
+**One-sentence summary of the candidate discrepancy or boundary condition.**
 
 [Source reference](https://arxiv.org/abs/0000.00000) · [Index (EN)](../../README.en.md) · [Index (JA)](../../README.md)
 

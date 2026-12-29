@@ -1,5 +1,8 @@
 # AFMoE・GPT-OSS（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`mask_kwargs` が `position_ids` を渡さず、パック系列で文書境界を越えて注意が漏れる。**
 
 [関連 #51072](https://github.com/huggingface/transformers/issues/51072) · [一覧](../README.md)

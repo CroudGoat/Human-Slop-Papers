@@ -1,5 +1,8 @@
 # HuggingFace's Transformers: State-of-the-art Natural Language Processing
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **左パディングが生成制約でEOS禁止として働く。**
 
 [実装の境界条件の参照元](https://arxiv.org/abs/1910.03771) · [一覧](../README.md)

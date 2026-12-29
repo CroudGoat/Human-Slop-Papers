@@ -1,5 +1,8 @@
 # PEFT DoRA（`lora_dropout` 併用時のベース経路二重計算）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **訓練時に `lora_dropout > 0` を指定すると、DoRA が `base_layer(x_drop)` を再計算しつつ未ドロップの `base_layer(x)` を加算する。**
 
 [参照実装](https://github.com/huggingface/peft/blob/ffbece50fa9bb146853a28e92e5cc4cb9f4a31af/src/peft/tuners/lora/variants.py#L241-L247) · [関連 #4381](https://github.com/huggingface/peft/issues/4381) · [一覧](../README.md)

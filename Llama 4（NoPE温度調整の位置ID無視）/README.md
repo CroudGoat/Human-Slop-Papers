@@ -1,5 +1,8 @@
 # Llama 4（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **NoPEの `attn_temperature_tuning` が `position_ids` を無視し、左パディング時にスケールがずれる。**
 
 [参照実装](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/llama4/modeling_llama4.py#L360-L367) · [一覧](../README.md)

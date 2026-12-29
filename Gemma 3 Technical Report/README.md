@@ -1,5 +1,8 @@
 # Gemma 3 Technical Report
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **Table 6（p.5）と Table 18（p.22）は同じ4モデルの LiveCodeBench と HiddenMath で全モデル分の数値が食い違い、MATH と GMMLU-Lite だけが桁毎に一致する。**
 
 [原論文](https://arxiv.org/abs/2503.19786) · [一覧](../README.md)

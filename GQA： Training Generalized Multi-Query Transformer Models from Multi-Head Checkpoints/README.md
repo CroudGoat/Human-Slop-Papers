@@ -1,5 +1,8 @@
 # GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **機能が同じ2つのモデルでも、鍵の平均化後に出力が変わる。**
 
 [数式の参照元](https://arxiv.org/abs/2305.13245) · [一覧](../README.md)

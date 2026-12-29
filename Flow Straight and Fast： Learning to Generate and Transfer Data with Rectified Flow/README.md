@@ -1,5 +1,8 @@
 # Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **Theorem 3.4 証明中の式 `diff` は左辺の2乗が脱落しており、`E‖X_1 - X_0‖ - E‖Z_1 - Z_0‖ = S(Z) + V((X_0, X_1))` は成り立たない。**
 
 [原論文](https://arxiv.org/abs/2209.03003) · [一覧](../README.md)

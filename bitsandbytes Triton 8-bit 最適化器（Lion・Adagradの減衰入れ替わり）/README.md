@@ -1,5 +1,8 @@
 # bitsandbytes Triton 8-bit 最適化器
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`OPTIMIZER_ID == 2` の誤記により、LionとAdagradの重み減衰が入れ替わる。**
 
 [対象コード](https://github.com/bitsandbytes-foundation/bitsandbytes/blob/43bbf8bdef94f0120dba1a7180fd4baa9e077f04/bitsandbytes/backends/triton/kernels_optim.py#L948-L953) · [CUDA参照](https://github.com/bitsandbytes-foundation/bitsandbytes/blob/43bbf8bdef94f0120dba1a7180fd4baa9e077f04/csrc/kernels.cu#L1216-L1225) · [関連 #1992](https://github.com/bitsandbytes-foundation/bitsandbytes/issues/1992) · [一覧](../README.md)

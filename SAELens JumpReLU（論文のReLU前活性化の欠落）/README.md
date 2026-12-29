@@ -1,5 +1,8 @@
 # SAELens JumpReLU（論文の ReLU 前活性化の欠落）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`JumpReLU` / `Step` の前に論文 Appendix J の `relu(...)` がなく、負の前活性化で閾値勾配がゼロになる。**
 
 [参照実装](https://github.com/decoderesearch/SAELens/blob/1e3e13f59bdc834c1ebfe46b1d5f674af675c04e/sae_lens/saes/jumprelu_sae.py#L316-L332) · [原論文](https://arxiv.org/abs/2407.14435) · [一覧](../README.md)

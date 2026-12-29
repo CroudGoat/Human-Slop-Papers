@@ -57,11 +57,33 @@ CATEGORY_DEFAULT_SECTION = {
 }
 
 STATUS_JA = {
-    "unreported": "未報告",
-    "upstream-reported": "既報",
-    "upstream-fixed": "修正済",
+    "unreported": "未確認（未報告候補）",
+    "upstream-reported": "既報・関連Issueあり",
+    "upstream-fixed": "後版で修正済",
     "mathematical-property": "数理的性質",
-    "known-limitation": "既知制約",
+    "known-limitation": "既知の制約",
+}
+
+STATUS_EN = {
+    "unreported": "unconfirmed / unreported candidate",
+    "upstream-reported": "related upstream issue",
+    "upstream-fixed": "fixed in later version",
+    "mathematical-property": "mathematical property",
+    "known-limitation": "known limitation",
+}
+
+VERDICT_DISPLAY_JA = {
+    "impl-mismatch-proven": "実装仕様の相違候補",
+    "benchmark-bug-proven": "採点・表の相違候補",
+    "counterexample-proven": "数式・証明の反例候補",
+    "numeric-boundary-proven": "数値境界の挙動候補",
+}
+
+VERDICT_DISPLAY_EN = {
+    "impl-mismatch-proven": "candidate impl mismatch",
+    "benchmark-bug-proven": "candidate bench/table mismatch",
+    "counterexample-proven": "candidate counterexample",
+    "numeric-boundary-proven": "candidate numeric boundary",
 }
 
 SEVERITY_LEVELS = ("critical", "high", "medium", "low")
@@ -193,61 +215,57 @@ def esc_cell(text: str) -> str:
 
 def render_stats_block(counts: dict, lang: str) -> str:
     c = counts
+    sev = c["severities"]
+    stdlib_total = c["repros"]["stdlib"] + c["repros"]["root-stdlib"]
     if lang == "ja":
-        sev = c["severities"]
         lines = [
             "| 項目 | 件数・内訳 |",
             "|---|---|",
-            "| 作成・確認状況 | **AI による自動作成のみ（人間によるレビュー・目視チェック未実施）** |",
-            f"| 総ケース数 | **{c['total']}**（`implementation`: {c['cats']['implementation']} / `benchmark`: {c['cats']['benchmark']} / `math`: {c['cats']['math']} / `numerics`: {c['cats']['numerics']}） |",
-            f"| 重要度内訳 (`severity`) | **`Critical`**: **{sev['critical']}** / `High`: **{sev['high']}** / `Medium`: **{sev['medium']}** / `Low`: **{sev['low']}** |",
-            f"| 判定内訳 (`verdict.result`) | `impl-mismatch-proven`: {c['verdicts']['impl-mismatch-proven']} / `benchmark-bug-proven`: {c['verdicts']['benchmark-bug-proven']} / `counterexample-proven`: {c['verdicts']['counterexample-proven']} / `numeric-boundary-proven`: {c['verdicts']['numeric-boundary-proven']} |",
-            f"| 形式検証ステータス | `lean4-verified`: **{c['formal_status']['lean4-verified']}** / `empirical-only`: {c['formal_status']['empirical-only']} |",
-            f"| 形式検証ファイル | Lean 4: **{c['lean_files']}** ファイル（ケース連携 {c['linked_lean']}） / Rocq・Coq: **{c['rocq_files']}** ファイル（ケース連携 {c['linked_rocq']}） / Z3 SMT: **{c['z3_topics']}** テーマ・**{c['z3_checks']}** 検査（ケース連携 {c['z3_cases']}） |",
-            f"| 再現種別 (`repro.kind`) | `external-data`: {c['repros']['external-data']} / `stdlib`: {c['repros']['stdlib']} / `torch-cpu`: {c['repros']['torch-cpu']} / `root-stdlib`: {c['repros']['root-stdlib']} |",
-            f"| 上流状況 (`status`) | `upstream-reported`: {c['statuses']['upstream-reported']} / `unreported`: {c['statuses']['unreported']} / `mathematical-property`: {c['statuses']['mathematical-property']} / `known-limitation`: {c['statuses']['known-limitation']} / `upstream-fixed`: {c['statuses']['upstream-fixed']} |",
-            f"| 独立追試ログ ([`replications/`](replications/README.md)) | **{c['replications_total']} 件**（対象 {c['replicated_cases']} ケース：`reproduced`: {c['rep_outcomes']['reproduced']} / `partial`: {c['rep_outcomes']['partial']} / `not-reproduced`: {c['rep_outcomes']['not-reproduced']} / `upstream-fixed`: {c['rep_outcomes']['upstream-fixed']}） |",
+            "| 作成・確認状況 | **AI による自動作成のみ（人間によるレビュー・確認は未実施）** |",
+            f"| 確認候補の件数 | **{c['total']} 件**（実装 {c['cats']['implementation']} / ベンチマーク・表 {c['cats']['benchmark']} / 数式・証明 {c['cats']['math']} / 数値計算 {c['cats']['numerics']}） |",
+            f"| AI 仮影響度（参考目安） | **`Critical`**: **{sev['critical']}** / `High`: **{sev['high']}** / `Medium`: **{sev['medium']}** / `Low`: **{sev['low']}** |",
+            f"| 機械チェック済み証明 | Lean 4 連携 **{c['formal_status']['lean4-verified']}** 件 / 再現スクリプト中心 {c['formal_status']['empirical-only']} 件（Lean 4: {c['lean_files']} ファイル・Rocq: {c['rocq_files']} ファイル・Z3: {c['z3_topics']} テーマ {c['z3_checks']} 検査） |",
+            f"| 再現環境の分類 | Python 標準ライブラリのみ {stdlib_total} / PyTorch CPU {c['repros']['torch-cpu']} / 外部パッケージ・データ要 {c['repros']['external-data']} |",
+            f"| 上流の確認状況 | 関連 Issue あり {c['statuses']['upstream-reported']} / 未確認（未報告候補） {c['statuses']['unreported']} / 数理的性質 {c['statuses']['mathematical-property']} / 既知の制約 {c['statuses']['known-limitation']} / 後版で修正済 {c['statuses']['upstream-fixed']} |",
+            f"| 独立追試ログ ([`replications/`](replications/README.md)) | **{c['replications_total']} 件**（{c['replicated_cases']} ケース：再現 {c['rep_outcomes']['reproduced']} / 一部再現 {c['rep_outcomes']['partial']} / 非再現 {c['rep_outcomes']['not-reproduced']} / 修正済 {c['rep_outcomes']['upstream-fixed']}） |",
             "",
             "<details>",
-            "<summary>重要度ランク基準（AI による自動分類・人手チェック未実施）</summary>",
+            "<summary>AI 仮影響度ランクの目安（人手未確認・断定ではありません）</summary>",
             "",
-            "> この重要度ランク（`Critical` / `High` / `Medium` / `Low`）は **AI が自動で付けた目安**であり、人間によるチェックは入っていません。最小の再現条件で起きる技術的破綻の種類を示すもので、実運用での発生頻度や研究不正の判定ではありません。",
+            "> このランク（`Critical` / `High` / `Medium` / `Low`）は **AI が自動で付けた参考目安**であり、人間による確認は入っていません。「仮に最小再現条件どおりの挙動が起きる場合に想定される技術的影響の大きさ」を示すもので、欠陥の断定・実運用での発生頻度・研究不正の評価ではありません。",
             "",
-            "| ランク | 基準 |",
+            "| 仮影響度 | 目安 |",
             "|---|---|",
-            "| **`Critical`** | 警告なしに計算・メモリ・KV キャッシュが壊れる、更新や採点が反転する、文書間で情報が漏れる、または主要定理・主要アルゴリズム式そのものに反例がある |",
-            "| `High` | 主要な機能・マスク・キャッシュ・評価ハーネス、または論文の主要式・掲載表に明確な仕様不一致や数値矛盾がある |",
-            "| `Medium` | 低精度丸め・特定のオプション組合せ・境界条件・局所的な表の数値ずれ・付録の証明ステップの誤りなど、条件付きで発生する |",
-            "| `Low` | 既知の理論的境界や docstring・表記上の誤りなど、限定的な注記レベルにとどまる |",
+            "| **`Critical`** | 警告なしに計算・メモリ・KV キャッシュが壊れ得る、更新・採点方向が反転し得る、文書間で情報が漏れ得る、または主要定理・主要アルゴリズム式に反例候補がある |",
+            "| `High` | 主要な機能・マスク・キャッシュ・評価ハーネス、または論文の主要式・掲載表に仕様不一致や数値不整合の可能性がある |",
+            "| `Medium` | 低精度丸め・特定のオプション組合せ・境界条件・局所的な表の数値ずれ・付録の証明ステップの不整合など、条件付きで生じ得る |",
+            "| `Low` | 既知の理論的境界や docstring・表記の食い違いなど、限定的な注記にとどまる可能性がある |",
             "",
             "</details>",
         ]
     else:
-        sev = c["severities"]
         lines = [
             "| Metric | Count / Breakdown |",
             "|---|---|",
             "| Authorship & review | **AI-generated only (not human-reviewed)** |",
-            f"| Total cases | **{c['total']}** (`implementation`: {c['cats']['implementation']} / `benchmark`: {c['cats']['benchmark']} / `math`: {c['cats']['math']} / `numerics`: {c['cats']['numerics']}) |",
-            f"| Severity breakdown (`severity`) | **`Critical`**: **{sev['critical']}** / `High`: **{sev['high']}** / `Medium`: **{sev['medium']}** / `Low`: **{sev['low']}** |",
-            f"| Verdicts (`verdict.result`) | `impl-mismatch-proven`: {c['verdicts']['impl-mismatch-proven']} / `benchmark-bug-proven`: {c['verdicts']['benchmark-bug-proven']} / `counterexample-proven`: {c['verdicts']['counterexample-proven']} / `numeric-boundary-proven`: {c['verdicts']['numeric-boundary-proven']} |",
-            f"| Formal verification status | `lean4-verified`: **{c['formal_status']['lean4-verified']}** / `empirical-only`: {c['formal_status']['empirical-only']} |",
-            f"| Formal proof files | Lean 4: **{c['lean_files']}** files ({c['linked_lean']} linked) / Rocq/Coq: **{c['rocq_files']}** files ({c['linked_rocq']} linked) / Z3 SMT: **{c['z3_topics']}** topics / **{c['z3_checks']}** checks ({c['z3_cases']} linked) |",
-            f"| Reproducer kind (`repro.kind`) | `external-data`: {c['repros']['external-data']} / `stdlib`: {c['repros']['stdlib']} / `torch-cpu`: {c['repros']['torch-cpu']} / `root-stdlib`: {c['repros']['root-stdlib']} |",
-            f"| Upstream status (`status`) | `upstream-reported`: {c['statuses']['upstream-reported']} / `unreported`: {c['statuses']['unreported']} / `mathematical-property`: {c['statuses']['mathematical-property']} / `known-limitation`: {c['statuses']['known-limitation']} / `upstream-fixed`: {c['statuses']['upstream-fixed']} |",
-            f"| Independent replications ([`replications/`](replications/README.md)) | **{c['replications_total']}** ({c['replicated_cases']} cases: `reproduced`: {c['rep_outcomes']['reproduced']} / `partial`: {c['rep_outcomes']['partial']} / `not-reproduced`: {c['rep_outcomes']['not-reproduced']} / `upstream-fixed`: {c['rep_outcomes']['upstream-fixed']}) |",
+            f"| Candidate entries | **{c['total']}** (implementation {c['cats']['implementation']} / benchmark & tables {c['cats']['benchmark']} / math & proofs {c['cats']['math']} / numerics {c['cats']['numerics']}) |",
+            f"| Tentative AI impact tier | **`Critical`**: **{sev['critical']}** / `High`: **{sev['high']}** / `Medium`: **{sev['medium']}** / `Low`: **{sev['low']}** |",
+            f"| Machine-checked proofs | Lean 4 linked **{c['formal_status']['lean4-verified']}** / script-only {c['formal_status']['empirical-only']} (Lean 4: {c['lean_files']} files, Rocq: {c['rocq_files']} files, Z3: {c['z3_topics']} topics / {c['z3_checks']} checks) |",
+            f"| Reproducer setup | Python stdlib only {stdlib_total} / PyTorch CPU {c['repros']['torch-cpu']} / external packages or data {c['repros']['external-data']} |",
+            f"| Upstream status | related issue {c['statuses']['upstream-reported']} / unconfirmed candidate {c['statuses']['unreported']} / mathematical property {c['statuses']['mathematical-property']} / known limitation {c['statuses']['known-limitation']} / fixed later {c['statuses']['upstream-fixed']} |",
+            f"| Independent replications ([`replications/`](replications/README.md)) | **{c['replications_total']}** ({c['replicated_cases']} cases: reproduced {c['rep_outcomes']['reproduced']} / partial {c['rep_outcomes']['partial']} / not reproduced {c['rep_outcomes']['not-reproduced']} / fixed {c['rep_outcomes']['upstream-fixed']}) |",
             "",
             "<details>",
-            "<summary>Severity rubric (AI-classified, not human-reviewed)</summary>",
+            "<summary>Tentative AI impact tier rubric (not human-reviewed, not definitive)</summary>",
             "",
-            "> These severity ranks (`Critical` / `High` / `Medium` / `Low`) were **assigned automatically by AI without human review**. They indicate the technical failure class under the minimal trigger, not real-world frequency or research misconduct.",
+            "> These tiers (`Critical` / `High` / `Medium` / `Low`) were **assigned automatically by AI without human review**. They estimate potential technical impact *if* a candidate behavior holds as modeled; they are not confirmed defect ratings, real-world frequency estimates, or misconduct claims.",
             "",
-            "| Rank | Criteria |",
+            "| Tier | Indicative Criteria |",
             "|---|---|",
-            "| **`Critical`** | Silent computation, memory, or KV-cache corruption; inverted update, rejection, or scoring direction; cross-document leakage; or refutation of a headline theorem or core algorithm equation |",
-            "| `High` | Clear specification mismatch, broken feature/mask/cache/scorer path, or major contradiction in a headline equation or table |",
-            "| `Medium` | Conditional precision/rounding edge case, narrow option interaction, localized table discrepancy, or appendix proof-step error |",
-            "| `Low` | Known theoretical boundary caveat, docstring or notation inaccuracy, or narrow specification note |",
+            "| **`Critical`** | Potential silent computation, memory, or KV-cache corruption; possible update, rejection, or scoring reversal; potential cross-document leakage; or candidate counterexample to a headline theorem or core algorithm equation |",
+            "| `High` | Potential specification mismatch, mismatched or failing feature/mask/cache/scorer path, or notable discrepancy in a headline equation or table |",
+            "| `Medium` | Conditional precision/rounding behavior, narrow option interaction, localized table discrepancy, or possible appendix proof-step gap |",
+            "| `Low` | Known theoretical boundary caveat, potential docstring or notation mismatch, or narrow specification note |",
             "",
             "</details>",
         ]
@@ -279,11 +297,11 @@ def render_catalog_block(cases: list[dict], replications: list[dict], lang: str,
     ordered = sorted(cases, key=lambda c: (SEVERITY_ORDER[resolve_severity(c, case_meta)], c["_folder"]))
 
     if lang == "ja":
-        summary = f"全 {len(cases)} ケースの重要度・判定・形式検証・追試一覧（自動生成・重要度順）"
-        header = "| # | 重要度 | ケース | カテゴリ | 判定 | 形式検証 | 追試 | 再現種別 | 状態 |"
+        summary = f"全 {len(cases)} 件の確認候補一覧表（自動生成・AI 仮影響度順・人手未確認）"
+        header = "| # | 仮影響度 | ケース | 区分 | 機械分類 | 形式チェック | 追試 | 再現環境 | 状況 |"
     else:
-        summary = f"Full severity, verdict, formal-verification, and replication table ({len(cases)} cases, auto-generated, sorted by severity)"
-        header = "| # | Severity | Case | Category | Verdict | Formal | Replications | Repro | Status |"
+        summary = f"Full table of {len(cases)} candidate entries (auto-generated, sorted by tentative AI tier, not human-reviewed)"
+        header = "| # | Tentative Tier | Case | Category | Auto Class | Formal Check | Replications | Repro | Status |"
 
     rows = [
         CATALOG_START,
@@ -305,10 +323,20 @@ def render_catalog_block(cases: list[dict], replications: list[dict], lang: str,
             formal_links.append(f"[Rocq]({v['formal_rocq']})")
         if v.get("formal_z3"):
             formal_links.append("[Z3](formal/z3/verify_all.py)")
-        formal_cell = " · ".join(formal_links) if formal_links else "`empirical-only`"
+        formal_cell = " · ".join(formal_links) if formal_links else ("スクリプト中心" if lang == "ja" else "script-only")
         rep_cell = format_rep_cell(by_case.get(c["_folder"], []))
+        verdict_cell = (
+            VERDICT_DISPLAY_JA.get(v["result"], v["result"])
+            if lang == "ja"
+            else VERDICT_DISPLAY_EN.get(v["result"], v["result"])
+        )
+        status_cell = (
+            STATUS_JA.get(c["status"], c["status"])
+            if lang == "ja"
+            else STATUS_EN.get(c["status"], c["status"])
+        )
         rows.append(
-            f"| {idx} | {sev_cell} | [{title}]({folder_url}/) | `{c['category']}` | `{v['result']}` | {formal_cell} | {rep_cell} | `{c['repro']['kind']}` | `{c['status']}` |"
+            f"| {idx} | {sev_cell} | [{title}]({folder_url}/) | `{c['category']}` | {verdict_cell} | {formal_cell} | {rep_cell} | `{c['repro']['kind']}` | {status_cell} |"
         )
     rows.extend(["", "</details>", CATALOG_END])
     return "\n".join(rows)
@@ -335,9 +363,9 @@ def render_replications_table(replications: list[dict]) -> str:
 
 
 PAPER_SUBSECTIONS = [
-    {"key": "paper_math", "ja": "数式・定理・証明の反例", "en": "Equations, Theorems, and Proof Counterexamples"},
-    {"key": "paper_tables", "ja": "公開論文の掲載表・数値矛盾", "en": "Published Paper Tables and Arithmetic Forensics"},
-    {"key": "paper_numerics", "ja": "数値計算の境界破綻", "en": "Numerical Precision & Boundary Breakdowns"},
+    {"key": "paper_math", "ja": "数式・定理・証明の反例候補", "en": "Candidate Equation, Theorem, and Proof Counterexamples"},
+    {"key": "paper_tables", "ja": "公開論文の掲載表・数値の整合性候補", "en": "Candidate Paper Table and Arithmetic Discrepancies"},
+    {"key": "paper_numerics", "ja": "数値計算の境界挙動候補", "en": "Candidate Numerical Precision & Boundary Behaviors"},
 ]
 
 HARNESS_BENCH_FOLDERS = frozenset({
@@ -389,7 +417,7 @@ def render_case_bullet(c: dict, case_meta: dict, lang: str) -> str:
         summary = m.get("summary_ja") or c["_bold_ja"] or v["false_statement"]
         badge_str = f"（{' · '.join(badges)}）"
     else:
-        badges.append(c["status"])
+        badges.append(STATUS_EN.get(c["status"], c["status"]))
         label = m.get("label_en") or c["title"]
         summary = m.get("summary_en") or v["false_statement"]
         badge_str = f" ({' · '.join(badges)})"
@@ -425,14 +453,14 @@ def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
 
     if paper_total:
         top_heading = (
-            f"## 1. 論文そのものの誤り・反例（{paper_total}）"
+            f"## 1. 論文の数式・表に関する確認候補（{paper_total}）"
             if lang == "ja"
-            else f"## 1. Paper-Level Errors & Counterexamples ({paper_total})"
+            else f"## 1. Candidate Paper-Level Discrepancies ({paper_total})"
         )
         section_note = (
-            "> _注: 以下の各ケースの要約・反例解釈・重要度ランクはすべて AI が作成したもので、人間によるチェックは行っていません。必ず各リンク先の再現スクリプトと原典をご確認ください。_"
+            "> _注: 以下の要約・解釈・仮影響度ランクは AI による自動作成で、人間による確認は行っていません。いずれも断定ではなく確認候補ですので、各リンク先の再現スクリプトと原典をご確認ください。_"
             if lang == "ja"
-            else "> _Note: All summaries, interpretations, and severity ranks below were generated by AI without human review. Always inspect the linked reproducer and primary paper yourself._"
+            else "> _Note: The summaries, interpretations, and tentative tiers below were generated by AI without human review. Treat each item as an unconfirmed lead and inspect the linked reproducer and primary paper yourself._"
         )
         lines.extend([top_heading, "", section_note, ""])
         for sec in PAPER_SUBSECTIONS:
@@ -449,14 +477,14 @@ def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
 
     if impl_total:
         top_heading = (
-            f"## 2. 公開実装・評価ハーネスのバグ・仕様不一致（{impl_total}）"
+            f"## 2. 公開実装・評価ハーネスに関する確認候補（{impl_total}）"
             if lang == "ja"
-            else f"## 2. Implementation & Evaluation Harness Bugs ({impl_total})"
+            else f"## 2. Candidate Implementation & Evaluation Harness Discrepancies ({impl_total})"
         )
         section_note = (
-            "> _注: 以下の実装・評価ハーネス検証および重要度ランクもすべて AI が作成したもので、人間によるチェックは行っていません。対象バージョンと再現コードをご自身でご確認ください。_"
+            "> _注: 以下の実装・評価ハーネスに関する記述と仮影響度ランクも AI による自動作成で、人間による確認は行っていません。いずれも可能性・確認候補ですので、対象バージョンと再現コードをご自身でご確認ください。_"
             if lang == "ja"
-            else "> _Note: All implementation and harness reports and severity ranks below were generated by AI without human review. Verify the pinned version and reproducer code yourself._"
+            else "> _Note: The implementation and harness notes and tentative tiers below were also generated by AI without human review. Treat them as unconfirmed possibilities and verify the pinned version and reproducer yourself._"
         )
         lines.extend([top_heading, "", section_note, ""])
         for sec in impl_sections:

@@ -1,5 +1,8 @@
 # Nemotron ASR Streaming（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **チャンク0で1層目の有効フレーム数計上が1枚少なく出力が最大約40%ずれ、eager経路ではマスク反転で全NaNになる。**
 
 [関連 PR #48817](https://github.com/huggingface/transformers/pull/48817) · [関連 PR #49721](https://github.com/huggingface/transformers/pull/49721) · [一覧](../README.md)

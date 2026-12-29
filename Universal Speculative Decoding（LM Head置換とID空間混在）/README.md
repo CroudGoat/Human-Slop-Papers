@@ -1,5 +1,8 @@
 # Universal Speculative Decoding（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **剪定済み LM head の列順とロジットの書き込み順が不一致で、投機的デコードの無損失性が崩れる。さらに `_MapInputEmbedding` が ID 空間を混在させる。**
 
 [参照実装](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/candidate_generator.py#L724-L740) · [一覧](../README.md)

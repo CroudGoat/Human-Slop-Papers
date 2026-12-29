@@ -1,5 +1,8 @@
 # PyTorch F.cosine_similarity（FP16既定epsアンダーフローによるNaN崩壊）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **既定 `eps=1e-8` が FP16 で `0.0` に丸まり、ゼロベクトル入力で順伝播・逆伝播ともに `NaN` になる。**
 
 [実装の参照元](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.cosine_similarity.html) · [一覧](../README.md)

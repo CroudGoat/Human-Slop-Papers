@@ -33,6 +33,8 @@ def build_readme(title: str, source_url: str, summary: str, kind: str) -> str:
     )
     return (
         f"# {title}\n\n"
+        "> [!WARNING]\n"
+        "> **AI-generated / not human-reviewed (not a definitive claim):** Treat this write-up, interpretation, and reproducer as a candidate lead to verify against the primary source.\n\n"
         f"**{summary}**\n\n"
         f"[Source reference]({source_url}) · [Index (EN)](../README.en.md) · [Index (JA)](../README.md)\n\n"
         "## Claim / Expected Property\n\n"
@@ -168,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--pinned-ref", required=True, help="Pinned arXiv version, commit SHA, or package version.")
     parser.add_argument("--status", default="unreported", choices=VALID_STATUSES)
     parser.add_argument("--kind", default="stdlib", choices=VALID_KINDS)
-    parser.add_argument("--summary", default="One-sentence summary of the verified counterexample.")
+    parser.add_argument("--summary", default="One-sentence summary of the candidate discrepancy or boundary condition.")
     parser.add_argument("--upstream-link", action="append", default=[], dest="upstream_links")
     args = parser.parse_args(argv)
 

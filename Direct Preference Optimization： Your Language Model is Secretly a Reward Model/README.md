@@ -1,6 +1,9 @@
 # Direct Preference Optimization（付録A.4の勾配方向反転）
 
-**付録A.4はEq.(7)の損失を好み方向を反転させて微分し、最終的な勾配の重みも主本文Eq.(8)と互补の関係にある。**
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
+**付録A.4はEq.(7)の損失を好み方向を反転させて微分しており、最終的な勾配の重みも主本文Eq.(8)と相補の関係にある可能性がある。**
 
 [原論文](https://arxiv.org/abs/2305.18290) · [GitHub Issue #60](https://github.com/eric-mitchell/direct-preference-optimization/issues/60) · [一覧](../README.md)
 

@@ -1,5 +1,8 @@
 # Gemma 4（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **`inputs_embeds` のPLE逆引きで非スケール pad 行を参照し、PLE無効KV共有構成の prefill が例外で落ちる。**
 
 [既報 #51857](https://github.com/huggingface/transformers/issues/51857) · [既報 #51578](https://github.com/huggingface/transformers/issues/51578) · [一覧](../README.md)

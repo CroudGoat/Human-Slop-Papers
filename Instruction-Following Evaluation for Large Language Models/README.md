@@ -1,5 +1,8 @@
 # Instruction-Following Evaluation for Large Language Models
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **言語を判定できない出力が言語指定の検査を通る。**
 
 [採点器の参照元](https://arxiv.org/abs/2311.07911) · [一覧](../README.md)

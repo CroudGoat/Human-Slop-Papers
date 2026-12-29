@@ -1,5 +1,8 @@
 # Provably Robust DPO (rDPO)
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **不偏推定量として定義された損失が、有限標本では下に非有界になる。**
 
 [原論文](https://arxiv.org/abs/2403.00409) · [TRL実装](https://github.com/huggingface/trl/blob/2dee4ef57cb8cefc940612c856ad1700341c3e67/trl/trainer/dpo_trainer.py#L1587-L1590) · [Liger-Kernel実装](https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/chunked_loss/dpo_loss.py#L103-L105) · [一覧](../README.md)

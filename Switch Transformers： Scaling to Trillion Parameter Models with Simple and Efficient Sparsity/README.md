@@ -1,5 +1,8 @@
 # Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **均等配分より小さい損失。**
 
 [原資料の参照元](https://arxiv.org/abs/2101.03961) · [一覧](../README.md)

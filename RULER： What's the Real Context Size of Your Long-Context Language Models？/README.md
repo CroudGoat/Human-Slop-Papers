@@ -1,5 +1,8 @@
 # RULER: What's the Real Context Size of Your Long-Context Language Models?
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **一部の頻度課題は単語を数えずに位置だけで解ける。**
 
 [課題生成の参照元](https://arxiv.org/abs/2404.06654) · [一覧](../README.md)

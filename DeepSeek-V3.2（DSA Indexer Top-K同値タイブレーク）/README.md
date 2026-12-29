@@ -1,5 +1,8 @@
 # DeepSeek-V3.2（Transformers 5.24.1）
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
+
 **DSA indexerの `F.relu` と `topk` タイブレークにより、キャッシュ・チャンク分割で出力が変わる。**
 
 [参照実装](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L236-L269) · [一覧](../README.md)
