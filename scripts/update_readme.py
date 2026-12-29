@@ -198,6 +198,7 @@ def render_stats_block(counts: dict, lang: str) -> str:
         lines = [
             "| 項目 | 件数・内訳 |",
             "|---|---|",
+            "| 作成・確認状況 | **AI による自動作成のみ（人間によるレビュー・目視チェック未実施）** |",
             f"| 総ケース数 | **{c['total']}**（`implementation`: {c['cats']['implementation']} / `benchmark`: {c['cats']['benchmark']} / `math`: {c['cats']['math']} / `numerics`: {c['cats']['numerics']}） |",
             f"| 重要度内訳 (`severity`) | **`Critical`**: **{sev['critical']}** / `High`: **{sev['high']}** / `Medium`: **{sev['medium']}** / `Low`: **{sev['low']}** |",
             f"| 判定内訳 (`verdict.result`) | `impl-mismatch-proven`: {c['verdicts']['impl-mismatch-proven']} / `benchmark-bug-proven`: {c['verdicts']['benchmark-bug-proven']} / `counterexample-proven`: {c['verdicts']['counterexample-proven']} / `numeric-boundary-proven`: {c['verdicts']['numeric-boundary-proven']} |",
@@ -208,14 +209,16 @@ def render_stats_block(counts: dict, lang: str) -> str:
             f"| 独立追試ログ ([`replications/`](replications/README.md)) | **{c['replications_total']} 件**（対象 {c['replicated_cases']} ケース：`reproduced`: {c['rep_outcomes']['reproduced']} / `partial`: {c['rep_outcomes']['partial']} / `not-reproduced`: {c['rep_outcomes']['not-reproduced']} / `upstream-fixed`: {c['rep_outcomes']['upstream-fixed']}） |",
             "",
             "<details>",
-            "<summary>重要度ランク基準（AI による自動分類・人手チェック未実施；技術的破綻クラスであり実運用頻度や研究不正の判定ではない）</summary>",
+            "<summary>重要度ランク基準（AI による自動分類・人手チェック未実施）</summary>",
+            "",
+            "> この重要度ランク（`Critical` / `High` / `Medium` / `Low`）は **AI が自動で付けた目安**であり、人間によるチェックは入っていません。最小の再現条件で起きる技術的破綻の種類を示すもので、実運用での発生頻度や研究不正の判定ではありません。",
             "",
             "| ランク | 基準 |",
             "|---|---|",
-            "| **`Critical`** | サイレントな計算破壊・符号/方向反転・メモリ/KVキャッシュ破壊・文書間リーク・採点正誤反転・主要定理/主要アルゴリズム式の反例 |",
-            "| `High` | 主要機能・マスク・キャッシュ・評価ハーネス・論文の主要式や掲載表における明確な仕様不一致・数値矛盾 |",
-            "| `Medium` | 低精度丸め・特定オプション組合せ・境界条件・局所的な表平均/端数矛盾・付録証明ステップの誤り |",
-            "| `Low` | 既知の理論的境界性質・docstring/表記上の誤り・限定的な注記レベルの制約 |",
+            "| **`Critical`** | 警告なしに計算・メモリ・KV キャッシュが壊れる、更新や採点が反転する、文書間で情報が漏れる、または主要定理・主要アルゴリズム式そのものに反例がある |",
+            "| `High` | 主要な機能・マスク・キャッシュ・評価ハーネス、または論文の主要式・掲載表に明確な仕様不一致や数値矛盾がある |",
+            "| `Medium` | 低精度丸め・特定のオプション組合せ・境界条件・局所的な表の数値ずれ・付録の証明ステップの誤りなど、条件付きで発生する |",
+            "| `Low` | 既知の理論的境界や docstring・表記上の誤りなど、限定的な注記レベルにとどまる |",
             "",
             "</details>",
         ]
@@ -224,6 +227,7 @@ def render_stats_block(counts: dict, lang: str) -> str:
         lines = [
             "| Metric | Count / Breakdown |",
             "|---|---|",
+            "| Authorship & review | **AI-generated only (not human-reviewed)** |",
             f"| Total cases | **{c['total']}** (`implementation`: {c['cats']['implementation']} / `benchmark`: {c['cats']['benchmark']} / `math`: {c['cats']['math']} / `numerics`: {c['cats']['numerics']}) |",
             f"| Severity breakdown (`severity`) | **`Critical`**: **{sev['critical']}** / `High`: **{sev['high']}** / `Medium`: **{sev['medium']}** / `Low`: **{sev['low']}** |",
             f"| Verdicts (`verdict.result`) | `impl-mismatch-proven`: {c['verdicts']['impl-mismatch-proven']} / `benchmark-bug-proven`: {c['verdicts']['benchmark-bug-proven']} / `counterexample-proven`: {c['verdicts']['counterexample-proven']} / `numeric-boundary-proven`: {c['verdicts']['numeric-boundary-proven']} |",
@@ -234,14 +238,16 @@ def render_stats_block(counts: dict, lang: str) -> str:
             f"| Independent replications ([`replications/`](replications/README.md)) | **{c['replications_total']}** ({c['replicated_cases']} cases: `reproduced`: {c['rep_outcomes']['reproduced']} / `partial`: {c['rep_outcomes']['partial']} / `not-reproduced`: {c['rep_outcomes']['not-reproduced']} / `upstream-fixed`: {c['rep_outcomes']['upstream-fixed']}) |",
             "",
             "<details>",
-            "<summary>Severity rubric (AI-classified, not human-reviewed; technical failure class under verified trigger, not real-world incidence)</summary>",
+            "<summary>Severity rubric (AI-classified, not human-reviewed)</summary>",
+            "",
+            "> These severity ranks (`Critical` / `High` / `Medium` / `Low`) were **assigned automatically by AI without human review**. They indicate the technical failure class under the minimal trigger, not real-world frequency or research misconduct.",
             "",
             "| Rank | Criteria |",
             "|---|---|",
-            "| **`Critical`** | Silent computation/memory/KV-cache corruption, inverted update/scoring/rejection direction, cross-document leakage, or refutation of a headline theorem/core algorithm equation |",
-            "| `High` | Material specification mismatch, broken feature/mask/cache/scorer path, or major paper proof/table contradiction |",
-            "| `Medium` | Conditional precision/rounding edge case, narrow option interaction, localized table arithmetic discrepancy, or appendix proof step error |",
-            "| `Low` | Known theoretical boundary caveat, docstring/notation inaccuracy, or narrowly scoped note |",
+            "| **`Critical`** | Silent computation, memory, or KV-cache corruption; inverted update, rejection, or scoring direction; cross-document leakage; or refutation of a headline theorem or core algorithm equation |",
+            "| `High` | Clear specification mismatch, broken feature/mask/cache/scorer path, or major contradiction in a headline equation or table |",
+            "| `Medium` | Conditional precision/rounding edge case, narrow option interaction, localized table discrepancy, or appendix proof-step error |",
+            "| `Low` | Known theoretical boundary caveat, docstring or notation inaccuracy, or narrow specification note |",
             "",
             "</details>",
         ]
@@ -423,7 +429,12 @@ def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
             if lang == "ja"
             else f"## 1. Paper-Level Errors & Counterexamples ({paper_total})"
         )
-        lines.extend([top_heading, ""])
+        section_note = (
+            "> _注: 以下の各ケースの要約・反例解釈・重要度ランクはすべて AI が作成したもので、人間によるチェックは行っていません。必ず各リンク先の再現スクリプトと原典をご確認ください。_"
+            if lang == "ja"
+            else "> _Note: All summaries, interpretations, and severity ranks below were generated by AI without human review. Always inspect the linked reproducer and primary paper yourself._"
+        )
+        lines.extend([top_heading, "", section_note, ""])
         for sec in PAPER_SUBSECTIONS:
             items = sorted(
                 paper_grouped[sec["key"]],
@@ -442,7 +453,12 @@ def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
             if lang == "ja"
             else f"## 2. Implementation & Evaluation Harness Bugs ({impl_total})"
         )
-        lines.extend([top_heading, ""])
+        section_note = (
+            "> _注: 以下の実装・評価ハーネス検証および重要度ランクもすべて AI が作成したもので、人間によるチェックは行っていません。対象バージョンと再現コードをご自身でご確認ください。_"
+            if lang == "ja"
+            else "> _Note: All implementation and harness reports and severity ranks below were generated by AI without human review. Verify the pinned version and reproducer code yourself._"
+        )
+        lines.extend([top_heading, "", section_note, ""])
         for sec in impl_sections:
             items = sorted(
                 impl_grouped[sec["key"]],

@@ -2,22 +2,28 @@
 
 [![Verify](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/verify.yml/badge.svg)](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/verify.yml)
 [![Formal Verify](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/formal-verify.yml/badge.svg)](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/formal-verify.yml)
+![AI Only - Not Human Reviewed](https://img.shields.io/badge/Review-AI%20Generated%20%7C%20Not%20Human--Checked-orange.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 日本語 | [English](README.en.md) · [追試ログ / Replications](replications/README.md) · [PaperCVE 採用記録](findings/README.ja.md) · [PaperCVE Skill](.agents/skills/papercve/SKILL.md) · [貢献ガイド / Contributing](CONTRIBUTING.md) · [検算手順 / Reproduce](REPRODUCE.md) · [AI / Agent Guide](AGENTS.md) · [catalog.json](catalog.json) · [llms.txt](llms.txt)
 
-AI論文の式、公開実装、評価器、掲載表を小さな反例で検証する日本語ノート。各フォルダは論文・技術報告・対象プロジェクトの題名に対応し、ファイル名ではコロンと疑問符を全角にしている。特定の論文に帰属しない演算やライブラリ例は演算名・プロジェクト名で独立させた。
+AI 論文の数式・公開実装・評価ハーネス・掲載表について、小さな再現可能な反例をまとめた検証ノートです。各フォルダは論文・技術報告・対象プロジェクトの題名に対応し、ファイル名ではコロンと疑問符を全角にしています。特定の論文に紐づかない演算やライブラリ事例は、演算名・プロジェクト名で独立させています。
 
 > Minimal reproducible counterexamples for AI papers, reference implementations, numerical kernels, and evaluation harnesses. Worldwide Issue and PR contributions are welcome — see [README.en.md](README.en.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
-> [!NOTE]
-> **AI による作成・人手チェック未実施:** 本リポジトリの検証ノート・反例コード・形式証明・重要度ランク（`Critical` / `High` / `Medium` / `Low`）は AI エージェントによって作成・分類されたものであり、人手によるレビュー・チェックは実施していません。参照・引用の際は各フォルダの再現スクリプトおよび原典を直接ご確認ください。
+> [!WARNING]
+> **先にお読みください（AI による作成・人手チェック未実施）**
+> - このリポジトリの本文・要約・反例コード・形式証明・重要度ランク（`Critical` / `High` / `Medium` / `Low`）は、**すべて AI が作成・分類したもの**です。
+> - **人間による目視確認・事実確認・査読は一切行っていません。**
+> - 機械的な再現スクリプトや Lean 4 / Rocq / Z3 による自動チェックは通していますが、論文の読み取りや前提の妥当性に誤りが混ざる可能性があります。
+> - 引用・紹介・利用の前に、**必ずご自身で再現コードを実行し、原典（論文・公式コード）を確認してください。**
 
 ## 収録状況（自動更新）
 
 <!-- AUTO-STATS:START -->
 | 項目 | 件数・内訳 |
 |---|---|
+| 作成・確認状況 | **AI による自動作成のみ（人間によるレビュー・目視チェック未実施）** |
 | 総ケース数 | **119**（`implementation`: 54 / `benchmark`: 24 / `math`: 32 / `numerics`: 9） |
 | 重要度内訳 (`severity`) | **`Critical`**: **36** / `High`: **45** / `Medium`: **35** / `Low`: **3** |
 | 判定内訳 (`verdict.result`) | `impl-mismatch-proven`: 54 / `benchmark-bug-proven`: 24 / `counterexample-proven`: 32 / `numeric-boundary-proven`: 9 |
@@ -28,14 +34,16 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 | 独立追試ログ ([`replications/`](replications/README.md)) | **2 件**（対象 2 ケース：`reproduced`: 2 / `partial`: 0 / `not-reproduced`: 0 / `upstream-fixed`: 0） |
 
 <details>
-<summary>重要度ランク基準（AI による自動分類・人手チェック未実施；技術的破綻クラスであり実運用頻度や研究不正の判定ではない）</summary>
+<summary>重要度ランク基準（AI による自動分類・人手チェック未実施）</summary>
+
+> この重要度ランク（`Critical` / `High` / `Medium` / `Low`）は **AI が自動で付けた目安**であり、人間によるチェックは入っていません。最小の再現条件で起きる技術的破綻の種類を示すもので、実運用での発生頻度や研究不正の判定ではありません。
 
 | ランク | 基準 |
 |---|---|
-| **`Critical`** | サイレントな計算破壊・符号/方向反転・メモリ/KVキャッシュ破壊・文書間リーク・採点正誤反転・主要定理/主要アルゴリズム式の反例 |
-| `High` | 主要機能・マスク・キャッシュ・評価ハーネス・論文の主要式や掲載表における明確な仕様不一致・数値矛盾 |
-| `Medium` | 低精度丸め・特定オプション組合せ・境界条件・局所的な表平均/端数矛盾・付録証明ステップの誤り |
-| `Low` | 既知の理論的境界性質・docstring/表記上の誤り・限定的な注記レベルの制約 |
+| **`Critical`** | 警告なしに計算・メモリ・KV キャッシュが壊れる、更新や採点が反転する、文書間で情報が漏れる、または主要定理・主要アルゴリズム式そのものに反例がある |
+| `High` | 主要な機能・マスク・キャッシュ・評価ハーネス、または論文の主要式・掲載表に明確な仕様不一致や数値矛盾がある |
+| `Medium` | 低精度丸め・特定のオプション組合せ・境界条件・局所的な表の数値ずれ・付録の証明ステップの誤りなど、条件付きで発生する |
+| `Low` | 既知の理論的境界や docstring・表記上の誤りなど、限定的な注記レベルにとどまる |
 
 </details>
 <!-- AUTO-STATS:END -->
@@ -169,10 +177,17 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 </details>
 <!-- AUTO-CATALOG:END -->
 
-**検証スコープ:** 全件に `case.json`（`verdict` / `evidence`）、実測値または厳密有理計算に基づく `verification.svg`、対照条件、データ整合性チェック（SHA-256）を収録している。`--check-visuals` は初期24件の SVG 生成一致（全72件の SVG 安全性・埋め込みは常時検査）、`--audit-claims` は全145出力ファイルの SHA-256・初期24件の深層数値アサーション・全72フォルダの不変条件を検証する。`external-data` 対象はモデル重み・著作権付きデータセットの非同梱規約（1 MB 上限・ライセンス制約）により、保存済み出力の SHA-256・構造・アサーション検証と固定版手順の公開で担保している。探索的な検証記録であり、個々の事例から研究不正、実運用での発生頻度、公開性能値への影響は判断しない。
+## お読みになる前に・検証スコープ
+
+- **AI 作成・人手チェック未実施（重要）:** 各ケースの調査・執筆・再現コード・形式化・重要度分類はすべて AI によって行われており、**人間によるレビューや事実確認は入っていません**。自動テストや形式証明が通っていても、原典の文脈や前提の取り違えがあり得ます。
+- **収録しているもの:** 全件に `case.json`（判定・根拠）、実測値または厳密有理計算から描いた `verification.svg`、対照条件、SHA-256 によるデータ整合性チェックを収録しています。
+- **自動検証の範囲:** `--check-visuals` は初期 24 件の SVG 生成一致（全件の SVG 安全性・埋め込みは常時検査）、`--audit-claims` は全145出力ファイルの SHA-256・初期 24 件の深層数値アサーション・全フォルダの不変条件を検査します。`external-data` 対象はモデル重みや著作権付きデータセットを同梱できない規約（1 MB 上限・ライセンス制約）のため、保存済み出力の SHA-256 検証と固定版手順の公開で担保しています。
+- **主張しないこと:** 探索的な検証記録であり、個々の事例から研究不正、実運用での発生頻度、公開ベンチマーク順位への影響は判断しません。
 
 <!-- AUTO-SECTIONS:START -->
 ## 1. 論文そのものの誤り・反例（57）
+
+> _注: 以下の各ケースの要約・反例解釈・重要度ランクはすべて AI が作成したもので、人間によるチェックは行っていません。必ず各リンク先の再現スクリプトと原典をご確認ください。_
 
 ### 数式・定理・証明の反例（32）
 
@@ -241,6 +256,8 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 - `[Medium]` [Muon（微小勾配でのスケール不変性破綻）](Muon%EF%BC%88%E5%BE%AE%E5%B0%8F%E5%8B%BE%E9%85%8D%E3%81%A7%E3%81%AE%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%AB%E4%B8%8D%E5%A4%89%E6%80%A7%E7%A0%B4%E7%B6%BB%EF%BC%89/)（未報告） — BF16の `X / (X.norm() + 1e-7)` により、微小勾配で `Ortho(cG) = Ortho(G)` が崩れる。
 
 ## 2. 公開実装・評価ハーネスのバグ・仕様不一致（62）
+
+> _注: 以下の実装・評価ハーネス検証および重要度ランクもすべて AI が作成したもので、人間によるチェックは行っていません。対象バージョンと再現コードをご自身でご確認ください。_
 
 ### 正規化・損失・最適化（6）
 
@@ -335,7 +352,10 @@ python3 formal/z3/verify_all.py                                                 
 python3 scripts/validate.py --run-torch --strict-torch-diff                                # CPU版 PyTorch 検算も厳格実行
 ```
 
-`--run-torch` には PyTorch、`check_formal_axioms.py` / `verify_all.py` にはそれぞれ Lean 4 / Rocq / Z3 が必要。各事例の対象バージョンと外部ファイル手順は [REPRODUCE.md](REPRODUCE.md) を参照。
+`--run-torch` には PyTorch、`check_formal_axioms.py` / `verify_all.py` にはそれぞれ Lean 4 / Rocq / Z3 が必要です。各事例の対象バージョンと外部ファイル手順は [REPRODUCE.md](REPRODUCE.md) を参照してください。
+
+> [!CAUTION]
+> **再掲（AI 生成・人手未確認）:** 本文書および収録ケースの記述・重要度ランクは AI が作成したもので、人手による確認は行っていません。結論をそのまま鵜呑みにせず、上の検証コマンドや各フォルダの原典リンクからご自身で裏取りしてください。誤りを見つけた場合は Issue や PR でお知らせください。
 
 ## ライセンス
 
