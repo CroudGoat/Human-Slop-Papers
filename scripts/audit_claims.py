@@ -15,7 +15,7 @@ from pathlib import Path
 
 DATA_SUFFIXES = frozenset({".json", ".jsonl", ".csv", ".log", ".txt"})
 SKIP_FILES = frozenset({"catalog.json", "llms.txt", "case.json"})
-SKIP_DIRS = frozenset({".git", "__pycache__", "schema", "scripts", "tests", "templates"})
+SKIP_DIRS = frozenset({".agents", ".git", "__pycache__", "findings", "schema", "scripts", "tests", "templates"})
 CHECKSUM_FILE = Path("scripts/data_checksums.json")
 
 
@@ -267,7 +267,7 @@ def verify_all_claims(root: Path) -> list[str]:
     assert_cond("L=1.0000" in t and "L=0.8850" in t and "L=0.8760" in t, "Switch expected.txt mismatch", errors)
 
     # 25. Repo-wide mechanical checks across ALL case folders (all 72+ cases)
-    system_dirs = {".git", ".github", "__pycache__", "formal", "notes", "replications", "schema", "scripts", "templates", "tests"}
+    system_dirs = {".git", ".github", "__pycache__", "findings", "formal", "notes", "replications", "schema", "scripts", "templates", "tests"}
     all_case_dirs = sorted(
         p for p in root.iterdir()
         if p.is_dir() and p.name not in system_dirs and not p.name.startswith(".")

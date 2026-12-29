@@ -1,0 +1,25 @@
+{
+  "type": "finding",
+  "source": "https://example.org/illustrative-paper/v1#table-1",
+  "location": "Table 1, first row of the fictional paper, first edition.",
+  "environment": "This example uses exact arithmetic on the three displayed values.",
+  "reproduce": "Read the errors 0, 2 and 4 from the row. Divide their sum by the number of entries. Compare with the printed mean and repeat after omitting the zero.",
+  "expected": "The caption defines the mean over all three entries, including zeros.",
+  "observed": "The printed mean error is 3 points.",
+  "control": "The mean of all entries is 2 points. Omitting the zero gives 3 points.",
+  "impact": "The printed mean for this row exceeds the value implied by the caption by one point.",
+  "limits": "This is a fictional example with one row. The arithmetic alone cannot explain the discrepancy. No search was performed.",
+  "prior": "unchecked",
+  "references": [],
+  "search": null,
+  "agent": "This illustrative calculation uses no external data.",
+  "contribution": "The calculation isolates the effect of including the zero entry.",
+  "comparison": {
+    "metric": "Mean error",
+    "unit": "points",
+    "n": 1,
+    "observed": 3,
+    "control": 2
+  },
+  "evidence": "The table gives `3`. The control gives `(0 + 2 + 4) / 3 = 2` for one row."
+}

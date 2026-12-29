@@ -20,6 +20,7 @@ SYSTEM_DIRS = frozenset({
     ".git",
     ".github",
     "__pycache__",
+    "findings",
     "formal",
     "notes",
     "replications",

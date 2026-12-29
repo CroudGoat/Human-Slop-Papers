@@ -24,6 +24,7 @@ SYSTEM_DIRS = frozenset({
     ".git",
     ".github",
     "__pycache__",
+    "findings",
     "formal",
     "notes",
     "replications",
@@ -298,7 +299,7 @@ def check_data_integrity(root: Path, files: list[Path], report: Report) -> None:
     checked = 0
     for path in files:
         rel = path.relative_to(root)
-        if rel.parts[:1] in {("scripts",), ("tests",), ("templates",)}:
+        if rel.parts[:1] in {(".agents",), ("findings",), ("scripts",), ("tests",), ("templates",)}:
             continue
         if path.suffix.lower() not in {".json", ".jsonl", ".csv", ".log", ".txt"}:
             continue
@@ -337,7 +338,7 @@ def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tup
         if key not in data:
             errors.append(f"missing required field '{key}'")
 
-    allowed = set(required) | {"upstream_links"}
+    allowed = set(required) | {"upstream_links", "papercve"}
     extra = set(data.keys()) - allowed
     if extra:
         errors.append(f"unknown fields: {sorted(extra)}")
@@ -359,6 +360,50 @@ def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tup
             isinstance(u, str) and u.startswith("https://") for u in links
         ):
             errors.append("upstream_links must be a list of https:// URLs")
+
+    if "papercve" in data:
+        pcve = data["papercve"]
+        if not isinstance(pcve, dict):
+            errors.append("papercve must be an object")
+        else:
+            req_pcve = {"id", "issue", "revision"}
+            allowed_pcve = req_pcve | {"finding_file"}
+            missing_pcve = sorted(req_pcve - set(pcve.keys()))
+            extra_pcve = sorted(set(pcve.keys()) - allowed_pcve)
+            if missing_pcve:
+                errors.append(f"papercve missing required fields: {missing_pcve}")
+            if extra_pcve:
+                errors.append(f"unknown papercve fields: {extra_pcve}")
+            pid = pcve.get("id")
+            if not isinstance(pid, str) or not re.fullmatch(r"PaperCVE-[1-9][0-9]*", pid):
+                errors.append("papercve.id must match PaperCVE-<issue_id>")
+            pissue = pcve.get("issue")
+            if type(pissue) is not int or pissue < 1:
+                errors.append("papercve.issue must be a positive integer")
+            prev = pcve.get("revision")
+            if not isinstance(prev, str) or not re.fullmatch(r"[0-9a-f]{64}", prev):
+                errors.append("papercve.revision must be a 64-char hex digest")
+            if "finding_file" in pcve:
+                ffile = pcve["finding_file"]
+                if not isinstance(ffile, str) or not re.fullmatch(r"findings/[1-9][0-9]*\.json", ffile):
+                    errors.append("papercve.finding_file must match findings/<issue-number>.json")
+                elif root is not None:
+                    fpath = root / ffile
+                    if not fpath.is_file():
+                        errors.append(f"papercve.finding_file not found: {ffile}")
+                    else:
+                        import papercve_bridge  # noqa: E402
+
+                        arch, arch_errs = papercve_bridge.validate_archive_file(fpath, root=root)
+                        if arch_errs or arch is None:
+                            errors.append(f"papercve.finding_file invalid: {'; '.join(arch_errs)}")
+                        else:
+                            if arch["id"] != pid:
+                                errors.append(f"papercve.id ({pid}) does not match {ffile} ({arch['id']})")
+                            if arch["issue"] != pissue:
+                                errors.append(f"papercve.issue ({pissue}) does not match {ffile} ({arch['issue']})")
+                            if arch["revision"] != prev:
+                                errors.append(f"papercve.revision does not match {ffile}")
 
     repro = data.get("repro")
     if not isinstance(repro, dict):
@@ -664,18 +709,19 @@ def build_catalog(root: Path, case_dirs: list[Path]) -> dict:
         if not manifest_path.is_file():
             continue
         data = json.loads(manifest_path.read_text(encoding="utf-8"))
-        entries.append(
-            {
-                "folder": case_dir.name,
-                "title": data["title"],
-                "category": data["category"],
-                "status": data["status"],
-                "source_url": data["source_url"],
-                "pinned_ref": data["pinned_ref"],
-                "upstream_links": data.get("upstream_links", []),
-                "repro_kind": data["repro"]["kind"],
-            }
-        )
+        entry = {
+            "folder": case_dir.name,
+            "title": data["title"],
+            "category": data["category"],
+            "status": data["status"],
+            "source_url": data["source_url"],
+            "pinned_ref": data["pinned_ref"],
+            "upstream_links": data.get("upstream_links", []),
+            "repro_kind": data["repro"]["kind"],
+        }
+        if "papercve" in data:
+            entry["papercve"] = data["papercve"]
+        entries.append(entry)
     return {
         "schema_version": 1,
         "count": len(entries),
@@ -700,6 +746,9 @@ def render_llms_txt(catalog: dict) -> str:
         "- [schema/case.schema.json](schema/case.schema.json): JSON Schema for per-case manifests",
         "- [scripts/validate.py](scripts/validate.py): Zero-dependency repository and reproducer validator",
         "- [scripts/new_case.py](scripts/new_case.py): CLI scaffolding helper for new cases",
+        "- [PaperCVE skill](.agents/skills/papercve/SKILL.md): Portable PaperCVE audit, /verify, and /review protocol",
+        "- [findings/README.md](findings/README.md): Maintainer-reviewed PaperCVE evidence archive",
+        "- [scripts/papercve_bridge.py](scripts/papercve_bridge.py): Bridge between case.json manifests and PaperCVE records",
         "",
         f"## Cases ({catalog['count']})",
     ]
@@ -873,6 +922,29 @@ def check_replications(root: Path, case_dirs: list[Path], report: Report) -> Non
         report.add("replications", "pass", f"validated {len(rep_files)} independent replication records")
 
 
+def check_findings_archive(root: Path, report: Report) -> None:
+    findings_dir = root / "findings"
+    if not findings_dir.is_dir():
+        return
+    archive_files = sorted(findings_dir.glob("*.json"))
+    if not archive_files:
+        report.add("papercve-findings", "pass", "validated 0 PaperCVE archive records")
+        return
+    scripts_dir = str(Path(__file__).resolve().parent)
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import papercve_bridge  # noqa: E402
+
+    issues: list[str] = []
+    for path in archive_files:
+        _, errs = papercve_bridge.validate_archive_file(path, root=root)
+        issues.extend(f"{path.relative_to(root)}: {e}" for e in errs)
+    if issues:
+        report.add("papercve-findings", "fail", "; ".join(issues[:10]))
+    else:
+        report.add("papercve-findings", "pass", f"validated {len(archive_files)} PaperCVE archive records")
+
+
 def check_readme_sync(root: Path, report: Report) -> None:
     update_script = root / "scripts" / "update_readme.py"
     if not update_script.is_file():
@@ -917,6 +989,7 @@ def run_validation(
     check_data_integrity(root, all_files, report)
     if not only_case:
         check_replications(root, case_dirs, report)
+        check_findings_archive(root, report)
 
     manifest_paths = sorted(p for p in all_files if p.name == "case.json")
     if manifest_paths:

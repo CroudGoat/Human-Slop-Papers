@@ -10,6 +10,8 @@ This repository collects minimal, self-contained, reproducible counterexamples f
 - LLM discovery index: [`llms.txt`](llms.txt)
 - Case manifest schema: [`schema/case.schema.json`](schema/case.schema.json)
 - Human contribution guide: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- PaperCVE portable audit skill: [`.agents/skills/papercve/SKILL.md`](.agents/skills/papercve/SKILL.md)
+- PaperCVE reviewed archive: [`findings/README.md`](findings/README.md)
 
 ## Quick Commands
 
@@ -42,7 +44,21 @@ python3 scripts/log_replication.py --case "Layer Normalization" --verifier "@han
 
 # 6. Run the automated PR reviewer locally before opening a PR
 python3 scripts/auto_review.py pr --base origin/main --head HEAD --fail-on-block
+
+# 7. PaperCVE structured audit helpers (coexistence mode)
+python3 .agents/skills/papercve/scripts/record.py check report.json -R King-of-Jimoto/Human-Slop-Papers
+python3 scripts/papercve_bridge.py export --case "Layer Normalization" --allow-draft
+python3 scripts/papercve_bridge.py check-archives
+python3 scripts/papercve_bridge.py check-upstream --case "Layer Normalization"
 ```
+
+## PaperCVE Audit Protocol (Coexistence Mode)
+
+Structured PaperCVE submissions coexist with case folders and bilingual Issue forms:
+
+- Follow [`.agents/skills/papercve/SKILL.md`](.agents/skills/papercve/SKILL.md) and [`.agents/skills/papercve/references/records.md`](.agents/skills/papercve/references/records.md) for `[audit]` Issues, `/verify` comments, and `findings/<N>.json` archive PRs (English-only prose validated by `scripts/intake.py` and `pycld2`).
+- Agents must never issue `/review` maintainer commands, set outcome labels, or merge/close Issues automatically.
+- Link a reviewed `findings/<N>.json` archive to a full case folder via the optional `papercve` block in `case.json` (`id`, `issue`, `revision`, `finding_file`), or scaffold a draft with `scripts/papercve_bridge.py import-draft`.
 
 ## Mandatory Rules for Agent Submissions
 

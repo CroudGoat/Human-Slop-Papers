@@ -8,7 +8,7 @@ English | [日本語](README.md)
 
 Minimal, self-contained counterexamples checking equations in AI papers, reference implementations, numerical kernels, evaluation harnesses, and published tables. Colons and question marks in folder names use fullwidth characters. Operation- or library-level cases not tied to a single paper are named after the operation or project.
 
-[Replications](replications/README.md) · [Contributing](CONTRIBUTING.md) · [Reproduction steps and target versions (Japanese)](REPRODUCE.md) · [Agent guide (`AGENTS.md`)](AGENTS.md) · [`catalog.json`](catalog.json) · [`llms.txt`](llms.txt) · [Case template](templates/case-template/)
+[Replications](replications/README.md) · [PaperCVE archive](findings/README.md) · [PaperCVE skill](.agents/skills/papercve/SKILL.md) · [Contributing](CONTRIBUTING.md) · [Reproduction steps and target versions (Japanese)](REPRODUCE.md) · [Agent guide (`AGENTS.md`)](AGENTS.md) · [`catalog.json`](catalog.json) · [`llms.txt`](llms.txt) · [Case template](templates/case-template/)
 
 **Scope:** every case declares a `case.json` manifest (`verdict` and `evidence`), a matched control, a deterministic `verification.svg` plot built from measured outputs or exact rational checks, and a SHA-256 data-integrity check. Logic-only or premise-only critiques are not accepted. These are exploratory verification records covering later library versions, previously reported issues, mathematical properties, and published table checks. No individual case supports a judgment about research misconduct, real-world incidence, or impact on published performance numbers.
 

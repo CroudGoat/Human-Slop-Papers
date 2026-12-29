@@ -76,8 +76,11 @@ Every submission must declare an explicit pass/fail `verdict` (what is refuted/m
 A full pull request is not required.
 
 - **New candidate finding:** open the "Submit a finding" issue form.
+- **Structured PaperCVE audit (English JSON):** open the "PaperCVE Audit Finding" issue form (`[audit] ` prefix) following [`.agents/skills/papercve/SKILL.md`](.agents/skills/papercve/SKILL.md) and [`.agents/skills/papercve/references/records.md`](.agents/skills/papercve/references/records.md). Use `/verify` comments for replications/refutations/fixes. Maintainers record decisions via `/review accept|resolve|withdraw|reopen KEY [ID]` and archive reviewed records under [`findings/`](findings/README.md).
 - **Independent replication ("I ran it too"):** open the "Log a replication" issue form, or add a structured JSON file under `replications/` with `python3 scripts/log_replication.py --case "<folder>" --verifier "@you" --run` (see [replications/README.md](replications/README.md)).
 - **Dispute, correction, or update** (failed reproduction, upstream fix, methodological caveat, prior art): open the "Dispute or update an entry" issue form.
+
+Non-PaperCVE bilingual Issues (`[Finding]`, `[Replication]`, `[Update]`) and standard case-folder PRs continue to run through `auto-review.yml`; PaperCVE `[audit]` Issues, `/verify`/`/review` comments, and `findings/<N>.json` archive PRs are handled by `papercve-intake.yml`. Use `scripts/papercve_bridge.py` to convert between `case.json` manifests and PaperCVE records or audit pinned upstream sources (`mekiki` / GitHub / PyPI / Hugging Face / arXiv).
 
 Reports that an entry is wrong are as useful as new findings. Security vulnerabilities follow [SECURITY.md](SECURITY.md) instead.
 

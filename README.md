@@ -4,7 +4,7 @@
 [![Formal Verify](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/formal-verify.yml/badge.svg)](https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/workflows/formal-verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-日本語 | [English](README.en.md) · [追試ログ / Replications](replications/README.md) · [貢献ガイド / Contributing](CONTRIBUTING.md) · [検算手順 / Reproduce](REPRODUCE.md) · [AI / Agent Guide](AGENTS.md) · [catalog.json](catalog.json) · [llms.txt](llms.txt)
+日本語 | [English](README.en.md) · [追試ログ / Replications](replications/README.md) · [PaperCVE 採用記録](findings/README.ja.md) · [PaperCVE Skill](.agents/skills/papercve/SKILL.md) · [貢献ガイド / Contributing](CONTRIBUTING.md) · [検算手順 / Reproduce](REPRODUCE.md) · [AI / Agent Guide](AGENTS.md) · [catalog.json](catalog.json) · [llms.txt](llms.txt)
 
 AI論文の式、公開実装、評価器、掲載表を小さな反例で検証する日本語ノート。各フォルダは論文・技術報告・対象プロジェクトの題名に対応し、ファイル名ではコロンと疑問符を全角にしている。特定の論文に帰属しない演算やライブラリ例は演算名・プロジェクト名で独立させた。
 

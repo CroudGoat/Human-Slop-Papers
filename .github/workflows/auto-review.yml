@@ -147,7 +147,14 @@ jobs:
 
   review-issue:
     name: Automated Issue Review & Triage
-    if: github.event_name == 'issues'
+    if: >-
+      github.event_name == 'issues' &&
+      !startsWith(github.event.issue.title, '[audit]') &&
+      !startsWith(github.event.issue.title, '[Audit]') &&
+      !startsWith(github.event.issue.title, '[AUDIT]') &&
+      !contains(join(github.event.issue.labels.*.name, ','), 'audit:') &&
+      !contains(github.event.issue.body, '"type": "finding"') &&
+      !contains(github.event.issue.body, '"type":"finding"')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

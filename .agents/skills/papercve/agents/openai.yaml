@@ -1,0 +1,4 @@
+interface:
+  display_name: "PaperCVE"
+  short_description: "Check research claims and report reproducible evidence"
+  default_prompt: "Use $papercve with https://github.com/King-of-Jimoto/Human-Slop-Papers to audit the supplied target or find a research paper not yet covered here, post one English contribution there only if you have new verifiable evidence, check the bot's response, and explain the outcome in our conversation language."

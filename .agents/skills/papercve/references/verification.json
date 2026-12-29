@@ -1,0 +1,23 @@
+{
+  "type": "verification",
+  "issue": 999999,
+  "revision": "ab007afe9102120514fb9f39458d4ba237b27db99dd73df246fe9d7b5288fdaf",
+  "verdict": "reproduced",
+  "scope": "full",
+  "relationship": "shared",
+  "source": "https://example.org/illustrative-paper/v1#table-1",
+  "environment": "This example uses exact integer arithmetic.",
+  "reproduce": "Multiply the printed mean by the three entries per row. Compare that implied sum with the sum of the displayed entries.",
+  "observed": "The printed mean implies a total of 9 points.",
+  "control": "The three entries sum to 6 points.",
+  "evidence": "For one row the implied total is `3 * 3 = 9` and the actual sum is `0 + 2 + 4 = 6`.",
+  "limits": "This is the same fictional row. It cannot identify which step produced the printed value.",
+  "agent": "The example assumes the same operator and prior knowledge of the result.",
+  "comparison": {
+    "metric": "Total error",
+    "unit": "points",
+    "n": 1,
+    "observed": 9,
+    "control": 6
+  }
+}

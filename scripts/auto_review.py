@@ -551,8 +551,18 @@ def parse_issue_form(body: str) -> dict[str, str]:
     return values
 
 
-def detect_issue_type(title: str, labels: list[str], fields: dict[str, str]) -> str:
+def detect_issue_type(title: str, labels: list[str], fields: dict[str, str], body: str = "") -> str:
     lowered = title.strip().lower()
+    if lowered.startswith("[audit]") or any(label.lower().startswith("audit:") for label in labels):
+        return "papercve"
+    raw_body = body.strip().replace("\r\n", "\n").removeprefix("### Report\n").strip()
+    if raw_body.startswith("```json\n") and raw_body.endswith("\n```") and len(raw_body.encode("utf-8")) <= 12500:
+        try:
+            parsed = json.loads(raw_body[8:-4])
+            if isinstance(parsed, dict) and parsed.get("type") == "finding":
+                return "papercve"
+        except (ValueError, RecursionError):
+            pass
     for prefix, kind in (("[finding]", "finding"), ("[update]", "dispute"), ("[replication]", "replication")):
         if lowered.startswith(prefix):
             return kind
@@ -769,15 +779,45 @@ def review_replication(root: Path, fields: dict[str, str], findings: Findings) -
     return "### Record this replication\n\n" + code_block(" \\\n  ".join(parts), "bash")
 
 
+def review_papercve_issue(root: Path, title: str, body: str, findings: Findings) -> None:
+    """Validate a PaperCVE [audit] Issue body using the portable PaperCVE record rules."""
+    skill_scripts = root / ".agents" / "skills" / "papercve" / "scripts"
+    if not skill_scripts.is_dir():
+        skill_scripts = Path(__file__).resolve().parent.parent / ".agents" / "skills" / "papercve" / "scripts"
+    if str(skill_scripts) not in sys.path:
+        sys.path.insert(0, str(skill_scripts))
+    import record  # noqa: E402
+
+    try:
+        record.english(title, "Issue title", required=True)
+        parsed = record.parse(body, "finding")
+        findings.add(
+            "pass",
+            "papercve",
+            "papercve-record",
+            f"valid PaperCVE finding JSON (revision {record.revision(parsed)[:12]})",
+        )
+    except ValueError as exc:
+        findings.add(
+            "block",
+            "papercve",
+            "papercve-record",
+            str(exc),
+            "Fix the PaperCVE JSON payload and validate with .agents/skills/papercve/scripts/record.py check.",
+        )
+
+
 def review_issue(root: Path, title: str, body: str, labels: list[str]) -> dict:
     findings = Findings()
     fields = parse_issue_form(body)
-    kind = detect_issue_type(title, labels, fields)
+    kind = detect_issue_type(title, labels, fields, body=body)
     add: list[str] = []
     remove: list[str] = []
     verdict_token = category = extra = ""
 
-    if kind == "finding":
+    if kind == "papercve":
+        review_papercve_issue(root, title, body, findings)
+    elif kind == "finding":
         verdict_token, category = review_finding(fields, findings)
     elif kind == "dispute":
         review_dispute(root, fields, findings)
@@ -796,18 +836,19 @@ def review_issue(root: Path, title: str, body: str, labels: list[str]) -> dict:
         findings.add("pass", "issue", "privacy-leak", "no local paths detected")
 
     blocked = findings.count("block") > 0
-    if blocked:
-        add.append("status:needs-evidence")
-        remove.append("review:auto-passed")
-    elif kind != "generic" and verdict_token != "hypothesis-only":
-        add.append("review:auto-passed")
-        remove.append("status:needs-evidence")
-    if verdict_token == "hypothesis-only":
-        add.append("status:needs-repro")
-        if not blocked:
+    if kind != "papercve":
+        if blocked:
+            add.append("status:needs-evidence")
             remove.append("review:auto-passed")
-    if category:
-        add.append(f"category:{category}")
+        elif kind != "generic" and verdict_token != "hypothesis-only":
+            add.append("review:auto-passed")
+            remove.append("status:needs-evidence")
+        if verdict_token == "hypothesis-only":
+            add.append("status:needs-repro")
+            if not blocked:
+                remove.append("review:auto-passed")
+        if category:
+            add.append(f"category:{category}")
 
     verdict = "NEEDS_EVIDENCE" if blocked else "TRIAGE_PASSED"
     markdown = render_markdown(f"Automated issue triage ({kind})", verdict, findings, extra)

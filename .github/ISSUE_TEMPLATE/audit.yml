@@ -1,0 +1,12 @@
+name: PaperCVE Audit Finding (English JSON)
+description: Structured PaperCVE finding for automated cryptographic snapshot, /verify replications, and upstream version checks (English only).
+title: "[audit] "
+body:
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: Use .agents/skills/papercve/references/finding.json as a guide. Paste one JSON object with paired results, evidence, and prior search. Use unchecked when the search is incomplete. Write the title and all descriptions in English. Edit this Issue to correct a rejection.
+      render: json
+    validations:
+      required: true

@@ -12,6 +12,9 @@
 - [schema/case.schema.json](schema/case.schema.json): JSON Schema for per-case manifests
 - [scripts/validate.py](scripts/validate.py): Zero-dependency repository and reproducer validator
 - [scripts/new_case.py](scripts/new_case.py): CLI scaffolding helper for new cases
+- [PaperCVE skill](.agents/skills/papercve/SKILL.md): Portable PaperCVE audit, /verify, and /review protocol
+- [findings/README.md](findings/README.md): Maintainer-reviewed PaperCVE evidence archive
+- [scripts/papercve_bridge.py](scripts/papercve_bridge.py): Bridge between case.json manifests and PaperCVE records
 
 ## Cases (113)
 - [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE%E3%83%BBGPT-OSS%EF%BC%88%E3%83%91%E3%83%83%E3%82%AF%E7%B3%BB%E5%88%97%E3%81%AE%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/51072

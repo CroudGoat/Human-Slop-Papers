@@ -1,0 +1,4 @@
+# Offline language identification. CPython 3.12, Linux x86_64 and macOS arm64.
+pycld2==0.42 \
+    --hash=sha256:1dc9bb56e2c44b3c55857442b3975cca0398c0c31b6ad9138c6f6ab7a2a36f49 \
+    --hash=sha256:e09f7fd7d3543f08b8f5b1e22af7272bf19415ac9f1647ed805e16257a06ce77

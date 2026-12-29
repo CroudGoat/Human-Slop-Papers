@@ -46,6 +46,34 @@
       },
       "description": "Related upstream issues, PRs, or prior reports."
     },
+    "papercve": {
+      "type": "object",
+      "required": ["id", "issue", "revision"],
+      "additionalProperties": false,
+      "description": "Optional link to a PaperCVE audit Issue and archived record under findings/.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^PaperCVE-[1-9][0-9]*$",
+          "description": "Stable PaperCVE identifier assigned by the intake bot."
+        },
+        "issue": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "GitHub Issue number tracking the PaperCVE audit."
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 claim revision digest computed by record.revision()."
+        },
+        "finding_file": {
+          "type": "string",
+          "pattern": "^findings/[1-9][0-9]*\\.json$",
+          "description": "Optional repo-relative path to the maintainer-reviewed archive under findings/."
+        }
+      }
+    },
     "repro": {
       "type": "object",
       "required": ["kind"],
