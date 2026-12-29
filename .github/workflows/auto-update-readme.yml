@@ -6,6 +6,7 @@ on:
     paths:
       - "*/case.json"
       - "*/README.md"
+      - "!replications/README.md"
       - "formal/lean/**/*.lean"
       - "formal/rocq/**/*.v"
       - "formal/z3/verify_all.py"
@@ -37,13 +38,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate and publish from the latest main
+      - name: Regenerate and publish sync branch if main drifted
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          SYNC_BRANCH="bot/auto-update-readme"
           for attempt in 1 2 3; do
-            # Recompute generated files on the new tip after a rejected push.
+            # Recompute generated files on the latest main tip.
             git fetch --no-tags origin main
             git checkout --detach FETCH_HEAD
             python scripts/validate.py --write-catalog
@@ -54,7 +56,18 @@ jobs:
               exit 0
             fi
             git commit -m "docs(auto): sync catalog, llms.txt, README, and replication tables"
-            if git push origin HEAD:main; then
+            if git push --force origin "HEAD:refs/heads/${SYNC_BRANCH}"; then
+              compare_url="https://github.com/${GITHUB_REPOSITORY}/compare/main...${SYNC_BRANCH}?expand=1"
+              echo "::warning::Generated files drifted from main; pushed updated branch ${SYNC_BRANCH}. Open a PR: ${compare_url}"
+              if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+                {
+                  echo "## Generated Docs Sync Branch Updated"
+                  echo ""
+                  echo "Pushed regenerated \`catalog.json\`, \`llms.txt\`, \`README.md\`, \`README.en.md\`, and \`replications/README.md\` to \`${SYNC_BRANCH}\`."
+                  echo ""
+                  echo "- Open sync PR: ${compare_url}"
+                } >> "$GITHUB_STEP_SUMMARY"
+              fi
               exit 0
             fi
             echo "Push failed on attempt $attempt."

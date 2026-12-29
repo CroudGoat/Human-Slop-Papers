@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -784,8 +785,12 @@ class WorkflowTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("bash"), "workflow shell requires bash")
     def test_sync_recomputes_after_conflict_and_fails_after_retries(self):
         text = (REPO_ROOT / ".github/workflows/auto-update-readme.yml").read_text()
+        self.assertNotIn("HEAD:main", text)
+        self.assertIn('SYNC_BRANCH="bot/auto-update-readme"', text)
+        self.assertIn('"!replications/README.md"', text)
         step = text.split("        run: |\n")[-1]
         fake_commands = """
+        GITHUB_REPOSITORY="King-of-Jimoto/Human-Slop-Papers"
         pushes=0
         git() {
           echo "$1"
@@ -802,6 +807,63 @@ class WorkflowTests(unittest.TestCase):
             self.assertEqual(proc.returncode, expected, proc.stderr)
             for command in ("fetch", "checkout", "scripts/validate.py", "scripts/update_readme.py", "push"):
                 self.assertEqual(proc.stdout.splitlines().count(command), attempts)
+
+    @unittest.skipUnless(shutil.which("bash"), "workflow shell requires bash")
+    def test_papercve_intake_reports_fail_closed_pr_status(self):
+        text = (REPO_ROOT / ".github/workflows/papercve-intake.yml").read_text()
+        self.assertIn("statuses: write", text)
+        self.assertIn(
+            "if: always() && github.event_name == 'pull_request_target' && github.event.pull_request.base.ref == github.event.repository.default_branch",
+            text,
+        )
+        self.assertIn(
+            "if: github.event_name == 'pull_request_target' && github.event.pull_request.base.ref == github.event.repository.default_branch",
+            text,
+        )
+        marker = "- name: Report PaperCVE archive check status to PR head\n"
+        self.assertIn(marker, text)
+        step = text.split(marker, 1)[1].split("        run: |\n", 1)[1]
+        fake_gh = """
+        gh() {
+          if [ "$1" = "api" ] && [[ "$2" == *"/pulls/"* ]]; then
+            printf '%s\\n' "$LIVE_HEAD"
+            return 0
+          fi
+          printf '%s\\n' "$@" >&2
+        }
+        """
+        cases = (
+            ("non_archive_ok", "aaa", "aaa", "success", "false", "false", "skipped", "state=success"),
+            ("archive_ok", "aaa", "aaa", "success", "true", "false", "success", "state=success"),
+            ("archive_fail", "aaa", "aaa", "success", "true", "false", "failure", "state=failure"),
+            ("toctou_moved", "aaa", "bbb", "success", "true", "false", "success", "state=failure"),
+            ("stale_before", "aaa", "aaa", "success", "false", "true", "skipped", "state=failure"),
+            ("relevance_fail", "aaa", "aaa", "failure", "", "", "skipped", "state=failure"),
+        )
+        for name, head_sha, live_head, rel_out, relevant, stale, chk_out, expected_state in cases:
+            with self.subTest(case=name):
+                env = {
+                    **os.environ,
+                    "GITHUB_REPOSITORY": "King-of-Jimoto/Human-Slop-Papers",
+                    "PR_NUMBER": "99",
+                    "HEAD_SHA": head_sha,
+                    "LIVE_HEAD": live_head,
+                    "PR_REL_OUTCOME": rel_out,
+                    "PR_RELEVANT": relevant,
+                    "PR_STALE": stale,
+                    "CHECK_OUTCOME": chk_out,
+                    "RUN_URL": "https://github.com/King-of-Jimoto/Human-Slop-Papers/actions/runs/1",
+                }
+                proc = subprocess.run(
+                    ["bash", "-eo", "pipefail", "-c", fake_gh + step],
+                    capture_output=True,
+                    text=True,
+                    env=env,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertIn(f"repos/King-of-Jimoto/Human-Slop-Papers/statuses/{head_sha}", proc.stderr)
+                self.assertIn(expected_state, proc.stderr)
+                self.assertIn("context=papercve/archive-check", proc.stderr)
 
 
 if __name__ == "__main__":
