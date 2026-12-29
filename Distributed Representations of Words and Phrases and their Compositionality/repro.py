@@ -61,22 +61,25 @@ for N, V, s in [(1e9, 50000, 1.0), (1e9, 100000, 1.0), (1e9, 50000, 1.2), (1e8, 
           f"({100 * len(bad) / V:5.2f}% of types), "
           f"{100 * bad_tokens / N:5.2f}% of tokens")
 
-print("\n--- Eq.(5) contradicts its own stated purpose on f < t ---")
+print("\n--- Why Eq.(5) leaves [0, 1] without reversing ranking or boosting rare words ---")
 print("Paper: subsampling 'aggressively subsamples words whose frequency is")
 print("greater than t while preserving the ranking of the frequencies.'")
-f = 1.0e-6
-print(f"\nf = 1e-6 < t: discard probability = {p_discard(f):.6f}  <- not in [0, 1]")
-print(f"               retained share 1-P   = {1 - p_discard(f):.6f}  <- > 1")
-print(f"               effective frequency f*(1-P) = sqrt(t*f) = {f * (1 - p_discard(f)):.3e}")
-print(f"               which is LARGER than f = {f:.3e}: the 'subsampling'")
-print("               makes rare words MORE frequent, reversing the ranking.")
-assert f * (1 - p_discard(f)) > f
-print("\nsqrt(t*f) >= f for every 0 < f <= t (since t*f >= f*f), equality iff f == t;")
-print("so on f < t Eq.(5) is never a probability and always increases frequency.")
+f1, f2 = 1.0e-7, 1.0e-6
+print(f"\nf = 1e-6 < t: discard probability Eq.(5) = {p_discard(f2):.6f}  <- not in [0, 1]")
+print(f"               algebraic 1-P            = {1 - p_discard(f2):.6f}  <- > 1")
+print("               In sampling, P < 0 simply means NEVER discarded (effective keep = 1),")
+print("               so it does NOT boost rare words; moreover sqrt(t*f) is strictly")
+print(f"               monotone in f (sqrt(t*1e-7)={math.sqrt(t*f1):.3e} < sqrt(t*1e-6)={math.sqrt(t*f2):.3e}),")
+print("               so frequency ranking is never reversed.")
+assert math.sqrt(t * f1) < math.sqrt(t * f2)
 
+# Reference C implementation (word2vec.c): keep probability (sqrt(f/t) + 1) * (t/f) = sqrt(t/f) + t/f
+def p_keep_c(f):
+    return math.sqrt(t / f) + t / f
 
-for ft in (0.01, 0.1, 0.25, 0.5, 0.9, 1.0):
-    f = ft * t
-    assert math.sqrt(t * f) >= f - 1e-24           # sqrt(tf) >= f for f <= t
+print(f"\nword2vec.c keep probability P_keep = sqrt(t/f) + t/f:")
+print(f"  at f=1e-6 (< t): P_keep = {p_keep_c(f2):.6f} > 1 (never discarded)")
+print(f"  at f=4t   (> t): P_keep = {p_keep_c(4 * t):.6f} in (0, 1)")
+assert p_keep_c(f2) > 1.0 and 0.0 < p_keep_c(4 * t) < 1.0
 print("control: for f >= t Eq.(5) is a valid [0,1) discard probability,")
 print(f"e.g. f = 4t -> P = {p_discard(4 * t):.1f}, f = 100t -> P = {p_discard(100 * t):.3f}.")

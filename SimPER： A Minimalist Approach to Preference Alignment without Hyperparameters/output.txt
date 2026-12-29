@@ -4,7 +4,7 @@ argmin L_SimPER = {'a': Fraction(0, 1), 'b': Fraction(1, 1), 'c': Fraction(0, 1)
 argmin TV       = {'a': Fraction(1, 2), 'b': Fraction(1, 2), 'c': Fraction(0, 1)}   TV    = 0   loss there = -1/3
 L at the TV-minimizer = -1/3
 
-Theorem 3.1 claims: minimizing L_SimPER minimizes TV(pi_chosen, pi_theta).
+Theorem 3.1 claims: minimizing L_SimPER is approximately minimizing TV(pi_chosen, pi_theta).
 Here argmin L attains TV = 1/2 while the minimum TV is 0 (at pi = pi_chosen).
 The gap TV(argmin L) - min TV = 1/2 -> THEOREM FALSE.
 
@@ -14,7 +14,7 @@ L(pi) = sum_y (pi_rj - pi_ch)(y) * pi(y) = {'a': '-1/6', 'b': '-1/2', 'c': '2/3'
 The most negative coefficient is on 'b' (-1/2), a CHOSEN token, so the
 loss is minimized by the point mass on b - far from pi_chosen (TV = 1/2).
 
-=== Part 3: Eq.(43)  -pi_theta(y_w|x) >= TV(pi_chosen, pi_theta) is false ===
+=== Part 3: Eq.(32)  -pi_theta(y_w|x) >= TV(pi_chosen, pi_theta) is false ===
 
 -pi_theta(y_w) = -1/2   TV(delta_a, pi_theta) = 1/2   holds? False
 

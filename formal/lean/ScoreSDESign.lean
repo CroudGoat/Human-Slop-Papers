@@ -1,15 +1,15 @@
 import Std
 
-/- # Score-SDE Ancestral Sampling for SMLD Models Sign Error (arXiv:2011.13456v2 Appendix)
+/- # Score-SDE Ancestral Sampling for SMLD Models Sign Error (arXiv:2011.13456v2 Appendix F)
 Verdict: COUNTEREXAMPLE PROVEN
-  Appendix "Ancestral sampling for SMLD models" states:
+  Appendix F "Ancestral sampling for SMLD models" states:
     mu_theta(x_i, i) = x_i + (sigma_i^2 - sigma_{i-1}^2) s_theta(x_i, i)
   where "s_theta(x_i, i) is to estimate z / sigma_i".
   Two lines earlier, the paper's own loss minimizes || x_i - ((sigma_i^2 - sigma_{i-1}^2)/sigma_i) z - mu_theta ||^2,
   which equals the exact posterior mean E[x_{i-1}|x_i, x_0] when x_i = x_0 + sigma_i z and forces s_theta = -z / sigma_i.
-  At sigma_{i-1}^2 = 1, sigma_i^2 = 2, x_0 = 0, z = 1 (x_i = sqrt(2)):
-  - Claimed sign (+z/sigma_i) gives mu = 3/sqrt(2) (~2.1213), moving FARTHER from data x_0=0 than x_i itself.
-  - Corrected sign (-z/sigma_i) gives mu = 1/sqrt(2) (~0.7071), matching the exact posterior mean with loss 0. -/
+  At sigma_{i-1} = 3, sigma_i = 5, x_0 = 0, z = 1 (x_i = 5):
+  - Claimed sign (+z/sigma_i) gives mu = 41/5, moving FARTHER from data x_0=0 than x_i itself.
+  - Corrected sign (-z/sigma_i) gives mu = 9/5, matching the exact posterior mean with loss 0. -/
 
 namespace ScoreSDESign
 
@@ -118,70 +118,27 @@ theorem claimed_sign_fails_and_positive_loss (x_i delta sigma_i z : Rat)
       exact Rat.mul_pos hdn hdn
   exact ⟨hne, hpos⟩
 
-/-- Concrete witness (`sPrev2 = 1`, `si2 = 2`, `x_0 = 0`, `z = 1`, `sigma_i > 0` with `sigma_i^2 = 2`):
-- True posterior mean is `1 / sigma_i` (half of `x_i = sigma_i`, closer to `x_0 = 0`).
-- Claimed sign `+z/sigma_i` gives `3 / sigma_i > x_i`, moving FARTHER from `x_0 = 0` with loss `2 > 0`.
-- Corrected sign `-z/sigma_i` matches `postMean` identically with loss `0`. -/
-theorem witness_overshoots_data (sigma_i : Rat) (hsigma : 0 < sigma_i) (hsq : sigma_i * sigma_i = 2) :
+/-- Rational witness (`sigma_{i-1} = 3`, `sigma_i = 5`, `x_0 = 0`, `z = 1`, `x_i = 5`):
+the claimed sign overshoots `x_i` (`41/5 > 5`); the corrected sign gives the posterior mean `9/5`. -/
+theorem witness_overshoots_data :
+    let sigma_prev : Rat := 3
+    let sigma_i : Rat := 5
     let x_0 : Rat := 0
     let z : Rat := 1
-    let sPrev2 : Rat := 1
-    let si2 : Rat := 2
+    let sPrev2 := sigma_prev * sigma_prev
+    let si2 := sigma_i * sigma_i
     let delta := si2 - sPrev2
     let x_i := x_0 + sigma_i * z
     let mu_claimed := muParam x_i delta (z / sigma_i)
     let mu_correct := muParam x_i delta (-(z / sigma_i))
-    postMean x_i x_0 sPrev2 si2 = 1 / sigma_i ∧
-    mu_claimed = 3 / sigma_i ∧
+    delta = 16 ∧ x_i = 5 ∧
+    postMean x_i x_0 sPrev2 si2 = 9 / 5 ∧
+    mu_claimed = 41 / 5 ∧
     x_i < mu_claimed ∧
-    sqLoss x_i delta sigma_i z mu_claimed = 2 ∧
+    sqLoss x_i delta sigma_i z mu_claimed = 1024 / 25 ∧
     mu_correct = postMean x_i x_0 sPrev2 si2 ∧
     sqLoss x_i delta sigma_i z mu_correct = 0 := by
-  have hsne : sigma_i ≠ 0 := by grind
-  have hinv : sigma_i = 2 * sigma_i⁻¹ := by
-    have := Rat.mul_inv_cancel sigma_i hsne
-    calc
-      sigma_i = sigma_i * (sigma_i * sigma_i⁻¹) := by rw [this]; grind
-      _ = (sigma_i * sigma_i) * sigma_i⁻¹ := by grind
-      _ = 2 * sigma_i⁻¹ := by rw [hsq]
-  have hpost : postMean (0 + sigma_i * 1) 0 1 2 = 1 / sigma_i := by
-    unfold postMean
-    rw [Rat.div_def]
-    grind
-  have hclaimed : muParam (0 + sigma_i * 1) (2 - 1) (1 / sigma_i) = 3 / sigma_i := by
-    unfold muParam
-    rw [Rat.div_def, Rat.div_def]
-    grind
-  have hlt : 0 + sigma_i * 1 < muParam (0 + sigma_i * 1) (2 - 1) (1 / sigma_i) := by
-    rw [hclaimed, Rat.div_def]
-    have hpos_inv : 0 < sigma_i⁻¹ := Rat.inv_pos.mpr hsigma
-    grind
-  have hloss_claimed : sqLoss (0 + sigma_i * 1) (2 - 1) sigma_i 1
-      (muParam (0 + sigma_i * 1) (2 - 1) (1 / sigma_i)) = 2 := by
-    unfold sqLoss lossOptMean
-    simp only
-    rw [hclaimed, Rat.div_def, Rat.div_def]
-    have hd : 0 + sigma_i * 1 - (2 - 1) * sigma_i⁻¹ * 1 - 3 * sigma_i⁻¹ = -(2 * sigma_i⁻¹) := by
-      grind
-    rw [hd]
-    calc
-      (-(2 * sigma_i⁻¹)) * (-(2 * sigma_i⁻¹)) = (2 * sigma_i⁻¹) * (2 * sigma_i⁻¹) := by grind
-      _ = sigma_i * sigma_i := by rw [← hinv]
-      _ = 2 := hsq
-  have hcorrect : muParam (0 + sigma_i * 1) (2 - 1) (-(1 / sigma_i)) = postMean (0 + sigma_i * 1) 0 1 2 := by
-    rw [hpost]
-    unfold muParam
-    rw [Rat.div_def]
-    grind
-  have hloss_correct : sqLoss (0 + sigma_i * 1) (2 - 1) sigma_i 1
-      (muParam (0 + sigma_i * 1) (2 - 1) (-(1 / sigma_i))) = 0 := by
-    unfold sqLoss lossOptMean
-    simp only
-    rw [hcorrect, hpost, Rat.div_def, Rat.div_def]
-    have hzero : 0 + sigma_i * 1 - (2 - 1) * sigma_i⁻¹ * 1 - 1 * sigma_i⁻¹ = 0 := by grind
-    rw [hzero]
-    grind
-  exact ⟨hpost, hclaimed, hlt, hloss_claimed, hcorrect, hloss_correct⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 #print axioms rat_inv_mul_eq
 #print axioms rat_mul_left_cancel

@@ -48,6 +48,6 @@
 <text x="675" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0f172a">0.968</text>
 <text x="675" y="298" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">1000</text>
 <text x="380" y="314" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#0f172a">frequency ratio f(w_i)/t (labels above bars give P)</text>
-<text x="24" y="332" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#dc2626">P(w_i) &lt; 0 exactly when f(w_i) &lt; t: on a Zipf vocabulary 82-92% of types fall there; bisection confirms the zero at f* = t.</text>
-<text x="24" y="346" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">Data integrity: exact values asserted at f/t = 1/4 (-1), 1/100 (-9), 4 (0.5); for f &lt; t the retained share 1-P &gt; 1 and effective frequency sqrt(t*f) &gt; f.</text>
+<text x="24" y="332" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#dc2626">P(w_i) &lt; 0 exactly when f(w_i) &lt; t: on a Zipf vocabulary 69-92% of types fall there; bisection confirms the zero at f* = t.</text>
+<text x="24" y="346" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">Data integrity: exact values at f/t = 1/4 (-1), 1/100 (-9), 4 (0.5); for f &lt; t, P &lt; 0 means never discarded (word2vec.c keep prob sqrt(t/f) + t/f &gt; 1).</text>
 </svg>

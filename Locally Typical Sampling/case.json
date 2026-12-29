@@ -24,7 +24,7 @@
     "result": "counterexample-proven",
     "formal_status": "lean4-verified",
     "false_statement": "The probability that a sequence is NOT in the typical set T_eps tends to 1 - eps (Sec. 3, inverting the complement of the typicality statement).",
-    "corrected_statement": "Typicality gives P(y in T_eps) >= 1 - eps, so the complement probability is at most eps and tends to 0: P(y NOT in T_eps) <= eps -> 0, never 1 - eps. At eps=0.1 the true complement probability at T=50 is 0.00024, not 0.9.",
+    "corrected_statement": "Typicality (Proposition 3.4) gives P(y in T_eps) >= 1 - eps, so the complement probability is at most eps and tends to 0: P(y NOT in T_eps) <= eps -> 0, never 1 - eps. At eps=0.1 the true complement probability at T=50 is 0.00024, not 0.9.",
     "formal_lean": "formal/lean/TypicalSampling.lean"
   }
 }

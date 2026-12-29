@@ -1,6 +1,6 @@
 import Std
 
-/- # SimPER (arXiv:2502.00883v4) Theorem 3.1, Eq.(28)/(43), Appendix A
+/- # SimPER (arXiv:2502.00883v4) Theorem 3.1, Eq.(28)/(32), Appendix A
 Verdict: COUNTEREXAMPLE PROVEN (minimizing L_SimPER does not minimize
 TV(pi_chosen, pi_theta): the unique loss minimizer is the point mass on a
 chosen token, with TV = 1/2 while the minimum TV is 0). -/
@@ -116,9 +116,9 @@ theorem simper_thm31_false :
   rw [TV_piCh, TV_deltaB] at h1
   grind
 
-/-- Eq.(43) with a point-mass chosen distribution and pi_theta = piCh:
+/-- Eq.(32) with a point-mass chosen distribution and pi_theta = piCh:
 `-pi_theta(y_w) >= TV` reads `-1/2 >= 1/2`, which is false. -/
-theorem eq43_false : ¬ (-(piCh.a) ≥ TV2 deltaA piCh) := by
+theorem eq32_false : ¬ (-(piCh.a) ≥ TV2 deltaA piCh) := by
   intro h
   have htv : TV2 deltaA piCh = 1/2 := by
     unfold TV2 deltaA piCh
@@ -184,7 +184,7 @@ theorem appA_identity_impossible (d : Dist2) :
 #print axioms TV_deltaB
 #print axioms TV_piCh
 #print axioms simper_thm31_false
-#print axioms eq43_false
+#print axioms eq32_false
 #print axioms Dist2
 #print axioms abs_nonpos
 #print axioms tvOneHot

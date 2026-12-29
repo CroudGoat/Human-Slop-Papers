@@ -1,0 +1,22 @@
+=== Part A: premise 'finite => exists N with |X| < N for all X' is false ===
+  candidate N=2: finite multiset of size |X|=2 exists -> |X| < N is violated
+  candidate N=10: finite multiset of size |X|=10 exists -> |X| < N is violated
+  candidate N=100: finite multiset of size |X|=100 exists -> |X| < N is violated
+=> no single N bounds the size of ALL finite multisets
+
+=== Part B: carry collision in f(x) = N^{-Z(x)} (exact arithmetic) ===
+  N=2: h(A) = N * N^-1 = 1 ; h(B) = N^0 = 1 ; h(A) == h(B): True, but A != B
+  N=3: h(A) = N * N^-1 = 1 ; h(B) = N^0 = 1 ; h(A) == h(B): True, but A != B
+  N=10: h(A) = N * N^-1 = 1 ; h(B) = N^0 = 1 ; h(A) == h(B): True, but A != B
+=> the proof's construction is non-injective for EVERY fixed N;
+   distinct finite multisets collide as soon as a multiplicity reaches N.
+
+=== Part C: v2's weakened claim (bounded size) does hold for this f ===
+  exhaustive check, N=3, Z in {0,1,2}, |X| <= 2: multisets=10, collisions=0
+=> the 'bounded size' weakening is what makes the construction work;
+   v1's lemma over ALL finite multisets was never validly proved.
+
+=== Part D (secondary): the proof never requires Z to be injective ===
+  Z(xa)=Z(xb)=0 (permitted): h({xa})=1 == h({xb})=1, xa != xb
+
+ALL ASSERTIONS PASSED.

@@ -7,7 +7,7 @@
 (A) GRIM-style count test: 3.00% of 150 questions is 4.5 questions, so no
     integer contaminated count k in {0, ..., 150} can print 3.00% at the
     table's 0.01 precision (nearest feasible values 4/150 = 2.67% and
-    5/150 = 3.33%). Across the whole 48-row table this row is the only one
+    5/150 = 3.33%). Across the whole 49-row table this row is the only one
     that admits no exact integer count.
 
 (B) Partition test (independent of scoring granularity): the row prints
@@ -20,7 +20,7 @@ Exact fractions.Fraction arithmetic only.
 """
 from fractions import Fraction as F
 
-TABLE10 = [  # name, #questions, contamination % (all 48 rows, as printed)
+TABLE10 = [  # name, #questions, contamination % (all 49 rows, as printed)
     ("Graduate Record Examination (GRE) Writing", 2, "100.00"),
     ("AP English Literature and Composition (FRQ)", 3, "100.00"),
     ("AP English Language and Composition (FRQ)", 3, "100.00"),
@@ -91,12 +91,13 @@ def main() -> None:
               f"{float(F(100 * k, n)):.4f}%")
     print("    -> no integer contaminated count prints 3.00% at 0.01 precision.")
 
+    assert len(TABLE10) == 49
     violations = []
     for name, q, c in TABLE10:
         p = F(c)
         if not [k for k in range(q + 1) if abs(F(100 * k, q) - p) <= F(5, 1000)]:
             violations.append((name, q, c))
-    print(f"    baseline over all 48 rows: {48 - len(violations)}/48 admit an exact")
+    print(f"    baseline over all {len(TABLE10)} rows: {len(TABLE10) - len(violations)}/{len(TABLE10)} admit an exact")
     print(f"    integer contaminated count; violations: "
           f"{[(v[0], v[1], v[2]) for v in violations]}")
 

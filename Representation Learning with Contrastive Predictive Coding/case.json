@@ -3,7 +3,11 @@
   "category": "math",
   "source_url": "https://arxiv.org/abs/1807.03748",
   "pinned_ref": "arXiv:1807.03748v1",
-  "status": "mathematical-property",
+  "status": "upstream-fixed",
+  "upstream_links": [
+    "https://arxiv.org/abs/1807.03748v2",
+    "https://arxiv.org/abs/1905.06922"
+  ],
   "repro": {
     "kind": "stdlib",
     "command": [

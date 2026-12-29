@@ -79,6 +79,8 @@ for m in (0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0):
         assert w_eq8 < prev_eq8          # Eq.(8) weight vanishes
     prev_eq8 = w_eq8
 print("\n  Eq.(8): gradient weight -> 0 as the policy matches the preference (correct).")
-print("  Appendix A.4: weight -> 1, i.e. the gradient keeps pushing at maximal")
-print("  strength no matter how correct the policy already is (behavioural contradiction).")
+print("  Appendix A.4: retains the leading minus sign (still pushes toward y_w),")
+print("  but attaches the inverted complement weight sigma(r_w - r_l) -> 1 instead of 0,")
+print("  contradicting both Sec. 4 Eq.(8) and its own inverted opening loss -log sigma(r_l - r_w)")
+print("  (whose true gradient has a + sign).")
 assert sig(-32.0) < 1e-13 and sig(32.0) > 1 - 1e-13

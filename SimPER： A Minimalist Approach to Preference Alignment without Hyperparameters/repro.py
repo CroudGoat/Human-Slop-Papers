@@ -1,4 +1,4 @@
-"""arXiv:2502.00883v4 Theorem 3.1 / Eq.(28),(43): SimPER minimizes the loss
+"""arXiv:2502.00883v4 Theorem 3.1 / Eq.(28),(32): SimPER minimizes the loss
 only by putting all probability mass on the REJECTED response.
 
 Setup (single-token responses, |y| = 1, length normalization removed as the
@@ -44,7 +44,7 @@ assert bestL[2] == F(1, 2)
 assert minTV[1] == pi_ch
 assert minTV[0] == 0
 assert L(pi_ch) == F(-1, 3)
-print(f"\nTheorem 3.1 claims: minimizing L_SimPER minimizes TV(pi_chosen, pi_theta).")
+print(f"\nTheorem 3.1 claims: minimizing L_SimPER is approximately minimizing TV(pi_chosen, pi_theta).")
 print(f"Here argmin L attains TV = 1/2 while the minimum TV is 0 (at pi = pi_chosen).")
 print(f"The gap TV(argmin L) - min TV = {bestL[2] - minTV[0]} -> THEOREM FALSE.")
 
@@ -54,7 +54,7 @@ print(f"L(pi) = sum_y (pi_rj - pi_ch)(y) * pi(y) = {dict((k, str(v)) for k, v in
 print("The most negative coefficient is on 'b' (-1/2), a CHOSEN token, so the")
 print("loss is minimized by the point mass on b - far from pi_chosen (TV = 1/2).")
 
-print("\n=== Part 3: Eq.(43)  -pi_theta(y_w|x) >= TV(pi_chosen, pi_theta) is false ===\n")
+print("\n=== Part 3: Eq.(32)  -pi_theta(y_w|x) >= TV(pi_chosen, pi_theta) is false ===\n")
 # pi_chosen = point mass on the winner a, pi_theta(a) = 1/2  =>  TV = 1 - 1/2 = 1/2
 pi_point = {"a": F(1), "b": F(0), "c": F(0)}
 pi_theta = {"a": F(1, 2), "b": F(1, 2), "c": F(0)}

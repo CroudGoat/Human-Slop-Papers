@@ -42,6 +42,6 @@
 <text x="93" y="312" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">LongRoPE claimed lambda = s^i (log10 up to 56.9)</text>
 <rect x="385" y="303" width="10" height="10" fill="#0d9488" rx="2"/>
 <text x="400" y="312" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">True NTK-aware s^(2i/(d-2)) (control: [1, 8])</text>
-<text x="24" y="342" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">Eq. (2) n/(lambda*beta)^i also breaks PI at i=0 (gives n=4096 rad instead of n/s=512 rad)</text>
+<text x="24" y="342" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">At i=63 (n=4096): true NTK-aware angle = 0.059125 rad vs lambda=s^i angle = 6.028e-58 rad (9.808e+55x collapse)</text>
 <text x="696" y="342" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">source: arXiv:2402.13753v1</text>
 </svg>

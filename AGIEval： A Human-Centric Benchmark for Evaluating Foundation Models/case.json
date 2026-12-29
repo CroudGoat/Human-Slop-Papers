@@ -3,7 +3,7 @@
   "category": "benchmark",
   "source_url": "https://arxiv.org/abs/2304.06364",
   "pinned_ref": "arXiv:2304.06364v2",
-  "status": "unreported",
+  "status": "upstream-reported",
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -26,5 +26,8 @@
     "false_statement": "In arXiv:2304.06364v2 the zero-shot Text-Davinci-003 Average of 38.1 printed in Table 2 is the mean of the task scores displayed in that table.",
     "corrected_statement": "The 21 displayed zero-shot TD-003 scores sum to 791.00, so every mean consistent with the printed one-decimal cells lies in [37.6167, 37.7167] and no assignment of the unrounded scores can print 38.1; the printed value is a twenty-row mean (dropping AQuA-RAT gives 38.055, dropping GK-Math-QA gives 38.140), matching the caption's 20 tasks against the 21 printed rows, and the other five Average cells are the exact 21-row means.",
     "formal_lean": "formal/lean/AGIEvalTable2.lean"
-  }
+  },
+  "upstream_links": [
+    "https://github.com/ruixiangcui/AGIEval/issues/32"
+  ]
 }

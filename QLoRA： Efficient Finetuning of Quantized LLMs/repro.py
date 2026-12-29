@@ -55,13 +55,10 @@ def lloyd_max(L: int = 16, iters: int = 5000) -> list[float]:
 
 
 def main() -> None:
-    print("=== PART 1: Sec. 3 defining equation vs printed Appendix E NF4 table ===")
+    print("=== PART 1: Sec. 3 Eq. (4) boundary Q_X(0) = -inf and asymmetric construction ===")
     q = [0.5 * (ppf(i / 17.0) + ppf((i + 1) / 17.0)) for i in range(16)]
     print(f"  literal q_0 = 0.5*(Q(0) + Q(1/17)) = {q[0]} (ill-defined as finite codeword)")
-    asym_err = max(abs(q[j] + q[16 - j]) for j in range(1, 8))
-    print(f"  finite q_1..q_15 symmetry: max |q_j + q_(16-j)| = {asym_err:.2e}")
-    print(f"  printed Appendix NF4 asymmetry: NF4[1]={NF4[1]:.6f} vs NF4[14]={NF4[14]:.6f} (sum={NF4[1]+NF4[14]:+.6f})")
-    assert math.isinf(q[0]) and q[0] < 0 and asym_err < 1e-14 and abs(NF4[1] + NF4[14]) > 0.02
+    assert math.isinf(q[0]) and q[0] < 0
 
     off = 0.9677083
     pos = [ppf(off + (0.5 - off) * i / 8) for i in range(8)]
@@ -70,7 +67,7 @@ def main() -> None:
     scale = max(abs(v) for v in gen)
     gen_norm = [v / scale for v in gen]
     repro_err = max(abs(a - b) for a, b in zip(gen_norm, NF4))
-    print(f"  bitsandbytes create_normal_map(offset={off}) max abs err vs printed NF4 = {repro_err:.2e} (scale={scale:.6f})")
+    print(f"  paper's stated asymmetric construction (7 neg, 0, 8 pos; offset={off}) matches printed NF4 to max abs err = {repro_err:.2e} (scale={scale:.6f})")
     assert repro_err < 2e-7
 
     print()
@@ -99,7 +96,8 @@ def main() -> None:
     print(f"  printed NF4 * ppf(0.9677083):        D = {D_nf_scaled:.6f}")
     print(f"  equal-mass quantile (unnormalized):  D = {D_qt_unnorm:.6f}")
     print(f"  Lloyd-Max (MSE-optimal, control):    D = {D_lm:.6f}")
-    print(f"  Lloyd-Max reduces MSE by {100.0 * (1.0 - D_lm / D_nf_scaled):.1f}% vs scaled NF4 and {100.0 * (1.0 - D_lm / D_nf_norm):.1f}% vs [-1, 1] NF4")
+    print(f"  scaled NF4 MSE is {100.0 * (D_nf_scaled / D_lm - 1.0):.1f}% higher than Lloyd-Max (Lloyd-Max is {100.0 * (1.0 - D_lm / D_nf_scaled):.1f}% lower)")
+    print(f"  [-1, 1] NF4 MSE is {100.0 * (D_nf_norm / D_lm - 1.0):.1f}% higher than Lloyd-Max (Lloyd-Max is {100.0 * (1.0 - D_lm / D_nf_norm):.1f}% lower)")
     assert D_lm < 0.0096 and D_nf_scaled > 2.4 * D_lm and D_nf_norm > 15.0 * D_lm
 
     print()

@@ -1,10 +1,10 @@
 # Chinchilla（Training Compute-Optimal Large Language Models）
 
-**Table A3（付録C.2）の Approach 3 ブロックにある 175B 行の FLOPs `1.26e+24` は、同じ行の 12.0 Trillion トークンが要求する `6ND = 1.26e+25` の 10 分の 1 であり、しかもモデルサイズに対する FLOPs 列の単調増加を破っている。**
+**Table A3（付録D.3）の Approach 3 ブロックにある 175B 行の FLOPs `1.26e+24` は、同じ行の 12.0 Trillion トークンが要求する `6ND = 1.26e+25` の 10 分の 1 であり、しかもモデルサイズに対する FLOPs 列の単調増加を破っている。**
 
 [原論文](https://arxiv.org/abs/2203.15556) · [一覧](../README.md)
 
-`arXiv:2203.15556v1` の Table 3（本文 §3.2 の `tab:compute`、Approach 1）と Table A3（付録C.2 の `tab:compute23`、Approach 2・3）、および 8 ページ本文の記述から、記載されているパラメータ数と学習トークン数で `6ND` を再計算した。
+`arXiv:2203.15556v1` の Table 3（本文 §3.2 の `tab:compute`、Approach 1）と Table A3（付録D.3 の `tab:compute23`、Approach 2・3）、および 8 ページ本文の記述から、記載されているパラメータ数と学習トークン数で `6ND` を再計算した。
 
 - Approach 3・175B: 記載 `1.26e+24` FLOPs／`12.0` Trillion トークン。`6 * 175e9 * 12.0e12 = 1.26e+25` なので比率 `0.1000`（10 倍の過小）。
 - 同ブロックの他 8 行は比率 `0.9963`〜`1.0424` に収まる。Approach 2 の 9 行も `0.9893`〜`1.0067`。

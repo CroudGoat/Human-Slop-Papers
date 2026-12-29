@@ -2,7 +2,7 @@ import Std
 
 /- # Qwen2 Table 13 multilingual Average forensics (arXiv:2407.10671v4)
 Verdict: BENCHMARK/TABLE BUG. The printed GPT-3.5-Turbo-1106 Average 3.16 lies outside every
-value the ten displayed language scores can average to (exact 3.263, bounds [3.213, 3.313]);
+value the ten displayed language scores can average to (exact 3.263, bounds [3.258, 3.268]);
 the other four columns match their 10-language means. -/
 
 namespace Qwen2Table13
@@ -94,7 +94,7 @@ multiplied by the positive count 8, so the printed cell behaves like an eight-la
 theorem printed_average_is_an_eight_language_mean :
     (316 / 100 - 1 / 200) * 8 ≤ 3263 / 1000 * 10 - 3470 / 1000 - 3900 / 1000 ∧
     3263 / 1000 * 10 - 3470 / 1000 - 3900 / 1000 ≤ (316 / 100 + 1 / 200) * 8 ∧
-    ¬ RoundsTo (3263 / 100) (316 / 100) := by
+    ¬ RoundsTo (3263 / 1000) (316 / 100) := by
   refine ⟨?_, ?_, ?_⟩
   · decide +kernel
   · decide +kernel

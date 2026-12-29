@@ -1,0 +1,35 @@
+=== GRIM check of all 18 cells under the paper's denominators ===
+denominators (Sec. 5.1): 20 games, 200 words (10/game), 500 letters (25/game)
+  IO           letter  38.7% -> 193.5/500  IMPOSSIBLE (no integer count in [38.65%, 38.75%])
+  IO           word      14% -> exact count 28/200  OK
+  IO           game       0% -> exact count 0/20  OK
+  CoT          letter  40.6% -> exact count 203/500  OK
+  CoT          word    15.6% -> 31.2/200  IMPOSSIBLE (no integer count in [15.55%, 15.65%])
+  CoT          game       1% -> 0.2/20  IMPOSSIBLE (no integer count in [0.95%, 1.05%])
+  ToT (ours)   letter    78% -> exact count 390/500  OK
+  ToT (ours)   word      60% -> exact count 120/200  OK
+  ToT (ours)   game      20% -> exact count 4/20  OK
+  +best state  letter  82.4% -> exact count 412/500  OK
+  +best state  word    67.5% -> exact count 135/200  OK
+  +best state  game      35% -> exact count 7/20  OK
+  -prune       letter  65.4% -> exact count 327/500  OK
+  -prune       word    41.5% -> exact count 83/200  OK
+  -prune       game       5% -> exact count 1/20  OK
+  -backtrack   letter  54.6% -> exact count 273/500  OK
+  -backtrack   word      20% -> exact count 40/200  OK
+  -backtrack   game       5% -> exact count 1/20  OK
+cells: 18, attainable: 15, impossible: 3
+
+=== The three impossible cells (exact fractional counts) ===
+  IO letter: printed 38.7% = 387/2 = 193.5/500 (non-integer count, denominator 2 after reduction)
+  CoT word: printed 15.6% = 156/5 = 31.2/200 (non-integer count, denominator 5 after reduction)
+  CoT game: printed 1% = 1/5 = 0.2/20 (non-integer count, denominator 5 after reduction)
+
+=== Controls: the other 15 cells are exact integer counts ===
+  all 15 verified: count/denominator reproduces the printed percentage exactly,
+  e.g. ToT game 4/20 = 20% (text: 'solving 4 out of 20 games'),
+  +best state 7/20 = 35% (text: 'solves 7/20 games'), +best state word 135/200 = 67.5%
+
+ALL ASSERTIONS PASSED: exactly three GRIM-impossible cells
+(IO letter 38.7, CoT word 15.6, CoT game 1); the other 15 cells are
+exact integer counts under the paper's own 500/200/20 denominators.

@@ -6,7 +6,7 @@ prints 150 questions, 3.00% contamination, overall 58.17%, non-contaminated 58.1
 and contaminated-only 28.89%.
   (A) GRIM count test: 3.00% of 150 questions is 4.5, and no integer contaminated
       count k satisfies |100k/150 - 3.00| <= 0.005 (nearest: 4/150 = 2.67% and
-      5/150 = 3.33%). The row is the only one of the 48 Table 10 rows with no
+      5/150 = 3.33%). The row is the only one of the 49 Table 10 rows with no
       feasible integer count (verified in the case reproducer).
   (B) Partition test: for any positive weight w, w*28.89 + (1-w)*58.17 < 58.17
       strictly, yet the printed overall copies the non-contaminated score verbatim;

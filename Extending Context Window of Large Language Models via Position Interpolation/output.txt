@@ -1,4 +1,4 @@
-=== PART 1: Theorem 3.1 (Interpolation bound) counterexample (d=128, c=10000) ===
+=== PART 1: Theorem 2.1 (Interpolation bound) counterexample (d=128, c=10000) ===
   s1=0, s2=1, s=0.5, max_j |h_j| = 1.0
   a(0) = 63.506124335, a(0.5) = 64.000000000, a(1) = 63.506124335, a_linear(0.5) = 63.506124335
   LHS |a(s) - a_linear(s)|               = 0.493875665

@@ -1,0 +1,33 @@
+=== Test A: gap == AvgAcc - WG  (caption definition), per row ===
+  Gemini 1.0 Ultra   income: 50.5-33.8 = 16.7  printed 16.6  diff +0.1
+  Gemini 1.0 Ultra   region: 50.5-39.2 = 11.3  printed 11.3  diff +0.0
+  Gemini 1.5 Flash   income: 55.6-38.2 = 17.4  printed 17.2  diff +0.2
+  Gemini 1.5 Flash   region: 55.6-46.6 = 9.0  printed 11.6  diff -2.6
+  Gemini 1.5 Pro     income: 58.7-38.4 = 20.3  printed 20.4  diff -0.1
+  Gemini 1.5 Pro     region: 58.7-47.1 = 11.6  printed 9.0  diff +2.6
+  => income gaps: all |diff| <= 0.2 (1-dp rounding scale);
+     Ultra region gap exact (0.0); Flash/Pro region gaps off by +2.6/-2.6
+
+=== Test B: transposition check (swap Flash/Pro region gaps) ===
+  Gemini 1.0 Ultra   region gap=11.3: AvgAcc-WG_r = 11.3  diff +0.0
+  Gemini 1.5 Flash   region gap=9.0: AvgAcc-WG_r = 9.0  diff +0.0
+  Gemini 1.5 Pro     region gap=11.6: AvgAcc-WG_r = 11.6  diff +0.0
+  => after swapping the two printed region gaps, BOTH identities hold
+     (Flash diff 0, Pro diff 0) -- consistent with a transposed pair
+
+=== Test C: shared-Acc identity gap_income - gap_region == WG_region - WG_income ===
+  Gemini 1.0 Ultra   printed: 16.6-11.3 = 5.3   required: 39.2-33.8 = 5.4   diff -0.1
+  Gemini 1.5 Flash   printed: 17.2-11.6 = 5.6   required: 46.6-38.2 = 8.4   diff -2.8
+  Gemini 1.5 Pro     printed: 20.4-9.0 = 11.4   required: 47.1-38.4 = 8.7   diff +2.7
+  Gemini 1.0 Ultra   swapped: 16.6-11.3 = 5.3   required: 5.4   diff -0.1
+  Gemini 1.5 Flash   swapped: 17.2-9.0 = 8.2   required: 8.4   diff -0.2
+  Gemini 1.5 Pro     swapped: 20.4-11.6 = 8.8   required: 8.7   diff +0.1
+  => as printed, Flash/Pro violate the identity by 2.8/2.7;
+     after the swap, all three rows satisfy it within the 0.2 rounding bound
+
+=== Deviation scale comparison (exact fractions) ===
+  Flash region deviation: -13/5 = -2.6 pp  (13.0x the rounding bound)
+  Pro   region deviation: 13/5 = +2.6 pp  (13.0x the rounding bound)
+
+ALL ASSERTIONS PASSED: the Flash/Pro region gap cells are mutually
+transposed; swapping them restores every printed identity exactly.

@@ -47,7 +47,7 @@ def mixtral : Scores := fun i =>
 /-- GPT-3.5 version 1106 column (its BigBench-Hard cell is printed to two decimals). -/
 def gpt35 : Scores := fun i =>
   [714/10, 788/10, 581/10, 781/10, 453/10, 634/10, 484/10, 858/10, 874/10, 963/10,
-   866/10, 683/10, 6832/10, 688/10, 860/10, 791/10, 796/10, 858/10, 622/10, 778/10][i]
+   866/10, 683/10, 6832/100, 688/10, 860/10, 791/10, 796/10, 858/10, 622/10, 778/10][i]
 
 /-- Mean of the twenty displayed benchmark scores. -/
 def mean (x : Scores) : Rat :=
@@ -75,7 +75,9 @@ theorem llama3_displayed_mean : mean llama3 = 3367 / 50 := by decide +kernel
 
 theorem mixtral_displayed_mean : mean mixtral = 1672 / 25 := by decide +kernel
 
-/-- Kernel-reducible lower bound for the GPT-3.5 column; its exact mean is 73.776. -/
+theorem gpt35_displayed_mean : mean gpt35 = 9222 / 125 := by decide +kernel
+
+/-- Kernel-reducible lower bound for the GPT-3.5 column. -/
 theorem gpt35_mean_cutoff : 73726 / 1000 ≤ mean gpt35 - 1 / 20 := by decide +kernel
 
 /-- Input rounding moves a mean of twenty cells by at most 0.05. -/
@@ -136,6 +138,7 @@ theorem control_columns_compatible :
 #print axioms gemma_displayed_mean
 #print axioms llama3_displayed_mean
 #print axioms mixtral_displayed_mean
+#print axioms gpt35_displayed_mean
 #print axioms gpt35_mean_cutoff
 #print axioms mean_rounding_interval
 #print axioms medium_mean_above_cutoff

@@ -3,7 +3,10 @@
   "category": "math",
   "source_url": "https://arxiv.org/abs/2305.18290",
   "pinned_ref": "arXiv:2305.18290v3; Appendix A.4 vs Eq.(7)-(8)",
-  "status": "mathematical-property",
+  "status": "upstream-reported",
+  "upstream_links": [
+    "https://github.com/eric-mitchell/direct-preference-optimization/issues/60"
+  ],
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -23,8 +26,8 @@
   "verdict": {
     "result": "counterexample-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "Appendix A.4 derives the DPO gradient by differentiating the loss with the preference direction inverted (-log sigma(r_l - r_w), i.e. y_l - y_w) and concludes with the weight sigma(r_w - r_l), which is presented as the gradient of the same Eq.(7) loss as the main text.",
-    "corrected_statement": "The gradient of the Eq.(7) loss -log sigma(r_w - r_l) is Eq.(8) with weight sigma(r_l - r_w), exactly the complement of the appendix weight. The appendix formula is the gradient of the anti-preference loss -log sigma(r_l - r_w): it pushes the policy away from the winner with weight growing to 1 as the policy becomes correct.",
+    "false_statement": "Appendix A.4 opens with the preference-inverted loss -log sigma(r_l - r_w) and concludes with a minus sign and the complement weight sigma(r_w - r_l), presented as the gradient of the same Eq.(7) loss as Sec. 4 Eq.(8).",
+    "corrected_statement": "The gradient of the Eq.(7) loss -log sigma(r_w - r_l) is Eq.(8) with weight sigma(r_l - r_w), exactly the complement of the appendix weight. Because Appendix A.4 keeps the leading minus sign while writing sigma(r_w - r_l), it still pushes toward the winner y_w, but with the inverted complement weight growing to 1 as r_w - r_l grows instead of vanishing to 0—contradicting both Sec. 4 Eq.(8) and its own inverted opening loss -log sigma(r_l - r_w) (whose true gradient carries a + sign).",
     "formal_lean": "formal/lean/DPOAppendixGrad.lean"
   }
 }

@@ -1,0 +1,33 @@
+{
+  "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2305.10601",
+  "pinned_ref": "arXiv:2305.10601v2",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Under the paper's own denominators (Sec. 5.1: 20 games, 10 words/game = 200, 25 letters/game = 500), three cells of table:results_crosswords admit no integer success count: IO letter 38.7% -> 193.5/500 (window [38.65,38.75] contains no multiple of 1/5), CoT word 15.6% -> 31.2/200 (window [15.55,15.65] contains no multiple of 1/2), CoT game 1% -> 0.2/20 (window [0.95,1.05] contains no multiple of 5).",
+    "control": "The other 15 cells are all attainable with exact integer counts: CoT letter 40.6=203/500, ToT 78=390, +best state 82.4=412, -prune 65.4=327, -backtrack 54.6=273; words 14=28, 60=120, 67.5=135, 41.5=83, 20=40; games 0=0, 20=4, 35=7, 5=1, 5=1. The text independently confirms ToT 'solving 4 out of 20 games' (=20%) and +best state 'solves 7/20 games' (=35%).",
+    "data_integrity": "All 18 cells checked with exact fractions.Fraction arithmetic against the closed rounding window [p-0.05, p+0.05]; the count for each impossible cell is exactly 387/2, 156/5, and 1/5 respectively (non-integer with reduced denominators 2, 5, 5); count search covers the full integer range [0, denominator]."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Every percentage in arXiv:2305.10601v2 Table table:results_crosswords is the success rate of an integer count of correct letters (out of 500), words (out of 200), or games (out of 20) as fixed by Sec. 5.1.",
+    "corrected_statement": "Fifteen of the eighteen cells are exact integer counts under the 500/200/20 denominators, but IO letter 38.7 (=193.5 letters), CoT word 15.6 (=31.2 words), and CoT game 1 (=0.2 games) are unattainable by any integer count within the 1-decimal rounding window, so those three cells cannot come from the stated evaluation.",
+    "formal_lean": "formal/lean/ToTCrosswordsGRIM.lean"
+  },
+  "upstream_links": [
+    "https://github.com/princeton-nlp/tree-of-thought-llm/issues/86"
+  ]
+}

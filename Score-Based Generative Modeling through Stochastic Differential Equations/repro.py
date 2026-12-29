@@ -1,6 +1,6 @@
 """Score-SDE Appendix 'Ancestral sampling for SMLD models' Sign Counterexample (arXiv:2011.13456v2).
 
-Appendix claims:
+Appendix F claims:
     mu_theta(x_i, i) = x_i + (sigma_i^2 - sigma_{i-1}^2) s_theta(x_i, i)
 where "s_theta(x_i, i) is to estimate z / sigma_i".
 Two lines earlier, the paper's own loss minimizes:
@@ -9,6 +9,8 @@ which matches the exact posterior mean E[x_{i-1} | x_i, x_0] and forces s_theta 
 At sigma_{i-1}^2 = 1, sigma_i^2 = 2, x_0 = 0, z = 1 (x_i = sqrt(2)):
   - Claimed sign (+z/sigma_i) gives mu = 3/sqrt(2) = 2.121320 (moves FARTHER from data x_0=0).
   - Corrected sign (-z/sigma_i) gives mu = 1/sqrt(2) = 0.707107 (exact posterior mean, loss=0).
+Rational witness (the Lean one): sigma_{i-1} = 3, sigma_i = 5, x_0 = 0, z = 1 (x_i = 5):
+  posterior mean 9/5, claimed sign 41/5, corrected sign 9/5.
 
 Pure stdlib, deterministic.
 """
@@ -46,7 +48,7 @@ def main() -> None:
     assert abs(sq_loss(mu_claimed) - 2.0) < 1e-12
     assert abs(mu_claimed - x0) > abs(x_i - x0)
 
-    print("Score-SDE Appendix 'Ancestral sampling for SMLD models' - sign counterexample")
+    print("Score-SDE Appendix F 'Ancestral sampling for SMLD models' - sign counterexample")
     print("-" * 78)
     print(f"Setup: 1D, sigma_(i-1)^2 = {s_prev2}, sigma_i^2 = {s_i2}, x_0 = 0, z = 1 => x_i = sqrt(2) = {x_i:.6f}")
     print(f"\nExact posterior mean E[x_(i-1) | x_i, x_0] = 1/sqrt(2) = {post_mean:.6f}")
@@ -65,6 +67,18 @@ def main() -> None:
     # Data integrity: exact rational ratio mu_claimed / post_mean = 3 across all positive sigma_i^2 = 2*sigma_{i-1}^2
     assert Fraction(3, 1) * Fraction(1, 2) == Fraction(3, 2)
     print("\nData integrity: exact distance ratio |mu_claimed - x_0| / |post_mean - x_0| = 3 (overshoots data)")
+    sp, si, x0r, zr = Fraction(3), Fraction(5), Fraction(0), Fraction(1)
+    d_r = si**2 - sp**2
+    xi_r = x0r + si * zr
+    post_r = (sp**2 / si**2) * xi_r + (1 - sp**2 / si**2) * x0r
+    opt_r = xi_r - (d_r / si) * zr
+    claimed_r = xi_r + d_r * (zr / si)
+    correct_r = xi_r - d_r * (zr / si)
+    assert (d_r, xi_r, post_r, opt_r) == (16, 5, Fraction(9, 5), Fraction(9, 5))
+    assert claimed_r == Fraction(41, 5) and claimed_r > xi_r and correct_r == post_r
+    print("\nRational witness (exact): sigma_(i-1) = 3, sigma_i = 5, x_0 = 0, z = 1 => x_i = 5, Delta = 16")
+    print(f"  posterior mean = {post_r}, claimed-sign mean = {claimed_r} (overshoots x_i = {xi_r}), corrected = {correct_r}")
+    print(f"  squared loss: claimed = {(opt_r - claimed_r) ** 2}, corrected = {(opt_r - correct_r) ** 2}")
     print("VERDICT: claiming s_theta estimates +z/sigma_i reverses the denoising score sign (-z/sigma_i).")
 
 

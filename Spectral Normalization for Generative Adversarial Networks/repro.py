@@ -4,7 +4,7 @@ Counterexample to 1-Lipschitzness of convolutional layers under reshaped-matrix
 spectral normalization:
   Reshaping a 3x3 single-channel kernel W to a 1x9 matrix gives sigma(reshape W) = 3
   for the all-ones kernel, whereas the true padded-Toeplitz operator norm is
-  sigma(T) = 9 (circular) / ~8.432 (zero-padded N=8). Normalizing W by sigma(reshape W)
+  sigma(T) = 9 (circular) / 8.290859 (zero-padded N=8). Normalizing W by sigma(reshape W)
   leaves layer Lipschitz constant >= 3 > 1, falsifying Eq. (5) and footnote 3's
   "predefined K" claim (ratio ranges from 1.0000 to 3.0000 across 3x3 kernels).
 

@@ -4,6 +4,9 @@
   "source_url": "https://arxiv.org/abs/2407.10671",
   "pinned_ref": "arXiv:2407.10671v4",
   "status": "unreported",
+  "upstream_links": [
+    "https://qwenlm.github.io/blog/qwen2/"
+  ],
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -18,7 +21,7 @@
     "visual": "verification.svg",
     "numeric_check": "Table 13's GPT-3.5-Turbo-1106 column sums to 32.63 over its ten language rows (exact mean 3.263) but prints Average 3.16, off by 0.103; every mean consistent with the printed two-decimal cells lies in [3.258, 3.268], while printing 3.16 needs [3.155, 3.165).",
     "control": "The other four Average cells are reachable from their own ten printed scores: GPT-4-Turbo 3.980 vs 3.98, GPT-4o 4.092 vs 4.09, Claude-3-Opus 4.150 vs 4.15, Qwen2-72B-Instruct 3.935 vs 3.93, all inside the 0.01 window left by input rounding plus two-decimal printing.",
-    "data_integrity": "Exact fractions.Fraction 10-language means for all five columns plus a subset scan: no nine-language mean reaches [3.155, 3.165), while two eight-language means do (dropping French and Vietnamese gives 3.1575, dropping Russian and Spanish gives 3.165)."
+    "data_integrity": "Exact fractions.Fraction 10-language means for all five columns plus a subset scan: no nine-language mean reaches [3.155, 3.165), while two eight-language means do (dropping French and Vietnamese gives 3.1575, dropping Russian and Spanish gives 3.165). The official Qwen2 blog prints Vietnamese 2.90 instead of 3.90 (31.63/10 = 3.163, displayed 3.16), indicating a one-digit transcription typo in arXiv v4 Table 13."
   },
   "verdict": {
     "result": "benchmark-bug-proven",

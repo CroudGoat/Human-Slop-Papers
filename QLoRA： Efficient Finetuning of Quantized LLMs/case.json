@@ -3,8 +3,9 @@
   "category": "math",
   "source_url": "https://arxiv.org/abs/2305.14314",
   "pinned_ref": "arXiv:2305.14314v1",
-  "status": "mathematical-property",
+  "status": "known-limitation",
   "upstream_links": [
+    "https://github.com/artidoro/qlora/issues/94",
     "https://arxiv.org/abs/2306.06965"
   ],
   "repro": {
@@ -19,15 +20,15 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "Paper Eq. q_i=0.5*(Q(i/17)+Q((i+1)/17)) gives q_0=-inf and symmetric q_1..q_15 (max |q_j+q_{16-j}|=6.66e-16), contradicting asymmetric printed NF4 (-0.696193 vs +0.722957). Nearest-value bin occupancy under N(0,1) spans 0.03199..0.19819 (6.20x ratio). MSE under N(0,1) is 0.152426 ([-1,1] NF4) and 0.023829 (NF4 * ppf(0.9677083)) vs Lloyd-Max 0.009501.",
-    "control": "16-level Gaussian Lloyd-Max quantizer (exact centroid condition, max centroid residual 2.31e-14) achieves D=0.009501, reducing MSE by 60.1% vs scaled NF4 and 93.8% vs [-1,1] NF4.",
-    "data_integrity": "bitsandbytes create_normal_map(offset=0.9677083) reproduces all 16 printed NF4 values to max abs err 1.08e-07; bin masses sum to 1.000000000000."
+    "numeric_check": "Paper Eq. (4) q_i=0.5*(Q(i/17)+Q((i+1)/17)) gives q_0=-inf at i=0. Nearest-value bin occupancy of printed NF4 under N(0,1) spans 0.03199..0.19819 (6.20x ratio vs 1/16=0.0625). MSE under N(0,1) is 0.152426 ([-1,1] NF4) and 0.023829 (NF4 * ppf(0.9677083)) vs Lloyd-Max 0.009501 (scaled NF4 MSE is 150.8% higher than Lloyd-Max).",
+    "control": "16-level Gaussian Lloyd-Max quantizer (exact centroid condition, max centroid residual 2.31e-14) achieves D=0.009501 (60.1% lower MSE than scaled NF4, equivalently scaled NF4 is 150.8% higher; and 93.8% lower than [-1,1] NF4).",
+    "data_integrity": "bitsandbytes create_normal_map(offset=0.9677083) following the paper's explicit asymmetric zero-preserving construction reproduces all 16 printed NF4 values to max abs err 1.08e-07; bin masses sum to 1.000000000000."
   },
   "verdict": {
     "result": "counterexample-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "NF4 is defined by q_i = 0.5*(Q_X(i/17)+Q_X((i+1)/17)), yields equal expected bin occupancy under N(0,1), and is information-theoretically MSE-optimal for zero-centered normally distributed weights.",
-    "corrected_statement": "The defining equation is ill-defined at i=0 and strictly symmetric for i=1..15, whereas printed NF4 matches asymmetric bitsandbytes quantile construction (offset 0.9677083). Equal-mass quantile codes do not equalize nearest-value Voronoi occupancy (6.20x imbalance) and are strictly outperformed in MSE by centroid-satisfying Lloyd-Max quantization.",
+    "false_statement": "Eq. (4) defines a finite NF4 codebook at every index, NF4 yields equal expected bin occupancy under N(0,1), and NF4 is information-theoretically MSE-optimal for zero-centered normally distributed weights.",
+    "corrected_statement": "Eq. (4) yields Q_X(0) = -inf at i=0 (while the asymmetric printed table matches the paper's explicit asymmetric construction after Eq. 4 via offset=0.9677083). Nearest-value Voronoi occupancy of NF4 is unequal (6.20x imbalance), and scaled NF4 incurs ~151% (150.8%) higher MSE than centroid-satisfying 16-level Gaussian Lloyd-Max quantization (Lloyd-Max MSE is 60.1% lower).",
     "formal_lean": "formal/lean/QLoRANF4.lean"
   }
 }

@@ -1,15 +1,18 @@
 import Std
 
-/- # REINFORCE++ (arXiv:2501.03262v9), Appendix A Step 3: two false displayed equations
-Verdict: COUNTEREXAMPLE PROVEN (Step 3 asserts
+/- # REINFORCE++ (arXiv:2501.03262v9), Appendix A Step 3: proof-step error (two false displayed equations)
+Verdict: COUNTEREXAMPLE PROVEN (this is a proof-step error — the bias conclusion of the theorem
+itself is true — while Step 3 asserts
   (S3) `E[(-(1/N) sum_{j!=i} eps_j) * (1/D) | eps_i] = 0` and
   (S4) `E[A_i | eps_i] = (1 - 1/N) * eps_i * g(eps_i)`, `g(eps_i) = E[1/D | eps_i]`.
-Both fail in a symmetric mean-zero iid noise model in which every premise of Step 3
-holds and `D > 0` at every draw, and they fail for the paper's own Gaussian: at N = 2
-the S3 term is `-inf` (truncations -0.750, -1.862, -2.971, -4.033 at delta = 1e-1..1e-4),
-the S4 right side `eps_i * E[2/|eps_i - eps_j|]` diverges, while the true
-`E[A_i | eps_i] = 2*Phi(eps_i/sigma) - 1` is bounded (0.6827 at eps_i = sigma); at N = 3
-the S3 term is -0.4055 (Monte Carlo, seed 0).) -/
+Both fail in a discrete symmetric mean-zero iid noise model with `eps_i = 1/2` fixed off-support
+outside `eps_j in {-1, +1}` (matching how the proof treats `eps_i` as an arbitrary constant)
+in which every premise of Step 3 holds and `D > 0` at every draw, and they fail for the paper's
+own Gaussian: at N = 2 the S3 term is `-inf` (truncations -0.750, -1.862, -2.971, -4.033 at
+delta = 1e-1..1e-4), the S4 right side `eps_i * E[2/|eps_i - eps_j|]` diverges, while the true
+`E[A_i | eps_i] = 2*Phi(eps_i/sigma) - 1` is bounded (0.6827 at eps_i = sigma); at N = 3 the S3
+term is -0.4055 (Monte Carlo, seed 0) and S4 gives 1.2826 != true 0.8771 (both within the
+N = 3 pointwise bound `|A_i| <= sqrt(N-1) = sqrt(2)`).) -/
 
 namespace ReinforcePPProof
 

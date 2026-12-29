@@ -21,5 +21,6 @@ truncated Step-3 term E[-eps_j/|eps_i-eps_j| ; |u|>delta]  (S3 asserts = 0):
 
 N=3, eps_i=1.0, sigma=1.0, 1000000 Monte-Carlo draws (seed 0):
   E[ Step-3 term (paper asserts 0) ]        = -0.405504   -> nonzero? True
-  E[ A_i | eps_i ]  (true)                  =  0.877073
+  E[ A_i | eps_i ]  (true)                  =  0.877073   (pointwise bound |A_i| <= sqrt(N-1) = sqrt(2) = 1.4142)
   (1-1/N)*eps_i*E[1/D|eps_i]  (paper's S4)  =  1.282577   -> equal? False
+  Note: this is a proof-step error in Step 3; the bias conclusion of the theorem itself holds.

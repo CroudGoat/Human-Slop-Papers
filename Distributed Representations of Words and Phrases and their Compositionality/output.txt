@@ -23,17 +23,19 @@ N=1e+09 V=100000 s=1.0: types with f<t =  91729/100000 (91.73% of types), 20.61%
 N=1e+09 V=50000 s=1.2: types with f<t =  46173/50000 (92.35% of types),  7.69% of tokens
 N=1e+08 V=30000 s=1.0: types with f<t =  20815/30000 (69.38% of types), 10.87% of tokens
 
---- Eq.(5) contradicts its own stated purpose on f < t ---
+--- Why Eq.(5) leaves [0, 1] without reversing ranking or boosting rare words ---
 Paper: subsampling 'aggressively subsamples words whose frequency is
 greater than t while preserving the ranking of the frequencies.'
 
-f = 1e-6 < t: discard probability = -2.162278  <- not in [0, 1]
-               retained share 1-P   = 3.162278  <- > 1
-               effective frequency f*(1-P) = sqrt(t*f) = 3.162e-06
-               which is LARGER than f = 1.000e-06: the 'subsampling'
-               makes rare words MORE frequent, reversing the ranking.
+f = 1e-6 < t: discard probability Eq.(5) = -2.162278  <- not in [0, 1]
+               algebraic 1-P            = 3.162278  <- > 1
+               In sampling, P < 0 simply means NEVER discarded (effective keep = 1),
+               so it does NOT boost rare words; moreover sqrt(t*f) is strictly
+               monotone in f (sqrt(t*1e-7)=1.000e-06 < sqrt(t*1e-6)=3.162e-06),
+               so frequency ranking is never reversed.
 
-sqrt(t*f) >= f for every 0 < f <= t (since t*f >= f*f), equality iff f == t;
-so on f < t Eq.(5) is never a probability and always increases frequency.
+word2vec.c keep probability P_keep = sqrt(t/f) + t/f:
+  at f=1e-6 (< t): P_keep = 13.162278 > 1 (never discarded)
+  at f=4t   (> t): P_keep = 0.750000 in (0, 1)
 control: for f >= t Eq.(5) is a valid [0,1) discard probability,
 e.g. f = 4t -> P = 0.5, f = 100t -> P = 0.900.

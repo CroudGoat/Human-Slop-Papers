@@ -2,8 +2,11 @@
   "title": "Native Sparse Attention： Hardware-Aligned and Natively Trainable Sparse Attention",
   "category": "math",
   "source_url": "https://arxiv.org/abs/2502.11089",
-  "pinned_ref": "arXiv:2502.11089v1, Eq.(7)-(9) (compression token aggregation)",
+  "pinned_ref": "arXiv:2502.11089v1 / arXiv:2502.11089v2, Eq.(7)-(9) (compression token aggregation)",
   "status": "mathematical-property",
+  "upstream_links": [
+    "https://arxiv.org/abs/2502.11089v2"
+  ],
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -24,7 +27,7 @@
     "result": "counterexample-proven",
     "formal_status": "lean4-verified",
     "false_statement": "Eq.(7) defines compression windows [i*d+1, i*d+l] for 1 <= i <= floor((t-l)/d) while claiming the choice d < l mitigates information loss; Eq.(9) defines the importance of selection block j as sum_{m<l'/d} sum_{n<l/d} p^cmp_{(l'/d)j + m + n} over the compressed attention p^cmp of length floor((t-l)/d).",
-    "corrected_statement": "With the printed lower bound 1 <= i the first d tokens lie in no compression window (v2 silently changed the bound to 0 <= i). The Eq.(9) index (l'/d)j + m + n ranges over [(l'/d)j, (l'/d)j + l'/d + l/d - 2], which leaves the p^cmp index range and repeats windows with binomial multiplicities 1,2,3,4,3,2,1 instead of counting each overlapping window once (uniform importance 4/3 > 1, and 3 for a provably disjoint window). The v2 '-m-n' variant indexes negatively for j=0 (six of seven referenced entries do not exist) and still counts a disjoint window three times while skipping overlapping windows. Correct aggregation: sum p^cmp_c once for each window c whose token range intersects the block.",
+    "corrected_statement": "With v1's printed lower bound 1 <= i, the first d tokens lie in no compression window; Eq.(7) was fixed in arXiv:2502.11089v2 by changing the bound to 0 <= i. However, Eq.(9) remains broken in v2: v1's index (l'/d)j + m + n leaves the p^cmp range and repeats windows with multiplicities 1,2,3,4,3,2,1 (uniform importance 4/3 > 1, and 3 for a disjoint window), and v2's updated '-m-n' index still indexes negatively for j=0 (six of seven referenced entries do not exist) while counting disjoint window 0 three times and skipping overlapping windows 5,6,7 for j=1. Correct aggregation: sum p^cmp_c once for each window c whose token range intersects the block.",
     "formal_lean": "formal/lean/NativeSparseAttention.lean"
   }
 }

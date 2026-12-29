@@ -8,7 +8,7 @@ row as printed: USA Biolympiad Semifinal Exam 2020, 150 questions,
       nearest feasible: 4/150 = 8/3 = 2.6667%
       nearest feasible: 5/150 = 10/3 = 3.3333%
     -> no integer contaminated count prints 3.00% at 0.01 precision.
-    baseline over all 48 rows: 47/48 admit an exact
+    baseline over all 49 rows: 48/49 admit an exact
     integer contaminated count; violations: [('USA Biolympiad Semifinal Exam 2020', 150, '3.00')]
 
 (B) partition test (independent of scoring granularity):

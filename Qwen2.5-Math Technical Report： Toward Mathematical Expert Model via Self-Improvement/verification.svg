@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356">
+<rect width="720" height="356" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="354" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Qwen2.5-Math instruct_en_main_results: |mean - printed Avg.| per row</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">40 of 41 rows within the 0.10 double-rounding bound; 7B-Instruct CoT deviates +0.3857 (3.86x)</text>
+<line x1="24" y1="62" x2="696" y2="62" stroke="#e2e8f0" stroke-width="1"/>
+<text x="696" y="342" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#475569">source: arXiv:2409.12122v1 Table instruct_en_main_results (content/experiments.tex)</text>
+<rect x="40" y="84" width="680" height="216" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="136" y1="84" x2="136" y2="300" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="136" y="80" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#94a3b8">±0.05 cell-rounding</text>
+<line x1="212" y1="84" x2="212" y2="300" stroke="#2563eb" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="212" y="80" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#2563eb">±0.10 double-rounding bound</text>
+<line x1="60" y1="92.0" x2="125" y2="92.0" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="92.0" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="97.0" x2="82" y2="97.0" stroke="#0d9488" stroke-width="2"/>
+<circle cx="82" cy="97.0" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="102.0" x2="60" y2="102.0" stroke="#0d9488" stroke-width="2"/>
+<circle cx="60" cy="102.0" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="107.1" x2="125" y2="107.1" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="107.1" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="112.1" x2="125" y2="112.1" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="112.1" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="117.1" x2="125" y2="117.1" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="117.1" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="122.1" x2="104" y2="122.1" stroke="#0d9488" stroke-width="2"/>
+<circle cx="104" cy="122.1" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="127.2" x2="104" y2="127.2" stroke="#0d9488" stroke-width="2"/>
+<circle cx="104" cy="127.2" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="132.2" x2="125" y2="132.2" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="132.2" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="137.2" x2="125" y2="137.2" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="137.2" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="142.2" x2="125" y2="142.2" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="142.2" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="147.3" x2="60" y2="147.3" stroke="#0d9488" stroke-width="2"/>
+<circle cx="60" cy="147.3" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="152.3" x2="125" y2="152.3" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="152.3" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="157.3" x2="125" y2="157.3" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="157.3" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="162.3" x2="125" y2="162.3" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="162.3" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="167.4" x2="125" y2="167.4" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="167.4" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="172.4" x2="125" y2="172.4" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="172.4" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="177.4" x2="125" y2="177.4" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="177.4" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="182.4" x2="125" y2="182.4" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="182.4" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="187.5" x2="125" y2="187.5" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="187.5" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="192.5" x2="125" y2="192.5" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="192.5" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="197.5" x2="125" y2="197.5" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="197.5" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="202.5" x2="125" y2="202.5" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="202.5" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="207.6" x2="169" y2="207.6" stroke="#d97706" stroke-width="2"/>
+<circle cx="169" cy="207.6" r="2.6" fill="#d97706"/>
+<line x1="60" y1="212.6" x2="125" y2="212.6" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="212.6" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="217.6" x2="125" y2="217.6" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="217.6" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="222.6" x2="648" y2="222.6" stroke="#dc2626" stroke-width="2"/>
+<circle cx="648" cy="222.6" r="2.6" fill="#dc2626"/>
+<text x="654" y="225.6" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#dc2626">CoT Qwen25Math-7B (+0.3857, printed 62.9 vs 443/7)</text>
+<line x1="60" y1="227.7" x2="82" y2="227.7" stroke="#0d9488" stroke-width="2"/>
+<circle cx="82" cy="227.7" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="232.7" x2="60" y2="232.7" stroke="#0d9488" stroke-width="2"/>
+<circle cx="60" cy="232.7" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="237.7" x2="125" y2="237.7" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="237.7" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="242.7" x2="104" y2="242.7" stroke="#0d9488" stroke-width="2"/>
+<circle cx="104" cy="242.7" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="247.8" x2="60" y2="247.8" stroke="#0d9488" stroke-width="2"/>
+<circle cx="60" cy="247.8" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="252.8" x2="125" y2="252.8" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="252.8" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="257.8" x2="125" y2="257.8" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="257.8" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="262.8" x2="125" y2="262.8" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="262.8" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="267.9" x2="125" y2="267.9" stroke="#0d9488" stroke-width="2"/>
+<circle cx="125" cy="267.9" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="272.9" x2="82" y2="272.9" stroke="#0d9488" stroke-width="2"/>
+<circle cx="82" cy="272.9" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="277.9" x2="104" y2="277.9" stroke="#0d9488" stroke-width="2"/>
+<circle cx="104" cy="277.9" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="282.9" x2="104" y2="282.9" stroke="#0d9488" stroke-width="2"/>
+<circle cx="104" cy="282.9" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="288.0" x2="104" y2="288.0" stroke="#0d9488" stroke-width="2"/>
+<circle cx="104" cy="288.0" r="2.6" fill="#0d9488"/>
+<line x1="60" y1="293.0" x2="60" y2="293.0" stroke="#0d9488" stroke-width="2"/>
+<circle cx="60" cy="293.0" r="2.6" fill="#0d9488"/>
+<text x="60" y="316" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">41 rows: 39 within ±0.05, 40 within ±0.10; only CoT Qwen2.5-Math-7B exceeds the bound</text>
+<text x="60" y="330" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">abstract also prints TIR MATH 85.3 vs table 85.2 (CoT 83.6 matches)</text>
+</svg>

@@ -1,0 +1,30 @@
+=== Defect A: y = exp(...) exceeds 1; log(1-y) undefined ===
+ordinary parameters z=0.5, W1=1, b1=0, W2=1, b2=1:
+  pre-activation W2*tanh(W1*z+b1)+b2 = 1.462117
+  y = exp(pre) = 4.315086  ->  y > 1, not a Bernoulli probability
+  math.log(1-y) raises ValueError (math domain error: argument 1-y < 0)
+  => the v1 log p(x|z) is UNDEFINED at this ordinary parameter point
+
+=== Defect B: inverted sign -> positive 'log-likelihood' ===
+x=0, y=1/4:
+  v1 formula:  -log(1-1/4) = -log(3/4) = +0.287682  (= +log(4/3) > 0)
+  true log-pmf: +log(1-1/4) = +log(3/4) = -0.287682
+  identity v1 = -true at x=0: PASS (< 1e-12)
+  exp(v1 formula) = 1.333333  -> an implied 'probability' of 4/3 > 1
+  |exp(v1) - 4/3| < 1e-12: PASS (< 1e-12)
+vector example x=(0,1,0), y=(1/2,3/4,1/2):
+  v1 formula total  = +1.098612  (= +log(3) > 0)
+  true log-pmf total = -1.673976  (= log(3/16) < 0)
+  |v1_total - log(3)| < 1e-12: PASS (< 1e-12)
+
+=== Exact algebraic identity of the sign error (float residual checks) ===
+  40 (x,y) grid points: max |v1 - true - (-2(1-x)log(1-y))| < 1e-12: PASS (< 1e-12)
+  x=1: |v1 - true| < 1e-12 and x=0: |v1 + true| < 1e-12: PASS (< 1e-12)
+
+=== Control: corrected v6+ equation (sigmoid y, '+' sign) is a log-pmf ===
+  corrected: y = sigmoid(pre) = 0.811856 in (0,1); log(1-y) defined
+  40 (x,y) grid points: corrected log-pmf <= 0 (max 0.000000 at best point)
+  corrected formula at x=0 and x=1 with sigmoid y: <= 0: PASS (< 1e-12)
+
+ALL ASSERTIONS PASSED: v1 equation is doubly broken (domain + sign);
+arXiv v5 fixed the exp domain (sigmoid), v6 fixed the sign (+).

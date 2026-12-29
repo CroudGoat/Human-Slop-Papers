@@ -1,0 +1,33 @@
+{
+  "title": "Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2409.12122",
+  "pinned_ref": "arXiv:2409.12122v1",
+  "status": "upstream-reported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table instruct_en_main_results (EN), Qwen2.5-Math-7B-Instruct CoT row: cells (95.2, 83.6, 37.1, 66.8, 41.6, 46.8, 71.9) sum to exactly 443, so the exact 7-benchmark mean is 443/7 = 63.285714..., but the printed Avg. is 62.9 (deviation 27/70 = +0.3857, 3.86x the 1/10 bound attributable to 1-dp rounding of cells plus average).",
+    "control": "Of the other 40 rows of the same table, 39 match their exact 7-column means within ±0.05 and all 40 within ±0.10 (the double-rounding bound); the worst other row (1.5B-Instruct CoT) deviates by only +0.0714. No 6-of-7 subset mean of the 7B CoT row reproduces 62.9 either (closest is 62.70, still 0.2 off). Secondary: the abstract prints the same model's TIR MATH as 85.3 vs the table's 85.2 (CoT 83.6 matches).",
+    "data_integrity": "All 41 rows transcribed from content/experiments.tex (arXiv:2409.12122v1 source); every mean, deviation, and bound check is exact fractions.Fraction arithmetic (no floats); the deviation 27/70 and bound 1/10 are compared exactly."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "In arXiv:2409.12122v1 Table instruct_en_main_results, the Avg. column equals the mean of the seven benchmark cells for every row, including Qwen2.5-Math-7B-Instruct CoT (printed 62.9).",
+    "corrected_statement": "The Qwen2.5-Math-7B-Instruct CoT Avg. should be 443/7 = 63.2857 (rounds to 63.3); the printed 62.9 violates the 1/10 double-rounding bound by 3.86x while the other 40 rows all satisfy it (39 within ±0.05). The abstract's TIR MATH 85.3 also disagrees with the table's 85.2.",
+    "formal_lean": "formal/lean/Qwen25MathTableAvg.lean"
+  },
+  "upstream_links": [
+    "https://github.com/QwenLM/Qwen2.5-Math/issues/79"
+  ]
+}

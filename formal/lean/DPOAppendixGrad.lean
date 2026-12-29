@@ -62,7 +62,9 @@ theorem weights_disagree (w : WeightFn) (rw rl : Rat) (h : rw ≠ rl) :
 
 /-- Behavioural contradiction: when the model already prefers the winner
 (`rl < rw`), the Eq.(8) weight is below 1/2 (vanishing gradient) while the
-appendix weight is above 1/2 (a maximal push away from the preference). -/
+appendix weight is above 1/2 (with its leading minus sign, it still pushes toward
+the winner, but with the inverted complement weight approaching 1 instead of vanishing,
+contradicting both Sec. 4 and its own opening loss whose gradient has a `+` sign). -/
 theorem winner_margin (w : WeightFn) (rw rl : Rat) (h : rl < rw) :
     mainTextWeight w rw rl < 1/2 ∧ 1/2 < appendixWeight w rw rl := by
   have h1 := w.strict (rl - rw) 0 (by grind)

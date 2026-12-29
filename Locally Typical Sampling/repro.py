@@ -2,7 +2,7 @@
 
 The paper writes the probability of a sequence NOT being in the typical set
 T_eps as tending to 1 - eps. The correct statement of the typicality
-theorem (their own Proposition 2) is P(y in T_eps) >= 1 - eps, i.e. the
+theorem (their own Proposition 3.4) is P(y in T_eps) >= 1 - eps, i.e. the
 complement probability is at most eps and tends to 0.
 
 Model: i.i.d. biased coin, p(H)=3/5, p(T)=2/5 (the paper's own running

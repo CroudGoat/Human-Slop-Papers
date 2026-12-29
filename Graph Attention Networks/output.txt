@@ -1,0 +1,17 @@
+=== Part A: static-ranking property over 5000 random settings (exact ints) ===
+trials=5000, nodes=6: ranking violations of static property = 0
+=> for every setting, ALL query nodes induce the SAME key ranking
+   (GAT Eq. (1) computes static attention; arXiv:2105.14491 Theorem 1)
+
+=== Part B: 2-key dynamic task, exhaustive integer grid ===
+exhaustive grid: W in {-2..2}^4, a1, a2 in {-2..2}^2 -> 390625 settings, solutions = 0
+=> NO parameter setting ranks k1 first for q1 AND k2 first for q2
+concrete instance W=I, a1=a2=(1,0): s1 = 1 > s2 = 0
+  e(q1,k1)=10 > e(q1,k2)=5  and  e(q2,k1)=5 > e(q2,k2)=0
+  -> q2 also ranks k1 first (task needs k2): static ranking fails the task
+
+=== Part C: trivial dynamic scorer solves the task ===
+dot-product scorer e'(q,k)=q.k: e'(q1,k1)=1 > e'(q1,k2)=0 and e'(q2,k2)=1 > e'(q2,k1)=0
+
+ALL ASSERTIONS PASSED: GAT's Eq. (1) provably computes static attention;
+the per-node adaptive importances claimed in Sec. 2.2 cannot be expressed.

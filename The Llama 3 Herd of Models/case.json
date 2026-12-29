@@ -3,7 +3,7 @@
   "category": "benchmark",
   "source_url": "https://arxiv.org/abs/2407.21783",
   "pinned_ref": "arXiv:2407.21783v3",
-  "status": "unreported",
+  "status": "upstream-reported",
   "repro": {
     "kind": "stdlib",
     "command": [

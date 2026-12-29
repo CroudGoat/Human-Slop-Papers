@@ -7,8 +7,8 @@ Verdict: COUNTEREXAMPLE PROVEN
   - sigma(reshape W)^2 = 9, whereas the true Toeplitz conv operator achieves ||T 1||^2 / ||1||^2 = 81 = 9 * 9.
   - Thus normalizing W by sigma(reshape W) = 3 leaves ||(T/3) 1||^2 = 9 * ||1||^2 > ||1||^2, violating 1-Lipschitzness by factor 3.
   - Meanwhile the 3x3 center-delta kernel achieves ratio 1 (sigma(T)^2 = sigma(reshape W)^2 = 1), refuting fn. 3's "only differ by some predefined K".
-  - Control: normalizing by the true operator norm sigma(T) = 9 makes ||(T/9) h||^2 = ||h||^2 on the witness
-    and satisfies the 9-term Cauchy-Schwarz bound for any pixel. -/
+  - Control: normalizing by the true operator norm sigma(T) = 9 makes ||(T/9) h||^2 = ||h||^2 on the all-ones witness
+    (a statement about this input only, not a general 1-Lipschitz proof). -/
 
 namespace SpectralNormConv
 
@@ -255,60 +255,6 @@ theorem control_true_norm_on_witness (N : Nat) (hN : 3 ≤ N) :
     grind
   rw [hconv]
 
-/-- Cauchy-Schwarz for 9 terms: `(sum of 9 terms)^2 <= 9 * (sum of 9 squares)`. -/
-private theorem cs9 (a0 a1 a2 a3 a4 a5 a6 a7 a8 : Rat) :
-    (a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8) *
-    (a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8) ≤
-    9 * (a0 * a0 + a1 * a1 + a2 * a2 + a3 * a3 + a4 * a4 + a5 * a5 + a6 * a6 + a7 * a7 + a8 * a8) := by
-  have sq_nonneg : ∀ x : Rat, 0 ≤ x * x := fun x => by
-    by_cases h : 0 ≤ x
-    · exact Rat.mul_nonneg h h
-    · have hx : 0 ≤ -x := by grind
-      have heq : x * x = (-x) * (-x) := by grind
-      rw [heq]; exact Rat.mul_nonneg hx hx
-  have hdiff :
-      9 * (a0*a0 + a1*a1 + a2*a2 + a3*a3 + a4*a4 + a5*a5 + a6*a6 + a7*a7 + a8*a8) -
-      (a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8) * (a0 + a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8) =
-      (a0-a1)*(a0-a1) + (a0-a2)*(a0-a2) + (a0-a3)*(a0-a3) + (a0-a4)*(a0-a4) +
-      (a0-a5)*(a0-a5) + (a0-a6)*(a0-a6) + (a0-a7)*(a0-a7) + (a0-a8)*(a0-a8) +
-      (a1-a2)*(a1-a2) + (a1-a3)*(a1-a3) + (a1-a4)*(a1-a4) + (a1-a5)*(a1-a5) +
-      (a1-a6)*(a1-a6) + (a1-a7)*(a1-a7) + (a1-a8)*(a1-a8) +
-      (a2-a3)*(a2-a3) + (a2-a4)*(a2-a4) + (a2-a5)*(a2-a5) + (a2-a6)*(a2-a6) +
-      (a2-a7)*(a2-a7) + (a2-a8)*(a2-a8) +
-      (a3-a4)*(a3-a4) + (a3-a5)*(a3-a5) + (a3-a6)*(a3-a6) + (a3-a7)*(a3-a7) +
-      (a3-a8)*(a3-a8) +
-      (a4-a5)*(a4-a5) + (a4-a6)*(a4-a6) + (a4-a7)*(a4-a7) + (a4-a8)*(a4-a8) +
-      (a5-a6)*(a5-a6) + (a5-a7)*(a5-a7) + (a5-a8)*(a5-a8) +
-      (a6-a7)*(a6-a7) + (a6-a8)*(a6-a8) +
-      (a7-a8)*(a7-a8) := by grind
-  have hnonneg : 0 ≤
-      (a0-a1)*(a0-a1) + (a0-a2)*(a0-a2) + (a0-a3)*(a0-a3) + (a0-a4)*(a0-a4) +
-      (a0-a5)*(a0-a5) + (a0-a6)*(a0-a6) + (a0-a7)*(a0-a7) + (a0-a8)*(a0-a8) +
-      (a1-a2)*(a1-a2) + (a1-a3)*(a1-a3) + (a1-a4)*(a1-a4) + (a1-a5)*(a1-a5) +
-      (a1-a6)*(a1-a6) + (a1-a7)*(a1-a7) + (a1-a8)*(a1-a8) +
-      (a2-a3)*(a2-a3) + (a2-a4)*(a2-a4) + (a2-a5)*(a2-a5) + (a2-a6)*(a2-a6) +
-      (a2-a7)*(a2-a7) + (a2-a8)*(a2-a8) +
-      (a3-a4)*(a3-a4) + (a3-a5)*(a3-a5) + (a3-a6)*(a3-a6) + (a3-a7)*(a3-a7) +
-      (a3-a8)*(a3-a8) +
-      (a4-a5)*(a4-a5) + (a4-a6)*(a4-a6) + (a4-a7)*(a4-a7) + (a4-a8)*(a4-a8) +
-      (a5-a6)*(a5-a6) + (a5-a7)*(a5-a7) + (a5-a8)*(a5-a8) +
-      (a6-a7)*(a6-a7) + (a6-a8)*(a6-a8) +
-      (a7-a8)*(a7-a8) := by
-    have := sq_nonneg (a0-a1); have := sq_nonneg (a0-a2); have := sq_nonneg (a0-a3)
-    have := sq_nonneg (a0-a4); have := sq_nonneg (a0-a5); have := sq_nonneg (a0-a6)
-    have := sq_nonneg (a0-a7); have := sq_nonneg (a0-a8); have := sq_nonneg (a1-a2)
-    have := sq_nonneg (a1-a3); have := sq_nonneg (a1-a4); have := sq_nonneg (a1-a5)
-    have := sq_nonneg (a1-a6); have := sq_nonneg (a1-a7); have := sq_nonneg (a1-a8)
-    have := sq_nonneg (a2-a3); have := sq_nonneg (a2-a4); have := sq_nonneg (a2-a5)
-    have := sq_nonneg (a2-a6); have := sq_nonneg (a2-a7); have := sq_nonneg (a2-a8)
-    have := sq_nonneg (a3-a4); have := sq_nonneg (a3-a5); have := sq_nonneg (a3-a6)
-    have := sq_nonneg (a3-a7); have := sq_nonneg (a3-a8); have := sq_nonneg (a4-a5)
-    have := sq_nonneg (a4-a6); have := sq_nonneg (a4-a7); have := sq_nonneg (a4-a8)
-    have := sq_nonneg (a5-a6); have := sq_nonneg (a5-a7); have := sq_nonneg (a5-a8)
-    have := sq_nonneg (a6-a7); have := sq_nonneg (a6-a8); have := sq_nonneg (a7-a8)
-    grind
-  grind
-
 #print axioms foldl_const_add
 #print axioms foldl_mul_left
 #print axioms foldl_add_sq_const
@@ -325,6 +271,5 @@ private theorem cs9 (a0 a1 a2 a3 a4 a5 a6 a7 a8 : Rat) :
 #print axioms conv2dCirc_wDelta_eq_id
 #print axioms footnote3_no_uniform_K
 #print axioms control_true_norm_on_witness
-#print axioms cs9
 
 end SpectralNormConv

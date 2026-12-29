@@ -25,7 +25,7 @@ print(f"     tokens never covered by ANY compression window: {missing}")
 print("     paper claim: 'Usually, we adopt d < l to mitigate information fragmentation.'")
 print("     -> under the printed '1 <= i' bound the first d tokens are excluded from the")
 print("        compressed representation regardless of d<l; the claim is false as stated.")
-print("     NOTE: v2 (27 Feb 2025) silently changed the bound to '0 <= i'.")
+print("     NOTE: Eq.(7) was fixed in arXiv:2502.11089v2 (27 Feb 2025), which changed the bound to '0 <= i'.")
 
 # -- 1b: Eq.(9) v1 references p^cmp entries that do not exist --
 idx = sorted(set(m + n for m in range(lp // d) for n in range(l // d)))
@@ -80,6 +80,6 @@ rng_j0 = sorted(set((lp // d) * 0 - m - n for m in range(lp // d) for n in range
 neg = [c for c in rng_j0 if c < 0]
 assert len(neg) == 6
 print(f"     for j=0 the index range is {rng_j0}: {len(neg)} of 7 referenced entries do not exist.")
-print("\n=> Eq.(9) (both versions) is not the spatial-overlap aggregation and is not")
-print("   even computable as printed; the correct rule sums p^cmp_c once per")
-print("   overlapping window c (importance 1/3 <= 1 for uniform p^cmp, 0 for e_4).")
+print("\n=> Eq.(7) was fixed in arXiv:2502.11089v2 (0 <= i), while Eq.(9) remains broken in v2:")
+print("   neither v1 nor v2 is the spatial-overlap aggregation or computable as printed;")
+print("   the correct rule sums p^cmp_c once per overlapping window c (importance 1/3 <= 1 for uniform p^cmp, 0 for e_4).")

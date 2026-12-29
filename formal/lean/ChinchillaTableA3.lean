@@ -7,7 +7,7 @@ The page-8 prose pairs (4.41e+24 / 4.2T) are the 6ND-exact ones, 14.5% above Tab
 
 namespace ChinchillaTableA3
 
-/-- One printed row of Table 3 in Appendix C.2 (`tab:compute23`).
+/-- One printed row of Table 3 in Appendix D.3 (`tab:compute23`).
 Parameters are stored in billions (N / 1e9), FLOPs in units of 1e19 (C / 1e19) and tokens
 in trillions (D / 1e12), so `6ND` lands in the same FLOPs unit as `600 * params * tokens`. -/
 structure Row where

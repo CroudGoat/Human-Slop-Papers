@@ -1,10 +1,10 @@
 # Extending Context Window of Large Language Models via Position Interpolation
 
-**Theorem 3.1（補間誤差上界）の証明は Appendix A の逆向き不等式 `c^x ≤ 1 + x ln c` に依存しており、LLaMA-7B 設定の中点 `s=0.5` で上界違反が生じる。**
+**Theorem 2.1（補間誤差上界）の証明は Appendix A の逆向き不等式 `c^x ≤ 1 + x ln c` に依存しており、LLaMA-7B 設定の中点 `s=0.5` で上界違反が生じる。**
 
 [原論文](https://arxiv.org/abs/2306.15595) · [一覧](../README.md)
 
-Chen et al. (`arXiv:2306.15595v2`) の Theorem 3.1 は、RoPE 注意スコア `a(s) = Re[Σ_j h_j e^{i s θ_j}]`（`θ_j = c^{-2j/d}`）の区間 `[s_1, s_2]` における線形補間誤差を `|a(s) - a_linear(s)| ≤ d · max_j |h_j| · (s - s_1)(s_2 - s) / (8 ln c)` と評価する。
+Chen et al. (`arXiv:2306.15595v2`) の Theorem 2.1 は、RoPE 注意スコア `a(s) = Re[Σ_j h_j e^{i s θ_j}]`（`θ_j = c^{-2j/d}`）の区間 `[s_1, s_2]` における線形補間誤差を `|a(s) - a_linear(s)| ≤ d · max_j |h_j| · (s - s_1)(s_2 - s) / (8 ln c)` と評価する。
 
 1. **Appendix A の逆向き不等式:**
    証明中で `x < 0, c > 1` に対し `c^x ≤ 1 + x ln c`（具体的には `c^{-4/d} ≤ 1 - (4/d) ln c`）と置いているが、指数関数の凸性 `e^u ≥ 1 + u`（`u ≠ 0` で厳密不等式）により、実際には逆の `c^x > 1 + x ln c` が成り立つ。`d=128, c=10000` では `c^{-4/d} = 0.749894 > 0.712177 = 1 - (4/d) ln c` となり、`1/(1 - c^{-4/d}) = 3.9983 > 3.4744 = d/(4 ln c)` へと逆転する。
@@ -18,7 +18,7 @@ Chen et al. (`arXiv:2306.15595v2`) の Theorem 3.1 は、RoPE 注意スコア `a
 ## 判定（Verdict）
 
 - **判定:** `counterexample-proven`（`formal_status: lean4-verified`）
-- **誤りの命題:** `x < 0, c > 1` で `c^x ≤ 1 + x ln c` が成り立ち、Theorem 3.1 の上界 `d · max_j |h_j| · (s-s_1)(s_2-s)/(8 ln c)` が全ての補間点で成立する。
+- **誤りの命題:** `x < 0, c > 1` で `c^x ≤ 1 + x ln c` が成り立ち、Theorem 2.1 の上界 `d · max_j |h_j| · (s-s_1)(s_2-s)/(8 ln c)` が全ての補間点で成立する。
 - **修正版の正の命題:** すべての `x ≠ 0, c > 1` で `c^x > 1 + x ln c` であり、幾何級数和の分母を保った上界 `max_j |h_j| · (s-s_1)(s_2-s)/(2(1 - c^{-4/d}))` が正しく成り立つ。
 
 ## 再現と検証資料

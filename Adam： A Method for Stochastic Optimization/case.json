@@ -3,9 +3,10 @@
   "category": "math",
   "source_url": "https://arxiv.org/abs/1412.6980",
   "pinned_ref": "arXiv:1412.6980v9",
-  "status": "mathematical-property",
+  "status": "known-limitation",
   "upstream_links": [
     "https://arxiv.org/abs/1904.09237",
+    "https://arxiv.org/abs/1804.10587",
     "https://arxiv.org/abs/2111.08162"
   ],
   "repro": {

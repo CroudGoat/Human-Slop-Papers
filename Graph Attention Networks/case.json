@@ -1,0 +1,33 @@
+{
+  "title": "Graph Attention Networks",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1710.10903",
+  "pinned_ref": "arXiv:1710.10903v3",
+  "status": "known-limitation",
+  "upstream_links": [
+    "https://arxiv.org/abs/2105.14491v3"
+  ],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Part A: over 5000 random exact-integer parameter settings, every one of the 6 query nodes induces the same key ranking as the global key scores s_j = a2.(W h_j) (0 violations). Part B: exhaustive search over all 390625 integer settings (W in {-2..2}^4, a1,a2 in {-2..2}^2) finds 0 settings where query q1 ranks k1 first AND query q2 ranks k2 first; the concrete instance W=I, a1=a2=(1,0) gives e(q1,k1)=2 > e(q1,k2)=1 and e(q2,k1)=1 > e(q2,k2)=0 (q2 also ranks k1 first).",
+    "control": "A trivial dynamic scorer e'(q,k)=q.k solves the same 2-key task exactly: e'(q1,k1)=1 > e'(q1,k2)=0 and e'(q2,k2)=1 > e'(q2,k1)=0, confirming the task is solvable dynamically and the failure is specific to GAT's Eq. (1) score shape (LeakyReLU applied after the sum).",
+    "data_integrity": "All arithmetic is exact integer math: scores are compared through the order-isomorphic representation 5*LeakyReLU(x)=5x (x>=0) or x (x<0) with slope 1/5, so every comparison is an exact integer comparison; the pseudo-random generator is a fixed 32-bit LCG (no random module), and the Part B grid is exhaustively enumerated, not sampled."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "GAT's Eq. (1)-(2) attention e_ij = LeakyReLU(a^T[W h_i || W h_j]) lets each node i implicitly assign different importances to the nodes of its neighborhood, i.e. the key ranking can depend on the query node (dynamic attention).",
+    "corrected_statement": "Writing q_i = a1.(W h_i) and s_j = a2.(W h_j), e_ij = LeakyReLU(q_i + s_j) is strictly monotone in the key score s_j, so the key ranking equals the argsort of s_j for EVERY query node (static attention; Brody et al., arXiv:2105.14491, Theorem 1). The 2-key dynamic-ranking task is provably unsatisfiable; reordering the operations (GATv2) restores dynamic attention.",
+    "formal_lean": "formal/lean/GATStaticAttention.lean"
+  }
+}

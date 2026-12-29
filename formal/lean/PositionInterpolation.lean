@@ -1,11 +1,11 @@
 import Std
 
-/- # Position Interpolation Theorem 3.1 Reversed Inequality & Midpoint Counterexample (arXiv:2306.15595v2)
+/- # Position Interpolation Theorem 2.1 Reversed Inequality & Midpoint Counterexample (arXiv:2306.15595v2)
 Verdict: COUNTEREXAMPLE PROVEN
   1. Appendix A proof step asserts `c^x <= 1 + x ln c` for `x < 0, c > 1`, which is the reversed
      convexity inequality (`exp u >= 1 + u` implies `c^x >= 1 + x ln c` globally, strict for `x != 0`).
   2. At LLaMA-7B setting (`d = 128, c = 10000`) and midpoint `s = 1/2` between `s1 = 0, s2 = 1`:
-     the true interpolation error `sum_j (1 - cos(theta_j/2)) > 493/1000` exceeds the Theorem 3.1
+     the true interpolation error `sum_j (1 - cos(theta_j/2)) > 493/1000` exceeds the Theorem 2.1
      claimed upper bound `d * (s-s1)*(s2-s) / (8 ln c) < 435/1000`.
   3. Corrected theorem: the un-approximated geometric sum bound `1 / (2*(1 - c^(-4/d)))` holds. -/
 
@@ -107,10 +107,10 @@ theorem concrete_appendix_a_violation (y L : Rat)
     grind
   exact ⟨h1, h2⟩
 
-/-- Full Theorem 3.1 counterexample witness at `d = 128, c = 10000, s1 = 0, s2 = 1, s = 1/2`:
+/-- Full Theorem 2.1 counterexample witness at `d = 128, c = 10000, s1 = 0, s2 = 1, s = 1/2`:
 for any lower bound on `sum_j (1 - cos(theta_j / 2))` above `493/1000` (actual: `0.493875665...`)
-and `L = ln 10000 > 921/100`, the Theorem 3.1 RHS `128 * 1 * (1/4) / (8 * L)` is strictly smaller. -/
-theorem theorem3_1_midpoint_violated (err L : Rat)
+and `L = ln 10000 > 921/100`, the Theorem 2.1 RHS `128 * 1 * (1/4) / (8 * L)` is strictly smaller. -/
+theorem theorem2_1_midpoint_violated (err L : Rat)
     (herr : (493 / 1000 : Rat) < err) (hL : (921 / 100 : Rat) < L) :
     (128 : Rat) * (1 / 4) / (8 * L) < err := by
   have hden : 0 < 8 * L := by grind
@@ -144,7 +144,7 @@ theorem corrected_geometric_bound_valid (y err : Rat)
 
 #print axioms appendix_a_inequality_false
 #print axioms concrete_appendix_a_violation
-#print axioms theorem3_1_midpoint_violated
+#print axioms theorem2_1_midpoint_violated
 #print axioms corrected_geometric_bound_valid
 
 #print axioms one_le_pow_of_one_le

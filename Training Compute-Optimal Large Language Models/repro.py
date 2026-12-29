@@ -4,7 +4,7 @@
 Read out of the pinned source, not from memory:
 
   * Table 3 (``tab:compute``, Approach 1), section 3.2
-  * Table 3 of appendix C.2 (``tab:compute23``, Approaches 2 and 3)
+  * Table 3 of appendix D.3 (``tab:compute23``, Approaches 2 and 3)
   * page 8 prose for the 175B and 280B compute-optimal points
 
 Every printed cell is compared against its own 6ND estimate, using exact

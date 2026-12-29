@@ -37,5 +37,5 @@
 <text x="596" y="296" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">pi_chosen</text>
 <text x="596" y="308" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#475569">min TV = 0</text>
 <text x="24" y="324" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#dc2626">Theorem 3.1 is false: the unique loss minimizer (point mass on the chosen token b) has TV = 1/2, not the minimum TV = 0.</text>
-<text x="24" y="338" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">Data integrity: exhaustive exact-rational simplex grid; Eq.(43) gives -1/2 &gt;= 1/2 (false); App. A identity E[TV] = -pi_theta(y_i) is impossible since TV &gt;= 0.</text>
+<text x="24" y="338" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">Data integrity: exhaustive exact-rational simplex grid; Eq.(32) gives -1/2 &gt;= 1/2 (false); App. A identity E[TV] = -pi_theta(y_i) is impossible since TV &gt;= 0.</text>
 </svg>

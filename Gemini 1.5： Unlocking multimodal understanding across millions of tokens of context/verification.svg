@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356">
+<rect width="720" height="356" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="354" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Gemini 1.5 tab:coco_bias2: region Acc. Gap printed vs computed (Avg - WG)</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">Ultra region gap and all income gaps consistent; Flash/Pro region gaps off by 2.6 and swap-exact</text>
+<line x1="24" y1="62" x2="696" y2="62" stroke="#e2e8f0" stroke-width="1"/>
+<text x="696" y="342" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#475569">source: arXiv:2403.05530v5 Table tab:coco_bias2 (responsible-deployment.tex)</text>
+<rect x="48" y="92" width="624" height="180" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="48" y1="238" x2="672" y2="238" stroke="#94a3b8" stroke-width="1"/>
+<rect x="63" y="125.0" width="31" height="113.0" fill="#2563eb" rx="2"/>
+<rect x="100" y="125.0" width="31" height="113.0" fill="#94a3b8" rx="2"/>
+<text x="78" y="119.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">11.3</text>
+<text x="115" y="119.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">11.3</text>
+<text x="96" y="252" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">Ultra region (control)</text>
+<text x="96" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0d9488">dev +0.0</text>
+<rect x="167" y="122.0" width="31" height="116.0" fill="#dc2626" rx="2"/>
+<rect x="204" y="148.0" width="31" height="90.0" fill="#94a3b8" rx="2"/>
+<text x="182" y="116.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">11.6</text>
+<text x="219" y="142.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">9</text>
+<text x="200" y="252" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">Flash region</text>
+<text x="200" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#dc2626">dev +2.6</text>
+<rect x="271" y="148.0" width="31" height="90.0" fill="#dc2626" rx="2"/>
+<rect x="308" y="122.0" width="31" height="116.0" fill="#94a3b8" rx="2"/>
+<text x="286" y="142.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">9</text>
+<text x="323" y="116.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">11.6</text>
+<text x="304" y="252" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">Pro region</text>
+<text x="304" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#dc2626">dev +2.6</text>
+<rect x="375" y="72.0" width="31" height="166.0" fill="#2563eb" rx="2"/>
+<rect x="412" y="71.0" width="31" height="167.0" fill="#94a3b8" rx="2"/>
+<text x="390" y="66.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">16.6</text>
+<text x="427" y="65.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">16.7</text>
+<text x="408" y="252" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">Ultra income (control)</text>
+<text x="408" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0d9488">dev +0.1</text>
+<rect x="479" y="66.0" width="31" height="172.0" fill="#2563eb" rx="2"/>
+<rect x="516" y="64.0" width="31" height="174.0" fill="#94a3b8" rx="2"/>
+<text x="494" y="60.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">17.2</text>
+<text x="531" y="58.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">17.4</text>
+<text x="512" y="252" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">Flash income</text>
+<text x="512" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0d9488">dev +0.2</text>
+<rect x="583" y="34.0" width="31" height="204.0" fill="#2563eb" rx="2"/>
+<rect x="620" y="35.0" width="31" height="203.0" fill="#94a3b8" rx="2"/>
+<text x="598" y="28.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">20.4</text>
+<text x="635" y="29.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#475569">20.3</text>
+<text x="616" y="252" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">Pro income</text>
+<text x="616" y="265" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0d9488">dev +0.1</text>
+<rect x="40" y="282" width="14" height="10" fill="#dc2626" rx="2"/>
+<text x="58" y="291" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">printed (red = mismatch beyond rounding), gray = computed Avg - WG</text>
+</svg>

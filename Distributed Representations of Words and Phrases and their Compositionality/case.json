@@ -3,7 +3,7 @@
   "category": "math",
   "source_url": "https://arxiv.org/abs/1310.4546",
   "pinned_ref": "arXiv:1310.4546v1; Sec.2.3 Eq.(5)",
-  "status": "mathematical-property",
+  "status": "known-limitation",
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -16,15 +16,15 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "With t=1e-5, Eq.(5) gives P = -9 at f=t/100, -2.162 at f=t/10, -1 at f=t/4 and -0.414 at f=t/2: negative for every f < t, so not a probability.",
+    "numeric_check": "With t=1e-5, Eq.(5) gives P = -9 at f=t/100, -2.162 at f=t/10, -1 at f=t/4 and -0.414 at f=t/2: negative for every f < t (69.38% of Zipf types at N=1e8, V=30k; 82.45%-92.35% at N=1e9, V=50k-100k), so not a probability.",
     "control": "For f >= t, Eq.(5) stays in [0,1): P=0 at f=t, 0.5 at f=4t, 0.9 at f=100t, 0.968 at f=1000t; the bisection root of P is exactly f* = t.",
-    "data_integrity": "Exact assertions check the perfect-square cases (-1 at f=t/4, -9 at f=t/100, 0.5 at f=4t) and, per AM-GM, sqrt(t*f) >= f for every f <= t, so on f < t the retained share 1-P > 1 and the effective frequency f*(1-P)=sqrt(t*f) exceeds f."
+    "data_integrity": "Exact assertions check the perfect-square cases (-1 at f=t/4, -9 at f=t/100, 0.5 at f=4t), verify that word2vec.c keep probability sqrt(t/f) + t/f > 1 for f < t (never discarded), and confirm sqrt(t*f) remains strictly increasing in f (ranking preserved)."
   },
   "verdict": {
     "result": "counterexample-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "The subsampling scheme discards word w_i with probability P(w_i) = 1 - sqrt(t/f(w_i)) (Sec. 2.3, Eq. 5), presented as a probability that aggressively subsamples frequent words while preserving frequency ranking.",
-    "corrected_statement": "Eq.(5) is negative for every word with f(w_i) < t (sqrt(t/f) > 1), which on a Zipf vocabulary is 82-92% of all types; its complement exceeds 1 and the effective frequency sqrt(t*f) is larger than f, i.e. the formula boosts rare words instead of subsampling them. A valid discard probability needs clamping, e.g. P = max(0, 1 - sqrt(t/f)), or the discard rule p = (sqrt(t/f) via random draw) used by implementations.",
+    "false_statement": "The subsampling scheme discards word w_i with probability P(w_i) = 1 - sqrt(t/f(w_i)) (Sec. 2.3, Eq. 5), presented directly as a valid discard probability over all corpus frequencies.",
+    "corrected_statement": "Eq.(5) is negative for every word with f(w_i) < t (sqrt(t/f) > 1), which accounts for 69-92% of types in Zipf vocabularies (69.38% at V=30k; 82.45%-92.35% at V=50k-100k). A negative discard probability simply means the word is never discarded (effective keep=1; it does not boost rare words or reverse frequency ranking since sqrt(t*f) is strictly increasing in f). A valid probability requires clamping P = max(0, 1 - sqrt(t/f)), whereas the reference C implementation word2vec.c uses keep probability sqrt(t/f) + t/f (exceeding 1 for f < t).",
     "formal_lean": "formal/lean/Word2VecSubsample.lean"
   }
 }

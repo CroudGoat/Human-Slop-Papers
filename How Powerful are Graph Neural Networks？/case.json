@@ -1,0 +1,33 @@
+{
+  "title": "How Powerful are Graph Neural Networks?",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1810.00826",
+  "pinned_ref": "arXiv:1810.00826v1",
+  "status": "upstream-fixed",
+  "upstream_links": [
+    "https://arxiv.org/abs/1810.00826v2"
+  ],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Lemma 4's construction f(x) = N^{-Z(x)} collides for every fixed N (exact rationals): the multiset of N copies of Z=1 aggregates to N * N^-1 = 1 and the singleton of Z=0 aggregates to N^0 = 1, verified for N in {2, 3, 10}; the premise 'finite => exists N with |X| < N for all X' is violated by the size-N multiset for every candidate N in {2, 10, 100}.",
+    "control": "v2's weakened bounded-size statement holds: exhaustive enumeration of all 10 multisets over Z in {0,1,2} with |X| <= 2 (N=3) yields 0 collisions, so the bounded-size restriction is exactly what rescues the construction; the colliding multiset {3 copies of Z=1} has size 3, outside the |X| < 3 bound.",
+    "data_integrity": "All computations use fractions.Fraction (exact rational arithmetic); the bounded-size enumeration is exhaustive by construction (multiplicity generator over m0+m1+m2 <= 2), and the non-injective-Z secondary check (Z(xa)=Z(xb)=0 permitted by 'a mapping Z: X -> N') shows singletons {xa}, {xb} collide as 1 == 1."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Lemma 4 of arXiv:1810.00826v1: there is a function f: X -> R^n with h(X) = sum_x f(x) unique for each finite multiset X over a countable universe (with f(x) = N^{-Z(x)} for a uniform N bounding all finite |X|), because finiteness of each multiset implies a uniform bound |X| < N.",
+    "corrected_statement": "Finiteness does not give a uniform cardinality bound, and f(x) = N^{-Z(x)} is non-injective for every fixed N: N copies of Z=1 and one copy of Z=0 both sum to 1. The claim only holds for multisets of bounded size |X| < N (the v2/ICLR camera-ready weakening, Lemma 5 there), verified exhaustively for N=3, |X| <= 2.",
+    "formal_lean": "formal/lean/GINLemma4.lean"
+  }
+}

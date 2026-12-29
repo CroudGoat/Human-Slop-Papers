@@ -70,8 +70,9 @@ for _ in range(M):
     s4rhs += (1 - 1 / N) * eps_i * (1 / D)
 print(f"\nN=3, eps_i={eps_i}, sigma={sigma}, {M} Monte-Carlo draws (seed 0):")
 print(f"  E[ Step-3 term (paper asserts 0) ]        = {s3 / M: .6f}   -> nonzero? {abs(s3 / M) > 1e-3}")
-print(f"  E[ A_i | eps_i ]  (true)                  = {ai_sum / M: .6f}")
+print(f"  E[ A_i | eps_i ]  (true)                  = {ai_sum / M: .6f}   (pointwise bound |A_i| <= sqrt(N-1) = sqrt(2) = {math.sqrt(N - 1):.4f})")
 print(f"  (1-1/N)*eps_i*E[1/D|eps_i]  (paper's S4)  = {s4rhs / M: .6f}   -> equal? {abs(ai_sum / M - s4rhs / M) < 1e-3}")
+print("  Note: this is a proof-step error in Step 3; the bias conclusion of the theorem itself holds.")
 assert abs(s3 / M) > 1e-3
 assert abs(ai_sum / M - s4rhs / M) > 1e-3
-assert abs(ai_sum / M) <= 1.0 + 1e-9
+assert abs(ai_sum / M) <= math.sqrt(N - 1) + 1e-9

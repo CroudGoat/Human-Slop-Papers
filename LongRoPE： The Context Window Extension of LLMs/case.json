@@ -16,15 +16,15 @@
   },
   "evidence": {
     "visual": "verification.svg",
-    "numeric_check": "Under printed Eq. (2) n/(lambda*beta)^i at LLaMA2-7B (d=128, n=4096, s=8), dim i=0 gives 4096 rad (no interpolation) vs PI's 512 rad (8x error), and i=32 gives 5.1699e-28 rad vs 5.1200 rad. For NTK, Sec. 3.1's lambda=s^i gives 8^63 = 7.8464e+56 at i=63 vs true NTK-aware s^(2i/(d-2)) = 8.0 and LongRoPE's own search cap 1.25*s = 10.0.",
-    "control": "Paper's own Eq. (3) formulation n/(lambda_i * beta^i) matches PI n*theta_i/s identically for all i in 0..63, and true NTK-aware s^(2i/(d-2)) gives 0.059125 rad at i=63 (vs 6.028e-58 rad under lambda=s^i).",
-    "data_integrity": "Exact ratio identity (PI_angle / Eq2_angle) == s^(i-1) verified across all i in 1..63 to max relative error 0.00e+00."
+    "numeric_check": "In Sec. 3.1 at LLaMA2-7B (d=128, n=4096, s=8), LongRoPE's claimed NTK-aware rescale factor lambda=s^i gives 8^2 = 64 already at i=2 and 8^63 = 7.8464e+56 at i=63, vs true NTK-aware s^(2i/(d-2)) = 8.0 and LongRoPE's own search cap 1.25*s = 10.0 (9.808e+55x excess).",
+    "control": "True NTK-aware base scaling b' = b * s^(d/(d-2)) gives per-dimension factor s^(2i/(d-2)) in [1.0, 8.0] <= 10.0 across all i in 0..63, yielding non-degenerate angle 0.059125 rad at i=63, n=4096 (vs 6.028e-58 rad under lambda=s^i).",
+    "data_integrity": "Exact ratio identity (s^i / s^(2i/(d-2))) == s^(i*(d-4)/(d-2)) verified across all i in 0..63 to max relative error 0.00e+00, with exact boundary values 1.0 at i=0 and 8.0 at i=63."
   },
   "verdict": {
     "result": "counterexample-proven",
     "formal_status": "lean4-verified",
-    "false_statement": "Positional interpolation methods unify as n / (lambda(beta))^i (Eq. 2), and NTK-aware scaling uses lambda = s^i (Sec. 3.1).",
-    "corrected_statement": "The unified angle requires the per-dimension base factor beta^i outside the rescale factor lambda_i, i.e., n / (lambda_i * beta^i) as in Eq. (3), and NTK-aware base scaling rescales dimension i by s^(2i/(d-2)) in [1, s] rather than s^i.",
+    "false_statement": "NTK-aware RoPE scaling rescales dimension i by lambda = s^i (Sec. 3.1).",
+    "corrected_statement": "NTK-aware base scaling b' = b * s^(d/(d-2)) rescales dimension i by s^(2i/(d-2)) in [1, s] rather than s^i; for any s > 1 and i >= 2, s^i strictly exceeds the true upper endpoint s (and exceeds LongRoPE's own search cap 1.25*s = 10 at s=8).",
     "formal_lean": "formal/lean/LongRoPE.lean"
   }
 }

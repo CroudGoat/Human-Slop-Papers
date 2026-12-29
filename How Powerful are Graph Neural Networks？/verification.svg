@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356">
+<rect width="720" height="356" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="354" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0f172a">GIN Lemma 4 construction f(x)=N^{-Z(x)}: carry collision h=1 for every N</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">A = {N copies of Z=1} and B = {1 copy of Z=0} both sum to 1; bounded-size multisets (|X|&lt;=2, N=3) stay distinct</text>
+<line x1="24" y1="62" x2="696" y2="62" stroke="#e2e8f0" stroke-width="1"/>
+<text x="696" y="342" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#475569">source: arXiv:1810.00826v1 Lemma 4 / Appendix B (weakened in v2)</text>
+<rect x="48" y="96" width="320" height="166" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="56" y="90" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="600" fill="#0f172a">collision: h(A) = h(B) = 1</text>
+<line x1="48" y1="232" x2="368" y2="232" stroke="#94a3b8" stroke-width="1"/>
+<line x1="48" y1="131.1" x2="368" y2="131.1" stroke="#dc2626" stroke-width="1" stroke-dasharray="4,4"/>
+<text x="364" y="127.1" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#dc2626">h = 1</text>
+<rect x="59" y="131.1" width="32" height="100.9" fill="#dc2626" rx="2"/>
+<text x="75" y="245" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#0f172a">N=2 A</text>
+<rect x="112" y="131.1" width="32" height="100.9" fill="#dc2626" rx="2"/>
+<text x="128" y="245" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#0f172a">N=2 B</text>
+<rect x="165" y="131.1" width="32" height="100.9" fill="#dc2626" rx="2"/>
+<text x="181" y="245" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#0f172a">N=3 A</text>
+<rect x="219" y="131.1" width="32" height="100.9" fill="#dc2626" rx="2"/>
+<text x="235" y="245" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#0f172a">N=3 B</text>
+<rect x="272" y="131.1" width="32" height="100.9" fill="#dc2626" rx="2"/>
+<text x="288" y="245" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#0f172a">N=10 A</text>
+<rect x="325" y="131.1" width="32" height="100.9" fill="#dc2626" rx="2"/>
+<text x="341" y="245" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9" fill="#0f172a">N=10 B</text>
+<text x="56" y="254" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">distinct multisets A != B collide at 1 for every fixed N</text>
+<rect x="396" y="96" width="280" height="166" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="404" y="90" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="600" fill="#0f172a">control: bounded size (|X|&lt;=2, N=3), 10 distinct h</text>
+<line x1="396" y1="232" x2="676" y2="232" stroke="#94a3b8" stroke-width="1"/>
+<rect x="401" y="232.0" width="18" height="0.0" fill="#0d9488" rx="2"/>
+<text x="410" y="227.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0f172a">0</text>
+<rect x="429" y="226.0" width="18" height="6.0" fill="#0d9488" rx="2"/>
+<text x="438" y="221.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0f172a">1/9</text>
+<rect x="457" y="220.0" width="18" height="12.0" fill="#0d9488" rx="2"/>
+<text x="466" y="215.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0f172a">2/9</text>
+<rect x="485" y="214.0" width="18" height="18.0" fill="#0d9488" rx="2"/>
+<text x="494" y="209.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0f172a">1/3</text>
+<rect x="513" y="208.0" width="18" height="24.0" fill="#0d9488" rx="2"/>
+<text x="522" y="203.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0f172a">4/9</text>
+<rect x="541" y="196.0" width="18" height="36.0" fill="#0d9488" rx="2"/>
+<text x="550" y="191.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0f172a">2/3</text>
+<rect x="569" y="178.0" width="18" height="54.0" fill="#0d9488" rx="2"/>
+<text x="578" y="173.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0f172a">1</text>
+<rect x="597" y="172.1" width="18" height="59.9" fill="#0d9488" rx="2"/>
+<text x="606" y="167.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0f172a">10/9</text>
+<rect x="625" y="160.1" width="18" height="71.9" fill="#0d9488" rx="2"/>
+<text x="634" y="155.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0f172a">4/3</text>
+<rect x="653" y="124.1" width="18" height="107.9" fill="#0d9488" rx="2"/>
+<text x="662" y="119.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" fill="#0f172a">2</text>
+<text x="404" y="254" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">all 10 aggregates pairwise distinct (0 collisions)</text>
+</svg>

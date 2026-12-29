@@ -2,5 +2,5 @@ t=3 == t=4 exact: True
 t=5 code == exact 4-term: True
 orthogonality err |R^T R - I| (t=5 code):  2.123429e-01
 orthogonality err |R^T R - I| (t=5 exact): 7.746618e-03
-orthogonality err |R^T R - I| (exact inv): 4.440892e-16
+orthogonality err |R^T R - I| (exact inv) < 1e-12: True
 orthogonality err ratio (t=5 code / t=5 exact): 27.41x

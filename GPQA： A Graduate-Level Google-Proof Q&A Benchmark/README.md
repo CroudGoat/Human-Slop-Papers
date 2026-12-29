@@ -4,7 +4,7 @@
 
 [原論文](https://arxiv.org/abs/2311.12022) · [一覧](../README.md)
 
-`arXiv:2311.12022v1` では、同じ3つの分割（extended 546問／main 448問／diamond 198問）についての expert・non-expert 検証者精度が2箇所に印刷されている。4ページの Table 2（`tab:split_acc`）と9ページの Table 5（`table:baselines`）である。
+`arXiv:2311.12022v1` では、同じ3つの分割（extended 546問／main 448問／diamond 198問）についての expert・non-expert 検証者精度が2箇所に印刷されている。5ページの Table 2（`tab:split_acc`）と9ページの Table 5（`table:baselines`）である。
 
 | 分割 | 検証者 | Table 2 | Table 5 | 差 |
 | --- | --- | --- | --- | --- |

@@ -23,12 +23,12 @@
 <rect x="160" y="239.2" width="84.6" height="28.8" fill="#94a3b8" rx="2"/>
 <text x="202.3" y="233.2" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.156</text>
 <rect x="256.6" y="178.1" width="84.6" height="89.9" fill="#2563eb" rx="2"/>
-<text x="298.9" y="172.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.488</text>
+<text x="298.9" y="172.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.490</text>
 <text x="250.6" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">ab</text>
 <rect x="420" y="125.3" width="84.6" height="142.7" fill="#94a3b8" rx="2"/>
 <text x="462.3" y="119.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.776</text>
 <rect x="516.6" y="213.1" width="84.6" height="54.9" fill="#2563eb" rx="2"/>
-<text x="558.9" y="207.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.299</text>
+<text x="558.9" y="207.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.300</text>
 <text x="505.9" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">bb</text>
 <text x="420" y="100" font-family="ui-sans-serif, sans-serif" font-size="10" font-weight="700" fill="#b45309">Eq.(6) winner = bb</text>
 <text x="160" y="163" font-family="ui-sans-serif, sans-serif" font-size="10" font-weight="700" fill="#1d4ed8">sampling winner = ab</text>

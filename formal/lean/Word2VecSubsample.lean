@@ -13,6 +13,9 @@ def discardProb (q : Rat) : Rat := 1 - q
 /-- Retained share `1 - P(w_i)`; for the square-root form it equals `q`. -/
 def retainedProb (q : Rat) : Rat := 1 - discardProb q
 
+/-- Reference C implementation (`word2vec.c`) keep probability `sqrt(t/f) + t/f = q + q^2`. -/
+def keepProbC (q : Rat) : Rat := q + q * q
+
 /-- Mirror of `Rat.div_lt_iff`: `c < a / d` is cross-multiplication by `d > 0`. -/
 theorem lt_div_iff' {a c d : Rat} (hd : 0 < d) : c < a / d ↔ c * d < a := by
   have hne : d ≠ 0 := by grind
@@ -126,8 +129,19 @@ theorem concrete_control : discardProb (1/2) = 1/2
   unfold discardProb
   decide +kernel
 
+/-- When `f < t`, `word2vec.c`'s keep probability `sqrt(t/f) + t/f` strictly exceeds 1
+(so rare words are simply never discarded, without boosting or rank reversal). -/
+theorem keepProbC_gt_one {t f q : Rat} (hf : 0 < f) (hft : f < t)
+    (hq : 0 < q) (hqq : q * q = t / f) : 1 < keepProbC q := by
+  have h1 : 1 < t / f := by rw [lt_div_iff' hf]; grind
+  rw [← hqq] at h1
+  have h2 : 1 < q := sq_gt_one hq h1
+  unfold keepProbC
+  grind
+
 #print axioms discardProb
 #print axioms retainedProb
+#print axioms keepProbC
 #print axioms sq_gt_one
 #print axioms sq_le_one
 #print axioms discard_negative
@@ -141,6 +155,7 @@ theorem concrete_control : discardProb (1/2) = 1/2
 #print axioms concrete_retained
 #print axioms concrete_word_rare_negative
 #print axioms concrete_control
+#print axioms keepProbC_gt_one
 
 #print axioms lt_div_iff'
 end Word2VecSubsample

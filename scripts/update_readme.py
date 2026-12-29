@@ -261,52 +261,125 @@ def render_replications_table(replications: list[dict]) -> str:
     return "\n".join(lines)
 
 
+PAPER_SUBSECTIONS = [
+    {"key": "paper_math", "ja": "数式・定理・証明の反例", "en": "Equations, Theorems, and Proof Counterexamples"},
+    {"key": "paper_tables", "ja": "公開論文の掲載表・数値矛盾", "en": "Published Paper Tables and Arithmetic Forensics"},
+    {"key": "paper_numerics", "ja": "数値計算の境界破綻", "en": "Numerical Precision & Boundary Breakdowns"},
+]
+
+HARNESS_BENCH_FOLDERS = frozenset({
+    "BIG-Bench Hard（lm-eval-harnessのbbh_cot_fewshot抽出切り詰め）",
+    "EvalPlus（Mbpp 164・295の恒真式パス）",
+    "Instruction-Following Evaluation for Large Language Models",
+    "LiveCodeBench（入力エコー除外による分母縮小・pass@k未ガード）",
+    "LongBench： A Bilingual, Multitask Benchmark for Long Context Understanding",
+    "MMLU-Pro： A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+    "RULER： What's the Real Context Size of Your Long-Context Language Models？",
+    "SimpleQA（openai simple-evalsの判定反転）",
+})
+
+
+def classify_top_group(case: dict, case_meta: dict) -> tuple[str, str | None]:
+    """Split cases into two top-level groups: paper-level errors vs implementation/harness bugs."""
+    cat = case["category"]
+    folder = case["_folder"]
+    m = case_meta.get(folder, {})
+    if cat == "math":
+        return ("paper", "paper_math")
+    if cat == "numerics":
+        return ("paper", "paper_numerics")
+    if cat == "benchmark":
+        if m.get("section") == "tables":
+            return ("paper", "paper_tables")
+        if folder not in HARNESS_BENCH_FOLDERS and "arxiv.org" in case.get("source_url", ""):
+            return ("paper", "paper_tables")
+        return ("impl", "bench")
+    return ("impl", None)
+
+
+def render_case_bullet(c: dict, case_meta: dict, lang: str) -> str:
+    folder = c["_folder"]
+    folder_url = encode_folder(folder)
+    m = case_meta.get(folder, {})
+    v = c["verdict"]
+    badges: list[str] = []
+    if v.get("formal_lean"):
+        badges.append("Lean 4")
+    if v.get("formal_rocq"):
+        badges.append("Rocq")
+    if v.get("formal_z3"):
+        badges.append("Z3")
+    if lang == "ja":
+        badges.append(STATUS_JA.get(c["status"], c["status"]))
+        label = m.get("label_ja") or c["title"]
+        summary = m.get("summary_ja") or c["_bold_ja"] or v["false_statement"]
+        badge_str = f"（{' · '.join(badges)}）"
+    else:
+        badges.append(c["status"])
+        label = m.get("label_en") or c["title"]
+        summary = m.get("summary_en") or v["false_statement"]
+        badge_str = f" ({' · '.join(badges)})"
+    return f"- [{label}]({folder_url}/){badge_str} — {summary}"
+
+
 def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
     sections = meta.get("sections", DEFAULT_SECTIONS)
     case_meta = meta.get("cases", {})
-    grouped: dict[str, list[dict]] = {s["key"]: [] for s in sections}
-    valid_keys = set(grouped.keys())
+    impl_sections = [s for s in sections if s["key"] != "tables"]
+    valid_impl_keys = {s["key"] for s in impl_sections}
+
+    paper_grouped: dict[str, list[dict]] = {s["key"]: [] for s in PAPER_SUBSECTIONS}
+    impl_grouped: dict[str, list[dict]] = {s["key"]: [] for s in impl_sections}
 
     for c in cases:
-        folder = c["_folder"]
-        m = case_meta.get(folder, {})
-        sec_key = m.get("section")
-        if sec_key not in valid_keys:
-            sec_key = CATEGORY_DEFAULT_SECTION.get(c["category"], sections[0]["key"])
-        grouped[sec_key].append(c)
+        group, forced_sub = classify_top_group(c, case_meta)
+        if group == "paper":
+            paper_grouped[forced_sub or "paper_math"].append(c)
+        else:
+            m = case_meta.get(c["_folder"], {})
+            sec_key = forced_sub or m.get("section")
+            if sec_key not in valid_impl_keys:
+                sec_key = CATEGORY_DEFAULT_SECTION.get(c["category"], impl_sections[0]["key"])
+                if sec_key not in valid_impl_keys:
+                    sec_key = impl_sections[0]["key"]
+            impl_grouped[sec_key].append(c)
+
+    paper_total = sum(len(v) for v in paper_grouped.values())
+    impl_total = sum(len(v) for v in impl_grouped.values())
 
     lines = [SECTIONS_START]
-    for sec in sections:
-        items = grouped[sec["key"]]
-        if not items:
-            continue
-        heading = f"## {sec['ja']}（{len(items)}）" if lang == "ja" else f"## {sec['en']} ({len(items)})"
-        lines.append(heading)
-        lines.append("")
-        for c in items:
-            folder = c["_folder"]
-            folder_url = encode_folder(folder)
-            m = case_meta.get(folder, {})
-            v = c["verdict"]
-            badges: list[str] = []
-            if v.get("formal_lean"):
-                badges.append("Lean 4")
-            if v.get("formal_rocq"):
-                badges.append("Rocq")
-            if v.get("formal_z3"):
-                badges.append("Z3")
-            if lang == "ja":
-                badges.append(STATUS_JA.get(c["status"], c["status"]))
-                label = m.get("label_ja") or c["title"]
-                summary = m.get("summary_ja") or c["_bold_ja"] or v["false_statement"]
-                badge_str = f"（{' · '.join(badges)}）"
-            else:
-                badges.append(c["status"])
-                label = m.get("label_en") or c["title"]
-                summary = m.get("summary_en") or v["false_statement"]
-                badge_str = f" ({' · '.join(badges)})"
-            lines.append(f"- [{label}]({folder_url}/){badge_str} — {summary}")
-        lines.append("")
+
+    if paper_total:
+        top_heading = (
+            f"## 1. 論文そのものの誤り・反例（{paper_total}）"
+            if lang == "ja"
+            else f"## 1. Paper-Level Errors & Counterexamples ({paper_total})"
+        )
+        lines.extend([top_heading, ""])
+        for sec in PAPER_SUBSECTIONS:
+            items = paper_grouped[sec["key"]]
+            if not items:
+                continue
+            sub_heading = f"### {sec['ja']}（{len(items)}）" if lang == "ja" else f"### {sec['en']} ({len(items)})"
+            lines.extend([sub_heading, ""])
+            lines.extend(render_case_bullet(c, case_meta, lang) for c in items)
+            lines.append("")
+
+    if impl_total:
+        top_heading = (
+            f"## 2. 公開実装・評価ハーネスのバグ・仕様不一致（{impl_total}）"
+            if lang == "ja"
+            else f"## 2. Implementation & Evaluation Harness Bugs ({impl_total})"
+        )
+        lines.extend([top_heading, ""])
+        for sec in impl_sections:
+            items = impl_grouped[sec["key"]]
+            if not items:
+                continue
+            sub_heading = f"### {sec['ja']}（{len(items)}）" if lang == "ja" else f"### {sec['en']} ({len(items)})"
+            lines.extend([sub_heading, ""])
+            lines.extend(render_case_bullet(c, case_meta, lang) for c in items)
+            lines.append("")
 
     if lines[-1] == "":
         lines.pop()

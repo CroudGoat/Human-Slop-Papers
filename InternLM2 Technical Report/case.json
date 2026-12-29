@@ -3,7 +3,7 @@
   "category": "benchmark",
   "source_url": "https://arxiv.org/abs/2403.17297",
   "pinned_ref": "arXiv:2403.17297v1",
-  "status": "unreported",
+  "status": "upstream-reported",
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -26,5 +26,8 @@
     "false_statement": "In arXiv:2403.17297v1 the Ratio(%) column of Table 4 is consistent with its printed Total of 100, and the 2.17B row's 8% is the correctly rounded share of the printed 24.40B total.",
     "corrected_statement": "The printed ratios add up to 99 against a printed Total of 100, and the exact share of the 2.17B row is 1085/122 = 8.893443%, which rounds to 9 rather than 8; replacing that single cell with 9 makes the column sum to 100 while the Tokens(B) column already sums exactly to its printed total.",
     "formal_lean": "formal/lean/InternLM2Table4.lean"
-  }
+  },
+  "upstream_links": [
+    "https://github.com/InternLM/InternLM/issues/863"
+  ]
 }

@@ -1,0 +1,33 @@
+{
+  "title": "Auto-Encoding Variational Bayes",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1312.6114",
+  "pinned_ref": "arXiv:1312.6114v1",
+  "status": "upstream-fixed",
+  "upstream_links": [
+    "https://arxiv.org/abs/1312.6114v11"
+  ],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "At the ordinary parameter point z=0.5, W1=1, b1=0, W2=1, b2=1 the v1 decoder prints y=exp(pre)=4.315086>1, so y is not a Bernoulli probability and log(1-y) raises ValueError; at x=0, y=1/4 the v1 formula gives -log(3/4)=+0.287682>0 (implied pmf exp(v1)=4/3>1) while the true log-pmf is log(3/4)=-0.287682; the D=3 vector example x=(0,1,0), y=(1/2,3/4,1/2) gives v1 total +log(3)=+1.098612 vs true log(3/16)=-1.673976.",
+    "control": "The corrected equation of arXiv v6+ (sigmoid output y in (0,1), '+' sign) is verified on 40 (x,y) grid points plus the sigmoid value at the same pre-activation: log p(x|z) is strictly negative at both x=0 and x=1, and the exact algebraic identity v1-true=-2(1-x)log(1-y) holds to <1e-12 everywhere on the grid.",
+    "data_integrity": "All tolerance asserts use exact thresholds (<1e-12, printed as PASS (< 1e-12)); the sign inversion v1=-true at x=0, the coincidence v1=true at x=1, and the identity v1-true=-2(1-x)log(1-y) are checked on 20 distinct y=k/21 values for x in {0,1}; version history verified by TeX diff: v1-v4 carry both defects, v5 fixes exp->sigmoid, v6 fixes the sign, v11 Appendix C.1 carries both fixes."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "In arXiv:1312.6114v1's Bernoulli decoder example, log p(x|z) = sum_i [x_i log y_i - (1-x_i) log(1-y_i)] with y = exp(W2 tanh(W1 z + b1) + b2) is the log-likelihood of a multivariate Bernoulli with probabilities computed from z.",
+    "corrected_statement": "The v1 formula is doubly broken: y = exp(...) exceeds 1 at ordinary parameter points (log(1-y) undefined), and the '-' sign inverts the second term so the value can be positive (at x=0, y=1/4 it equals +log(4/3)>0, an implied probability of 4/3). The corrected form y = sigmoid(...), x_i log y_i + (1-x_i) log(1-y_i) (arXiv v5/v6, Appendix C.1 of v11) is a genuine log-pmf, always non-positive.",
+    "formal_lean": "formal/lean/VAEBernoulliEq.lean"
+  }
+}

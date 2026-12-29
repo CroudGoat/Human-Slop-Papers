@@ -22,7 +22,7 @@ def main() -> None:
     lhs = abs(a_s - a_linear)
     bound = d * 1.0 * (s - s1) * (s2 - s) / (8.0 * math.log(c))
 
-    print("=== PART 1: Theorem 3.1 (Interpolation bound) counterexample (d=128, c=10000) ===")
+    print("=== PART 1: Theorem 2.1 (Interpolation bound) counterexample (d=128, c=10000) ===")
     print(f"  s1={s1:.0f}, s2={s2:.0f}, s={s}, max_j |h_j| = 1.0")
     print(f"  a(0) = {a_s1:.9f}, a(0.5) = {a_s:.9f}, a(1) = {a_s2:.9f}, a_linear(0.5) = {a_linear:.9f}")
     print(f"  LHS |a(s) - a_linear(s)|               = {lhs:.9f}")

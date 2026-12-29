@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356">
+<rect width="720" height="356" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="354" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0f172a">GAT Eq. (1) is static: both queries rank k1 first (s1 &gt; s2)</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">GAT: e(q,k)=LeakyReLU(q+s) identical key ranking; dot-product scorer: per-query ranking</text>
+<line x1="24" y1="62" x2="696" y2="62" stroke="#e2e8f0" stroke-width="1"/>
+<text x="696" y="342" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#475569">source: arXiv:1710.10903v3 Eq. (1)-(2) vs arXiv:2105.14491v3 Theorem 1</text>
+<rect x="48" y="92" width="300" height="170" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="56" y="86" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="600" fill="#0f172a">GAT (static attention)</text>
+<line x1="48" y1="240" x2="348" y2="240" stroke="#94a3b8" stroke-width="1"/>
+<rect x="64" y="138.3" width="42" height="101.7" fill="#dc2626" rx="2"/>
+<text x="86" y="132.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">2</text>
+<text x="86" y="253" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">e(q1,k1)</text>
+<text x="86" y="266" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" font-weight="700" fill="#dc2626">top</text>
+<rect x="140" y="189.2" width="42" height="50.8" fill="#2563eb" rx="2"/>
+<text x="160" y="183.2" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">1</text>
+<text x="160" y="253" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">e(q1,k2)</text>
+<rect x="214" y="189.2" width="42" height="50.8" fill="#dc2626" rx="2"/>
+<text x="236" y="183.2" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">1</text>
+<text x="236" y="253" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">e(q2,k1)</text>
+<text x="236" y="266" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" font-weight="700" fill="#dc2626">top</text>
+<rect x="290" y="240.0" width="42" height="0.0" fill="#2563eb" rx="2"/>
+<text x="310" y="234.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">0</text>
+<text x="310" y="253" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">e(q2,k2)</text>
+<text x="56" y="256" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">q2 also ranks k1 first; task needs k2</text>
+<rect x="384" y="92" width="300" height="170" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="392" y="86" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="600" fill="#0f172a">dot-product (dynamic)</text>
+<line x1="384" y1="240" x2="684" y2="240" stroke="#94a3b8" stroke-width="1"/>
+<rect x="400" y="189.2" width="42" height="50.8" fill="#dc2626" rx="2"/>
+<text x="422" y="183.2" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">1</text>
+<text x="422" y="253" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">e(q1,k1)</text>
+<text x="422" y="266" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" font-weight="700" fill="#dc2626">top</text>
+<rect x="476" y="240.0" width="42" height="0.0" fill="#2563eb" rx="2"/>
+<text x="496" y="234.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">0</text>
+<text x="496" y="253" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">e(q1,k2)</text>
+<rect x="550" y="240.0" width="42" height="0.0" fill="#2563eb" rx="2"/>
+<text x="572" y="234.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">0</text>
+<text x="572" y="253" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">e(q2,k1)</text>
+<rect x="626" y="189.2" width="42" height="50.8" fill="#dc2626" rx="2"/>
+<text x="646" y="183.2" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">1</text>
+<text x="646" y="253" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">e(q2,k2)</text>
+<text x="646" y="266" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" font-weight="700" fill="#dc2626">top</text>
+<text x="392" y="256" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">each query ranks its own key first</text>
+<text x="360" y="86" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">exhaustive grid 390625 settings: 0 solve the task with GAT scores</text>
+</svg>

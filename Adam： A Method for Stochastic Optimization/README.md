@@ -2,7 +2,7 @@
 
 **Theorem 4.1／系（有界勾配下での平均リグレット消失）と Lemma 10.4（Kingma-Ba 上界）はともに反例により偽である。**
 
-[原論文](https://arxiv.org/abs/1412.6980) · [Reddi et al. (ICLR 2018)](https://arxiv.org/abs/1904.09237) · [Akrout & Tweed (2021)](https://arxiv.org/abs/2111.08162) · [一覧](../README.md)
+[原論文](https://arxiv.org/abs/1412.6980) · [Reddi et al. (ICLR 2018)](https://arxiv.org/abs/1904.09237) · [Bock et al. (2018)](https://arxiv.org/abs/1804.10587) · [Akrout & Tweed (2021)](https://arxiv.org/abs/2111.08162) · [一覧](../README.md)
 
 Kingma & Ba (`arXiv:1412.6980v9`) の Theorem 4.1 および系は、有界勾配・有界反復点と減衰ステップ幅 `α_t = α/√t`（v1 では `γ_t = 1/t`）の下で `lim_{T→∞} R(T)/T = 0` を主張する。しかし証明中では `Γ_t = t v_t - (t-1) v_{t-1} ≥ 0` が暗黙に仮定されており、EMA 係数 `β_2 < 1` の下では一般には成り立たない。
 

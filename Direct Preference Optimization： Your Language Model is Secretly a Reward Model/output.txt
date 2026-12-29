@@ -28,5 +28,7 @@
     32.0        0.000000000      1.000000000
 
   Eq.(8): gradient weight -> 0 as the policy matches the preference (correct).
-  Appendix A.4: weight -> 1, i.e. the gradient keeps pushing at maximal
-  strength no matter how correct the policy already is (behavioural contradiction).
+  Appendix A.4: retains the leading minus sign (still pushes toward y_w),
+  but attaches the inverted complement weight sigma(r_w - r_l) -> 1 instead of 0,
+  contradicting both Sec. 4 Eq.(8) and its own inverted opening loss -log sigma(r_l - r_w)
+  (whose true gradient has a + sign).
