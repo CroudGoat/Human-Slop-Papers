@@ -38,6 +38,11 @@
       ],
       "description": "Current upstream/literature status of the observation."
     },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"],
+      "description": "Optional technical failure-class severity rank (critical, high, medium, low) under the verified minimal trigger."
+    },
     "upstream_links": {
       "type": "array",
       "items": {

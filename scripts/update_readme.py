@@ -64,6 +64,38 @@ STATUS_JA = {
     "known-limitation": "既知制約",
 }
 
+SEVERITY_LEVELS = ("critical", "high", "medium", "low")
+SEVERITY_ORDER = {level: idx for idx, level in enumerate(SEVERITY_LEVELS)}
+SEVERITY_LABEL = {"critical": "Critical", "high": "High", "medium": "Medium", "low": "Low"}
+
+
+def resolve_severity(case: dict, case_meta: dict | None = None) -> str:
+    """Resolve case severity from case.json, readme_sections.json, or deterministic fallback."""
+    folder = case.get("_folder", "")
+    if "severity" in case:
+        raw = case["severity"]
+    elif case_meta and "severity" in case_meta.get(folder, {}):
+        raw = case_meta[folder]["severity"]
+    else:
+        return "high" if case.get("category") in {"implementation", "benchmark"} else "medium"
+    if not isinstance(raw, str) or raw not in SEVERITY_ORDER:
+        raise ValueError(f"invalid severity {raw!r} for case {folder or case.get('title', '?')}")
+    return raw
+
+
+def format_severity_badge(level: str) -> str:
+    label = SEVERITY_LABEL[level]
+    if level == "critical":
+        return f"**`[{label}]`**"
+    return f"`[{label}]`"
+
+
+def format_severity_cell(level: str) -> str:
+    label = SEVERITY_LABEL[level]
+    if level == "critical":
+        return f"**`{label}`**"
+    return f"`{label}`"
+
 
 def encode_folder(name: str) -> str:
     return quote(name, safe="")
@@ -111,8 +143,10 @@ def load_replications(root: Path) -> list[dict]:
     return records
 
 
-def compute_counts(root: Path, cases: list[dict], replications: list[dict]) -> dict:
+def compute_counts(root: Path, cases: list[dict], replications: list[dict], meta: dict | None = None) -> dict:
+    case_meta = (meta or {}).get("cases", {})
     cats = collections.Counter(c["category"] for c in cases)
+    severities = collections.Counter(resolve_severity(c, case_meta) for c in cases)
     statuses = collections.Counter(c["status"] for c in cases)
     repros = collections.Counter(c["repro"]["kind"] for c in cases)
     verdicts = collections.Counter(c["verdict"]["result"] for c in cases)
@@ -135,6 +169,7 @@ def compute_counts(root: Path, cases: list[dict], replications: list[dict]) -> d
         "total": len(cases),
         "checksums": len(collect_evidence_files(root)),
         "cats": cats,
+        "severities": severities,
         "statuses": statuses,
         "repros": repros,
         "verdicts": verdicts,
@@ -159,28 +194,56 @@ def esc_cell(text: str) -> str:
 def render_stats_block(counts: dict, lang: str) -> str:
     c = counts
     if lang == "ja":
+        sev = c["severities"]
         lines = [
             "| 項目 | 件数・内訳 |",
             "|---|---|",
             f"| 総ケース数 | **{c['total']}**（`implementation`: {c['cats']['implementation']} / `benchmark`: {c['cats']['benchmark']} / `math`: {c['cats']['math']} / `numerics`: {c['cats']['numerics']}） |",
+            f"| 重要度内訳 (`severity`) | **`Critical`**: **{sev['critical']}** / `High`: **{sev['high']}** / `Medium`: **{sev['medium']}** / `Low`: **{sev['low']}** |",
             f"| 判定内訳 (`verdict.result`) | `impl-mismatch-proven`: {c['verdicts']['impl-mismatch-proven']} / `benchmark-bug-proven`: {c['verdicts']['benchmark-bug-proven']} / `counterexample-proven`: {c['verdicts']['counterexample-proven']} / `numeric-boundary-proven`: {c['verdicts']['numeric-boundary-proven']} |",
             f"| 形式検証ステータス | `lean4-verified`: **{c['formal_status']['lean4-verified']}** / `empirical-only`: {c['formal_status']['empirical-only']} |",
             f"| 形式検証ファイル | Lean 4: **{c['lean_files']}** ファイル（ケース連携 {c['linked_lean']}） / Rocq・Coq: **{c['rocq_files']}** ファイル（ケース連携 {c['linked_rocq']}） / Z3 SMT: **{c['z3_topics']}** テーマ・**{c['z3_checks']}** 検査（ケース連携 {c['z3_cases']}） |",
             f"| 再現種別 (`repro.kind`) | `external-data`: {c['repros']['external-data']} / `stdlib`: {c['repros']['stdlib']} / `torch-cpu`: {c['repros']['torch-cpu']} / `root-stdlib`: {c['repros']['root-stdlib']} |",
             f"| 上流状況 (`status`) | `upstream-reported`: {c['statuses']['upstream-reported']} / `unreported`: {c['statuses']['unreported']} / `mathematical-property`: {c['statuses']['mathematical-property']} / `known-limitation`: {c['statuses']['known-limitation']} / `upstream-fixed`: {c['statuses']['upstream-fixed']} |",
             f"| 独立追試ログ ([`replications/`](replications/README.md)) | **{c['replications_total']} 件**（対象 {c['replicated_cases']} ケース：`reproduced`: {c['rep_outcomes']['reproduced']} / `partial`: {c['rep_outcomes']['partial']} / `not-reproduced`: {c['rep_outcomes']['not-reproduced']} / `upstream-fixed`: {c['rep_outcomes']['upstream-fixed']}） |",
+            "",
+            "<details>",
+            "<summary>重要度ランク基準（技術的破綻クラス；実運用頻度や研究不正の判定ではない）</summary>",
+            "",
+            "| ランク | 基準 |",
+            "|---|---|",
+            "| **`Critical`** | サイレントな計算破壊・符号/方向反転・メモリ/KVキャッシュ破壊・文書間リーク・採点正誤反転・主要定理/主要アルゴリズム式の反例 |",
+            "| `High` | 主要機能・マスク・キャッシュ・評価ハーネス・論文の主要式や掲載表における明確な仕様不一致・数値矛盾 |",
+            "| `Medium` | 低精度丸め・特定オプション組合せ・境界条件・局所的な表平均/端数矛盾・付録証明ステップの誤り |",
+            "| `Low` | 既知の理論的境界性質・docstring/表記上の誤り・限定的な注記レベルの制約 |",
+            "",
+            "</details>",
         ]
     else:
+        sev = c["severities"]
         lines = [
             "| Metric | Count / Breakdown |",
             "|---|---|",
             f"| Total cases | **{c['total']}** (`implementation`: {c['cats']['implementation']} / `benchmark`: {c['cats']['benchmark']} / `math`: {c['cats']['math']} / `numerics`: {c['cats']['numerics']}) |",
+            f"| Severity breakdown (`severity`) | **`Critical`**: **{sev['critical']}** / `High`: **{sev['high']}** / `Medium`: **{sev['medium']}** / `Low`: **{sev['low']}** |",
             f"| Verdicts (`verdict.result`) | `impl-mismatch-proven`: {c['verdicts']['impl-mismatch-proven']} / `benchmark-bug-proven`: {c['verdicts']['benchmark-bug-proven']} / `counterexample-proven`: {c['verdicts']['counterexample-proven']} / `numeric-boundary-proven`: {c['verdicts']['numeric-boundary-proven']} |",
             f"| Formal verification status | `lean4-verified`: **{c['formal_status']['lean4-verified']}** / `empirical-only`: {c['formal_status']['empirical-only']} |",
             f"| Formal proof files | Lean 4: **{c['lean_files']}** files ({c['linked_lean']} linked) / Rocq/Coq: **{c['rocq_files']}** files ({c['linked_rocq']} linked) / Z3 SMT: **{c['z3_topics']}** topics / **{c['z3_checks']}** checks ({c['z3_cases']} linked) |",
             f"| Reproducer kind (`repro.kind`) | `external-data`: {c['repros']['external-data']} / `stdlib`: {c['repros']['stdlib']} / `torch-cpu`: {c['repros']['torch-cpu']} / `root-stdlib`: {c['repros']['root-stdlib']} |",
             f"| Upstream status (`status`) | `upstream-reported`: {c['statuses']['upstream-reported']} / `unreported`: {c['statuses']['unreported']} / `mathematical-property`: {c['statuses']['mathematical-property']} / `known-limitation`: {c['statuses']['known-limitation']} / `upstream-fixed`: {c['statuses']['upstream-fixed']} |",
             f"| Independent replications ([`replications/`](replications/README.md)) | **{c['replications_total']}** ({c['replicated_cases']} cases: `reproduced`: {c['rep_outcomes']['reproduced']} / `partial`: {c['rep_outcomes']['partial']} / `not-reproduced`: {c['rep_outcomes']['not-reproduced']} / `upstream-fixed`: {c['rep_outcomes']['upstream-fixed']}) |",
+            "",
+            "<details>",
+            "<summary>Severity rubric (technical failure class under verified trigger; not real-world incidence)</summary>",
+            "",
+            "| Rank | Criteria |",
+            "|---|---|",
+            "| **`Critical`** | Silent computation/memory/KV-cache corruption, inverted update/scoring/rejection direction, cross-document leakage, or refutation of a headline theorem/core algorithm equation |",
+            "| `High` | Material specification mismatch, broken feature/mask/cache/scorer path, or major paper proof/table contradiction |",
+            "| `Medium` | Conditional precision/rounding edge case, narrow option interaction, localized table arithmetic discrepancy, or appendix proof step error |",
+            "| `Low` | Known theoretical boundary caveat, docstring/notation inaccuracy, or narrowly scoped note |",
+            "",
+            "</details>",
         ]
     return "\n".join([STATS_START, *lines, STATS_END])
 
@@ -201,17 +264,20 @@ def format_rep_cell(reps: list[dict]) -> str:
     return " / ".join(parts)
 
 
-def render_catalog_block(cases: list[dict], replications: list[dict], lang: str) -> str:
+def render_catalog_block(cases: list[dict], replications: list[dict], lang: str, meta: dict | None = None) -> str:
+    case_meta = (meta or {}).get("cases", {})
     by_case: dict[str, list[dict]] = collections.defaultdict(list)
     for r in replications:
         by_case[r["case"]].append(r)
 
+    ordered = sorted(cases, key=lambda c: (SEVERITY_ORDER[resolve_severity(c, case_meta)], c["_folder"]))
+
     if lang == "ja":
-        summary = f"全 {len(cases)} ケースの判定・形式検証・追試一覧（自動生成）"
-        header = "| # | ケース | カテゴリ | 判定 | 形式検証 | 追試 | 再現種別 | 状態 |"
+        summary = f"全 {len(cases)} ケースの重要度・判定・形式検証・追試一覧（自動生成・重要度順）"
+        header = "| # | 重要度 | ケース | カテゴリ | 判定 | 形式検証 | 追試 | 再現種別 | 状態 |"
     else:
-        summary = f"Full verdict, formal-verification, and replication table ({len(cases)} cases, auto-generated)"
-        header = "| # | Case | Category | Verdict | Formal | Replications | Repro | Status |"
+        summary = f"Full severity, verdict, formal-verification, and replication table ({len(cases)} cases, auto-generated, sorted by severity)"
+        header = "| # | Severity | Case | Category | Verdict | Formal | Replications | Repro | Status |"
 
     rows = [
         CATALOG_START,
@@ -219,11 +285,12 @@ def render_catalog_block(cases: list[dict], replications: list[dict], lang: str)
         f"<summary>{summary}</summary>",
         "",
         header,
-        "|---:|---|---|---|---|---|---|---|",
+        "|---:|---|---|---|---|---|---|---|---|",
     ]
-    for idx, c in enumerate(cases, 1):
+    for idx, c in enumerate(ordered, 1):
         folder_url = encode_folder(c["_folder"])
         title = esc_cell(c["title"])
+        sev_cell = format_severity_cell(resolve_severity(c, case_meta))
         v = c["verdict"]
         formal_links: list[str] = []
         if v.get("formal_lean"):
@@ -235,7 +302,7 @@ def render_catalog_block(cases: list[dict], replications: list[dict], lang: str)
         formal_cell = " · ".join(formal_links) if formal_links else "`empirical-only`"
         rep_cell = format_rep_cell(by_case.get(c["_folder"], []))
         rows.append(
-            f"| {idx} | [{title}]({folder_url}/) | `{c['category']}` | `{v['result']}` | {formal_cell} | {rep_cell} | `{c['repro']['kind']}` | `{c['status']}` |"
+            f"| {idx} | {sev_cell} | [{title}]({folder_url}/) | `{c['category']}` | `{v['result']}` | {formal_cell} | {rep_cell} | `{c['repro']['kind']}` | `{c['status']}` |"
         )
     rows.extend(["", "</details>", CATALOG_END])
     return "\n".join(rows)
@@ -302,6 +369,7 @@ def render_case_bullet(c: dict, case_meta: dict, lang: str) -> str:
     folder_url = encode_folder(folder)
     m = case_meta.get(folder, {})
     v = c["verdict"]
+    sev_badge = format_severity_badge(resolve_severity(c, case_meta))
     badges: list[str] = []
     if v.get("formal_lean"):
         badges.append("Lean 4")
@@ -319,7 +387,7 @@ def render_case_bullet(c: dict, case_meta: dict, lang: str) -> str:
         label = m.get("label_en") or c["title"]
         summary = m.get("summary_en") or v["false_statement"]
         badge_str = f" ({' · '.join(badges)})"
-    return f"- [{label}]({folder_url}/){badge_str} — {summary}"
+    return f"- {sev_badge} [{label}]({folder_url}/){badge_str} — {summary}"
 
 
 def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
@@ -357,7 +425,10 @@ def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
         )
         lines.extend([top_heading, ""])
         for sec in PAPER_SUBSECTIONS:
-            items = paper_grouped[sec["key"]]
+            items = sorted(
+                paper_grouped[sec["key"]],
+                key=lambda c: (SEVERITY_ORDER[resolve_severity(c, case_meta)], c["_folder"]),
+            )
             if not items:
                 continue
             sub_heading = f"### {sec['ja']}（{len(items)}）" if lang == "ja" else f"### {sec['en']} ({len(items)})"
@@ -373,7 +444,10 @@ def render_sections_block(cases: list[dict], meta: dict, lang: str) -> str:
         )
         lines.extend([top_heading, ""])
         for sec in impl_sections:
-            items = impl_grouped[sec["key"]]
+            items = sorted(
+                impl_grouped[sec["key"]],
+                key=lambda c: (SEVERITY_ORDER[resolve_severity(c, case_meta)], c["_folder"]),
+            )
             if not items:
                 continue
             sub_heading = f"### {sec['ja']}（{len(items)}）" if lang == "ja" else f"### {sec['en']} ({len(items)})"
@@ -400,7 +474,7 @@ def render_readme(readme_path: Path, cases: list[dict], replications: list[dict]
         raise ValueError(f"missing README: {readme_path.name}")
     text = readme_path.read_text(encoding="utf-8")
     text = replace_block(text, STATS_START, STATS_END, render_stats_block(counts, lang))
-    text = replace_block(text, CATALOG_START, CATALOG_END, render_catalog_block(cases, replications, lang))
+    text = replace_block(text, CATALOG_START, CATALOG_END, render_catalog_block(cases, replications, lang, meta=meta))
     text = replace_block(text, SECTIONS_START, SECTIONS_END, render_sections_block(cases, meta, lang))
     if lang == "ja":
         return re.sub(r"全\d+出力ファイルの SHA-256", f"全{counts['checksums']}出力ファイルの SHA-256", text)
@@ -410,8 +484,8 @@ def render_readme(readme_path: Path, cases: list[dict], replications: list[dict]
 def sync_readmes(root: Path, check_only: bool) -> list[str]:
     cases = load_cases(root)
     replications = load_replications(root)
-    counts = compute_counts(root, cases, replications)
     meta = load_section_meta(root)
+    counts = compute_counts(root, cases, replications, meta=meta)
     targets = ((root / "README.md", "ja"), (root / "README.en.md", "en"))
     updates = {}
     for path, lang in targets:

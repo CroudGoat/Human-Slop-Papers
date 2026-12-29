@@ -81,6 +81,7 @@ VALID_STATUSES = frozenset({
     "mathematical-property",
     "known-limitation",
 })
+VALID_SEVERITIES = frozenset({"critical", "high", "medium", "low"})
 VALID_VERDICT_RESULTS = frozenset({
     "counterexample-proven",
     "impl-mismatch-proven",
@@ -338,7 +339,7 @@ def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tup
         if key not in data:
             errors.append(f"missing required field '{key}'")
 
-    allowed = set(required) | {"upstream_links", "papercve"}
+    allowed = set(required) | {"upstream_links", "papercve", "severity"}
     extra = set(data.keys()) - allowed
     if extra:
         errors.append(f"unknown fields: {sorted(extra)}")
@@ -349,6 +350,8 @@ def validate_case_manifest(manifest_path: Path, root: Path | None = None) -> tup
         errors.append(f"invalid category: {data.get('category')!r}")
     if data.get("status") not in VALID_STATUSES:
         errors.append(f"invalid status: {data.get('status')!r}")
+    if "severity" in data and (not isinstance(data["severity"], str) or data["severity"] not in VALID_SEVERITIES):
+        errors.append(f"invalid severity: {data.get('severity')!r}")
     if not isinstance(data.get("source_url"), str) or not data["source_url"].startswith("https://"):
         errors.append("source_url must start with https://")
     if not isinstance(data.get("pinned_ref"), str) or len(data["pinned_ref"].strip()) < 2:
@@ -719,6 +722,8 @@ def build_catalog(root: Path, case_dirs: list[Path]) -> dict:
             "upstream_links": data.get("upstream_links", []),
             "repro_kind": data["repro"]["kind"],
         }
+        if "severity" in data:
+            entry["severity"] = data["severity"]
         if "papercve" in data:
             entry["papercve"] = data["papercve"]
         entries.append(entry)

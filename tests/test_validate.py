@@ -341,6 +341,64 @@ class ValidateTests(unittest.TestCase):
             report = validate.run_validation(root)
             self.assertEqual(report.errors, [])
 
+    def test_severity_schema_validation_and_readme_ordering(self) -> None:
+        schema = json.loads((REPO_ROOT / "schema" / "case.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(schema["properties"]["severity"]["enum"]), validate.VALID_SEVERITIES)
+        self.assertEqual(set(update_readme.SEVERITY_LEVELS), validate.VALID_SEVERITIES)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            case = write_minimal_repo(root)
+            manifest_path = case / "case.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+            for bad_sev in ("blocker", None, [], {}):
+                manifest["severity"] = bad_sev
+                manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+                _, errors = validate.validate_case_manifest(manifest_path, root=root)
+                self.assertTrue(any("invalid severity" in e for e in errors), (bad_sev, errors))
+                with self.assertRaisesRegex(ValueError, "invalid severity"):
+                    update_readme.resolve_severity({"_folder": "Bad", "severity": bad_sev}, {})
+
+            manifest["severity"] = "low"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            _, errors = validate.validate_case_manifest(manifest_path, root=root)
+            self.assertEqual(errors, [])
+
+            # Add a second critical case to verify Critical sorts before Low in catalog & sections.
+            crit = root / "Zeta Critical Case"
+            crit.mkdir()
+            for fn in ("README.md", "reproduce.py", "expected.txt", "verification.svg"):
+                (crit / fn).write_text((case / fn).read_text(encoding="utf-8"), encoding="utf-8")
+            crit_manifest = json.loads(json.dumps(manifest))
+            crit_manifest["title"] = "Zeta Critical Case"
+            crit_manifest["severity"] = "critical"
+            crit_manifest["verdict"]["formal_status"] = "empirical-only"
+            del crit_manifest["verdict"]["formal_lean"]
+            (crit / "case.json").write_text(json.dumps(crit_manifest), encoding="utf-8")
+
+            (root / "replications").mkdir(exist_ok=True)
+            (root / "replications" / "README.md").write_text(
+                "# Replications\n\n<!-- AUTO-REPLICATIONS:START -->\n<!-- AUTO-REPLICATIONS:END -->\n",
+                encoding="utf-8",
+            )
+            for name in ("README.md", "README.en.md"):
+                (root / name).write_text(
+                    "# Index\n\n<!-- AUTO-STATS:START -->\n<!-- AUTO-STATS:END -->\n"
+                    "<!-- AUTO-CATALOG:START -->\n<!-- AUTO-CATALOG:END -->\n"
+                    "<!-- AUTO-SECTIONS:START -->\n<!-- AUTO-SECTIONS:END -->\n",
+                    encoding="utf-8",
+                )
+
+            self.assertEqual(update_readme.sync_readmes(root, check_only=False), [])
+            readme_en = (root / "README.en.md").read_text(encoding="utf-8")
+            self.assertIn("**`Critical`**: **1**", readme_en)
+            self.assertIn("`Low`: **1**", readme_en)
+            self.assertLess(readme_en.index("Zeta Critical Case"), readme_en.index("Sample Case"))
+
+            with self.assertRaisesRegex(ValueError, "invalid severity"):
+                update_readme.resolve_severity({"_folder": "Bad", "severity": "p0"}, {})
+
     def test_llms_txt_encodes_parentheses_in_folder_names(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
