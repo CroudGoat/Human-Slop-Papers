@@ -10,6 +10,9 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 
 > Minimal reproducible counterexamples for AI papers, reference implementations, numerical kernels, and evaluation harnesses. Worldwide Issue and PR contributions are welcome — see [README.en.md](README.en.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
+> [!NOTE]
+> **AI による作成・人手チェック未実施:** 本リポジトリの検証ノート・反例コード・形式証明・重要度ランク（`Critical` / `High` / `Medium` / `Low`）は AI エージェントによって作成・分類されたものであり、人手によるレビュー・チェックは実施していません。参照・引用の際は各フォルダの再現スクリプトおよび原典を直接ご確認ください。
+
 ## 収録状況（自動更新）
 
 <!-- AUTO-STATS:START -->
@@ -25,7 +28,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 | 独立追試ログ ([`replications/`](replications/README.md)) | **2 件**（対象 2 ケース：`reproduced`: 2 / `partial`: 0 / `not-reproduced`: 0 / `upstream-fixed`: 0） |
 
 <details>
-<summary>重要度ランク基準（技術的破綻クラス；実運用頻度や研究不正の判定ではない）</summary>
+<summary>重要度ランク基準（AI による自動分類・人手チェック未実施；技術的破綻クラスであり実運用頻度や研究不正の判定ではない）</summary>
 
 | ランク | 基準 |
 |---|---|
