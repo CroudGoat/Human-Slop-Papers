@@ -318,7 +318,10 @@ def export_case_to_finding(
     finding: dict = {
         "type": "finding",
         "source": source,
-        "location": _clean_text(f"{data['title']} ({data['pinned_ref']}).", 1000),
+        "location": _clean_text(
+            f"The audited claim is documented under {data['title']} at pinned reference {data['pinned_ref']}.",
+            1000,
+        ),
         "environment": _clean_text(
             f"Human-Slop-Papers reproducer kind `{repro['kind']}` pinned to {data['pinned_ref']}.",
             1000,
