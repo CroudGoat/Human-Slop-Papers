@@ -15,18 +15,18 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 <!-- AUTO-STATS:START -->
 | 項目 | 件数・内訳 |
 |---|---|
-| 総ケース数 | **72**（`implementation`: 46 / `benchmark`: 12 / `math`: 8 / `numerics`: 6） |
-| 判定内訳 (`verdict.result`) | `impl-mismatch-proven`: 46 / `benchmark-bug-proven`: 12 / `counterexample-proven`: 8 / `numeric-boundary-proven`: 6 |
-| 形式検証ステータス | `lean4-verified`: **39** / `empirical-only`: 33 |
+| 総ケース数 | **83**（`implementation`: 54 / `benchmark`: 12 / `math`: 8 / `numerics`: 9） |
+| 判定内訳 (`verdict.result`) | `impl-mismatch-proven`: 54 / `benchmark-bug-proven`: 12 / `counterexample-proven`: 8 / `numeric-boundary-proven`: 9 |
+| 形式検証ステータス | `lean4-verified`: **39** / `empirical-only`: 44 |
 | 形式検証ファイル | Lean 4: **40** ファイル（ケース連携 39） / Rocq・Coq: **12** ファイル（ケース連携 11） / Z3 SMT: **13** テーマ・**30** 検査（ケース連携 12） |
-| 再現種別 (`repro.kind`) | `external-data`: 32 / `stdlib`: 21 / `torch-cpu`: 16 / `root-stdlib`: 3 |
-| 上流状況 (`status`) | `upstream-reported`: 26 / `unreported`: 34 / `mathematical-property`: 7 / `known-limitation`: 5 / `upstream-fixed`: 0 |
+| 再現種別 (`repro.kind`) | `external-data`: 40 / `stdlib`: 21 / `torch-cpu`: 19 / `root-stdlib`: 3 |
+| 上流状況 (`status`) | `upstream-reported`: 26 / `unreported`: 45 / `mathematical-property`: 7 / `known-limitation`: 5 / `upstream-fixed`: 0 |
 | 独立追試ログ ([`replications/`](replications/README.md)) | **2 件**（対象 2 ケース：`reproduced`: 2 / `partial`: 0 / `not-reproduced`: 0 / `upstream-fixed`: 0） |
 <!-- AUTO-STATS:END -->
 
 <!-- AUTO-CATALOG:START -->
 <details>
-<summary>全 72 ケースの判定・形式検証・追試一覧（自動生成）</summary>
+<summary>全 83 ケースの判定・形式検証・追試一覧（自動生成）</summary>
 
 | # | ケース | カテゴリ | 判定 | 形式検証 | 追試 | 再現種別 | 状態 |
 |---:|---|---|---|---|---|---|---|
@@ -80,36 +80,47 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 | 48 | [Phi-4-multimodal（音声エンコーダのマスク破棄）](Phi-4-multimodal%EF%BC%88%E9%9F%B3%E5%A3%B0%E3%82%A8%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%80%E3%81%AE%E3%83%9E%E3%82%B9%E3%82%AF%E7%A0%B4%E6%A3%84%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
 | 49 | [Provably Robust DPO（rDPO損失の非有界性）](Provably%20Robust%20DPO%EF%BC%88rDPO%E6%90%8D%E5%A4%B1%E3%81%AE%E9%9D%9E%E6%9C%89%E7%95%8C%E6%80%A7%EF%BC%89/) | `math` | `counterexample-proven` | [Lean](formal/lean/RDPOUnbounded.lean) | — | `stdlib` | `mathematical-property` |
 | 50 | [PyTorch CPU Fused Adam・AdamW（非連続テンソル）](PyTorch%20CPU%20Fused%20Adam%E3%83%BBAdamW%EF%BC%88%E9%9D%9E%E9%80%A3%E7%B6%9A%E3%83%86%E3%83%B3%E3%82%BD%E3%83%AB%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `torch-cpu` | `upstream-reported` |
-| 51 | [PyTorch MultiheadAttention（need_weightsによるNaN・0反転）](PyTorch%20MultiheadAttention%EF%BC%88need_weights%E3%81%AB%E3%82%88%E3%82%8BNaN%E3%83%BB0%E5%8F%8D%E8%BB%A2%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `torch-cpu` | `unreported` |
-| 52 | [PyTorch RMSNorm（二乗和オーバーフロー）](PyTorch%20RMSNorm%EF%BC%88%E4%BA%8C%E4%B9%97%E5%92%8C%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%95%E3%83%AD%E3%83%BC%EF%BC%89/) | `numerics` | `numeric-boundary-proven` | `empirical-only` | — | `torch-cpu` | `unreported` |
-| 53 | [Qwen Technical Report](Qwen%20Technical%20Report/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/QwenCache.lean) · [Z3](formal/z3/verify_all.py) | — | `external-data` | `upstream-reported` |
-| 54 | [RULER: What's the Real Context Size of Your Long-Context Language Models?](RULER%EF%BC%9A%20What%27s%20the%20Real%20Context%20Size%20of%20Your%20Long-Context%20Language%20Models%EF%BC%9F/) | `benchmark` | `benchmark-bug-proven` | [Lean](formal/lean/RULERPosition.lean) | — | `external-data` | `unreported` |
-| 55 | [RoFormer: Enhanced Transformer with Rotary Position Embedding](RoFormer%EF%BC%9A%20Enhanced%20Transformer%20with%20Rotary%20Position%20Embedding/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/RoFormerReload.lean) | — | `external-data` | `upstream-reported` |
-| 56 | [Robust Speech Recognition via Large-Scale Weak Supervision](Robust%20Speech%20Recognition%20via%20Large-Scale%20Weak%20Supervision/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/WhisperMask.lean) · [Z3](formal/z3/verify_all.py) | — | `external-data` | `upstream-reported` |
-| 57 | [Root Mean Square Layer Normalization](Root%20Mean%20Square%20Layer%20Normalization/) | `math` | `counterexample-proven` | [Lean](formal/lean/RMSNorm.lean) · [Rocq](formal/rocq/RMSNorm.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | `mathematical-property` |
-| 58 | [SAELens JumpReLU（論文のReLU前活性化の欠落）](SAELens%20JumpReLU%EF%BC%88%E8%AB%96%E6%96%87%E3%81%AEReLU%E5%89%8D%E6%B4%BB%E6%80%A7%E5%8C%96%E3%81%AE%E6%AC%A0%E8%90%BD%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/SAELensJumpReLU.lean) | — | `torch-cpu` | `unreported` |
-| 59 | [SimpleQA（openai simple-evalsの判定反転）](SimpleQA%EF%BC%88openai%20simple-evals%E3%81%AE%E5%88%A4%E5%AE%9A%E5%8F%8D%E8%BB%A2%EF%BC%89/) | `benchmark` | `benchmark-bug-proven` | [Lean](formal/lean/SimpleQARegex.lean) | — | `stdlib` | `unreported` |
-| 60 | [StaticSlidingWindowLayer（crop後のKVキャッシュ破損）](StaticSlidingWindowLayer%EF%BC%88crop%E5%BE%8C%E3%81%AEKV%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E7%A0%B4%E6%90%8D%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
-| 61 | [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](Switch%20Transformers%EF%BC%9A%20Scaling%20to%20Trillion%20Parameter%20Models%20with%20Simple%20and%20Efficient%20Sparsity/) | `math` | `counterexample-proven` | [Lean](formal/lean/SwitchTransformers.lean) · [Rocq](formal/rocq/SwitchTransformers.v) · [Z3](formal/z3/verify_all.py) | 1 reproduced | `stdlib` | `mathematical-property` |
-| 62 | [SynthID Text Watermark（Assisted Decodingでの透かし崩壊）](SynthID%20Text%20Watermark%EF%BC%88Assisted%20Decoding%E3%81%A7%E3%81%AE%E9%80%8F%E3%81%8B%E3%81%97%E5%B4%A9%E5%A3%8A%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `upstream-reported` |
-| 63 | [Top-H Decoding： Adapting the Creativity and Coherence with Bounded Entropy in Text Generation](Top-H%20Decoding%EF%BC%9A%20Adapting%20the%20Creativity%20and%20Coherence%20with%20Bounded%20Entropy%20in%20Text%20Generation/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `stdlib` | `unreported` |
-| 64 | [Transformers Assisted Decoding（mm_token_type_ids未拡張）](Transformers%20Assisted%20Decoding%EF%BC%88mm_token_type_ids%E6%9C%AA%E6%8B%A1%E5%BC%B5%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
-| 65 | [Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）](Transformers%20Assisted%20Decoding%EF%BC%88stop_strings%E8%B6%85%E9%81%8E%E3%83%BBPrompt%20Lookup%E5%80%99%E8%A3%9C%E7%A6%81%E6%AD%A2%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
-| 66 | [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/BeamPadFalsy.lean) | — | `external-data` | `upstream-reported` |
-| 67 | [Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）](Transformers%20SDPA%20Backend%EF%BC%88s_aux%20Attention%20Sink%E3%81%AE%E7%84%A1%E8%AD%A6%E5%91%8A%E7%A0%B4%E6%A3%84%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
-| 68 | [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
-| 69 | [Universal Speculative Decoding（LM Head置換とID空間混在）](Universal%20Speculative%20Decoding%EF%BC%88LM%20Head%E7%BD%AE%E6%8F%9B%E3%81%A8ID%E7%A9%BA%E9%96%93%E6%B7%B7%E5%9C%A8%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
-| 70 | [WizardLM： Empowering Large Pre-Trained Language Models to Follow Complex Instructions](WizardLM%EF%BC%9A%20Empowering%20Large%20Pre-Trained%20Language%20Models%20to%20Follow%20Complex%20Instructions/) | `benchmark` | `benchmark-bug-proven` | [Lean](formal/lean/WizardLMGRIM.lean) | — | `stdlib` | `unreported` |
-| 71 | [bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）](bitsandbytes%20Triton%208-bit%20%E6%9C%80%E9%81%A9%E5%8C%96%E5%99%A8%EF%BC%88Lion%E3%83%BBAdagrad%E3%81%AE%E6%B8%9B%E8%A1%B0%E5%85%A5%E3%82%8C%E6%9B%BF%E3%82%8F%E3%82%8A%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/BitsAndBytesOptID.lean) | — | `stdlib` | `unreported` |
-| 72 | [verl（rollout_rs K1棄却サンプリングの境界反転）](verl%EF%BC%88rollout_rs%20K1%E6%A3%84%E5%8D%B4%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%AE%E5%A2%83%E7%95%8C%E5%8F%8D%E8%BB%A2%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/VerlK1Boundary.lean) | — | `stdlib` | `unreported` |
+| 51 | [PyTorch F.cosine_similarity（FP16既定epsアンダーフローによるNaN崩壊）](PyTorch%20F.cosine_similarity%EF%BC%88FP16%E6%97%A2%E5%AE%9Aeps%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AB%E3%82%88%E3%82%8BNaN%E5%B4%A9%E5%A3%8A%EF%BC%89/) | `numerics` | `numeric-boundary-proven` | `empirical-only` | — | `torch-cpu` | `unreported` |
+| 52 | [PyTorch MultiheadAttention（need_weightsによるNaN・0反転）](PyTorch%20MultiheadAttention%EF%BC%88need_weights%E3%81%AB%E3%82%88%E3%82%8BNaN%E3%83%BB0%E5%8F%8D%E8%BB%A2%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `torch-cpu` | `unreported` |
+| 53 | [PyTorch RMSNorm（二乗和オーバーフロー）](PyTorch%20RMSNorm%EF%BC%88%E4%BA%8C%E4%B9%97%E5%92%8C%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%95%E3%83%AD%E3%83%BC%EF%BC%89/) | `numerics` | `numeric-boundary-proven` | `empirical-only` | — | `torch-cpu` | `unreported` |
+| 54 | [PyTorch Wishart rsample（特異性フラグ反転と逆伝播クラッシュ）](PyTorch%20Wishart%20rsample%EF%BC%88%E7%89%B9%E7%95%B0%E6%80%A7%E3%83%95%E3%83%A9%E3%82%B0%E5%8F%8D%E8%BB%A2%E3%81%A8%E9%80%86%E4%BC%9D%E6%92%AD%E3%82%AF%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `torch-cpu` | `unreported` |
+| 55 | [PyTorch clip_grad_norm_（共有勾配の√2水増しと二重縮小）](PyTorch%20clip_grad_norm_%EF%BC%88%E5%85%B1%E6%9C%89%E5%8B%BE%E9%85%8D%E3%81%AE%E2%88%9A2%E6%B0%B4%E5%A2%97%E3%81%97%E3%81%A8%E4%BA%8C%E9%87%8D%E7%B8%AE%E5%B0%8F%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `torch-cpu` | `unreported` |
+| 56 | [Qwen Technical Report](Qwen%20Technical%20Report/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/QwenCache.lean) · [Z3](formal/z3/verify_all.py) | — | `external-data` | `upstream-reported` |
+| 57 | [RULER: What's the Real Context Size of Your Long-Context Language Models?](RULER%EF%BC%9A%20What%27s%20the%20Real%20Context%20Size%20of%20Your%20Long-Context%20Language%20Models%EF%BC%9F/) | `benchmark` | `benchmark-bug-proven` | [Lean](formal/lean/RULERPosition.lean) | — | `external-data` | `unreported` |
+| 58 | [RoFormer: Enhanced Transformer with Rotary Position Embedding](RoFormer%EF%BC%9A%20Enhanced%20Transformer%20with%20Rotary%20Position%20Embedding/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/RoFormerReload.lean) | — | `external-data` | `upstream-reported` |
+| 59 | [Robust Speech Recognition via Large-Scale Weak Supervision](Robust%20Speech%20Recognition%20via%20Large-Scale%20Weak%20Supervision/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/WhisperMask.lean) · [Z3](formal/z3/verify_all.py) | — | `external-data` | `upstream-reported` |
+| 60 | [Root Mean Square Layer Normalization](Root%20Mean%20Square%20Layer%20Normalization/) | `math` | `counterexample-proven` | [Lean](formal/lean/RMSNorm.lean) · [Rocq](formal/rocq/RMSNorm.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | `mathematical-property` |
+| 61 | [SAELens JumpReLU（論文のReLU前活性化の欠落）](SAELens%20JumpReLU%EF%BC%88%E8%AB%96%E6%96%87%E3%81%AEReLU%E5%89%8D%E6%B4%BB%E6%80%A7%E5%8C%96%E3%81%AE%E6%AC%A0%E8%90%BD%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/SAELensJumpReLU.lean) | — | `torch-cpu` | `unreported` |
+| 62 | [SciPy orthogonal_procrustes（整数行列での回転反転・スケール崩壊）](SciPy%20orthogonal_procrustes%EF%BC%88%E6%95%B4%E6%95%B0%E8%A1%8C%E5%88%97%E3%81%A7%E3%81%AE%E5%9B%9E%E8%BB%A2%E5%8F%8D%E8%BB%A2%E3%83%BB%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%AB%E5%B4%A9%E5%A3%8A%EF%BC%89/) | `numerics` | `numeric-boundary-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 63 | [SciPy quadratic_assignment（整数行列での桁溢れによる誤割当）](SciPy%20quadratic_assignment%EF%BC%88%E6%95%B4%E6%95%B0%E8%A1%8C%E5%88%97%E3%81%A7%E3%81%AE%E6%A1%81%E6%BA%A2%E3%82%8C%E3%81%AB%E3%82%88%E3%82%8B%E8%AA%A4%E5%89%B2%E5%BD%93%EF%BC%89/) | `numerics` | `numeric-boundary-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 64 | [SimpleQA（openai simple-evalsの判定反転）](SimpleQA%EF%BC%88openai%20simple-evals%E3%81%AE%E5%88%A4%E5%AE%9A%E5%8F%8D%E8%BB%A2%EF%BC%89/) | `benchmark` | `benchmark-bug-proven` | [Lean](formal/lean/SimpleQARegex.lean) | — | `stdlib` | `unreported` |
+| 65 | [StaticSlidingWindowLayer（crop後のKVキャッシュ破損）](StaticSlidingWindowLayer%EF%BC%88crop%E5%BE%8C%E3%81%AEKV%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E7%A0%B4%E6%90%8D%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 66 | [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](Switch%20Transformers%EF%BC%9A%20Scaling%20to%20Trillion%20Parameter%20Models%20with%20Simple%20and%20Efficient%20Sparsity/) | `math` | `counterexample-proven` | [Lean](formal/lean/SwitchTransformers.lean) · [Rocq](formal/rocq/SwitchTransformers.v) · [Z3](formal/z3/verify_all.py) | 1 reproduced | `stdlib` | `mathematical-property` |
+| 67 | [SynthID Text Watermark（Assisted Decodingでの透かし崩壊）](SynthID%20Text%20Watermark%EF%BC%88Assisted%20Decoding%E3%81%A7%E3%81%AE%E9%80%8F%E3%81%8B%E3%81%97%E5%B4%A9%E5%A3%8A%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `upstream-reported` |
+| 68 | [Top-H Decoding： Adapting the Creativity and Coherence with Bounded Entropy in Text Generation](Top-H%20Decoding%EF%BC%9A%20Adapting%20the%20Creativity%20and%20Coherence%20with%20Bounded%20Entropy%20in%20Text%20Generation/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `stdlib` | `unreported` |
+| 69 | [Transformers Assisted Decoding（mm_token_type_ids未拡張）](Transformers%20Assisted%20Decoding%EF%BC%88mm_token_type_ids%E6%9C%AA%E6%8B%A1%E5%BC%B5%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 70 | [Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）](Transformers%20Assisted%20Decoding%EF%BC%88stop_strings%E8%B6%85%E9%81%8E%E3%83%BBPrompt%20Lookup%E5%80%99%E8%A3%9C%E7%A6%81%E6%AD%A2%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 71 | [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/BeamPadFalsy.lean) | — | `external-data` | `upstream-reported` |
+| 72 | [Transformers DynamicSlidingWindowLayer（sliding_window=1での無制限膨張）](Transformers%20DynamicSlidingWindowLayer%EF%BC%88sliding_window%3D1%E3%81%A7%E3%81%AE%E7%84%A1%E5%88%B6%E9%99%90%E8%86%A8%E5%BC%B5%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 73 | [Transformers RoPE（head_dim=Noneでのフォールバック欠落）](Transformers%20RoPE%EF%BC%88head_dim%3DNone%E3%81%A7%E3%81%AE%E3%83%95%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AF%E6%AC%A0%E8%90%BD%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 74 | [Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）](Transformers%20SDPA%20Backend%EF%BC%88s_aux%20Attention%20Sink%E3%81%AE%E7%84%A1%E8%AD%A6%E5%91%8A%E7%A0%B4%E6%A3%84%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 75 | [Transformers StopStringCriteria（トークン内部分一致による早期停止誤爆）](Transformers%20StopStringCriteria%EF%BC%88%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E5%86%85%E9%83%A8%E5%88%86%E4%B8%80%E8%87%B4%E3%81%AB%E3%82%88%E3%82%8B%E6%97%A9%E6%9C%9F%E5%81%9C%E6%AD%A2%E8%AA%A4%E7%88%86%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 76 | [Transformers Whole Word Masking（バイトレベルBPEでの全文1語崩壊）](Transformers%20Whole%20Word%20Masking%EF%BC%88%E3%83%90%E3%82%A4%E3%83%88%E3%83%AC%E3%83%99%E3%83%ABBPE%E3%81%A7%E3%81%AE%E5%85%A8%E6%96%871%E8%AA%9E%E5%B4%A9%E5%A3%8A%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 77 | [Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）](Transformers%20YaRN%20RoPE%EF%BC%88%E3%83%8D%E3%82%B9%E3%83%88rope_parameters%E3%81%A7%E3%81%AEtruncate%E5%8F%82%E7%85%A7%E5%85%88%E8%AA%A4%E3%82%8A%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 78 | [Transformers create_causal_mask（is_causal=Falseでのposition_ids破棄と文書間リーク）](Transformers%20create_causal_mask%EF%BC%88is_causal%3DFalse%E3%81%A7%E3%81%AEposition_ids%E7%A0%B4%E6%A3%84%E3%81%A8%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 79 | [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 80 | [Universal Speculative Decoding（LM Head置換とID空間混在）](Universal%20Speculative%20Decoding%EF%BC%88LM%20Head%E7%BD%AE%E6%8F%9B%E3%81%A8ID%E7%A9%BA%E9%96%93%E6%B7%B7%E5%9C%A8%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | `empirical-only` | — | `external-data` | `unreported` |
+| 81 | [WizardLM： Empowering Large Pre-Trained Language Models to Follow Complex Instructions](WizardLM%EF%BC%9A%20Empowering%20Large%20Pre-Trained%20Language%20Models%20to%20Follow%20Complex%20Instructions/) | `benchmark` | `benchmark-bug-proven` | [Lean](formal/lean/WizardLMGRIM.lean) | — | `stdlib` | `unreported` |
+| 82 | [bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）](bitsandbytes%20Triton%208-bit%20%E6%9C%80%E9%81%A9%E5%8C%96%E5%99%A8%EF%BC%88Lion%E3%83%BBAdagrad%E3%81%AE%E6%B8%9B%E8%A1%B0%E5%85%A5%E3%82%8C%E6%9B%BF%E3%82%8F%E3%82%8A%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/BitsAndBytesOptID.lean) | — | `stdlib` | `unreported` |
+| 83 | [verl（rollout_rs K1棄却サンプリングの境界反転）](verl%EF%BC%88rollout_rs%20K1%E6%A3%84%E5%8D%B4%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%AE%E5%A2%83%E7%95%8C%E5%8F%8D%E8%BB%A2%EF%BC%89/) | `implementation` | `impl-mismatch-proven` | [Lean](formal/lean/VerlK1Boundary.lean) | — | `stdlib` | `unreported` |
 
 </details>
 <!-- AUTO-CATALOG:END -->
 
-**検証スコープ:** 全件に `case.json`（`verdict` / `evidence`）、実測値または厳密有理計算に基づく `verification.svg`、対照条件、データ整合性チェック（SHA-256）を収録している。`--check-visuals` は初期24件の SVG 生成一致（全72件の SVG 安全性・埋め込みは常時検査）、`--audit-claims` は全98出力ファイルの SHA-256・初期24件の深層数値アサーション・全72フォルダの不変条件を検証する。`external-data` 対象はモデル重み・著作権付きデータセットの非同梱規約（1 MB 上限・ライセンス制約）により、保存済み出力の SHA-256・構造・アサーション検証と固定版手順の公開で担保している。探索的な検証記録であり、個々の事例から研究不正、実運用での発生頻度、公開性能値への影響は判断しない。
+**検証スコープ:** 全件に `case.json`（`verdict` / `evidence`）、実測値または厳密有理計算に基づく `verification.svg`、対照条件、データ整合性チェック（SHA-256）を収録している。`--check-visuals` は初期24件の SVG 生成一致（全72件の SVG 安全性・埋め込みは常時検査）、`--audit-claims` は全109出力ファイルの SHA-256・初期24件の深層数値アサーション・全72フォルダの不変条件を検証する。`external-data` 対象はモデル重み・著作権付きデータセットの非同梱規約（1 MB 上限・ライセンス制約）により、保存済み出力の SHA-256・構造・アサーション検証と固定版手順の公開で担保している。探索的な検証記録であり、個々の事例から研究不正、実運用での発生頻度、公開性能値への影響は判断しない。
 
 <!-- AUTO-SECTIONS:START -->
-## 正規化・損失・最適化（13）
+## 正規化・損失・最適化（18）
 
 - [BitNet（weight_scale逆量子化方向の反転）](BitNet%EF%BC%88weight_scale%E9%80%86%E9%87%8F%E5%AD%90%E5%8C%96%E6%96%B9%E5%90%91%E3%81%AE%E5%8F%8D%E8%BB%A2%EF%BC%89/)（未報告） — HF `transformers` の既定 `BitLinear` と `microsoft/BitNet` の GGUF F16/F32 変換器が、`weight_scale` を乗算ではなく除算している。
 - [Cross Entropy（実装資料）](Cross%20Entropy%20Loss/)（Lean 4 · 既報） — 同じ確率分布の勾配が共通シフトで逆転する。
@@ -121,11 +132,16 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 - [Gradient Clipping（勾配クリッピング）](On%20the%20difficulty%20of%20training%20Recurrent%20Neural%20Networks/)（Lean 4 · Z3 · 既報） — 同じ勾配が分割方法によって全消失する。
 - [Provably Robust DPO（rDPO損失の非有界性）](Provably%20Robust%20DPO%EF%BC%88rDPO%E6%90%8D%E5%A4%B1%E3%81%AE%E9%9D%9E%E6%9C%89%E7%95%8C%E6%80%A7%EF%BC%89/)（Lean 4 · 数理的性質） — 不偏推定量として定義された損失が有限標本で下に非有界になる。
 - [PyTorch CPU Fused Adam・AdamW（非連続テンソル）](PyTorch%20CPU%20Fused%20Adam%E3%83%BBAdamW%EF%BC%88%E9%9D%9E%E9%80%A3%E7%B6%9A%E3%83%86%E3%83%B3%E3%82%BD%E3%83%AB%EF%BC%89/)（既報） — CPUの `fused=True` で非連続ビューを渡すと親バッファを無警告破壊（#205497）。
+- [PyTorch `F.cosine_similarity`（FP16 既定 `eps` アンダーフロー）](PyTorch%20F.cosine_similarity%EF%BC%88FP16%E6%97%A2%E5%AE%9Aeps%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AB%E3%82%88%E3%82%8BNaN%E5%B4%A9%E5%A3%8A%EF%BC%89/)（未報告） — 既定 `eps=1e-8` が FP16 で `0.0` に丸まり、ゼロベクトル入力で順伝播・逆伝播ともに `NaN` になる。
 - [PyTorch RMSNorm（二乗和オーバーフロー）](PyTorch%20RMSNorm%EF%BC%88%E4%BA%8C%E4%B9%97%E5%92%8C%E3%82%AA%E3%83%BC%E3%83%90%E3%83%BC%E3%83%95%E3%83%AD%E3%83%BC%EF%BC%89/)（未報告） — FP32・BF16の二乗和オーバーフローで出力と勾配が警告なしにゼロになる。
+- [PyTorch `Wishart.rsample`（特異性フラグ反転・逆伝播クラッシュ）](PyTorch%20Wishart%20rsample%EF%BC%88%E7%89%B9%E7%95%B0%E6%80%A7%E3%83%95%E3%83%A9%E3%82%B0%E5%8F%8D%E8%BB%A2%E3%81%A8%E9%80%86%E4%BC%9D%E6%92%AD%E3%82%AF%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5%EF%BC%89/)（未報告） — `is_singular = self.support.check(sample)` の真偽反転により正常サンプルを再抽選し、`has_rsample=True` なのに逆伝播が常時 `RuntimeError` でクラッシュする。
+- [PyTorch `clip_grad_norm_`（共有勾配の√2水増し・二重縮小）](PyTorch%20clip_grad_norm_%EF%BC%88%E5%85%B1%E6%9C%89%E5%8B%BE%E9%85%8D%E3%81%AE%E2%88%9A2%E6%B0%B4%E5%A2%97%E3%81%97%E3%81%A8%E4%BA%8C%E9%87%8D%E7%B8%AE%E5%B0%8F%EF%BC%89/)（未報告） — 共有 `.grad` を含むリストで総ノルムが √2 倍に水増しされ、CPU ではクリップ係数が2回掛かる（二乗縮小）。
 - [RMSNorm](Root%20Mean%20Square%20Layer%20Normalization/)（Lean 4 · Rocq · Z3 · 数理的性質） — 固定のεがあると小振幅入力でスケール不変性が崩れる。
+- [SciPy `orthogonal_procrustes`（整数行列での回転反転）](SciPy%20orthogonal_procrustes%EF%BC%88%E6%95%B4%E6%95%B0%E8%A1%8C%E5%88%97%E3%81%A7%E3%81%AE%E5%9B%9E%E8%BB%A2%E5%8F%8D%E8%BB%A2%E3%83%BB%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%AB%E5%B4%A9%E5%A3%8A%EF%BC%89/)（未報告） — `B.T @ A` を整数型のまま乗算して桁溢れし、`int8` 同一行列 `M` の整列で単位行列 `+I` ではなく反転行列 `-I` と誤スケールを返す。
+- [SciPy `quadratic_assignment`（整数行列での桁溢れ誤割当）](SciPy%20quadratic_assignment%EF%BC%88%E6%95%B4%E6%95%B0%E8%A1%8C%E5%88%97%E3%81%A7%E3%81%AE%E6%A1%81%E6%BA%A2%E3%82%8C%E3%81%AB%E3%82%88%E3%82%8B%E8%AA%A4%E5%89%B2%E5%BD%93%EF%BC%89/)（未報告） — 目的関数 `A * B[perm][:, perm]` を整数型のまま積算して桁溢れし、3×3 `uint8` で最適値 `5000` に対し誤割当・誤コスト `1216` を返す（7×7ランダム200問中200問で劣化）。
 - [bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）](bitsandbytes%20Triton%208-bit%20%E6%9C%80%E9%81%A9%E5%8C%96%E5%99%A8%EF%BC%88Lion%E3%83%BBAdagrad%E3%81%AE%E6%B8%9B%E8%A1%B0%E5%85%A5%E3%82%8C%E6%9B%BF%E3%82%8F%E3%82%8A%EF%BC%89/)（Lean 4 · 未報告） — `OPTIMIZER_ID == 2` の誤記でLionとAdagradの重み減衰が入れ替わる。
 
-## Attention・位置表現・適応・拡散・SAE（16）
+## Attention・位置表現・適応・拡散・SAE（18）
 
 - [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE%E3%83%BBGPT-OSS%EF%BC%88%E3%83%91%E3%83%83%E3%82%AF%E7%B3%BB%E5%88%97%E3%81%AE%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/)（既報） — `position_ids` 未渡しによりパック系列で文書境界を越えて注意が漏れる（関連 #51072）。
 - [Autoformer](Autoformer%EF%BC%9A%20Decomposition%20Transformers%20with%20Auto-Correlation%20for%20Long-Term%20Series%20Forecasting/)（Lean 4 · Rocq · 既知制約） — 訓練中の遅延選択は同じバッチの他の系列に依存する。
@@ -142,7 +158,9 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 - [PyTorch MultiheadAttention（need_weightsによるNaN・0反転）](PyTorch%20MultiheadAttention%EF%BC%88need_weights%E3%81%AB%E3%82%88%E3%82%8BNaN%E3%83%BB0%E5%8F%8D%E8%BB%A2%EF%BC%89/)（未報告） — `need_weights` の切り替えで全マスク行の出力が `NaN` と `0.0` に反転する。
 - [RoFormer / RoPE](RoFormer%EF%BC%9A%20Enhanced%20Transformer%20with%20Rotary%20Position%20Embedding/)（Lean 4 · 既報） — 保存重みが一致しても再読込で回転周波数が変わる。
 - [SAELens JumpReLU（論文のReLU前活性化の欠落）](SAELens%20JumpReLU%EF%BC%88%E8%AB%96%E6%96%87%E3%81%AEReLU%E5%89%8D%E6%B4%BB%E6%80%A7%E5%8C%96%E3%81%AE%E6%AC%A0%E8%90%BD%EF%BC%89/)（Lean 4 · 未報告） — `JumpReLU` / `Step` の前に論文 Appendix J の `relu(...)` がなく、負の前活性化で閾値勾配がゼロになる。
+- [Transformers RoPE（`head_dim=None` フォールバック欠落）](Transformers%20RoPE%EF%BC%88head_dim%3DNone%E3%81%A7%E3%81%AE%E3%83%95%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AF%E6%AC%A0%E8%90%BD%EF%BC%89/)（未報告） — `dynamic`/`yarn`/`longrope` が `getattr(config, 'head_dim', ...)` で `None` をそのまま受け取り `TypeError` でクラッシュする（`linear`/`llama3` と不一致）。
 - [Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）](Transformers%20SDPA%20Backend%EF%BC%88s_aux%20Attention%20Sink%E3%81%AE%E7%84%A1%E8%AD%A6%E5%91%8A%E7%A0%B4%E6%A3%84%EF%BC%89/)（未報告） — `s_aux` がSDPA経路で警告なしに破棄される。
+- [Transformers YaRN RoPE（ネスト `rope_parameters` の `truncate` 誤参照）](Transformers%20YaRN%20RoPE%EF%BC%88%E3%83%8D%E3%82%B9%E3%83%88rope_parameters%E3%81%A7%E3%81%AEtruncate%E5%8F%82%E7%85%A7%E5%85%88%E8%AA%A4%E3%82%8A%EF%BC%89/)（未報告） — 層別ネスト `rope_parameters` で親辞書から `truncate` を読んでしまい、層ごとの `truncate=False` が無警告無視され逆周波数が最大40.6%ズレる。
 
 ## マルチモーダル・音声（5）
 
@@ -152,7 +170,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 - [Nemotron ASR Streaming（チャンク0有効フレーム欠落・マスク反転）](Nemotron%20ASR%20Streaming%EF%BC%88%E3%83%81%E3%83%A3%E3%83%B3%E3%82%AF0%E6%9C%89%E5%8A%B9%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E6%AC%A0%E8%90%BD%E3%83%BB%E3%83%9E%E3%82%B9%E3%82%AF%E5%8F%8D%E8%BB%A2%EF%BC%89/)（未報告） — チャンク0の有効フレーム欠落と、eager経路のマスク反転による全NaN（PR #48817）。
 - [Phi-4-multimodal（音声エンコーダのマスク破棄）](Phi-4-multimodal%EF%BC%88%E9%9F%B3%E5%A3%B0%E3%82%A8%E3%83%B3%E3%82%B3%E3%83%BC%E3%83%80%E3%81%AE%E3%83%9E%E3%82%B9%E3%82%AF%E7%A0%B4%E6%A3%84%EF%BC%89/)（未報告） — bool マスクを `masked_fill` せず加算し、注意質量の半分超が禁止キーへ漏れる。
 
-## キャッシュ・マスク・SSM・生成（16）
+## キャッシュ・マスク・SSM・生成（19）
 
 - [Bamba（キャッシュ時position_idsの0リセット）](Bamba%EF%BC%88%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E6%99%82position_ids%E3%81%AE0%E3%83%AA%E3%82%BB%E3%83%83%E3%83%88%EF%BC%89/)（既報） — 毎ステップの RoPE 位置が 0 に戻る（#52145）。
 - [T5](Exploring%20the%20Limits%20of%20Transfer%20Learning%20with%20a%20Unified%20Text-to-Text%20Transformer/)（Lean 4 · Z3 · 既知制約） — 全位置を隠した行でマスク対象の値が出力に影響する。
@@ -168,10 +186,13 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 - [Transformers Assisted Decoding（mm_token_type_ids未拡張）](Transformers%20Assisted%20Decoding%EF%BC%88mm_token_type_ids%E6%9C%AA%E6%8B%A1%E5%BC%B5%EF%BC%89/)（未報告） — assisted decoding で `mm_token_type_ids` が未拡張のまま渡され形状不一致になる。
 - [Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）](Transformers%20Assisted%20Decoding%EF%BC%88stop_strings%E8%B6%85%E9%81%8E%E3%83%BBPrompt%20Lookup%E5%80%99%E8%A3%9C%E7%A6%81%E6%AD%A2%EF%BC%89/)（未報告） — Prompt Lookupの偽ロジットによる候補禁止（未報告）と、ブロック途中の `stop_strings` 無視（#48039）。
 - [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/)（Lean 4 · 既報） — `pad_token_id=0` が falsy 判定され終了済み系列が EOS で埋まる（#50857）。
+- [Transformers `DynamicSlidingWindowLayer`（`sliding_window=1` 無制限膨張）](Transformers%20DynamicSlidingWindowLayer%EF%BC%88sliding_window%3D1%E3%81%A7%E3%81%AE%E7%84%A1%E5%88%B6%E9%99%90%E8%86%A8%E5%BC%B5%EF%BC%89/)（未報告） — `[-self.sliding_window + 1 :]` が `[0:]` となり切り詰めが一切効かず、キャッシュが `1→2→3→4` と膨張してマスク長 `1` と食い違う。
+- [Transformers `StopStringCriteria`（トークン内部分一致による早期停止誤爆）](Transformers%20StopStringCriteria%EF%BC%88%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E5%86%85%E9%83%A8%E5%88%86%E4%B8%80%E8%87%B4%E3%81%AB%E3%82%88%E3%82%8B%E6%97%A9%E6%9C%9F%E5%81%9C%E6%AD%A2%E8%AA%A4%E7%88%86%EF%BC%89/)（未報告） — 末尾一致だけでなく最新トークン内部に停止文字列が含まれるだけで即時停止する（`'Unavailable'`＋`['b']` 等で偽陽性停止）。
+- [Transformers `create_causal_mask`（`is_causal=False` での文書間リーク）](Transformers%20create_causal_mask%EF%BC%88is_causal%3DFalse%E3%81%A7%E3%81%AEposition_ids%E7%A0%B4%E6%A3%84%E3%81%A8%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/)（未報告） — `is_causal=False` 分岐が `position_ids` 等を `**kwargs` へ無警告破棄し、パック系列で文書境界を越えた注意リークが発生する。
 - [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/)（未報告） — BOS を PAD に置換したまま復元せず空白も削除する。
 - [Universal Speculative Decoding（LM Head置換とID空間混在）](Universal%20Speculative%20Decoding%EF%BC%88LM%20Head%E7%BD%AE%E6%8F%9B%E3%81%A8ID%E7%A9%BA%E9%96%93%E6%B7%B7%E5%9C%A8%EF%BC%89/)（未報告） — 剪定済み LM head の置換と `_MapInputEmbedding` のID空間混在で無損失性が崩れる。
 
-## MoE・学習処理・RL（10）
+## MoE・学習処理・RL（11）
 
 - [Auxiliary-Loss-Free Load Balancing](Auxiliary-Loss-Free%20Load%20Balancing%20Strategy%20for%20Mixture-of-Experts/)（Lean 4 · Rocq · Z3 · 数理的性質） — 平均が均等でも各回は偏る。
 - [DeepScaleR / verl](DeepScaleR%EF%BC%9A%20Surpassing%20O1-Preview%20with%20a%201.5B%20Model%20by%20Scaling%20RL/)（Lean 4 · Rocq · Z3 · 既報） — 分割に依存する勾配。
@@ -182,6 +203,7 @@ AI論文の式、公開実装、評価器、掲載表を小さな反例で検証
 - [Mixtral of Experts](Mixtral%20of%20Experts/)（Lean 4 · 既報） — ルーターと補助損失が異なる専門家を選ぶ。
 - [ORPO](ORPO%EF%BC%9A%20Monolithic%20Preference%20Optimization%20without%20Reference%20Model/)（Lean 4 · Rocq · Z3 · 既報） — 右端にPADを足すだけで選好の順序が逆転する。
 - [Switch Transformers](Switch%20Transformers%EF%BC%9A%20Scaling%20to%20Trillion%20Parameter%20Models%20with%20Simple%20and%20Efficient%20Sparsity/)（Lean 4 · Rocq · Z3 · 数理的性質） — 均等配分より小さい損失。
+- [Transformers `Whole Word Masking`（バイトレベルBPEでの全文1語崩壊）](Transformers%20Whole%20Word%20Masking%EF%BC%88%E3%83%90%E3%82%A4%E3%83%88%E3%83%AC%E3%83%99%E3%83%ABBPE%E3%81%A7%E3%81%AE%E5%85%A8%E6%96%871%E8%AA%9E%E5%B4%A9%E5%A3%8A%EF%BC%89/)（未報告） — オフセット隙間のみで単語境界を判定するため、空白を先頭に吸収するバイトレベルBPEでは文全体が1語扱いになり「全マスクか0マスク」に崩壊する。
 - [verl（rollout_rs K1棄却サンプリングの境界反転）](verl%EF%BC%88rollout_rs%20K1%E6%A3%84%E5%8D%B4%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%AE%E5%A2%83%E7%95%8C%E5%8F%8D%E8%BB%A2%EF%BC%89/)（Lean 4 · 未報告） — `token_k1 = -log_ratio` を `[log(lower), log(upper)]` と直接比較するため、非対称な比の閾値が逆数側へ反転する。
 
 ## ベンチマーク・採点（8）

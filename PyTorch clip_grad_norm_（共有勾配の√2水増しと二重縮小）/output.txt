@@ -1,0 +1,4 @@
+below_thresh foreach=True : true=0.8000 reported=1.131371 dup_after=0.624999 ctrl_after=0.800000
+below_thresh foreach=False: true=0.8000 reported=1.131371 dup_after=0.624999 ctrl_after=0.800000
+above_thresh foreach=True : true=18.0000 reported=25.455844 dup_after=0.027778 ctrl_after=1.000000
+above_thresh foreach=False: true=18.0000 reported=25.455844 dup_after=0.027778 ctrl_after=1.000000

@@ -1,0 +1,30 @@
+{
+  "title": "Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/modeling_rope_utils.py#L475",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires transformers==5.24.1 not installed in default stdlib CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Nested per-layer YaRN config with truncate=False returns inv_freq identical to truncate=True ([1.0, 0.075, 0.005, 0.00025] vs flat spec [1.0, 0.08539864, 0.00355697, 0.00025], max relative error 40.57%).",
+    "control": "Flat YaRN config with identical parameters honors truncate=False accurately.",
+    "data_integrity": "output.txt logs all 4 frequency bands for flat(False), flat(True), and nested(False) plus exact max relative error."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Per-layer nested rope_parameters dicts in YaRN RoPE honor the layer's truncate=False setting identically to flat rope_parameters configs.",
+    "corrected_statement": "modeling_rope_utils.py:475 must read rope_parameters_dict.get('truncate', True) rather than config.rope_parameters.get('truncate', True); nested per-layer configs silently fall back to truncate=True (inv_freq[2]=0.005000 vs spec 0.003557, 40.57% relative error)."
+  }
+}

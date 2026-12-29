@@ -1,0 +1,30 @@
+{
+  "title": "SciPy orthogonal_procrustes（整数行列での回転反転・スケール崩壊）",
+  "category": "numerics",
+  "source_url": "https://github.com/scipy/scipy/blob/v1.18.1/scipy/linalg/_procrustes.py#L114",
+  "pinned_ref": "scipy==1.18.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires scipy==1.18.1 not installed in default stdlib CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "For int8 M=[[20,1],[1,20]], orthogonal_procrustes(M, M) silently returns R=-I (diag=[-1,-1]) and scale=222.0.",
+    "control": "With float64 cast of the identical matrix, orthogonal_procrustes returns R=+I (diag=[1,1]) and scale=802.0.",
+    "data_integrity": "output.txt logs exact rotation diagonals and scales for both int8 and float64 runs."
+  },
+  "verdict": {
+    "result": "numeric-boundary-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "scipy.linalg.orthogonal_procrustes(M, M) returns the identity rotation R=I and scale=||M||_F^2 for any non-singular real matrix M, including integer-typed inputs.",
+    "corrected_statement": "scipy/linalg/_procrustes.py:114 must promote integer inputs to float before computing B.T @ A; for int8 M=[[20,1],[1,20]], integer wraparound silently returns R=-I (180-degree flip) and scale=222 instead of R=+I and scale=802."
+  }
+}

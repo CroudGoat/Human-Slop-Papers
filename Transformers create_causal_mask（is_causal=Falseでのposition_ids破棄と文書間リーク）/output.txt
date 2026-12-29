@@ -1,0 +1,3 @@
+packed_position_ids=[0, 1, 2, 0, 1, 2, 3] attention_mask=None
+is_causal=True  mask_is_none=False cross_doc_pairs=0
+is_causal=False mask_is_none=True cross_doc_pairs=24

@@ -1,0 +1,30 @@
+{
+  "title": "SciPy quadratic_assignment（整数行列での桁溢れによる誤割当）",
+  "category": "numerics",
+  "source_url": "https://github.com/scipy/scipy/blob/v1.18.1/scipy/optimize/_qap.py#L195",
+  "pinned_ref": "scipy==1.18.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires scipy==1.18.1 not installed in default stdlib CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "On 3x3 uint8 QAP (maximize=True, 2opt), reported fun wraps to 1216 (true 4800.0, perm [1,2,0]); on 200 random 7x7 uint8 problems, uint8 is strictly worse than float64 200/200 times.",
+    "control": "On identical float64 matrices, 2opt attains the exact brute-force optimum (5000.0, perm [1,0,2] on 3x3).",
+    "data_integrity": "output.txt logs 3x3 uint8 vs float64 permutations, reported/true costs, brute-force optimum, and 200/200 7x7 degradation rate."
+  },
+  "verdict": {
+    "result": "numeric-boundary-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "scipy.optimize.quadratic_assignment(..., method='2opt', options={'maximize': True}) evaluates and maximizes the exact objective trace(A P B^T P^T) for integer-typed matrices.",
+    "corrected_statement": "scipy/optimize/_qap.py:195-200 must promote integer matrices to float/int64 before elementwise multiplication; uint8 wraparound silently returns suboptimal permutation [1,2,0] (reported fun=1216, true fun=4800) instead of brute-force optimal [1,0,2] (fun=5000), and degrades 200/200 random 7x7 uint8 instances."
+  }
+}

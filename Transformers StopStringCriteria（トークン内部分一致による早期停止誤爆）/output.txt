@@ -1,0 +1,4 @@
+bug_1 text='HelloUnavailable' endswith('b')=False criteria=True
+bug_2 text='Hellostop_now' endswith('stop')=False criteria=True
+ctrl_true text='Hellocab' endswith('b')=True criteria=True
+ctrl_false text='Helloworld' endswith('b')=False criteria=False

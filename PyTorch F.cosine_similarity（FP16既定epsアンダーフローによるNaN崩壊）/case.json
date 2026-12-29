@@ -1,0 +1,29 @@
+{
+  "title": "PyTorch F.cosine_similarity（FP16既定epsアンダーフローによるNaN崩壊）",
+  "category": "numerics",
+  "source_url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.cosine_similarity.html",
+  "pinned_ref": "torch==2.15.0+cu132",
+  "status": "unreported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "In FP16, torch.tensor(1e-8, dtype=float16)==0.0; F.cosine_similarity(zero, b, eps=1e-8) returns out=nan and grad_has_nan=True.",
+    "control": "FP16 with eps=1e-4 and FP32 with eps=1e-8 both return out=0.0 and grad_has_nan=False.",
+    "data_integrity": "output.txt records exact FP16 cast of 1e-8 plus forward value and backward NaN flags for bug and both controls."
+  },
+  "verdict": {
+    "result": "numeric-boundary-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Default eps=1e-8 in F.cosine_similarity prevents division by zero and NaN outputs across supported floating-point dtypes including float16.",
+    "corrected_statement": "eps must be clamped above the dtype's smallest positive subnormal (or computed in FP32); in FP16, eps=1e-8 rounds to 0.0 so a zero vector yields out=NaN and grad=NaN, while eps=1e-4 or FP32 returns finite 0.0."
+  }
+}

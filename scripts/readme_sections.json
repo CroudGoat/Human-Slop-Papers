@@ -387,6 +387,13 @@
       "label_en": "PyTorch CPU Fused Adam/AdamW (non-contiguous views)",
       "summary_en": "CPU `fused=True` corrupts non-contiguous views and overwrites parent odd slots (#205497)."
     },
+    "PyTorch F.cosine_similarity（FP16既定epsアンダーフローによるNaN崩壊）": {
+      "section": "norm_opt",
+      "label_ja": "PyTorch `F.cosine_similarity`（FP16 既定 `eps` アンダーフロー）",
+      "summary_ja": "既定 `eps=1e-8` が FP16 で `0.0` に丸まり、ゼロベクトル入力で順伝播・逆伝播ともに `NaN` になる。",
+      "label_en": "PyTorch `F.cosine_similarity` (FP16 default `eps` underflow)",
+      "summary_en": "Default `eps=1e-8` underflows to `0.0` in FP16, turning zero-vector inputs into `NaN` in both forward and backward."
+    },
     "PyTorch MultiheadAttention（need_weightsによるNaN・0反転）": {
       "section": "attn_sae",
       "label_ja": "PyTorch MultiheadAttention（need_weightsによるNaN・0反転）",
@@ -400,6 +407,20 @@
       "summary_ja": "FP32・BF16の二乗和オーバーフローで出力と勾配が警告なしにゼロになる。",
       "label_en": "PyTorch RMSNorm (sum-of-squares overflow)",
       "summary_en": "FP32/BF16 sum-of-squares overflow yields silent 0.0 output and 0.0 gradient."
+    },
+    "PyTorch Wishart rsample（特異性フラグ反転と逆伝播クラッシュ）": {
+      "section": "norm_opt",
+      "label_ja": "PyTorch `Wishart.rsample`（特異性フラグ反転・逆伝播クラッシュ）",
+      "summary_ja": "`is_singular = self.support.check(sample)` の真偽反転により正常サンプルを再抽選し、`has_rsample=True` なのに逆伝播が常時 `RuntimeError` でクラッシュする。",
+      "label_en": "PyTorch `Wishart.rsample` (inverted flag & backward crash)",
+      "summary_en": "`is_singular = support.check(sample)` inverts validity and mutates the mask in-place, crashing every `rsample().backward()`."
+    },
+    "PyTorch clip_grad_norm_（共有勾配の√2水増しと二重縮小）": {
+      "section": "norm_opt",
+      "label_ja": "PyTorch `clip_grad_norm_`（共有勾配の√2水増し・二重縮小）",
+      "summary_ja": "共有 `.grad` を含むリストで総ノルムが √2 倍に水増しされ、CPU ではクリップ係数が2回掛かる（二乗縮小）。",
+      "label_en": "PyTorch `clip_grad_norm_` (tied-grad sqrt(2) inflation & double scaling)",
+      "summary_en": "Shared `.grad` listed twice inflates total norm by sqrt(2) and applies the clip factor twice on CPU."
     },
     "Qwen Technical Report": {
       "section": "cache_gen",
@@ -442,6 +463,20 @@
       "summary_ja": "`JumpReLU` / `Step` の前に論文 Appendix J の `relu(...)` がなく、負の前活性化で閾値勾配がゼロになる。",
       "label_en": "SAELens JumpReLU (missing pre-ReLU)",
       "summary_en": "SAELens omits the paper's `relu(...)` before JumpReLU/Step, zeroing threshold gradients at negative pre-activations."
+    },
+    "SciPy orthogonal_procrustes（整数行列での回転反転・スケール崩壊）": {
+      "section": "norm_opt",
+      "label_ja": "SciPy `orthogonal_procrustes`（整数行列での回転反転）",
+      "summary_ja": "`B.T @ A` を整数型のまま乗算して桁溢れし、`int8` 同一行列 `M` の整列で単位行列 `+I` ではなく反転行列 `-I` と誤スケールを返す。",
+      "label_en": "SciPy `orthogonal_procrustes` (integer overflow flips rotation to `-I`)",
+      "summary_en": "`(B.T @ conj(A)).T` wraps in integer dtype; aligning `int8` `M` to itself silently returns `R = -I` and wrong scale."
+    },
+    "SciPy quadratic_assignment（整数行列での桁溢れによる誤割当）": {
+      "section": "norm_opt",
+      "label_ja": "SciPy `quadratic_assignment`（整数行列での桁溢れ誤割当）",
+      "summary_ja": "目的関数 `A * B[perm][:, perm]` を整数型のまま積算して桁溢れし、3×3 `uint8` で最適値 `5000` に対し誤割当・誤コスト `1216` を返す（7×7ランダム200問中200問で劣化）。",
+      "label_en": "SciPy `quadratic_assignment` (integer wraparound suboptimal assignment)",
+      "summary_en": "`A * B[perm][:, perm]` wraps in integer dtype; 3x3 `uint8` returns wrong perm (`fun=1216` vs optimal `5000`), degrading 200/200 random 7x7 problems."
     },
     "SimpleQA（openai simple-evalsの判定反転）": {
       "section": "bench",
@@ -499,12 +534,54 @@
       "label_en": "Transformers Beam Search (`pad_token_id=0` falsy)",
       "summary_en": "`pad_token_id=0` evaluates falsy, filling finished beam rows with EOS (#50857)."
     },
+    "Transformers DynamicSlidingWindowLayer（sliding_window=1での無制限膨張）": {
+      "section": "cache_gen",
+      "label_ja": "Transformers `DynamicSlidingWindowLayer`（`sliding_window=1` 無制限膨張）",
+      "summary_ja": "`[-self.sliding_window + 1 :]` が `[0:]` となり切り詰めが一切効かず、キャッシュが `1→2→3→4` と膨張してマスク長 `1` と食い違う。",
+      "label_en": "Transformers `DynamicSlidingWindowLayer` (`sliding_window=1` unbounded growth)",
+      "summary_en": "`[-self.sliding_window + 1 :]` becomes `[0:]`, never truncating keys/values while `get_mask_sizes()` still reports `kv_length=1`."
+    },
+    "Transformers RoPE（head_dim=Noneでのフォールバック欠落）": {
+      "section": "attn_sae",
+      "label_ja": "Transformers RoPE（`head_dim=None` フォールバック欠落）",
+      "summary_ja": "`dynamic`/`yarn`/`longrope` が `getattr(config, 'head_dim', ...)` で `None` をそのまま受け取り `TypeError` でクラッシュする（`linear`/`llama3` と不一致）。",
+      "label_en": "Transformers RoPE (missing `or` fallback for `head_dim=None`)",
+      "summary_en": "`dynamic`/`yarn`/`longrope` use `getattr(config, 'head_dim', ...)` without `or`, crashing with `TypeError` when `head_dim=None`."
+    },
     "Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）": {
       "section": "attn_sae",
       "label_ja": "Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）",
       "summary_ja": "`s_aux` がSDPA経路で警告なしに破棄される。",
       "label_en": "Transformers SDPA Backend (`s_aux` silently dropped)",
       "summary_en": "SDPA backend silently drops `s_aux` attention sinks via `**kwargs`."
+    },
+    "Transformers StopStringCriteria（トークン内部分一致による早期停止誤爆）": {
+      "section": "cache_gen",
+      "label_ja": "Transformers `StopStringCriteria`（トークン内部分一致による早期停止誤爆）",
+      "summary_ja": "末尾一致だけでなく最新トークン内部に停止文字列が含まれるだけで即時停止する（`'Unavailable'`＋`['b']` 等で偽陽性停止）。",
+      "label_en": "Transformers `StopStringCriteria` (mid-token substring false stop)",
+      "summary_en": "Missing `i + 1 == overlap` check triggers immediate stop whenever the stop string appears inside a token (not at the end)."
+    },
+    "Transformers Whole Word Masking（バイトレベルBPEでの全文1語崩壊）": {
+      "section": "moe_rl",
+      "label_ja": "Transformers `Whole Word Masking`（バイトレベルBPEでの全文1語崩壊）",
+      "summary_ja": "オフセット隙間のみで単語境界を判定するため、空白を先頭に吸収するバイトレベルBPEでは文全体が1語扱いになり「全マスクか0マスク」に崩壊する。",
+      "label_en": "Transformers Whole Word Masking (single-word collapse on ByteLevel BPE)",
+      "summary_en": "Offset-gap word boundary check collapses gapless ByteLevel BPE sequences into one word, masking either 0% or 100% of tokens."
+    },
+    "Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）": {
+      "section": "attn_sae",
+      "label_ja": "Transformers YaRN RoPE（ネスト `rope_parameters` の `truncate` 誤参照）",
+      "summary_ja": "層別ネスト `rope_parameters` で親辞書から `truncate` を読んでしまい、層ごとの `truncate=False` が無警告無視され逆周波数が最大40.6%ズレる。",
+      "label_en": "Transformers YaRN RoPE (nested `rope_parameters` `truncate` bug)",
+      "summary_en": "`_compute_yarn_parameters` reads `truncate` from top-level `config.rope_parameters` instead of per-layer dict, shifting frequencies up to 40.6%."
+    },
+    "Transformers create_causal_mask（is_causal=Falseでのposition_ids破棄と文書間リーク）": {
+      "section": "cache_gen",
+      "label_ja": "Transformers `create_causal_mask`（`is_causal=False` での文書間リーク）",
+      "summary_ja": "`is_causal=False` 分岐が `position_ids` 等を `**kwargs` へ無警告破棄し、パック系列で文書境界を越えた注意リークが発生する。",
+      "label_en": "Transformers `create_causal_mask` (`is_causal=False` cross-doc leak)",
+      "summary_en": "`is_causal=False` drops `position_ids` into `**kwargs`, leaking attention across packed document boundaries."
     },
     "Transformers token_healing（BOS→PAD未復元）": {
       "section": "cache_gen",

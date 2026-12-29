@@ -1,0 +1,5 @@
+linear  : OK(len=8)
+llama3  : OK(len=8)
+dynamic : TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'
+yarn    : TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'
+longrope: TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'

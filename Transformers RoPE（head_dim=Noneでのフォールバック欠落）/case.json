@@ -1,0 +1,30 @@
+{
+  "title": "Transformers RoPE（head_dim=Noneでのフォールバック欠落）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/modeling_rope_utils.py#L324",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires transformers==5.24.1 not installed in default stdlib CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With head_dim=None (hidden_size=64, num_attention_heads=4), dynamic, yarn, and longrope all raise TypeError.",
+    "control": "On the identical config, linear and llama3 succeed and return inv_freq of length 8.",
+    "data_integrity": "output.txt logs outcomes for all 5 RoPE parameter calculators on the exact same config."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "All RoPE scaling parameter calculators in modeling_rope_utils.py fall back to hidden_size // num_attention_heads when config.head_dim is None.",
+    "corrected_statement": "modeling_rope_utils.py lines 324, 415, and 548 must use `getattr(config, 'head_dim', None) or config.hidden_size // config.num_attention_heads` like linear (line 180) and llama3 (line 638); currently dynamic, yarn, and longrope raise TypeError on valid configs with head_dim=None."
+  }
+}

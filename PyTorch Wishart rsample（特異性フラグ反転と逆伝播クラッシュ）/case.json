@@ -1,0 +1,30 @@
+{
+  "title": "PyTorch Wishart rsample（特異性フラグ反転と逆伝播クラッシュ）",
+  "category": "implementation",
+  "source_url": "https://docs.pytorch.org/docs/stable/distributions.html#wishart",
+  "pinned_ref": "torch==2.15.0+cu132",
+  "status": "unreported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": false,
+    "timeout_sec": 60,
+    "notes": "MC gradient estimate varies slightly across CPU builds; assertions enforce warning, RuntimeError, and control accuracy."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With df=10, cov=I_2, 64/64 samples are positive-definite yet default rsample() emits Singular warning and backward raises RuntimeError (inplace version conflict).",
+    "control": "With max_try_correction=0 on the same distribution, autograd succeeds and estimates dE[W00]/ddf ~= 1.00 (analytic 1.0000).",
+    "data_integrity": "output.txt logs has_rsample, positive-definite count, warning flag, RuntimeError message, and control gradient."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "torch.distributions.Wishart declares has_rsample=True and supports differentiable pathwise gradients through default rsample(), retrying only genuinely singular samples.",
+    "corrected_statement": "wishart.py:270 must negate support.check(sample) and avoid in-place mutation of the mask saved by index_put; currently valid samples are flagged as singular and every backward through default rsample() raises a RuntimeError version conflict, whereas max_try_correction=0 succeeds and yields MC dE[W00]/ddf ~= 1.0002 (analytic 1.0000)."
+  }
+}

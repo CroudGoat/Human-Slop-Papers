@@ -1,0 +1,30 @@
+{
+  "title": "Transformers create_causal_mask（is_causal=Falseでのposition_ids破棄と文書間リーク）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/masking_utils.py#L944",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires transformers==5.24.1 not installed in default stdlib CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With packed position_ids=[0,1,2,0,1,2,3] and attention_mask=None, create_causal_mask (config.is_causal=False) drops position_ids and returns None (unmasked all-to-all, 24 cross-doc pairs).",
+    "control": "With identical inputs and config.is_causal=True, a block-diagonal 4D mask is returned with 0 cross-document attention pairs.",
+    "data_integrity": "output.txt logs exact packed position_ids, mask_is_none flags, and cross-document pair counts for both modes."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "create_causal_mask(..., is_causal=False, position_ids=...) respects packed-sequence document boundaries encoded in position_ids just as is_causal=True does.",
+    "corrected_statement": "masking_utils.py:944 forwards to create_bidirectional_mask, which has no position_ids/block_sequence_ids/layer_idx parameters and silently absorbs them in **kwargs; packed sequences (attention_mask=None, position_ids=[0,1,2,0,1,2,3]) return None (full unmasked all-to-all attention, 24 cross-doc pairs) instead of isolating documents (0 pairs under is_causal=True)."
+  }
+}

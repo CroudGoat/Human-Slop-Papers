@@ -1,0 +1,4 @@
+flat_truncate_False  : [1.0, 0.08539864, 0.00355697, 0.00025]
+flat_truncate_True   : [1.0, 0.075, 0.005, 0.00025]
+nested_truncate_False: [1.0, 0.075, 0.005, 0.00025]
+nested_equals_True=True max_rel_err=0.405690

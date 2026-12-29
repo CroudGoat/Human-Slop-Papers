@@ -1,0 +1,30 @@
+{
+  "title": "Transformers Whole Word Masking（バイトレベルBPEでの全文1語崩壊）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/data/data_collator.py#L1001",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires transformers==5.24.1 not installed in default stdlib CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "On a 6-word (6-token) sentence with ByteLevel BPE, whole_word_mask detects 1 word; across 30 seeds partial_masks=0/30 and masked counts are strictly {0, 6}.",
+    "control": "On the identical sentence with WordPiece, detected_words=6 and partial masks occur normally across seeds.",
+    "data_integrity": "output.txt records detected word counts, partial-mask rates, and distinct masked-token count sets across 30 fixed seeds."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "DataCollatorForLanguageModeling(whole_word_mask=True) detects word boundaries and masks individual words at rate mlm_probability across HuggingFace fast tokenizers.",
+    "corrected_statement": "data_collator.py:1001 infers word boundaries solely from gaps (token_starts != prev_token_ends), which never occur on gapless ByteLevel BPE offsets; the entire sequence collapses into 1 word (0 or 100% masked), whereas WordPiece with whitespace gaps detects all 5 words."
+  }
+}

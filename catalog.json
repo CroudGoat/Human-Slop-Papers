@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "count": 72,
+  "count": 83,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -569,6 +569,16 @@
       "repro_kind": "torch-cpu"
     },
     {
+      "folder": "PyTorch F.cosine_similarity（FP16既定epsアンダーフローによるNaN崩壊）",
+      "title": "PyTorch F.cosine_similarity（FP16既定epsアンダーフローによるNaN崩壊）",
+      "category": "numerics",
+      "status": "unreported",
+      "source_url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.cosine_similarity.html",
+      "pinned_ref": "torch==2.15.0+cu132",
+      "upstream_links": [],
+      "repro_kind": "torch-cpu"
+    },
+    {
       "folder": "PyTorch MultiheadAttention（need_weightsによるNaN・0反転）",
       "title": "PyTorch MultiheadAttention（need_weightsによるNaN・0反転）",
       "category": "implementation",
@@ -584,6 +594,26 @@
       "category": "numerics",
       "status": "unreported",
       "source_url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html",
+      "pinned_ref": "torch==2.15.0+cu132",
+      "upstream_links": [],
+      "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "PyTorch Wishart rsample（特異性フラグ反転と逆伝播クラッシュ）",
+      "title": "PyTorch Wishart rsample（特異性フラグ反転と逆伝播クラッシュ）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://docs.pytorch.org/docs/stable/distributions.html#wishart",
+      "pinned_ref": "torch==2.15.0+cu132",
+      "upstream_links": [],
+      "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "PyTorch clip_grad_norm_（共有勾配の√2水増しと二重縮小）",
+      "title": "PyTorch clip_grad_norm_（共有勾配の√2水増しと二重縮小）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html",
       "pinned_ref": "torch==2.15.0+cu132",
       "upstream_links": [],
       "repro_kind": "torch-cpu"
@@ -655,6 +685,26 @@
       "pinned_ref": "decoderesearch/SAELens@1e3e13f59bdc834c1ebfe46b1d5f674af675c04e; arXiv:2407.14435v3",
       "upstream_links": [],
       "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "SciPy orthogonal_procrustes（整数行列での回転反転・スケール崩壊）",
+      "title": "SciPy orthogonal_procrustes（整数行列での回転反転・スケール崩壊）",
+      "category": "numerics",
+      "status": "unreported",
+      "source_url": "https://github.com/scipy/scipy/blob/v1.18.1/scipy/linalg/_procrustes.py#L114",
+      "pinned_ref": "scipy==1.18.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "SciPy quadratic_assignment（整数行列での桁溢れによる誤割当）",
+      "title": "SciPy quadratic_assignment（整数行列での桁溢れによる誤割当）",
+      "category": "numerics",
+      "status": "unreported",
+      "source_url": "https://github.com/scipy/scipy/blob/v1.18.1/scipy/optimize/_qap.py#L195",
+      "pinned_ref": "scipy==1.18.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
     },
     {
       "folder": "SimpleQA（openai simple-evalsの判定反転）",
@@ -748,11 +798,71 @@
       "repro_kind": "external-data"
     },
     {
+      "folder": "Transformers DynamicSlidingWindowLayer（sliding_window=1での無制限膨張）",
+      "title": "Transformers DynamicSlidingWindowLayer（sliding_window=1での無制限膨張）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/cache_utils.py#L246",
+      "pinned_ref": "transformers==5.24.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Transformers RoPE（head_dim=Noneでのフォールバック欠落）",
+      "title": "Transformers RoPE（head_dim=Noneでのフォールバック欠落）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/modeling_rope_utils.py#L324",
+      "pinned_ref": "transformers==5.24.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
       "folder": "Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）",
       "title": "Transformers SDPA Backend（s_aux Attention Sinkの無警告破棄）",
       "category": "implementation",
       "status": "unreported",
       "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/integrations/sdpa_attention.py",
+      "pinned_ref": "transformers==5.24.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Transformers StopStringCriteria（トークン内部分一致による早期停止誤爆）",
+      "title": "Transformers StopStringCriteria（トークン内部分一致による早期停止誤爆）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/stopping_criteria.py#L413",
+      "pinned_ref": "transformers==5.24.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Transformers Whole Word Masking（バイトレベルBPEでの全文1語崩壊）",
+      "title": "Transformers Whole Word Masking（バイトレベルBPEでの全文1語崩壊）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/data/data_collator.py#L1001",
+      "pinned_ref": "transformers==5.24.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）",
+      "title": "Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/modeling_rope_utils.py#L475",
+      "pinned_ref": "transformers==5.24.1",
+      "upstream_links": [],
+      "repro_kind": "external-data"
+    },
+    {
+      "folder": "Transformers create_causal_mask（is_causal=Falseでのposition_ids破棄と文書間リーク）",
+      "title": "Transformers create_causal_mask（is_causal=Falseでのposition_ids破棄と文書間リーク）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/masking_utils.py#L944",
       "pinned_ref": "transformers==5.24.1",
       "upstream_links": [],
       "repro_kind": "external-data"

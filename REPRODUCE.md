@@ -62,7 +62,7 @@ Transformersを使う実行記録は5.24.1、Trainerの比較はAccelerate 1.16.
 
 ## 追加検証フォルダ（Transformers 5.24.1・PyTorch 2.15.0・論文フォレンジック）
 
-追加した48フォルダ（合計72件）にはそれぞれ `repro.py`（複数ある場合は `repro_*.py`）と、記録環境（CPU、`CUDA_VISIBLE_DEVICES=""`、PyTorch 2.15.0+cu132、Transformers 5.24.1、Python 3.14）で再実行した保存出力（`output.txt` または `*.txt`）を同梱している。
+追加した59フォルダ（合計83件）にはそれぞれ `repro.py`（複数ある場合は `repro_*.py`）と、記録環境（CPU、`CUDA_VISIBLE_DEVICES=""`、PyTorch 2.15.0+cu132、Transformers 5.24.1、Python 3.14）で再実行した保存出力（`output.txt` または `*.txt`）を同梱している。
 
 - 標準ライブラリのみで即再現できる例（14件、`repro.kind = "stdlib"`）: Top-H Decoding、Provably Robust DPO、bitsandbytes Triton 8-bit、EvalPlus、SimpleQA、BIG-Bench Hard、Llama 2、WizardLM、Gemma 2、Mistral 7B、Liger-Kernel FusedLinearCrossEntropy、verl（rollout_rs K1）、BitNet GPU（wqkv）、Diffusers FlowMatchEuler。
 - CPU 版 PyTorch のみで再現できる例（12件、`repro.kind = "torch-cpu"`、`--run-torch` で CI 実行対象）: PyTorch RMSNorm、PyTorch CPU Fused Adam・AdamW、PyTorch MultiheadAttention、Muon（2件）、BitNet（weight_scale 逆量子化）、PEFT DoRA、PEFT OFT・PSoft、Liger-Kernel LUSPO、Liger-Kernel VESPO、Min-SNR Diffusion、SAELens JumpReLU。

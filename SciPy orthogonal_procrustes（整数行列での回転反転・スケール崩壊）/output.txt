@@ -1,0 +1,2 @@
+int8_bug   : diag(R)=[-1.0, -1.0] scale=222.0
+float64_ctrl: diag(R)=[1.0, 1.0] scale=802.0

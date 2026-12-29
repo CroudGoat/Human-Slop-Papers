@@ -1,0 +1,4 @@
+has_rsample=True
+default_valid_samples=64/64 singular_warning=True
+default_backward=RuntimeError: one of the variables needed for gradient computation has been modified by an inplace operation: [CPUBoolType [64]] is at version 1; expected version 0 instead. Hint: enable anomaly detection to find the operation that failed to compute its gradient, with torch.autograd.set_detect_anomaly(True, check_nan=False).
+control_max_try_0_grad_df=1.0002 (analytic=1.0000)

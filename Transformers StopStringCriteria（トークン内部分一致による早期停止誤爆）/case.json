@@ -1,0 +1,30 @@
+{
+  "title": "Transformers StopStringCriteria（トークン内部分一致による早期停止誤爆）",
+  "category": "implementation",
+  "source_url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/stopping_criteria.py#L413",
+  "pinned_ref": "transformers==5.24.1",
+  "status": "unreported",
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Requires transformers==5.24.1 not installed in default stdlib CI."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "'HelloUnavailable' (endswith('b')=False) triggers StopStringCriteria(['b'])=True; 'Hellostop_now' (endswith('stop')=False) triggers StopStringCriteria(['stop'])=True.",
+    "control": "'Hellocab' (endswith('b')=True) returns True; 'Helloworld' (endswith('b')=False) returns False.",
+    "data_integrity": "output.txt records decoded text, exact str.endswith ground truth, and StopStringCriteria output across all 4 offline test cases."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "StopStringCriteria only stops generation when the decoded text ends with one of the configured stop_strings.",
+    "corrected_statement": "stopping_criteria.py:415 must require i + 1 == overlap (or suffix alignment at token end) before recording a match; clamping overlap = min(i + 1, len(stop_string)) treats any mid-token occurrence (e.g., 'b' inside 'Unavailable') as an immediate stop."
+  }
+}

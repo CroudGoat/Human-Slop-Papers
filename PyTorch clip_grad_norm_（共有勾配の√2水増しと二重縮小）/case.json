@@ -1,0 +1,29 @@
+{
+  "title": "PyTorch clip_grad_norm_（共有勾配の√2水増しと二重縮小）",
+  "category": "implementation",
+  "source_url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.utils.clip_grad_norm_.html",
+  "pinned_ref": "torch==2.15.0+cu132",
+  "status": "unreported",
+  "repro": {
+    "kind": "torch-cpu",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With [p, p] on CPU (foreach True/False): true norm 0.8 (< max_norm 1.0) reports 1.131371 and clips to 0.624999; true norm 18.0 clips to 0.027778 (36x below target 1.0).",
+    "control": "Deduplicated [p] leaves norm 0.8 unchanged at 0.800000 and clips norm 18.0 to exactly 1.000000.",
+    "data_integrity": "output.txt records exact FP64 norms for both below-threshold (0.8) and above-threshold (18.0) cases across foreach=True and foreach=False."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "clip_grad_norm_ computes the true global L2 norm and rescales gradients by at most max_norm / total_norm once, even when tied parameters share gradient storage.",
+    "corrected_statement": "Shared parameter/gradient references must be deduplicated before norm aggregation and scaling; passing [p, p] (or two parameters sharing one .grad) inflates total_norm by sqrt(2) and applies clip_coef twice in-place on CPU."
+  }
+}
