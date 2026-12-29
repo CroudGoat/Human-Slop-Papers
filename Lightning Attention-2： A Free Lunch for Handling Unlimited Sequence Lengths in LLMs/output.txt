@@ -1,0 +1,16 @@
+Settings: lambda=1/2, block size B=2, d=1, n=4, q=k=v=1 (exact Fractions)
+Eq.(3) ground truth:        o = ['1', '3/2', '7/4', '15/8']
+Eq.(7) scalar tiling:       o = ['1', '3/2', '7/4', '15/8']   == Eq.(3): True
+Eq.(8) with printed Lambda: o = ['1', '3/2', '5/2', '9/4']   == Eq.(3): False
+   position 3: Eq.(8) gives 5/2, Eq.(7)/(3) require 7/4
+   position 4: Eq.(8) gives 9/4, Eq.(7)/(3) require 15/8
+Eq.(8) with Alg.1 Lambda={lambda..lambda^2}: o = ['1', '3/2', '7/4', '15/8']   == Eq.(3): True
+-> the paper prints TWO contradictory Lambda definitions: Eq.(9) says
+   diag{1,...,lambda^{B-1}}; Algorithm 1 says diag{lambda,...,lambda^B}.
+   Only Algorithm 1's is consistent with the paper's own Eq.(7).
+
+Backward pass, dk at position 1 (t=1, r=1, block 1):
+   Eq.(16) line 1 (correct gradient):      dk_1 = 15/8
+   Eq.(16) line 2 (printed split):         intra 3/4 + inter 3/8 = 9/8
+   -> line 2 does not follow from line 1 (exponent lambda^{tB+r-s} should be
+      lambda^{s-(t-1)B-r}); the same defect is in Eq.(18) for dV.

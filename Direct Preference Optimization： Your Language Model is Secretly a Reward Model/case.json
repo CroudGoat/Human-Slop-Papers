@@ -1,0 +1,30 @@
+{
+  "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2305.18290",
+  "pinned_ref": "arXiv:2305.18290v3; Appendix A.4 vs Eq.(7)-(8)",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Central finite differences of the Eq.(7) loss -log sigmoid(r_w - r_l) match Eq.(8) to <1e-8 at every z in {-6,-3,0,3,6}, while the Appendix A.4 formula disagrees at every z; at z=6 the true gradient is -0.036367 vs the appendix's -0.063633.",
+    "control": "The complement identity sigma(x) + sigma(-x) = 1 holds to 2.2e-16, so the Appendix A.4 weight sigma(r_w - r_l) is exactly 1 minus the Eq.(8) weight sigma(r_l - r_w): the appendix attaches the complement weight to the gradient.",
+    "data_integrity": "As the preference margin a-b grows 0 -> 32, the Eq.(8) weight strictly decreases (asserted monotonically) toward 0 while the appendix weight tends to 1, i.e. the two formulas prescribe opposite learning dynamics."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Appendix A.4 derives the DPO gradient by differentiating the loss with the preference direction inverted (-log sigma(r_l - r_w), i.e. y_l - y_w) and concludes with the weight sigma(r_w - r_l), which is presented as the gradient of the same Eq.(7) loss as the main text.",
+    "corrected_statement": "The gradient of the Eq.(7) loss -log sigma(r_w - r_l) is Eq.(8) with weight sigma(r_l - r_w), exactly the complement of the appendix weight. The appendix formula is the gradient of the anti-preference loss -log sigma(r_l - r_w): it pushes the policy away from the winner with weight growing to 1 as the policy becomes correct.",
+    "formal_lean": "formal/lean/DPOAppendixGrad.lean"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Attention Is All You Need",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1706.03762",
+  "pinned_ref": "arXiv:1706.03762v7",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "For PE_(pos,2i)=sin(pos/10000^(2i/d_model)) with i in 0..d_model/2-1, the maximum wavelength is 2*pi*10000^((d_model-2)/d_model) < 10000*2*pi for every finite d_model. At the paper's base d_model=512 (i=255), lam_max = 60611.477166 = 9646.6162*2*pi vs claimed 62831.853072 (3.534% shortfall); at d_model=4 (i=1), lam_max = 100*2*pi (99.000% shortfall).",
+    "control": "The companion claim in the same paragraph—that PE_{pos+k} is a linear function M_k PE_{pos} for any fixed offset k—holds to machine precision (max error 1.110e-16 at d_model=8, pos=37, k=5).",
+    "data_integrity": "Adjacent wavelength ratio across all 256 pairs at d_model=512 matches 10000^(2/512) to max relative residual 2.14e-16, and d_model=4 gives exact rational ratio 100.0."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "For sinusoidal positional encoding PE_(pos,2i)=sin(pos/10000^(2i/d_model)), the wavelengths form a geometric progression from 2*pi to 10000 * 2*pi.",
+    "corrected_statement": "Because i is restricted to {0, ..., d_model/2 - 1} for finite even d_model >= 2, the geometric progression runs from 2*pi to 2*pi * 10000^((d_model-2)/d_model), which is strictly below 10000 * 2*pi for every finite d_model (reaching 9646.62*2*pi at d_model=512).",
+    "formal_lean": "formal/lean/AttentionPEWavelength.lean"
+  }
+}

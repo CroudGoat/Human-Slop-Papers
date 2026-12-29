@@ -1,0 +1,31 @@
+[1a] Eq.(7), t=16, l=8, d=2: windows (v1, i=1..4) = [(3, 10), (5, 12), (7, 14), (9, 16)]
+     tokens never covered by ANY compression window: [1, 2]
+     paper claim: 'Usually, we adopt d < l to mitigate information fragmentation.'
+     -> under the printed '1 <= i' bound the first d tokens are excluded from the
+        compressed representation regardless of d<l; the claim is false as stated.
+     NOTE: v2 (27 Feb 2025) silently changed the bound to '0 <= i'.
+
+[1b] Eq.(8) says p^cmp has length floor((t-l)/d) = 4.
+     Eq.(9) for the first selection block (j=0) needs indices [0, 1, 2, 3, 4, 5, 6]
+     (with (m,n) multiplicities). Valid indices are 0..3 (0-based)
+     or 1..4 (1-based): under the 0-based reading [4, 5, 6]
+     do not exist; under the 1-based reading [0, 5, 6] do not exist.
+
+[1c] t=32 (p^cmp length 12); selection block j=0 covers positions [1,8].
+     windows overlapping block 0 (each once): [0, 1, 2, 3]
+     Eq.(9) index multiset: [(0, 1), (1, 2), (2, 3), (3, 4), (4, 3), (5, 2), (6, 1)]
+     uniform p^cmp: TRUE importance = 4/12 = 1/3
+                    Eq.(9) importance = 16/12 = 4/3  (> total mass 1!)
+     p^cmp = e_4 (window 4 = positions [9,16], disjoint from block 0):
+     TRUE = 0;  Eq.(9) = 3  (disjoint window counted with multiplicity 3)
+
+[1d] v2 Eq.(9) uses p^cmp[(l'/d)j - m - n]; for block j=1 (positions [9,16]):
+     windows overlapping block 1 (each once): [1, 2, 3, 4, 5, 6, 7]
+     v2 Eq.(9) index multiset: [(-2, 1), (-1, 2), (0, 3), (1, 4), (2, 3), (3, 2), (4, 1)]
+     -> window 0 (positions [1,8], disjoint from [9,16]) counted 3x; windows 1-4 counted
+        4,3,2,1x; overlapping windows 5,6,7 never counted; indices -2,-1 invalid.
+     for j=0 the index range is [-6, -5, -4, -3, -2, -1, 0]: 6 of 7 referenced entries do not exist.
+
+=> Eq.(9) (both versions) is not the spatial-overlap aggregation and is not
+   even computable as printed; the correct rule sums p^cmp_c once per
+   overlapping window c (importance 1/3 <= 1 for uniform p^cmp, 0 for e_4).

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356">
+<rect width="720" height="356" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="354" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">Sinusoidal PE Maximum Wavelength Ratio vs Claimed 10000 * 2*pi</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">Actual lam_max / (2*pi) = 10000^(1 - 2/d_model) stays strictly below 10000 for all finite d_model</text>
+<line x1="24" y1="62" x2="696" y2="62" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="78" y="86" width="610" height="190" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="78" y1="276.0" x2="688" y2="276.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70" y="280.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0</text>
+<line x1="78" y1="234.7" x2="688" y2="234.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70" y="238.7" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">2500</text>
+<line x1="78" y1="193.4" x2="688" y2="193.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70" y="197.4" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">5000</text>
+<line x1="78" y1="152.1" x2="688" y2="152.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70" y="156.1" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">7500</text>
+<line x1="78" y1="110.8" x2="688" y2="110.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70" y="114.8" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">10000</text>
+<line x1="78" y1="110.8" x2="688" y2="110.8" stroke="#2563eb" stroke-width="1.3" stroke-dasharray="5 3"/>
+<text x="684" y="104.8" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="#2563eb">paper claimed upper end = 10000 (never reached)</text>
+<text x="20" y="181.0" transform="rotate(-90 20 181.0)" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">lam_max / (2*pi)</text>
+<rect x="116" y="274.3" width="48" height="1.7" fill="#dc2626" rx="2"/>
+<text x="140" y="269.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">100</text>
+<text x="140" y="292" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">d=4</text>
+<rect x="238" y="183.1" width="48" height="92.9" fill="#dc2626" rx="2"/>
+<text x="262" y="178.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">5623.4</text>
+<text x="262" y="292" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">d=32</text>
+<rect x="360" y="132.9" width="48" height="143.1" fill="#dc2626" rx="2"/>
+<text x="384" y="127.9" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">8659.6</text>
+<text x="384" y="292" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">d=128</text>
+<rect x="482" y="116.6" width="48" height="159.4" fill="#dc2626" rx="2"/>
+<text x="506" y="111.6" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">9646.6</text>
+<text x="506" y="292" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">d=512 (base)</text>
+<rect x="604" y="111.5" width="48" height="164.5" fill="#dc2626" rx="2"/>
+<text x="628" y="106.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#0f172a">9955.1</text>
+<text x="628" y="292" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">d=4096</text>
+<rect x="78" y="303" width="10" height="10" fill="#dc2626" rx="2"/>
+<text x="93" y="312" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">Actual max wavelength ratio 10000^((d-2)/d) &lt; 10000</text>
+<rect x="435" y="303" width="10" height="10" fill="#0d9488" rx="2"/>
+<text x="450" y="312" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">Control: linear shift M_k err = 1.11e-16</text>
+<text x="24" y="342" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">Base d_model=512 (i_max=255): 60611.48 vs claimed 62831.85 (-3.534%, 13.2358 vs 13.2877 octaves)</text>
+<text x="696" y="342" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">source: arXiv:1706.03762v7</text>
+</svg>

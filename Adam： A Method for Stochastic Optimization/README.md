@@ -1,0 +1,28 @@
+# Adam: A Method for Stochastic Optimization
+
+**Theorem 4.1／系（有界勾配下での平均リグレット消失）と Lemma 10.4（Kingma-Ba 上界）はともに反例により偽である。**
+
+[原論文](https://arxiv.org/abs/1412.6980) · [Reddi et al. (ICLR 2018)](https://arxiv.org/abs/1904.09237) · [Akrout & Tweed (2021)](https://arxiv.org/abs/2111.08162) · [一覧](../README.md)
+
+Kingma & Ba (`arXiv:1412.6980v9`) の Theorem 4.1 および系は、有界勾配・有界反復点と減衰ステップ幅 `α_t = α/√t`（v1 では `γ_t = 1/t`）の下で `lim_{T→∞} R(T)/T = 0` を主張する。しかし証明中では `Γ_t = t v_t - (t-1) v_{t-1} ≥ 0` が暗黙に仮定されており、EMA 係数 `β_2 < 1` の下では一般には成り立たない。
+
+1. **Theorem 4.1／系の反例（Reddi et al. 構成, `C=3, β_1=0, β_2=0.1`）:**
+   領域 `F = [-1, 1]` で `f_t(x) = 3x`（`t ≡ 1 mod 3`）、`-x`（それ以外）を与えると、Theorem 4.1 の仮定（`|g_t| ≤ 3, D = 2, β_1 = 0 < 1`）をすべて満たす。ところが `t=3` で既に `Γ_3 = 3 v_3 - 2 v_2 = -0.207 < 0` となり、`t ≡ 1 mod 3` で過大な `v̂_t` が正勾配を縮小し続けるため、Adam は最悪点 `x = +1` へ収束し、平均リグレットが `2(C-2)/3 = 2/3` に留まる（`T=100000` で `R(T)/T = 0.6607`, `x_T = +0.9967`）。
+2. **Lemma 10.4 の反例（`g_t = 1/√t`）:**
+   `β_1, β_2 → 0` の極限で Lemma 10.4 の上界は `H_T ≤ 2√H_T`（すなわち `H_T ≤ 4`）に帰着するが、`T=31` で `H_31 = 4.027245 > 4.013599` となり破綻する。有限係数 `β_1 = β_2 = 0.1, λ = 1 - 10^{-8}` でも `t=59` で上界を超過する（`t=200` で `s_200 = 5.918134 > 5.278130`）。
+3. **対照条件（AMSGrad）:**
+   同じ系列上で単調非減少な `v̂_max`（AMSGrad）を用いると `x_T = -1.0000`（最適点）へ収束し、`T=100000` で `R(T)/T = -0.0021` となる。
+
+![verification](verification.svg)
+
+## 判定（Verdict）
+
+- **判定:** `counterexample-proven`（`formal_status: lean4-verified`）
+- **誤りの命題:** 有界勾配・有界パラメータ空間の下で Adam（Theorem 4.1／系）は常に `lim_{T→∞} R(T)/T = 0` を満たし、Lemma 10.4 および `Γ_t ≥ 0` が成立する。
+- **修正版の正の命題:** 有効二次モーメント分母を単調非減少に保つ（`v_t ≤ v_{t+1}`、AMSGrad 条件）ことで `Γ_t ≥ 0` が保証され Reddi 反例でも最適点へ収束する。また `g_t = 1/√t` における Lemma 10.4 の極限上界は `H_T ≤ 4`（`T ≤ 30`）の範囲でのみ成立する。
+
+## 再現と検証資料
+
+- 再現スクリプト: [repro.py](repro.py)（Python 3 標準ライブラリのみ、決定的）
+- 実行出力: [output.txt](output.txt)（`Adam alpha_t=1/sqrt(t)` で `R(100000)/100000 = 0.6607`、`AMSGrad` で `-0.0021`、`Lemma 10.4` が `T=31` / `t=59` で破綻）
+- **形式検証（Lean 4）:** [AdamConvergence.lean](../formal/lean/AdamConvergence.lean)

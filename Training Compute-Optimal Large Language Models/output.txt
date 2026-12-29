@@ -1,0 +1,64 @@
+Table 3 (Approach 1, tab:compute) - 6ND check
+parameters           FLOPs         tokens            6ND    ratio  deviation
+400 Million       1.92e+19       0.008 T       1.92e+19   1.0000     +0.00%
+1 Billion         1.21e+20      0.0202 T       1.21e+20   0.9983     -0.17%
+10 Billion        1.23e+22      0.2051 T       1.23e+22   0.9995     -0.05%
+67 Billion        5.76e+23         1.5 T       6.03e+23   0.9552     -4.48%
+175 Billion       3.85e+24         3.7 T       3.89e+24   0.9910     -0.90%
+280 Billion       9.90e+24         5.9 T       9.91e+24   0.9988     -0.12%
+520 Billion       3.43e+25        11.0 T       3.43e+25   0.9994     -0.06%
+1 Trillion        1.27e+26        21.2 T       1.27e+26   0.9984     -0.16%
+10 Trillion       1.30e+28       216.2 T       1.30e+28   1.0022     +0.22%
+
+Table A3, Approach 2 block (tab:compute23) - 6ND check
+parameters           FLOPs         tokens            6ND    ratio  deviation
+400 Million       1.84e+19      0.0077 T       1.85e+19   0.9957     -0.43%
+1 Billion         1.20e+20        0.02 T       1.20e+20   1.0000     +0.00%
+10 Billion        1.32e+22      0.2195 T       1.32e+22   1.0023     +0.23%
+67 Billion        6.88e+23         1.7 T       6.83e+23   1.0067     +0.67%
+175 Billion       4.54e+24         4.3 T       4.52e+24   1.0055     +0.55%
+280 Billion       1.18e+25         7.1 T       1.19e+25   0.9893     -1.07%
+520 Billion       4.19e+25        13.4 T       4.18e+25   1.0022     +0.22%
+1 Trillion        1.59e+26        26.5 T       1.59e+26   1.0000     +0.00%
+10 Trillion       1.75e+28       292.0 T       1.75e+28   0.9989     -0.11%
+
+Table A3, Approach 3 block (tab:compute23) - 6ND check
+parameters           FLOPs         tokens            6ND    ratio  deviation
+400 Million       2.21e+19      0.0092 T       2.21e+19   1.0009     +0.09%
+1 Billion         1.62e+20      0.0271 T       1.63e+20   0.9963     -0.37%
+10 Billion        2.46e+22      0.4101 T       2.46e+22   0.9998     -0.02%
+67 Billion        1.71e+24         4.1 T       1.65e+24   1.0375     +3.75%
+175 Billion       1.26e+24        12.0 T       1.26e+25   0.1000    -90.00%  <-- 10x low
+280 Billion       3.52e+25        20.1 T       3.38e+25   1.0424     +4.24%
+520 Billion       1.36e+26        43.5 T       1.36e+26   1.0021     +0.21%
+1 Trillion        5.65e+26        94.1 T       5.65e+26   1.0007     +0.07%
+10 Trillion       8.55e+28      1425.5 T       8.55e+28   0.9996     -0.04%
+
+Largest deviation in the other eight Approach-3 rows: 280 Billion at +4.24%
+Largest deviation in the nine Approach-2 rows:        280 Billion at -1.07%
+
+Monotonicity of the Approach-3 FLOPs column (parameters are increasing):
+    400 Million -> 1 Billion         2.21e+19 -> 1.62e+20     increases
+      1 Billion -> 10 Billion        1.62e+20 -> 2.46e+22     increases
+     10 Billion -> 67 Billion        2.46e+22 -> 1.71e+24     increases
+     67 Billion -> 175 Billion       1.71e+24 -> 1.26e+24     DECREASE (monotonicity violated)
+    175 Billion -> 280 Billion       1.26e+24 -> 3.52e+25     increases
+    280 Billion -> 520 Billion       3.52e+25 -> 1.36e+26     increases
+    520 Billion -> 1 Trillion        1.36e+26 -> 5.65e+26     increases
+     1 Trillion -> 10 Trillion       5.65e+26 -> 8.55e+28     increases
+
+Requirement implied by the printed 175B Approach-3 token count:
+  12.0 Trillion tokens at 175B need 6ND = 1.26e+25 FLOPs; the cell prints 1.26e+24.
+  printed / 6ND = 1/10, i.e. the cell understates the requirement 10-fold.
+
+Page 8 prose versus Table 3 for the same model sizes:
+  175 Billion: prose 4.41e+24 FLOPs / 4.2 T tokens; Table 3 3.85e+24 FLOPs / 3.7 T tokens
+    token count +13.51%, FLOPs +14.55%; prose 6ND ratio 1.0000, Table 3 6ND ratio 0.9910
+  280 Billion: prose ~1.00e+25 FLOPs / 6.8 T tokens; Table 3 9.90e+24 FLOPs / 5.9 T tokens
+    token count +15.25%, FLOPs +1.01%; prose 6ND ratio 0.8754, Table 3 6ND ratio 0.9988
+  (the 280B prose FLOP budget is given only as ``approximately 10^25``;
+   the token counts are the sharp comparison at both sizes)
+
+Verdict: one printed cell (175B, Approach 3) is 10x below its own 6ND estimate
+and breaks the monotone FLOPs column; the other 17 rows printed next to it stay
+within 4.6% of 6ND, and the page-8 prose pairs sit 13.5-15.3% above Table 3.

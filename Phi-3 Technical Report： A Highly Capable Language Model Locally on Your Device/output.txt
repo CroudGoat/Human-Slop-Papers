@@ -1,0 +1,28 @@
+Phi-3 (arXiv:2404.14219v4) p.6 benchmark table: Average row rebuilt from 20 rows
+==========================================================================================
+column             printed    row sum   exact mean  deviation  verdict
+Phi-3-mini 3.8b       69.7    1394.30      69.7150    +0.0150  MATCH
+Phi-3-small 7b        73.6    1473.70      73.6850    +0.0850  MATCH
+Phi-3-medium 14b      76.7    1543.80      77.1900    +0.4900  VIOLATION (printed value unattainable)
+Mistral 7b            58.9    1178.40      58.9200    +0.0200  MATCH
+Gemma 7b              59.3    1186.50      59.3250    +0.0250  MATCH
+Llama-3-In 8b         67.3    1346.80      67.3400    +0.0400  MATCH
+Mixtral 8x7b          66.8    1337.60      66.8800    +0.0800  MATCH
+GPT-3.5 v1106         72.8    1475.52      73.7760    +0.9760  VIOLATION (printed value unattainable)
+
+Phi-3-medium 14b: sum 7719/5 over 20 = 7719/100 = 77.1900
+  input rounding keeps the true mean in [77.1400, 77.2400]; printing 76.7 needs
+  a mean in [76.650, 76.750), which is disjoint.
+GPT-3.5 v1106: sum 36888/25 over 20 = 9222/125 = 73.7760
+  input rounding keeps the true mean in [73.7260, 73.8260]; printing 72.8 needs
+  a mean in [72.750, 72.850), which is disjoint.
+
+Dropping one row cannot rescue either column:
+  Phi-3-medium 14b  19-row means that would print 76.7: ['PIQA', 'OpenBookQA', 'BoolQ']
+  GPT-3.5 v1106     19-row means that would print 72.8: none
+
+Cell-precision anomalies in the same row:
+  GPT-3.5 v1106     cells with more than one decimal: BigBench-Hard=68.32
+
+Control: the other six columns are reachable from their own 20 printed scores,
+so the row is internally consistent apart from the two cells above.

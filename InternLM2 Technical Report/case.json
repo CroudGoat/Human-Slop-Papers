@@ -1,0 +1,30 @@
+{
+  "title": "InternLM2 Technical Report",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2403.17297",
+  "pinned_ref": "arXiv:2403.17297v1",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 4 prints Ratio(%) cells 65 + 8 + 26 = 99 against a printed Total of 100, and the 2.17B row prints 8 where 2.17/24.40 = 8.893443% rounds to 9.",
+    "control": "The Tokens(B) column is exactly consistent with its printed Total (15.97 + 2.17 + 6.26 = 24.40) and the other two ratios do round correctly (65.4508% to 65, 25.6557% to 26), so one cell carries the defect.",
+    "data_integrity": "Exact fractions.Fraction shares; replacing the single cell with 9 restores 65 + 9 + 26 = 100, and an interval check over 2.17 in [2.165, 2.175] and the total in [24.395, 24.405] keeps the share in [8.8711%, 8.9158%], which still rounds to 9."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "In arXiv:2403.17297v1 the Ratio(%) column of Table 4 is consistent with its printed Total of 100, and the 2.17B row's 8% is the correctly rounded share of the printed 24.40B total.",
+    "corrected_statement": "The printed ratios add up to 99 against a printed Total of 100, and the exact share of the 2.17B row is 1085/122 = 8.893443%, which rounds to 9 rather than 8; replacing that single cell with 9 makes the column sum to 100 while the Tokens(B) column already sums exactly to its printed total.",
+    "formal_lean": "formal/lean/InternLM2Table4.lean"
+  }
+}

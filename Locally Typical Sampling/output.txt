@@ -1,0 +1,33 @@
+=== i.i.d. biased coin p(H)=3/5 p(T)=2/5; entropy = 0.673012 nats ===
+
+Paper (Sec. 3) states: P(y NOT in T_eps) -> 1 - eps.
+Typicality actually gives: P(y NOT in T_eps) <= eps, and it -> 0.
+
+--- eps = 0.01 : the paper's (mis)statement is 1 - eps = 0.99 ---
+       T        P(in T_eps)      P(NOT in T_eps)
+      10       0.2508226560         0.7491773440
+      50       0.3345250521         0.6654749479
+     100       0.3899301079         0.6100698921
+     200       0.4838933485         0.5161066515
+     500       0.7462003991         0.2537996009
+    1000       0.8862810856         0.1137189144
+    2000       0.9761638356         0.0238361644
+  => P(NOT in T_eps) decreases toward 0, not toward 1 - eps = 0.99.
+
+--- eps = 0.10 : the paper's (mis)statement is 1 - eps = 0.90 ---
+       T        P(in T_eps)      P(NOT in T_eps)
+      10       0.8988807168         0.1011192832
+      50       0.9997577200         0.0002422800
+     100       0.9999995576         0.0000004424
+     200       1.0000000000         0.0000000000
+     500       1.0000000000         0.0000000000
+    1000       1.0000000000         0.0000000000
+    2000       1.0000000000         0.0000000000
+  => P(NOT in T_eps) decreases toward 0, not toward 1 - eps = 0.90.
+
+eps = 0.01: P(NOT in T_eps) strictly decreases: 0.749177 -> 0.023836
+eps = 0.10: P(NOT in T_eps) strictly decreases: 0.101119 -> 0.000000
+
+P(NOT in T) is a probability of an event, so it lies in [0,1] and equals
+1 - P(in T) exactly; it cannot converge to 1 - eps while P(in T) -> 1.
+At eps=0.1, T=50: paper's claim would give 0.9; the true value is 0.0002422800.

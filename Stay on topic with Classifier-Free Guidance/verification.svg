@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+<rect width="720" height="340" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="338" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">CFG Eq.(6) tilt vs actual autoregressive CFG sampling (gamma=2)</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#475569">Rank reversal: Eq.(6) ranks bb above ab, per-step sampling ranks ab above bb</text>
+<rect x="84" y="66" width="12" height="12" fill="#94a3b8"/>
+<text x="101" y="76" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">Eq.(6) tilt (normalized)</text>
+<rect x="300" y="66" width="12" height="12" fill="#2563eb"/>
+<text x="317" y="76" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">actual CFG sampling (normalized)</text>
+<line x1="24" y1="84" x2="696" y2="84" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="84" y="84" width="604" height="184" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="84" y1="268.0" x2="688" y2="268.0" stroke="#e2e8f0"/>
+<text x="76" y="272.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0</text>
+<line x1="84" y1="222.0" x2="688" y2="222.0" stroke="#e2e8f0"/>
+<text x="76" y="226.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.25</text>
+<line x1="84" y1="176.0" x2="688" y2="176.0" stroke="#e2e8f0"/>
+<text x="76" y="180.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.5</text>
+<line x1="84" y1="130.0" x2="688" y2="130.0" stroke="#e2e8f0"/>
+<text x="76" y="134.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.75</text>
+<line x1="84" y1="84.0" x2="688" y2="84.0" stroke="#e2e8f0"/>
+<text x="76" y="88.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">1</text>
+<text x="20" y="176.0" transform="rotate(-90 20 176.0)" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">sequence probability</text>
+<rect x="160" y="239.2" width="84.6" height="28.8" fill="#94a3b8" rx="2"/>
+<text x="202.3" y="233.2" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.156</text>
+<rect x="256.6" y="178.1" width="84.6" height="89.9" fill="#2563eb" rx="2"/>
+<text x="298.9" y="172.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.488</text>
+<text x="250.6" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">ab</text>
+<rect x="420" y="125.3" width="84.6" height="142.7" fill="#94a3b8" rx="2"/>
+<text x="462.3" y="119.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.776</text>
+<rect x="516.6" y="213.1" width="84.6" height="54.9" fill="#2563eb" rx="2"/>
+<text x="558.9" y="207.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">0.299</text>
+<text x="505.9" y="286" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">bb</text>
+<text x="420" y="100" font-family="ui-sans-serif, sans-serif" font-size="10" font-weight="700" fill="#b45309">Eq.(6) winner = bb</text>
+<text x="160" y="163" font-family="ui-sans-serif, sans-serif" font-size="10" font-weight="700" fill="#1d4ed8">sampling winner = ab</text>
+<line x1="462.3" y1="121" x2="462.3" y2="125" stroke="#b45309" stroke-width="1"/>
+<text x="24" y="308" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#dc2626">Counterexample A: the proportionality constant P^(w|c)/tilt(w) is prefix-dependent (spread 8.11x).</text>
+<text x="24" y="324" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">Control: identity is exact at gamma = 0 and gamma = 1, where every per-step renormaliser Z_i equals 1.</text>
+</svg>

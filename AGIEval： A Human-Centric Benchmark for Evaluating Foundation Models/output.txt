@@ -1,0 +1,23 @@
+AGIEval (arXiv:2304.06364v2) Table 2: Average row rebuilt from the printed task rows
+============================================================================================
+caption: 'Performance of LLMs on 20 tasks ...'; task rows actually printed: 21
+
+column              printed    row sum   exact mean  deviation  verdict
+Zero-shot TD-003       38.1     791.00      37.6667    -0.4333  VIOLATION (printed value unattainable)
+Zero-shot ChatGPT      42.9     899.90      42.8524    -0.0476  MATCH
+Zero-shot GPT-4        56.4    1184.00      56.3810    -0.0190  MATCH
+CoT TD-003             37.4     786.10      37.4333    +0.0333  MATCH
+CoT ChatGPT            43.2     907.00      43.1905    -0.0095  MATCH
+CoT GPT-4              58.4    1225.80      58.3714    -0.0286  MATCH
+
+Zero-shot TD-003: 791.00 / 21 = 37.666667, and the rounding interval of 38.1 is
+  [38.05, 38.15); every mean consistent with the printed cells is at most
+  37.7167, so no assignment of the unrounded scores can print 38.1.
+
+Twenty-row means (one task dropped) that would print 38.1:
+  drop AQuA-RAT     (29.9) -> mean 38.0550
+  drop GK-Math-QA   (28.2) -> mean 38.1400
+  a twenty-task divisor is exactly what the caption claims; the table prints 21 rows
+
+Control: the five other columns are the 21-row means, so the row is internally
+consistent apart from the single zero-shot TD-003 cell.

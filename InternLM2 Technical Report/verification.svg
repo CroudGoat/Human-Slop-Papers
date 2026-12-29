@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356">
+<rect width="720" height="356" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="354" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0f172a">InternLM2 Table 4: printed Ratio(%) minus the exact token share</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" fill="#475569">2.17/24.40 = 8.893% is printed 8 instead of 9, so the column sums to 99 against a printed Total of 100</text>
+<line x1="24" y1="62" x2="696" y2="62" stroke="#e2e8f0" stroke-width="1"/>
+<text x="696" y="342" text-anchor="end" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" fill="#475569">source: arXiv:2403.17297v1</text>
+<rect x="78" y="86" width="610" height="190" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="78" y1="276.0" x2="688" y2="276.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70" y="280.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">-1.250</text>
+<line x1="78" y1="228.5" x2="688" y2="228.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70" y="232.5" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">-0.787</text>
+<line x1="78" y1="181.0" x2="688" y2="181.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70" y="185.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">-0.325</text>
+<line x1="78" y1="133.5" x2="688" y2="133.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70" y="137.5" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">+0.138</text>
+<line x1="78" y1="86.0" x2="688" y2="86.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70" y="90.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">+0.600</text>
+<line x1="78" y1="147.6" x2="688" y2="147.6" stroke="#0f172a" stroke-width="1.2"/>
+<text x="20" y="181.0" transform="rotate(-90 20 181.0)" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">percentage points</text>
+<rect x="111.0" y="147.6" width="56.0" height="46.3" fill="#2563eb" rx="2"/>
+<text x="139.0" y="205.9" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">-0.451</text>
+<text x="139.0" y="292" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">stem 15.97B</text>
+<rect x="233.0" y="147.6" width="56.0" height="91.8" fill="#dc2626" rx="2"/>
+<text x="261.0" y="251.4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">-0.893</text>
+<text x="261.0" y="292" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">special 2.17B</text>
+<rect x="355.0" y="112.3" width="56.0" height="35.4" fill="#2563eb" rx="2"/>
+<text x="383.0" y="107.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">+0.344</text>
+<text x="383.0" y="292" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">quality 6.26B</text>
+<rect x="477.0" y="147.6" width="56.0" height="102.7" fill="#dc2626" rx="2"/>
+<text x="505.0" y="262.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">-1.000</text>
+<text x="505.0" y="292" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">column sum</text>
+<rect x="599.0" y="147.6" width="56.0" height="51.4" fill="#d97706" rx="2"/>
+<text x="627.0" y="211.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#0f172a">-0.500</text>
+<text x="627.0" y="292" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">limit</text>
+<rect x="78" y="303" width="10" height="10" fill="#2563eb" rx="2"/>
+<text x="93" y="312" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">printed % - exact share %</text>
+<rect x="238" y="303" width="10" height="10" fill="#dc2626" rx="2"/>
+<text x="253" y="312" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">printed % - exact share %</text>
+<rect x="398" y="303" width="10" height="10" fill="#d97706" rx="2"/>
+<text x="413" y="312" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">-0.5 rounding limit</text>
+<text x="24" y="328" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#475569">verify: repro.py (exact Fraction shares)</text>
+</svg>

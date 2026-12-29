@@ -1,0 +1,20 @@
+=== PART 1: Eq. (2) omits beta^i frequency factor vs PI / Eq. (3) ===
+  LLaMA2-7B (d=128, theta_base=10000, beta=1.154782, n=4096, s=8)
+  dim i= 0: theta_i=1.000000  PI (Eq.3)=512.000000 rad  Eq.(2) literal n/(s*beta)^i=4.096000e+03 rad  n/s^i=4.096000e+03 rad
+  dim i= 2: theta_i=0.749894  PI (Eq.3)=383.945835 rad  Eq.(2) literal n/(s*beta)^i=4.799323e+01 rad  n/s^i=6.400000e+01 rad
+  dim i=32: theta_i=0.010000  PI (Eq.3)=5.120000 rad  Eq.(2) literal n/(s*beta)^i=5.169879e-28 rad  n/s^i=5.169879e-26 rad
+  dim i=63: theta_i=0.000115  PI (Eq.3)=0.059125 rad  Eq.(2) literal n/(s*beta)^i=6.028243e-58 rad  n/s^i=5.220244e-54 rad
+  at i=0: Eq.(2) gives n/(lambda*beta)^0 = 4096 rad (no interpolation), contradicting PI n/s = 512 rad (factor 8x)
+
+=== PART 2: Claimed NTK 'lambda = s^i' vs true NTK-aware s^(2i/(d-2)) ===
+  dim i= 0: LongRoPE lambda=s^i=1.0000e+00  true NTK-aware s^(2i/(d-2))=1.0000  ratio=1.000e+00
+  dim i= 1: LongRoPE lambda=s^i=8.0000e+00  true NTK-aware s^(2i/(d-2))=1.0336  ratio=7.740e+00
+  dim i=32: LongRoPE lambda=s^i=7.9228e+28  true NTK-aware s^(2i/(d-2))=2.8755  ratio=2.755e+28
+  dim i=63: LongRoPE lambda=s^i=7.8464e+56  true NTK-aware s^(2i/(d-2))=8.0000  ratio=9.808e+55
+  worst case (i=63): LongRoPE s^63 = 7.8464e+56 vs true NTK = 8.0 and search cap 1.25*s = 10.0
+
+=== Matched Control: Paper's own Eq. (3) formulation n/(lambda_i * beta^i) ===
+  dim i=63 at n=4096: true NTK-aware angle = 0.059125 rad vs LongRoPE s^i angle = 6.028e-58 rad
+
+=== Data Integrity Check ===
+  across i=1..63, max relative error from (PI / Eq.2) == s^(i-1) is 0.00e+00

@@ -1,0 +1,32 @@
+=== Eq.(7) loss gradient vs the two formulas, beta=0.1, pi_ref=0.6/0.4 ===
+
+     z  fd d/dz Eq.(7)  Eq.(8) main text   Appendix A.4
+  -6.0    -0.065487699      -0.065487699   -0.034512301
+  -3.0    -0.058432327      -0.058432327   -0.041567673
+   0.0    -0.051013524      -0.051013524   -0.048986476
+   3.0    -0.043549806      -0.043549806   -0.056450194
+   6.0    -0.036367391      -0.036367392   -0.063632608
+
+  finite differences match Eq.(8) to <1e-8 at every z;
+  the Appendix A.4 formula disagrees at every z (except the sign flip z where a=b).
+
+=== The two weights are exact complements: sigma(x) + sigma(-x) = 1 ===
+
+  max |sigma(x) + sigma(-x) - 1| over x in [-10, 10] step 0.25: 2.22e-16
+  so Appendix A.4's weight sigma(r_w - r_l) = 1 - Eq.(8)'s sigma(r_l - r_w).
+
+=== Limiting behaviour as the model learns the preference (a - b grows) ===
+
+     a-b  Eq.(8) sigma(b-a)  App. sigma(a-b)
+     0.0        0.500000000      0.500000000
+     0.5        0.377540669      0.622459331
+     1.0        0.268941421      0.731058579
+     2.0        0.119202922      0.880797078
+     4.0        0.017986210      0.982013790
+     8.0        0.000335350      0.999664650
+    16.0        0.000000113      0.999999887
+    32.0        0.000000000      1.000000000
+
+  Eq.(8): gradient weight -> 0 as the policy matches the preference (correct).
+  Appendix A.4: weight -> 1, i.e. the gradient keeps pushing at maximal
+  strength no matter how correct the policy already is (behavioural contradiction).

@@ -1,0 +1,30 @@
+{
+  "title": "Stay on topic with Classifier-Free Guidance",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2306.17806",
+  "pinned_ref": "arXiv:2306.17806v1; Sec.2.2 Eq.(6)",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "At gamma=2 the sampled-to-tilt ratio takes two distinct exact values 225/2482 and 25/34 (spread 73/9 = 8.11x), so no single proportionality constant exists; Eq.(6) understates P^(ba)/P^(aa) by 8.11x.",
+    "control": "At gamma=0 and gamma=1 every per-step renormaliser Z_i equals 1 and the identity is exact (max |cfg - tilt| = 0 in exact rational arithmetic) for both counterexample models.",
+    "data_integrity": "All probabilities are exact rationals; asserted identities include ratio(aa)=225/2482, ratio(ba)=25/34, tilt(bb)=81/28 > tilt(ab)=7/12 while cfg(ab)=49/100 > cfg(bb)=2187/7300."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "For token sequences, autoregressive CFG sampling satisfies P^(w|c) proportional to p(w|c)^gamma / p(w)^(gamma-1) (Eq. 6), because the per-step normalisation can be absorbed into one sequence-level constant.",
+    "corrected_statement": "The per-step renormaliser Z_i depends on the prefix w_{<i}, so the constant of proportionality is sequence-dependent: at gamma=2 it spans 8.11x across sequences and even reverses the ranking of ab vs bb. The identity is exact only at the endpoints gamma=0 and gamma=1.",
+    "formal_lean": "formal/lean/LLMCFG.lean"
+  }
+}

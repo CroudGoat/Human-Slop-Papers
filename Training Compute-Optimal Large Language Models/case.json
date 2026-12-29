@@ -1,0 +1,30 @@
+{
+  "title": "Training Compute-Optimal Large Language Models",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2203.15556",
+  "pinned_ref": "arXiv:2203.15556v1",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Approach 3 block of Table A3: the 175B row pairs 1.26e+24 FLOPs with 12.0 Trillion tokens, while 6*175e9*12.0e12 = 1.26e+25 (ratio 0.1000, ten times low); the page-8 prose pair at the same size, 4.41e+24 FLOPs and 4.2 Trillion tokens, is exactly 6ND and sits 14.55% (FLOPs) and 13.51% (tokens) above Table 3's 3.85e+24 and 3.7 Trillion.",
+    "control": "All nine Approach-2 rows keep printed/6ND in [0.9893, 1.0067] and the other eight Approach-3 rows in [0.9963, 1.0424], while Table 3's nine rows stay in [0.9552, 1.0022]; only the 175B Approach-3 cell drops to 0.1, and only that step of the printed column decreases (1.71e+24 at 67B, 1.26e+24 at 175B).",
+    "data_integrity": "Exact fractions.Fraction 6ND recomputation from the printed parameters and token counts of all 27 printed rows (Table 3 plus both blocks of Table A3) and from the two page-8 prose pairs."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "In arXiv:2203.15556v1 the 175B row of the Approach 3 block in Table A3 reports a training-FLOPs value consistent with its own printed 12.0 Trillion token count, and the printed Approach-3 FLOPs column increases with model size.",
+    "corrected_statement": "6ND at 175e9 parameters and 12.0e12 tokens is 1.26e+25, so the printed 1.26e+24 cell is ten times too small and the column falls from 1.71e+24 at 67B to 1.26e+24 at 175B; the page-8 prose for the same model sizes (4.41e+24 FLOPs with 4.2 Trillion tokens, and about 1e25 with 6.8 Trillion tokens) differs from Table 3 (3.85e+24 with 3.7 Trillion, 9.90e+24 with 5.9 Trillion) by 13.51% and 15.25% in the token counts.",
+    "formal_lean": "formal/lean/ChinchillaTableA3.lean"
+  }
+}

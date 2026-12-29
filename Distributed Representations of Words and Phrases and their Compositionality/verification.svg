@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360">
+<rect width="720" height="360" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="358" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">word2vec Eq.(5) discard probability P(w_i) = 1 - sqrt(t/f(w_i)), t = 1e-5</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#475569">Negative (red) for every f &lt; t: not a probability; retained share 1-P exceeds 1</text>
+<rect x="84" y="66" width="12" height="12" fill="#dc2626"/>
+<text x="101" y="76" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">f &lt; t (invalid range)</text>
+<rect x="230" y="66" width="12" height="12" fill="#2563eb"/>
+<text x="247" y="76" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">f >= t (valid control range)</text>
+<line x1="24" y1="84" x2="696" y2="84" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="84" y="84" width="604" height="184" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="84" y1="84.0" x2="688" y2="84.0" stroke="#e2e8f0"/>
+<text x="76" y="88.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">1</text>
+<line x1="84" y1="130.0" x2="688" y2="130.0" stroke="#e2e8f0"/>
+<text x="76" y="134.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.5</text>
+<line x1="84" y1="176.0" x2="688" y2="176.0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="76" y="180.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0</text>
+<line x1="84" y1="222.0" x2="688" y2="222.0" stroke="#e2e8f0"/>
+<text x="76" y="226.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">-0.5</text>
+<line x1="84" y1="268.0" x2="688" y2="268.0" stroke="#e2e8f0"/>
+<text x="76" y="272.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">-1</text>
+<text x="20" y="176.0" transform="rotate(-90 20 176.0)" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">discard probability</text>
+<rect x="95" y="176" width="44" height="92" fill="#dc2626" rx="2"/>
+<text x="117" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0f172a">-9</text>
+<text x="117" y="298" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">0.01</text>
+<rect x="162" y="176" width="44" height="92" fill="#dc2626" rx="2"/>
+<text x="184" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0f172a">-2.16</text>
+<text x="184" y="298" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">0.1</text>
+<rect x="229" y="176" width="44" height="92" fill="#dc2626" rx="2"/>
+<text x="251" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0f172a">-1</text>
+<text x="251" y="298" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">0.25</text>
+<rect x="296" y="176" width="44" height="38.1" fill="#dc2626" rx="2"/>
+<text x="318" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0f172a">-0.414</text>
+<text x="318" y="298" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">0.5</text>
+<circle cx="385" cy="176" r="3.5" fill="#475569"/>
+<text x="385" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0f172a">0</text>
+<text x="385" y="298" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">1</text>
+<rect x="452" y="149" width="44" height="27" fill="#2563eb" rx="2"/>
+<text x="474" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0f172a">0.293</text>
+<text x="474" y="298" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">2</text>
+<rect x="519" y="113.1" width="44" height="62.9" fill="#2563eb" rx="2"/>
+<text x="541" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0f172a">0.684</text>
+<text x="541" y="298" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">10</text>
+<rect x="586" y="93.2" width="44" height="82.8" fill="#2563eb" rx="2"/>
+<text x="608" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0f172a">0.900</text>
+<text x="608" y="298" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">100</text>
+<rect x="653" y="86.9" width="44" height="89.1" fill="#2563eb" rx="2"/>
+<text x="675" y="286" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="#0f172a">0.968</text>
+<text x="675" y="298" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="9.5" fill="#0f172a">1000</text>
+<text x="380" y="314" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#0f172a">frequency ratio f(w_i)/t (labels above bars give P)</text>
+<text x="24" y="332" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#dc2626">P(w_i) &lt; 0 exactly when f(w_i) &lt; t: on a Zipf vocabulary 82-92% of types fall there; bisection confirms the zero at f* = t.</text>
+<text x="24" y="346" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">Data integrity: exact values asserted at f/t = 1/4 (-1), 1/100 (-9), 4 (0.5); for f &lt; t the retained share 1-P &gt; 1 and effective frequency sqrt(t*f) &gt; f.</text>
+</svg>

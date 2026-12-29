@@ -1,0 +1,30 @@
+{
+  "title": "Phi-3 Technical Report： A Highly Capable Language Model Locally on Your Device",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2404.14219",
+  "pinned_ref": "arXiv:2404.14219v4",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "The p.6 benchmark table's GPT-3.5 version 1106 column sums to 1475.52 over its 20 rows (exact mean 73.776) but prints Average 72.8, off by 0.976; Phi-3-medium 14b sums to 1543.80 (exact mean 77.19) and prints 76.7, off by 0.490.",
+    "control": "The other six columns are reachable from their own 20 printed scores: mini 69.715 vs 69.7, small 73.685 vs 73.6, Mistral 7b 58.920 vs 58.9, Gemma 7b 59.325 vs 59.3, Llama-3-In 8b 67.340 vs 67.3, Mixtral 8x7b 66.880 vs 66.8, all inside the 0.1 window left by input rounding plus one-decimal printing.",
+    "data_integrity": "Exact fractions.Fraction 20-row means for all eight columns, plus a single-row-drop scan (no 19-row mean of the GPT-3.5 column reproduces 72.8) and a precision scan showing BigBench-Hard 68.32 as the only two-decimal cell in the table."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "In arXiv:2404.14219v4 the Average row of the p.6 benchmark table is the mean of the twenty benchmark scores printed in the same column, for every column.",
+    "corrected_statement": "The printed 72.8 for GPT-3.5 version 1106 and 76.7 for Phi-3-medium 14b cannot be the means of their printed 20-row columns: the exact means are 73.776 and 77.19, and input rounding plus one-decimal printing confines any reachable value to [73.726, 73.826] and [77.14, 77.24], which exclude both cells, while the other six columns lie within 0.085 of their means.",
+    "formal_lean": "formal/lean/Phi3TableAverage.lean"
+  }
+}

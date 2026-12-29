@@ -1,0 +1,22 @@
+=== PART 1: Sec. 3.5 claimed wavelength range [2*pi, 10000*2*pi] ===
+  2*pi = 6.283185, claimed 10000*2*pi = 62831.853072
+   d_model  lam_min/2pi   lam_max/2pi   claimed  shortfall   octaves  claim_oct
+         2       1.0000        1.0000   10000.0    99.990%    0.0000    13.2877
+         4       1.0000      100.0000   10000.0    99.000%    6.6439    13.2877
+         8       1.0000     1000.0000   10000.0    90.000%    9.9658    13.2877
+        32       1.0000     5623.4133   10000.0    43.766%   12.4572    13.2877
+        64       1.0000     7498.9421   10000.0    25.011%   12.8725    13.2877
+       128       1.0000     8659.6432   10000.0    13.404%   13.0801    13.2877
+       512       1.0000     9646.6162   10000.0     3.534%   13.2358    13.2877
+      1024       1.0000     9821.7189   10000.0     1.783%   13.2618    13.2877
+      4096       1.0000     9955.1286   10000.0     0.449%   13.2812    13.2877
+
+  base model d_model=512 (max index i=255):
+    actual  lam_max = 2*pi * 10000^(510/512) = 60611.477166 (9646.6162 * 2*pi)
+    claimed lam_max = 2*pi * 10000           = 62831.853072 (shortfall 2220.375906, 3.534%)
+
+=== Matched Control: Relative-position linear transformation M_k PE_pos == PE_(pos+k) ===
+  d_model=8, pos=37.0, k=5.0: max |M_k PE_pos - PE_(pos+k)| = 1.110e-16 (exact)
+
+=== Data Integrity Check ===
+  d_model=512: max adjacent geometric step residual = 2.14e-16, d=4 exact r_max = 100.0

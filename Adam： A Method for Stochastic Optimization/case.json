@@ -1,0 +1,34 @@
+{
+  "title": "Adam: A Method for Stochastic Optimization",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1412.6980",
+  "pinned_ref": "arXiv:1412.6980v9",
+  "status": "mathematical-property",
+  "upstream_links": [
+    "https://arxiv.org/abs/1904.09237",
+    "https://arxiv.org/abs/2111.08162"
+  ],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "On Reddi et al. (C=3, beta1=0, beta2=0.1), Adam with alpha_t=1/sqrt(t) converges to x_T=+0.9967 with R(T)/T=0.6607 at T=100000 (limit 2/3=0.666667); Lemma 10.4 fails at T=31 (H_31=4.027245 > 2*sqrt(H_31)=4.013599) and at t=59 for beta1=beta2=0.1 (s_200=5.918134 > bound=5.278130).",
+    "control": "AMSGrad (monotone vhat_max) on the exact same C=3, beta1=0, beta2=0.1 sequence converges to the optimal x_T=-1.0000 with vanishing regret R(T)/T=-0.0021 at T=100000; Lemma 10.4 harmonic bound holds for T<=30 (H_30=3.994987 <= 3.997493).",
+    "data_integrity": "Exact Gamma_3 = 3*v_3 - 2*v_2 = -0.207000 < 0 verified at t=3 (v_2=1.710, v_3=1.071) with |g_t|<=3 and x in [-1,1]."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Under bounded gradients and bounded iterates, Adam (Theorem 4.1 / Corollary) achieves vanishing average regret lim_{T->inf} R(T)/T = 0, supported by Lemma 10.4 and implicit Gamma_t = t*v_t - (t-1)*v_{t-1} >= 0.",
+    "corrected_statement": "Enforcing non-decreasing effective second-moment denominators (v_t <= v_{t+1}, as in AMSGrad) guarantees Gamma_t >= 0 and restores convergence on the Reddi et al. counterexample; Lemma 10.4's beta->0 harmonic reduction holds only while H_T <= 4 (T <= 30).",
+    "formal_lean": "formal/lean/AdamConvergence.lean"
+  }
+}

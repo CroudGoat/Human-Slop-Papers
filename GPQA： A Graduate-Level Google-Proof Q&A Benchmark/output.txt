@@ -1,0 +1,35 @@
+GPQA (arXiv:2311.12022v1): Table 2 vs Table 5 validator accuracies
+====================================================================================
+subset     validator   Table 2   Table 5     delta  verdict
+Extended   expert         64.8      65.4     +0.60  DISAGREE
+Extended   non-expert      34.1      33.9     -0.20  DISAGREE
+Main       expert         71.9      72.5     +0.60  DISAGREE
+Main       non-expert      30.4      30.5     +0.10  DISAGREE
+Diamond    expert         81.3      81.2     -0.10  DISAGREE
+Diamond    non-expert      22.1      21.9     -0.20  DISAGREE
+
+cells that disagree: 6 of 6
+
+Table 3 arbitration of the extended-set value
+------------------------------------------------------------------------------------
+domain counts: 105 + 227 + 214 sum = 546 (printed extended-set size 546)
+
+expert: 105*66.7 + 227*57.3 + 214*72.0 over 546 = 64.869231
+  one-decimal rounding of the domain cells keeps the extended-set value in [64.8192, 64.9192]
+  Table 2 prints 64.8  -> reachable
+  Table 5 prints 65.4  -> EXCLUDED by the domain breakdown
+
+non-expert: 105*43.2 + 227*32.5 + 214*31.4 over 546 = 34.126557
+  one-decimal rounding of the domain cells keeps the extended-set value in [34.0766, 34.1766]
+  Table 2 prints 34.1  -> reachable
+  Table 5 prints 33.9  -> EXCLUDED by the domain breakdown
+
+Table 3 delta column (expert minus non-expert) is self-consistent:
+  Biology     66.7 -  43.2 =  23.5  printed  23.5  ok
+  Physics     57.3 -  32.5 =  24.8  printed  24.8  ok
+  Chemistry   72.0 -  31.4 =  40.6  printed  40.6  ok
+
+Conclusion: the two tables disagree on all six validator cells; Table 3's domain
+breakdown, whose counts add up to the printed 546, admits Table 2's extended-set
+numbers and excludes Table 5's. The main and diamond cells have no third table,
+so there the observation is the pairwise disagreement only.

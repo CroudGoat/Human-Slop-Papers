@@ -1,0 +1,30 @@
+{
+  "title": "Understanding R1-Zero-Like Training： A Critical Perspective",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2503.20783",
+  "pinned_ref": "arXiv:2503.20783v2, Appendix A Eq.(6) (eq:grpo_pg_without_kl)",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Exact Fraction enumeration over all 2^G outcomes (p=1/3): E[Eq.(6) estimator] = 1/2 (G=2), 2/3 (G=3), 3/4 (G=4), 7/8 (G=8), while the true gradient grad J = dE[R]/dp = 1 at every G; the bias factor is exactly (G-1)/G.",
+    "control": "RLOO (baseline = mean of the other G-1 rewards, independent of R_i) is exactly unbiased in the same model: E[estimator] = 1 = grad J for every G.",
+    "data_integrity": "Exact rational arithmetic (no rounding); asserts E[Eq.(6) estimator] == (G-1)/G * grad J and E[RLOO] == grad J hold exactly for G in {2,3,4,8}; at G=2, p=2/5 the expectation is again exactly 1/2, confirming the bias factor is independent of p."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Appendix A Eq.(6) (eq:grpo_pg_without_kl) sets the baseline B = mean({R(q,o_1),...,R(q,o_G)}) and displays grad J = E[(1/G) sum_i grad log pi(o_i) Atilde_i] with Atilde_i = R_i - mean({R_1..R_G}) as an equality: an unbiased policy-gradient estimator once the std factor is removed.",
+    "corrected_statement": "The group mean contains R_i itself, so the score grad log pi(o_i) is correlated with its own baseline: E[(1/G) sum_i grad log pi(o_i)(R_i - mean(R))] = (1 - 1/G) grad J, e.g. 1/2 at G=2 instead of 1. The estimator equals ((G-1)/G) times the RLOO estimator, so the displayed Eq.(6) identity is false by exactly that factor; exact unbiasedness requires the leave-one-out baseline (mean of the other G-1 rewards), which gives E[estimator] = grad J.",
+    "formal_lean": "formal/lean/DrGRPOBias.lean"
+  }
+}

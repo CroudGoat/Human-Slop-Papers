@@ -1,0 +1,30 @@
+{
+  "title": "Locally Typical Sampling",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2202.00666",
+  "pinned_ref": "arXiv:2202.00666v6; Sec.3",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Exact rational binomial sums on the paper's own i.i.d. coin example (p=3/5): P(NOT in T_eps) strictly decreases, 0.749 -> 0.024 for eps=0.01 and 0.101 -> 0.00024 -> below 1e-9 for eps=0.1, instead of converging to 1-eps (0.99 / 0.90).",
+    "control": "The complement law P(in T) + P(NOT in T) = 1 is asserted identically for every computed (eps, T) pair, so a limit of 1-eps for the complement would force P(in T) -> eps, contradicting typicality P(in T) >= 1-eps.",
+    "data_integrity": "All binomial sums use fractions.Fraction; membership |surprisal - H| < eps is evaluated in floats but the summed probabilities are exact rationals, and P(out) < eps assertions are exact rational comparisons."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "The probability that a sequence is NOT in the typical set T_eps tends to 1 - eps (Sec. 3, inverting the complement of the typicality statement).",
+    "corrected_statement": "Typicality gives P(y in T_eps) >= 1 - eps, so the complement probability is at most eps and tends to 0: P(y NOT in T_eps) <= eps -> 0, never 1 - eps. At eps=0.1 the true complement probability at T=50 is 0.00024, not 0.9.",
+    "formal_lean": "formal/lean/TypicalSampling.lean"
+  }
+}

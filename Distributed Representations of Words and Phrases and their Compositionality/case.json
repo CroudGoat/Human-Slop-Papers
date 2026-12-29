@@ -1,0 +1,30 @@
+{
+  "title": "Distributed Representations of Words and Phrases and their Compositionality",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1310.4546",
+  "pinned_ref": "arXiv:1310.4546v1; Sec.2.3 Eq.(5)",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With t=1e-5, Eq.(5) gives P = -9 at f=t/100, -2.162 at f=t/10, -1 at f=t/4 and -0.414 at f=t/2: negative for every f < t, so not a probability.",
+    "control": "For f >= t, Eq.(5) stays in [0,1): P=0 at f=t, 0.5 at f=4t, 0.9 at f=100t, 0.968 at f=1000t; the bisection root of P is exactly f* = t.",
+    "data_integrity": "Exact assertions check the perfect-square cases (-1 at f=t/4, -9 at f=t/100, 0.5 at f=4t) and, per AM-GM, sqrt(t*f) >= f for every f <= t, so on f < t the retained share 1-P > 1 and the effective frequency f*(1-P)=sqrt(t*f) exceeds f."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "The subsampling scheme discards word w_i with probability P(w_i) = 1 - sqrt(t/f(w_i)) (Sec. 2.3, Eq. 5), presented as a probability that aggressively subsamples frequent words while preserving frequency ranking.",
+    "corrected_statement": "Eq.(5) is negative for every word with f(w_i) < t (sqrt(t/f) > 1), which on a Zipf vocabulary is 82-92% of all types; its complement exceeds 1 and the effective frequency sqrt(t*f) is larger than f, i.e. the formula boosts rare words instead of subsampling them. A valid discard probability needs clamping, e.g. P = max(0, 1 - sqrt(t/f)), or the discard rule p = (sqrt(t/f) via random draw) used by implementations.",
+    "formal_lean": "formal/lean/Word2VecSubsample.lean"
+  }
+}

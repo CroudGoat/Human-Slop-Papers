@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+<rect width="720" height="340" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="338" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">P(sequence NOT in typical set T_eps): actual vs paper's claim</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#475569">i.i.d. biased coin p(H)=3/5 (paper's example); exact rational binomial sums</text>
+<rect x="84" y="66" width="12" height="12" fill="#2563eb"/>
+<text x="101" y="76" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">eps = 0.01 (actual)</text>
+<rect x="230" y="66" width="12" height="12" fill="#0d9488"/>
+<text x="247" y="76" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">eps = 0.1 (actual)</text>
+<line x1="390" y1="72" x2="418" y2="72" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="424" y="76" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">paper claims limit 1-eps</text>
+<line x1="24" y1="84" x2="696" y2="84" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="84" y="84" width="604" height="184" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="84" y1="268.0" x2="688" y2="268.0" stroke="#e2e8f0"/>
+<text x="76" y="272.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0</text>
+<line x1="84" y1="222.0" x2="688" y2="222.0" stroke="#e2e8f0"/>
+<text x="76" y="226.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.25</text>
+<line x1="84" y1="176.0" x2="688" y2="176.0" stroke="#e2e8f0"/>
+<text x="76" y="180.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.5</text>
+<line x1="84" y1="130.0" x2="688" y2="130.0" stroke="#e2e8f0"/>
+<text x="76" y="134.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.75</text>
+<line x1="84" y1="84.0" x2="688" y2="84.0" stroke="#e2e8f0"/>
+<text x="76" y="88.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">1</text>
+<text x="20" y="176.0" transform="rotate(-90 20 176.0)" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">P(NOT in T_eps)</text>
+<line x1="84" y1="86.8" x2="688" y2="86.8" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="94" y="82" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#dc2626">claimed limit 1-0.01 = 0.99</text>
+<line x1="84" y1="102.4" x2="688" y2="102.4" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="94" y="98" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#dc2626">claimed limit 1-0.1 = 0.90</text>
+<polyline points="84,130.2 184.7,145.6 285.3,155.7 386.0,173.0 486.7,221.3 587.3,247.1 688,263.6" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="84" cy="130.2" r="3" fill="#2563eb"/><circle cx="184.7" cy="145.6" r="3" fill="#2563eb"/><circle cx="285.3" cy="155.7" r="3" fill="#2563eb"/><circle cx="386.0" cy="173.0" r="3" fill="#2563eb"/><circle cx="486.7" cy="221.3" r="3" fill="#2563eb"/><circle cx="587.3" cy="247.1" r="3" fill="#2563eb"/><circle cx="688" cy="263.6" r="3" fill="#2563eb"/>
+<text x="470" y="214" font-family="ui-monospace, monospace" font-size="10" fill="#1d4ed8">eps=0.01: 0.749 -> 0.024</text>
+<polyline points="84,249.4 184.7,268.0 285.3,268.0 386.0,268.0 486.7,268.0 587.3,268.0 688,268.0" fill="none" stroke="#0d9488" stroke-width="2.5"/>
+<circle cx="84" cy="249.4" r="3" fill="#0d9488"/><circle cx="184.7" cy="268.0" r="3" fill="#0d9488"/><circle cx="285.3" cy="268.0" r="3" fill="#0d9488"/><circle cx="386.0" cy="268.0" r="3" fill="#0d9488"/><circle cx="486.7" cy="268.0" r="3" fill="#0d9488"/><circle cx="587.3" cy="268.0" r="3" fill="#0d9488"/><circle cx="688" cy="268.0" r="3" fill="#0d9488"/>
+<text x="150" y="242" font-family="ui-monospace, monospace" font-size="10" fill="#0f766e">eps=0.1: 0.101 -> 0.00024 -> 0</text>
+<text x="84" y="286" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">T=10</text>
+<text x="164" y="286" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">50</text>
+<text x="265" y="286" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">100</text>
+<text x="366" y="286" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">200</text>
+<text x="466" y="286" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">500</text>
+<text x="570" y="286" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">1000</text>
+<text x="668" y="286" font-family="ui-sans-serif, sans-serif" font-size="10" fill="#0f172a">2000</text>
+<text x="380" y="302" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#0f172a">sequence length T</text>
+<text x="24" y="320" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#dc2626">Complement probability goes to 0 (bounded by eps), not to 1-eps; at eps=0.1, T=50 the paper's claim gives 0.9 vs the true 0.00024.</text>
+<text x="24" y="334" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">Data integrity: P(in T) + P(NOT in T) = 1 holds identically in exact rational arithmetic for every computed T.</text>
+</svg>

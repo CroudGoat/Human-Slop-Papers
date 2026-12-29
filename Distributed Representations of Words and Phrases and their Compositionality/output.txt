@@ -1,0 +1,39 @@
+=== word2vec Eq.(5): P(w_i) = 1 - sqrt(t/f(w_i)), t = 1e-5 ===
+f is a corpus frequency (count/total); a probability must lie in [0, 1].
+
+      f(w_i)        f/t    P(discard) Eq.5    1-P retained      f*(1-P)
+   1.000e-07       0.01       -9.000000000    10.000000000    1.000e-06
+   1.000e-06       0.10       -2.162277660     3.162277660    3.162e-06
+   2.500e-06       0.25       -1.000000000     2.000000000    5.000e-06
+   5.000e-06       0.50       -0.414213562     1.414213562    7.071e-06
+   1.000e-05       1.00        0.000000000     1.000000000    1.000e-05
+   2.000e-05       2.00        0.292893219     0.707106781    1.414e-05
+   1.000e-04      10.00        0.683772234     0.316227766    3.162e-05
+   1.000e-03     100.00        0.900000000     0.100000000    1.000e-04
+   1.000e-02    1000.00        0.968377223     0.031622777    3.162e-04
+
+--- Where Eq.(5) leaves [0, 1] ---
+P(w_i) < 0 exactly when f(w_i) < t (since sqrt(t/f) > 1),
+and 1 - P(w_i) > 1 exactly when f(w_i) < t.
+bisection on P(f) = 0 -> f* = 9.99999999999999743e-06  (t = 1e-05)
+
+--- How much of a Zipf vocabulary falls in f < t ? ---
+N=1e+09 V=50000 s=1.0: types with f<t =  41226/50000 (82.45% of types), 15.27% of tokens
+N=1e+09 V=100000 s=1.0: types with f<t =  91729/100000 (91.73% of types), 20.61% of tokens
+N=1e+09 V=50000 s=1.2: types with f<t =  46173/50000 (92.35% of types),  7.69% of tokens
+N=1e+08 V=30000 s=1.0: types with f<t =  20815/30000 (69.38% of types), 10.87% of tokens
+
+--- Eq.(5) contradicts its own stated purpose on f < t ---
+Paper: subsampling 'aggressively subsamples words whose frequency is
+greater than t while preserving the ranking of the frequencies.'
+
+f = 1e-6 < t: discard probability = -2.162278  <- not in [0, 1]
+               retained share 1-P   = 3.162278  <- > 1
+               effective frequency f*(1-P) = sqrt(t*f) = 3.162e-06
+               which is LARGER than f = 1.000e-06: the 'subsampling'
+               makes rare words MORE frequent, reversing the ranking.
+
+sqrt(t*f) >= f for every 0 < f <= t (since t*f >= f*f), equality iff f == t;
+so on f < t Eq.(5) is never a probability and always increases frequency.
+control: for f >= t Eq.(5) is a valid [0,1) discard probability,
+e.g. f = 4t -> P = 0.5, f = 100t -> P = 0.900.

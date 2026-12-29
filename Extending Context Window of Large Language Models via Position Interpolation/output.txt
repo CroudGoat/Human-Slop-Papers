@@ -1,0 +1,20 @@
+=== PART 1: Theorem 3.1 (Interpolation bound) counterexample (d=128, c=10000) ===
+  s1=0, s2=1, s=0.5, max_j |h_j| = 1.0
+  a(0) = 63.506124335, a(0.5) = 64.000000000, a(1) = 63.506124335, a_linear(0.5) = 63.506124335
+  LHS |a(s) - a_linear(s)|               = 0.493875665
+  RHS d * max|h| * (s-s1)*(s2-s)/(8lnc)  = 0.434294482
+  VIOLATION (LHS > RHS): True  (ratio = 1.1372)
+
+=== PART 2: Appendix A reversed inequality & matched corrected bound ===
+  Appendix A claims c^(-4/d) <= 1 - (4/d) ln c: 0.749894 <= 0.712177 -> False
+  Appendix A claims 1/(1-c^(-4/d)) <= d/(4 ln c): 3.9983 <= 3.4744 -> False
+  Matched Control (un-approximated geometric bound): (s-s1)(s2-s)/(2*(1-c^(-4/d))) = 0.499788508 >= LHS 0.493875665 (True)
+
+=== PART 3: Violation across head dimensions (c=10000, midpoint s=0.5) ===
+  d=  32: LHS=0.179938 > paper_RHS=0.108574 (x1.657); corrected_RHS=0.182809 (True)
+  d=  64: LHS=0.281828 > paper_RHS=0.217147 (x1.298); corrected_RHS=0.285611 (True)
+  d= 128: LHS=0.493876 > paper_RHS=0.434294 (x1.137); corrected_RHS=0.499789 (True)
+  d= 256: LHS=0.922237 > paper_RHS=0.868589 (x1.062); corrected_RHS=0.932588 (True)
+
+=== Data Integrity Check: Real q, k realizability ===
+  closed-form diff = 2.11e-15, real RoPE score diff = 7.11e-15

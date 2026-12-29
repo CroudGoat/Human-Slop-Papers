@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+<rect width="720" height="340" fill="#ffffff" rx="8"/>
+<rect x="1" y="1" width="718" height="338" fill="none" stroke="#cbd5e1" stroke-width="1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15.5" font-weight="700" fill="#0f172a">REINFORCE++ App. A Step 3: the asserted zero term is not zero (arXiv:2501.03262v9)</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#475569">E[(-1/N sum_{j!=i} eps_j)(1/D) | eps_i], sigma=1: claimed 0, actually &lt; 0 and diverging (N=2)</text>
+<line x1="24" y1="62" x2="696" y2="62" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="84" y="84" width="604" height="184" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="84" y1="268.0" x2="688" y2="268.0" stroke="#e2e8f0"/>
+<text x="76" y="271.5" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0</text>
+<line x1="84" y1="227.1" x2="688" y2="227.1" stroke="#e2e8f0"/>
+<text x="76" y="230.6" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">1</text>
+<line x1="84" y1="186.2" x2="688" y2="186.2" stroke="#e2e8f0"/>
+<text x="76" y="189.7" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">2</text>
+<line x1="84" y1="145.3" x2="688" y2="145.3" stroke="#e2e8f0"/>
+<text x="76" y="148.8" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">3</text>
+<line x1="84" y1="104.4" x2="688" y2="104.4" stroke="#e2e8f0"/>
+<text x="76" y="107.9" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">4</text>
+<rect x="116.4" y="237.3" width="56.0" height="30.7" fill="#dc2626" rx="2"/>
+<text x="144.4" y="232.3" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">-0.750</text>
+<text x="144.4" y="284.0" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#475569">N=2 delta=1e-1</text>
+<rect x="237.2" y="191.9" width="56.0" height="76.1" fill="#dc2626" rx="2"/>
+<text x="265.2" y="186.9" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">-1.862</text>
+<text x="265.2" y="284.0" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#475569">N=2 delta=1e-2</text>
+<rect x="358.0" y="146.5" width="56.0" height="121.5" fill="#dc2626" rx="2"/>
+<text x="386.0" y="141.5" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">-2.971</text>
+<text x="386.0" y="284.0" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#475569">N=2 delta=1e-3</text>
+<rect x="478.8" y="103.1" width="56.0" height="164.9" fill="#dc2626" rx="2"/>
+<text x="506.8" y="98.1" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">-4.033</text>
+<text x="506.8" y="284.0" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#475569">N=2 delta=1e-4</text>
+<rect x="599.6" y="251.4" width="56.0" height="16.6" fill="#dc2626" rx="2"/>
+<text x="627.6" y="246.4" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0f172a">-0.406</text>
+<text x="627.6" y="284.0" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#475569">N=3 (MC 1e6)</text>
+<rect x="84" y="298" width="10" height="10" fill="#dc2626" rx="2"/>
+<text x="99" y="307" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155">|Step-3 term| (claimed 0 by the proof)</text>
+<line x1="84" y1="268" x2="688" y2="268" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="5,4"/>
+<text x="692" y="272" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#0f172a">claimed 0</text>
+<line x1="84" y1="284" x2="688" y2="284" stroke="#e2e8f0" stroke-width="1"/>
+<text x="24" y="301" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#334155">Truncated at |u| &gt; delta (Gaussian, N=2): the term diverges to -inf; at N=3 it is finite but -0.4055, not 0.</text>
+<text x="24" y="316" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#334155">True E[A_i|eps_i=1] = 2*Phi(1)-1 = 0.6827 is bounded; the Step-4 identity needs E[1/D] = +inf. Both displayed equations are false.</text>
+</svg>

@@ -1,0 +1,30 @@
+=== Part 1: exhaustive simplex check (grid over 24ths) ===
+
+argmin L_SimPER = {'a': Fraction(0, 1), 'b': Fraction(1, 1), 'c': Fraction(0, 1)}   loss = -1/2   TV there = 1/2
+argmin TV       = {'a': Fraction(1, 2), 'b': Fraction(1, 2), 'c': Fraction(0, 1)}   TV    = 0   loss there = -1/3
+L at the TV-minimizer = -1/3
+
+Theorem 3.1 claims: minimizing L_SimPER minimizes TV(pi_chosen, pi_theta).
+Here argmin L attains TV = 1/2 while the minimum TV is 0 (at pi = pi_chosen).
+The gap TV(argmin L) - min TV = 1/2 -> THEOREM FALSE.
+
+=== Part 2: why - the loss is linear with a negative-exponent direction ===
+
+L(pi) = sum_y (pi_rj - pi_ch)(y) * pi(y) = {'a': '-1/6', 'b': '-1/2', 'c': '2/3'}
+The most negative coefficient is on 'b' (-1/2), a CHOSEN token, so the
+loss is minimized by the point mass on b - far from pi_chosen (TV = 1/2).
+
+=== Part 3: Eq.(43)  -pi_theta(y_w|x) >= TV(pi_chosen, pi_theta) is false ===
+
+-pi_theta(y_w) = -1/2   TV(delta_a, pi_theta) = 1/2   holds? False
+
+=== Part 4: App. A identity  E_y[TV(one_hot(y), pi_theta)] = -pi_theta(y_i) ===
+
+true E[TV(one-hot, pi_theta)] = 1/2   paper's claimed value = -1/2
+equal? False
+TV is always >= 0 while the claimed value is <= 0, so the identity is
+impossible for any pi_theta with pi_theta(y_i) > 0.
+
+=== Control: the paper's Eq.(28)-style nonneg margin TV bound holds ===
+
+all grid TV values lie in [0, 1]; TV(pi_ch, pi_ch) = 0 exactly.

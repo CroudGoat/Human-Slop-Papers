@@ -1,0 +1,20 @@
+=== PART 1: Sec. 3 defining equation vs printed Appendix E NF4 table ===
+  literal q_0 = 0.5*(Q(0) + Q(1/17)) = -inf (ill-defined as finite codeword)
+  finite q_1..q_15 symmetry: max |q_j + q_(16-j)| = 6.66e-16
+  printed Appendix NF4 asymmetry: NF4[1]=-0.696193 vs NF4[14]=0.722957 (sum=+0.026764)
+  bitsandbytes create_normal_map(offset=0.9677083) max abs err vs printed NF4 = 1.08e-07 (scale=1.848131)
+
+=== PART 2: Unequal nearest-value bin occupancy under N(0,1) ===
+  nearest-value bin mass: min=0.03199 (bin 8), max=0.19819 (bin 0), ratio=6.20x
+  paper claims equal occupancy 1/16 = 0.06250 -> FALSIFIED
+
+=== PART 3: Suboptimality vs 16-level Gaussian Lloyd-Max ===
+  printed NF4 ([-1, 1]):               D = 0.152426
+  equal-mass quantile ([-1, 1]):       D = 0.152434
+  printed NF4 * ppf(0.9677083):        D = 0.023829
+  equal-mass quantile (unnormalized):  D = 0.023171
+  Lloyd-Max (MSE-optimal, control):    D = 0.009501
+  Lloyd-Max reduces MSE by 60.1% vs scaled NF4 and 93.8% vs [-1, 1] NF4
+
+=== Data Integrity Check ===
+  sum(NF4 bin masses) = 1.000000000000, Lloyd-Max centroid residual = 2.31e-14

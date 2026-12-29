@@ -1,0 +1,30 @@
+{
+  "title": "SimPER: A Minimalist Approach to Preference Alignment without Hyperparameters",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2502.00883",
+  "pinned_ref": "arXiv:2502.00883v4; Theorem 3.1, Eq.(28), Eq.(43), Appendix A",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With pi_chosen = (1/2, 1/2, 0) and pi_rejected = (1/3, 0, 2/3) over three single-token responses, the exhaustive exact-rational simplex search finds argmin L_SimPER = delta_b with loss -1/2 and TV(pi_chosen, delta_b) = 1/2, while the minimum TV is 0 at pi_theta = pi_chosen (loss -1/3 there).",
+    "control": "TV(pi_chosen, pi_chosen) = 0 exactly and every grid TV value lies in [0, 1]; the loss coefficients (pi_rj - pi_ch) = (-1/6, -1/2, 2/3) explain the failure: the most negative coefficient sits on a chosen token.",
+    "data_integrity": "All values are exact fractions; asserted identities include argmin = (0,1,0), L(delta_b) = -1/2, TV(delta_b) = 1/2, min TV = 0 at pi_chosen with L = -1/3, and Eq.(43) failing as -1/2 >= 1/2 = false."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Theorem 3.1: minimizing the SimPER loss L_SimPER minimizes the total variation distance TV(pi_chosen, pi_theta); Eq.(28)/(43) support this via -pi_theta(y_w|x) >= TV(pi_chosen, pi_theta) and the Appendix A identity E_y[TV(one-hot(y), pi_theta)] = -pi_theta(y_i).",
+    "corrected_statement": "L_SimPER is linear in pi_theta with coefficients (pi_rejected - pi_chosen), so its minimizer is the point mass on the token where that coefficient is most negative - which can be a chosen token. In the verified counterexample that minimizer has TV = 1/2 while min TV = 0, so minimizing L_SimPER does not minimize TV. Eq.(43) fails (-1/2 >= 1/2 is false), and the Appendix A identity is impossible because TV >= 0 while -pi_theta(y_i) < 0 for any pi_theta(y_i) > 0.",
+    "formal_lean": "formal/lean/SimPER.lean"
+  }
+}

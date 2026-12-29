@@ -1,0 +1,42 @@
+=== Counterexample A: the proportionality constant is sequence-dependent ===
+
+  step 1 : P(a|c)=4/5 P(b|c)=1/5 | P(a)=P(b)=1/2
+  after a: P(a|a,c)=1/10 P(b|a,c)=9/10 | P(a|a)=9/10 P(b|a)=1/10
+  after b: P(a|b,c)=P(b|b,c)=1/2 | P(a|b)=P(b|b)=1/2
+
+     w   CFG-sampled P^(w|c)    tilt p_c^2/p_u         ratio
+    aa            0.00128928        0.01422222    0.09065270
+    ab            0.93988719       10.36800000    0.09065270
+    ba            0.02941176        0.04000000    0.73529412
+    bb            0.02941176        0.04000000    0.73529412
+
+  Eq.(6) requires ONE constant; observed 2 distinct values.
+  spread max/min = 8.111111 = 73/9 (prefix-'a' renormaliser Z_2).
+  Eq.(6) predicts P^(ba)/P^(aa) = 2.812500; actual CFG = 22.812500
+  Eq.(6) understates the ratio by 8.111111x
+
+=== Counterexample B: rank reversal between Eq.(6) tilt and actual CFG ===
+
+  step 1 : P(a|c)=P(b|c)=1/2 | P(a)=3/10 P(b)=7/10
+  after a: P(a|a,c)=3/10 | P(a|a)=3/10   (this step has Z_i = 1)
+  after b: P(a|b,c)=1/10 P(b|b,c)=9/10 | P(a|b)=9/10 P(b|b)=1/10
+
+     w   Eq.(6) tilt (norm.)    actual CFG P^(w|c)
+    aa            0.06702128            0.21000000
+    ab            0.15638298            0.49000000
+    ba            0.00106383            0.00041096
+    bb            0.77553191            0.29958904
+
+  Eq.(6) ordering : P(bb)=0.775532 > P(ab)=0.156383
+  actual CFG       : P(ab)=0.490000 > P(bb)=0.299589
+  -> ordering FLIPS: Eq.(6) ranks bb above ab, sampling ranks ab above bb.
+
+=== Control: at gamma=1 and gamma=0 the identity is exact (Z_i = 1) ===
+
+    gamma     max |cfg - tilt|  verdict
+        0         0.0000000000  EXACT
+        1         0.0000000000  EXACT
+
+  => the sequence-level identity holds only at the endpoints gamma in {0,1};
+     for the recommended guidance strengths (gamma=2) Eq.(6) fails because
+     the per-step renormaliser Z_i(w_{<i}) is prefix-dependent.

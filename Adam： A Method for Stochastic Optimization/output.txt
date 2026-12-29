@@ -1,0 +1,22 @@
+=== PART 1: Theorem 4.1 / Corollary falsified (Reddi et al. C=3, beta1=0, beta2=0.1) ===
+hypotheses: |g_t| <= 3, F = [-1, 1] (D = 2), beta1 = 0 < 1, beta2 = 0.1 < 1
+  Adam alpha_t = 1/sqrt(t)  (v9 Theorem 4.1 schedule): T= 10000  R(T)/T=0.6478  x_T=+0.9895
+  Adam alpha_t = 1/sqrt(t)  (v9 Theorem 4.1 schedule): T=100000  R(T)/T=0.6607  x_T=+0.9967
+  Adam alpha_t = 1/t        (v1 gamma_t = 1/t schedule): T= 10000  R(T)/T=0.6474  x_T=+0.9999
+  Adam alpha_t = 1/t        (v1 gamma_t = 1/t schedule): T=100000  R(T)/T=0.6647  x_T=+1.0000
+  predicted limit 2*(C-2)/3 = 0.666667 (paper claims lim R(T)/T = 0 -> FALSIFIED)
+
+=== Matched Control: AMSGrad (monotone vhat_max) on same C=3, beta2=0.1 sequence ===
+  AMSGrad (alpha_t = 1/sqrt(t)): T= 10000  R(T)/T=-0.0066  x_T=-1.0000
+  AMSGrad (alpha_t = 1/sqrt(t)): T=100000  R(T)/T=-0.0021  x_T=-1.0000
+
+=== PART 2: Lemma 10.4 ('Kingma-Ba bound') falsified with g_t = 1/sqrt(t) ===
+  (a) beta1, beta2 -> 0 limit: bound reduces to H_T <= 2*sqrt(H_T), i.e. H_T <= 4
+      T=  30  H_T=3.994987  2*sqrt(H_T)=3.997493  violated=False
+      T=  31  H_T=4.027245  2*sqrt(H_T)=4.013599  violated=True
+      T= 100  H_T=5.187378  2*sqrt(H_T)=4.555163  violated=True
+  (b) full recurrence (beta1=beta2=0.1, lambda=1-1e-8): gamma=0.031623 < 1
+      s_t first exceeds Kingma-Ba bound at t=59; at t=200: s_200=5.918134 > bound=5.278130
+
+=== Data Integrity Check ===
+  exact Gamma_3 = 3*v_3 - 2*v_2 = -0.207000 < 0 (v_2=1.710, v_3=1.071)

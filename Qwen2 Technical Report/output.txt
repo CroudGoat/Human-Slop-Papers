@@ -1,0 +1,20 @@
+Qwen2 (arXiv:2407.10671v4) Table 13: Average row rebuilt from the ten language rows
+========================================================================================
+column                  printed   row sum   exact mean  deviation  verdict
+GPT-3.5-Turbo-1106         3.16     32.63       3.2630    +0.1030  VIOLATION (printed value unattainable)
+GPT-4-Turbo-0409           3.98     39.80       3.9800    +0.0000  MATCH
+GPT-4o-0513                4.09     40.92       4.0920    +0.0020  MATCH
+Claude-3-Opus-0229         4.15     41.50       4.1500    +0.0000  MATCH
+Qwen2-72B-Instruct         3.93     39.35       3.9350    +0.0050  MATCH
+
+GPT-3.5-Turbo-1106: sum 3263/100 over 10 languages = 3263/1000 = 3.2630
+  input rounding keeps the true mean in [3.2580, 3.2680]; printing 3.16 needs
+  a mean in [3.155, 3.165), which is disjoint.
+
+No nine-language mean reproduces 3.16; some eight-language subsets do:
+  9 languages: no subset reaches [3.155, 3.165)
+  8 languages (drop French, Vietnamese) -> 3.1575
+  8 languages (drop Russian, Spanish) -> 3.1650
+
+Control: the other four columns are reachable from their own ten printed scores,
+so the row is internally consistent apart from the single GPT-3.5 cell.
