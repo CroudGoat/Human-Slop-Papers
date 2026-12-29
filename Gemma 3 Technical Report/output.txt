@@ -1,0 +1,31 @@
+Gemma 3 (arXiv:2503.19786v1): Table 6 (p.5) vs Table 18 (p.22),
+instruction-tuned Gemma 3, zero-shot, one protocol per benchmark (Table 21)
+
+LiveCodeBench:   Table 6 ['1.9', '12.6', '24.6', '29.7']   Table 18 ['5.0', '23.0', '32.0', '39.0']
+  Gemma 3 1B   T6=  1.9  T18=  5.0  delta= +3.10 CONTRADICTION
+  Gemma 3 4B   T6= 12.6  T18= 23.0  delta=+10.40 CONTRADICTION
+  Gemma 3 12B  T6= 24.6  T18= 32.0  delta= +7.40 CONTRADICTION
+  Gemma 3 27B  T6= 29.7  T18= 39.0  delta= +9.30 CONTRADICTION
+MATH:   Table 6 ['48.0', '75.6', '83.8', '89.0']   Table 18 ['48.0', '75.6', '83.8', '89.0']
+  Gemma 3 1B   T6= 48.0  T18= 48.0  delta= +0.00 same
+  Gemma 3 4B   T6= 75.6  T18= 75.6  delta= +0.00 same
+  Gemma 3 12B  T6= 83.8  T18= 83.8  delta= +0.00 same
+  Gemma 3 27B  T6= 89.0  T18= 89.0  delta= +0.00 same
+HiddenMath:   Table 6 ['15.8', '43.0', '54.5', '60.3']   Table 18 ['15.0', '42.0', '51.0', '56.0']
+  Gemma 3 1B   T6= 15.8  T18= 15.0  delta= -0.80 CONTRADICTION
+  Gemma 3 4B   T6= 43.0  T18= 42.0  delta= -1.00 CONTRADICTION
+  Gemma 3 12B  T6= 54.5  T18= 51.0  delta= -3.50 CONTRADICTION
+  Gemma 3 27B  T6= 60.3  T18= 56.0  delta= -4.30 CONTRADICTION
+GMMLU-Lite:   Table 6 ['34.2', '54.5', '69.5', '75.1']   Table 18 ['34.2', '54.5', '69.5', '75.1']
+  Gemma 3 1B   T6= 34.2  T18= 34.2  delta= +0.00 same
+  Gemma 3 4B   T6= 54.5  T18= 54.5  delta= +0.00 same
+  Gemma 3 12B  T6= 69.5  T18= 69.5  delta= +0.00 same
+  Gemma 3 27B  T6= 75.1  T18= 75.1  delta= +0.00 same
+
+shared Gemma 3 cells: 8 identical, 8 contradictory
+MATH and GMMLU-Lite agree digit-for-digit in both tables, so the two
+tables describe the same run; LiveCodeBench and HiddenMath disagree
+for every model.
+largest gap: LiveCodeBench 4B: 12.6 (T6) vs 23.0 (T18) = +10.4 points
+
+PASS (< 1e-12)  [all assertions exact rational arithmetic]

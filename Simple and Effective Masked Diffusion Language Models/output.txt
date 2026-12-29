@@ -1,0 +1,32 @@
+MDLM v1 rate-matrix counterexample (arXiv:2406.07524v1, alpha(t) = 1 - t)
+------------------------------------------------------------------------------
+Paper forward process Eq.(2), P(masked at t=0.5): ground truth = 0.500000
+  discrete Eq.(2) chain, M=  100 steps: 0.500000 (PASS (< 1e-12))
+  discrete Eq.(2) chain, M= 1000 steps: 0.500000 (PASS (< 1e-12))
+  discrete Eq.(2) chain, M=10000 steps: 0.500000 (PASS (< 1e-12))
+
+v1 claimed rate matrix R_t = alpha'(1 m^T - I) (alpha' = -1):
+  token->mask rate = alpha'(t) = -1.0 (NEGATIVE: invalid CTMC generator)
+  Euler chain under v1 R, M=  100 steps: -0.646668
+  Euler chain under v1 R, M= 1000 steps: -0.648515
+  Euler chain under v1 R, M=10000 steps: -0.648701
+  closed form under v1 hazard: 1 - exp(-0.5) = 0.393469 vs true 0.500000
+
+Matched control: v2 corrected rate matrix R_t = (alpha'/alpha)(I - 1 m^T):
+  Euler chain under true R, M=  100 steps: 0.501253
+  Euler chain under true R, M= 1000 steps: 0.500125
+  Euler chain under true R, M=10000 steps: 0.500013
+  closed form: 1 - alpha(t) = 0.500000
+
+==============================================================================
+Exact rational hazard & t=0.9 discrepancy:
+  true hazard r(t) = -alpha'/alpha = 1/(1-t); at t=1/2, r(1/2) = 2
+  v1 claimed hazard = -alpha' = 1; ratio v1/true = alpha_t = 1/2 at t=1/2
+  at t=0.9: true P(masked) = 0.9000; v1-claimed P(masked) = 0.5934 (abs error = 0.3066)
+
+Closed-form check over t in {0.25, 0.50, 0.75}:
+  t=0.25: v1=0.221199 vs true=0.250000 (diff=0.028801)
+  t=0.50: v1=0.393469 vs true=0.500000 (diff=0.106531)
+  t=0.75: v1=0.527633 vs true=0.750000 (diff=0.222367)
+
+VERDICT: v1 rate matrix alpha'(1 m^T - I) has negative off-diagonal rates and wrong hazard magnitude; true generator is (alpha'/alpha)(I - 1 m^T) (v2 fix).

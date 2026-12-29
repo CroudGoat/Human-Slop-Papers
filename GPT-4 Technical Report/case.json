@@ -1,0 +1,30 @@
+{
+  "title": "GPT-4 Technical Report",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2303.08774",
+  "pinned_ref": "arXiv:2303.08774v6",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "USA Biolympiad Semifinal Exam 2020 row: 3.00% of 150 questions = 4.5, and no integer k in {0..150} has |100k/150 - 3.00| <= 0.005 (nearest 4/150 = 2.67%, 5/150 = 3.33%); the partition test gives w*28.89 + (1-w)*58.17 = 57.2916% at the row's own w = 3.00%, strictly below the printed overall 58.17%, which is a digit-for-digit copy of the non-contaminated score.",
+    "control": "Across all 48 Table 10 rows, 47 admit an exact integer contaminated count at the printed 0.01% precision (e.g. LSAT 39/100 = 39.00%, AMC 1/25 = 4.00%); the USA Biolympiad row is the only GRIM violation, and any positive contamination weight keeps the mixture strictly below 58.17%.",
+    "data_integrity": "Exact fractions.Fraction arithmetic: the mixture 3/100*28.89 + 97/100*58.17 = 143229/2500 = 57.2916 exactly, and all 48 rows' feasible-count scans use exact rational comparisons."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "The USA Biolympiad Semifinal Exam 2020 row of Table 10 (150 questions, 3.00% contamination, overall 58.17%, non-contaminated 58.17%, contaminated-only 28.89%) is an internally consistent record of a single evaluation (arXiv:2303.08774v6 App. C.1).",
+    "corrected_statement": "The row is impossible for any positive contamination weight and any integer contaminated count: 3.00% of 150 questions is 4.5 (no integer k matches at 0.01% precision), and any mixture w*28.89 + (1-w)*58.17 with w > 0 is strictly below the printed overall 58.17%, which copies the non-contaminated score verbatim.",
+    "formal_lean": "formal/lean/GPT4Table10.lean"
+  }
+}

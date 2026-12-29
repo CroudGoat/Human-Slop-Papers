@@ -1,0 +1,44 @@
+==============================================================================
+Batch Normalization (arXiv:1502.03167v3, Sec 3.1 & Algorithm 1, eps=1e-5)
+==============================================================================
+
+Case A: near-constant feature (Var = 1.25e-8)
+  E[x] (batch mean)        = 0.000000e+00
+  Var[x] (batch)           = 1.250000e-08
+  paper gamma=sqrt(Var)    = 1.118034e-04, beta = 0.000000e+00
+  max |y - x|              = 1.447000e-04  (max rel err = 96.4667%)
+  gain sqrt(Var/(Var+eps)) = 0.035333  (gain check: PASS (< 1e-12))
+  (1/m) sum xhat^2         = 1.248439e-03  (paper claims 1.0)
+  control gamma=sqrt(Var+eps) = 3.164253e-03: identity check PASS (< 1e-12)
+
+Case B: offset feature (Var = 2.5e-10)
+  E[x] (batch mean)        = 1.000002e+00
+  Var[x] (batch)           = 2.187500e-10
+  paper gamma=sqrt(Var)    = 1.479020e-05, beta = 1.000002e+00
+  max |y - x|              = 2.239477e-05  (max rel err = 0.0022%)
+  gain sqrt(Var/(Var+eps)) = 0.004677  (gain check: PASS (< 1e-12))
+  (1/m) sum xhat^2         = 2.187452e-05  (paper claims 1.0)
+  control gamma=sqrt(Var+eps) = 3.162312e-03: identity check PASS (< 1e-12)
+
+Case C (control regime): Var = 1.25 >> eps (claim nearly holds)
+  E[x] (batch mean)        = 0.000000e+00
+  Var[x] (batch)           = 1.250000e+00
+  paper gamma=sqrt(Var)    = 1.118034e+00, beta = 0.000000e+00
+  max |y - x|              = 5.999964e-06  (max rel err = 0.0004%)
+  gain sqrt(Var/(Var+eps)) = 0.999996  (gain check: PASS (< 1e-12))
+  (1/m) sum xhat^2         = 9.999920e-01  (paper claims 1.0)
+  control gamma=sqrt(Var+eps) = 1.118038e+00: identity check PASS (< 1e-12)
+
+==============================================================================
+Attenuation 1 - sqrt(Var/(Var+eps)) vs Var (eps = 1e-5):
+  Var= 1.00e-02: gain=0.999500  signal_lost=  0.05%  norm_var=9.990010e-01 (claimed 1)
+  Var= 1.00e-03: gain=0.995037  signal_lost=  0.50%  norm_var=9.900990e-01 (claimed 1)
+  Var= 1.00e-04: gain=0.953463  signal_lost=  4.65%  norm_var=9.090909e-01 (claimed 1)
+  Var= 1.00e-05: gain=0.707107  signal_lost= 29.29%  norm_var=5.000000e-01 (claimed 1)
+  Var= 1.00e-06: gain=0.301511  signal_lost= 69.85%  norm_var=9.090909e-02 (claimed 1)
+  Var= 1.00e-08: gain=0.031607  signal_lost= 96.84%  norm_var=9.990010e-04 (claimed 1)
+  Var= 1.00e-10: gain=0.003162  signal_lost= 99.68%  norm_var=9.999900e-06 (claimed 1)
+  Var= 1.25e-08: gain=0.035333  signal_lost= 96.47%  norm_var=1.248439e-03 (claimed 1)
+
+Data integrity (exact rational Case A): Var=1/80000000, Var/(Var+eps)=1/801 (< 1)
+VERDICT: paper's gamma=sqrt(Var) fails identity whenever Var > 0 and eps > 0; exact identity needs gamma=sqrt(Var+eps).

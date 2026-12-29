@@ -1,0 +1,35 @@
+Llama 3 Herd of Models (arXiv:2407.21783v3), Table 5 (Sec. 3.3.4, p.12)
+sum of printed Interruption Count column = 419 (== 419 : True)
+sum of printed '% of Interruptions' column = 94.9% (should be 100)
+
+component                        count   printed   count/419  verdict
+Faulty GPU                         148     30.1%     35.322%  MISMATCH
+GPU HBM3 Memory                     72     17.2%     17.184%  ok
+Software Bug                        54     12.9%     12.888%  ok
+Network Switch/Cable                35      8.4%      8.353%  ok
+Host Maintenance                    32      7.6%      7.637%  ok
+GPU SRAM Memory                     19      4.5%      4.535%  ok
+GPU System Processor                17      4.1%      4.057%  ok
+NIC                                  7      1.7%      1.671%  ok
+NCCL Watchdog Timeouts               7      1.7%      1.671%  ok
+Silent Data Corruption               6      1.4%      1.432%  ok
+GPU Thermal Interface + Sensor       6      1.4%      1.432%  ok
+SSD                                  3      0.7%      0.716%  ok
+Power Supply                         3      0.7%      0.716%  ok
+Server Chassis                       2      0.5%      0.477%  ok
+IO Expansion Board                   2      0.5%      0.477%  ok
+Dependency                           2      0.5%      0.477%  ok
+CPU                                  2      0.5%      0.477%  ok
+System Memory                        2      0.5%      0.477%  ok
+
+exactly 1 of 18 rows violate % = count/419: ['Faulty GPU']
+  Faulty GPU: 148/419 = 14800/419 = 35.3222% != printed 30.1% (delta -5.2222 pp)
+17/18 rows match count/419 at the printed precision: True
+
+prose: 'GPU issues ... accounting for 58.7% of all unexpected issues'
+  sum of printed GPU percentages = 58.7% -> equals printed 58.7% : True
+  sum of GPU counts = 268; 268/419 = 268/419 = 63.9618%
+  => the prose figure is the sum of the (wrong) printed percentages,
+     so the count column and the percentage column cannot both hold.
+
+PASS (< 1e-12)  [all assertions exact rational arithmetic]

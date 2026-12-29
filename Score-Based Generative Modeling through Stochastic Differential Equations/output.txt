@@ -1,0 +1,19 @@
+Score-SDE Appendix 'Ancestral sampling for SMLD models' - sign counterexample
+------------------------------------------------------------------------------
+Setup: 1D, sigma_(i-1)^2 = 1, sigma_i^2 = 2, x_0 = 0, z = 1 => x_i = sqrt(2) = 1.414214
+
+Exact posterior mean E[x_(i-1) | x_i, x_0] = 1/sqrt(2) = 0.707107
+Loss-optimal mean from paper's own loss    = 0.707107 (matches posterior: PASS (< 1e-12))
+
+Paper's parameterization with CLAIMED sign s = +z/sigma_i:
+  mu_claimed = x_i + Delta*(+z/sigma_i) = 3/sqrt(2) = 2.121320
+  |mu_claimed - x_0| = 2.121320 > |x_i - x_0| = 1.414214 (moves FARTHER from data, 3x posterior)
+  paper's squared loss at mu_claimed = 2.000000
+
+Matched control with CORRECTED sign s = -z/sigma_i (= grad_x log p(x_i|x_0)):
+  mu_correct = x_i + Delta*(-z/sigma_i) = 1/sqrt(2) = 0.707107
+  matches exact posterior mean: PASS (< 1e-12)
+  paper's squared loss at mu_correct = 0.000000 (PASS (< 1e-12))
+
+Data integrity: exact distance ratio |mu_claimed - x_0| / |post_mean - x_0| = 3 (overshoots data)
+VERDICT: claiming s_theta estimates +z/sigma_i reverses the denoising score sign (-z/sigma_i).

@@ -1,0 +1,30 @@
+{
+  "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1502.03167",
+  "pinned_ref": "arXiv:1502.03167v3",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With eps=1e-5 in Algorithm 1 and Case A [-1.5e-4, -0.5e-4, 0.5e-4, 1.5e-4] (Var=1.25e-8), setting the paper's gamma=sqrt(Var)=1.118034e-4 and beta=0 yields gain sqrt(Var/(Var+eps))=0.035333 (96.4667% relative attenuation, max |y-x|=1.447000e-4) and normalized variance (1/m) sum xhat^2 = 1.248439e-3 (claimed 1.0).",
+    "control": "Setting gamma=sqrt(Var+eps)=3.164253e-3 on the identical Case A batch recovers exact identity (max |y-x| < 1e-12); in Case C (Var=1.25 >> eps=1e-5), the paper's formula has gain 0.999996.",
+    "data_integrity": "Exact rational check on Case A verifies mu=0, Var=1/80000000, and Var/(Var+eps)=1/801 < 1 identically."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Under Algorithm 1 with numerical-stability constant eps > 0, setting gamma^(k) = sqrt(Var[x^(k)]) and beta^(k) = E[x^(k)] (Sec. 3.1) recovers the original activations y = x and yields unit normalized variance.",
+    "corrected_statement": "Because Algorithm 1 normalizes by sqrt(Var[x] + eps), setting gamma = sqrt(Var[x]) attenuates non-constant activations by sqrt(Var/(Var+eps)) < 1; exact identity y = x holds if and only if gamma = sqrt(Var[x] + eps).",
+    "formal_lean": "formal/lean/BatchNormIdentity.lean"
+  }
+}

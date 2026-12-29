@@ -1,0 +1,16 @@
+1) Rectified-flow check: max |Z_1 - Z_0| over 200 RK4 trajectories (n=4000): PASS (< 1e-12)
+   -> Z_1 = Z_0 analytically via Z(t) = Z_0 * sqrt(W_t), so E||Z_1 - Z_0||^2 = 0.
+
+2) Monte Carlo (M=200000): E[(X1-X0)^2] = 2.0107 (exact 2.0000)
+   E|X1-X0| = 1.1316 (exact 2/sqrt(pi) = 1.1284)
+
+3) S(Z) by quadrature     = 0.429204  (exact 2 - pi/2 = 0.429204)
+   V((X0,X1)) quadrature  = 1.570796  (exact pi/2     = 1.570796)
+
+4) Eq. `diff` comparison (1D iid N(0,1)):
+   CONTROL (squared LHS): E||X1-X0||^2 - E||Z1-Z0||^2 = 2.000000 vs S+V = 2.000000 -> PASS (< 1e-12)
+   PRINTED (unsquared):   E||X1-X0||   - E||Z1-Z0||   = 1.128379 vs S+V = 2.000000 -> FALSIFIED
+   Ratio printed-LHS / (S+V) = 0.564190 (= 1/sqrt(pi) != 1)
+
+5) Data integrity (exact Rademacher coupling): unsquared LHS = 1 != squared LHS = 2
+VERDICT: Eq. `diff` as printed omits squares on the LHS norms and fails both in N(0,1) and discrete couplings.

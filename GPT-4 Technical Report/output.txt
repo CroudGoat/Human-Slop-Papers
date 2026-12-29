@@ -1,0 +1,23 @@
+GPT-4 Technical Report (arXiv:2303.08774v6), Table 10 (App. C.1)
+row as printed: USA Biolympiad Semifinal Exam 2020, 150 questions,
+  3.00% contamination, overall 58.17%, non-contaminated 58.17%,
+  contaminated-only 28.89%
+
+(A) GRIM count test: 3.00% of 150 = 9/2 questions (integer : False)
+    k with |100k/150 - 3.00| <= 0.005 : []
+      nearest feasible: 4/150 = 8/3 = 2.6667%
+      nearest feasible: 5/150 = 10/3 = 3.3333%
+    -> no integer contaminated count prints 3.00% at 0.01 precision.
+    baseline over all 48 rows: 47/48 admit an exact
+    integer contaminated count; violations: [('USA Biolympiad Semifinal Exam 2020', 150, '3.00')]
+
+(B) partition test (independent of scoring granularity):
+    contaminated-only = 28.89%; non-contaminated = 58.17%
+    mixture with the row's own w=3.00%: 3/100*2889/100 + 97/100*5817/100 = 143229/2500 = 57.2916%
+    printed overall = 58.17% (delta +0.8784 pp from the mixture)
+    for any w > 0 with contaminated < non-contaminated, the mixture is
+    strictly below 58.17%; yet the printed overall is a
+    digit-for-digit copy of the non-contaminated score.
+    both printed columns cannot be true for any positive weight.
+
+PASS (< 1e-12)  [all assertions exact rational arithmetic]

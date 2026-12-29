@@ -1,0 +1,30 @@
+{
+  "title": "Gemma 3 Technical Report",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2503.19786",
+  "pinned_ref": "arXiv:2503.19786v1",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 6 vs Table 18 (IT models, zero-shot, one protocol per benchmark per Table 21): MATH and GMMLU-Lite agree digit-for-digit for all 4 models, but LiveCodeBench contradicts for every model (1.9/12.6/24.6/29.7 vs 5.0/23.0/32.0/39.0, largest gap +10.4 at 4B, +9.3 at 27B) and HiddenMath contradicts for every model (15.8/43.0/54.5/60.3 vs 15.0/42.0/51.0/56.0).",
+    "control": "The MATH (48.0/75.6/83.8/89.0) and GMMLU-Lite (34.2/54.5/69.5/75.1) rows are identical across both tables for all 4 models, confirming the two tables report the same run and the mismatch is cell-specific rather than a wholesale table swap.",
+    "data_integrity": "Exact fractions.Fraction deltas per cell: 8 of 16 shared cells identical, 8 contradictory; each delta is an exact rational (e.g. 39.0 - 29.7 = 93/10 = +9.3 points)."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Table 6 (p.5) and Table 18 (p.22) of arXiv:2503.19786v1 report the same evaluation results for the same (model, benchmark, protocol) cells of the instruction-tuned Gemma 3 models.",
+    "corrected_statement": "Only MATH and GMMLU-Lite agree across the two tables; the LiveCodeBench and HiddenMath cells contradict for every model (up to 10.4 points), so at least one of the two tables is wrong for those 8 cells. Which table is correct is outside the scope of this record.",
+    "formal_lean": "formal/lean/Gemma3TableMismatch.lean"
+  }
+}

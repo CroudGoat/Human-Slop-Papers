@@ -1,0 +1,19 @@
+Hard Negative Samples (arXiv:2010.04592v2) App. 'Analysis of Hard Sampling'
+t = 0.5, Q = 1: sphere radius 1/t = 2.0, |f.f'| <= 1/t^2 = 4.0
+
+true floor    (Q+1)e^(-1/t^2) = 0.036631
+claimed floor (Q+1)e^(-1/t)   = 0.270671
+claimed floor is NOT a floor (true < claimed) : True
+
+admissible pair: A = 0.035631 (below claimed floor: True), B = 0.036631
+actual    |log A - log B|        = 0.027679
+claimed   (e^(1/t)/(Q+1))|A-B|   = 0.003695
+LIPSCHITZ STEP VIOLATED (actual > claimed) : True
+violation ratio actual/claimed   = 7.49x
+
+Sanity checks on the real exp/log identities used:
+  e^(1/t) * e^(-1/t) = 1 : PASS (< 1e-12)
+  e^(1/t^2) * e^(-1/t^2) = 1 : PASS (< 1e-12)
+  local slope 1/B = 27.299075 > claimed constant 3.694528 : True
+
+PASS (< 1e-12)  [all float residuals asserted below 1e-12]

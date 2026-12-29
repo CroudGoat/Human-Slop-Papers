@@ -17,4 +17,4 @@
   d= 256: LHS=0.922237 > paper_RHS=0.868589 (x1.062); corrected_RHS=0.932588 (True)
 
 === Data Integrity Check: Real q, k realizability ===
-  closed-form diff = 2.11e-15, real RoPE score diff = 7.11e-15
+  closed-form diff < 1e-12: PASS, real RoPE score diff < 1e-12: PASS

@@ -1,0 +1,30 @@
+{
+  "title": "Spectral Normalization for Generative Adversarial Networks",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1802.05957",
+  "pinned_ref": "arXiv:1802.05957v1",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "For a 3x3 all-ones conv kernel (N=8), reshaping to 1x9 gives sigma(reshape W)=3.000000, whereas true Toeplitz operator norm is sigma(T)=9.000000 (circular, ratio 3.000000) and 8.290859 (zero-pad 'same', ratio 2.763620, reaching 2.981915 at N=32). Across 3x3 kernels, sigma(T)/sigma(W) spans 1.0000 (center delta) to 3.0000 (all-ones/checkerboard), with Sobel edges at 2.3094 and uniform noise at 1.6941, refuting footnote 3's constant K.",
+    "control": "Normalizing by the true Toeplitz operator norm sigma(T)=9 gives sigma(T_norm)=1.000000 (1-Lipschitz PASS < 1e-12); for the 3x3 center-delta kernel, sigma(T)=sigma(reshape W)=1.000000 (exact match).",
+    "data_integrity": "Adjoint identity <Th,y> = <h,T^T y> passes to <1e-12; exact rational check confirms (T*1)_00 = 9 = k^2 vs sigma(reshape W) = 3 = k (ratio Fraction(9,3) = 3) for circular all-ones convolution."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Normalizing convolutional weights W by sigma(reshape W) (Sec. 2.1 Eq. 4-5, Sec. 4.1 fn. 3) bounds ||f||_Lip <= 1 and differs from the true convolutional operator norm only by a predefined constant K.",
+    "corrected_statement": "Convolutional layers act as padded-Toeplitz linear operators T whose spectral norm sigma(T) depends on kernel structure and padding; for a k x k all-ones kernel under circular padding sigma(T)/sigma(reshape W) = k (k=3 here), and exact 1-Lipschitzness requires dividing by sigma(T).",
+    "formal_lean": "formal/lean/SpectralNormConv.lean"
+  }
+}

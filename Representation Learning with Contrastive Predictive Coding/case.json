@@ -1,0 +1,30 @@
+{
+  "title": "Representation Learning with Contrastive Predictive Coding",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1807.03748",
+  "pinned_ref": "arXiv:1807.03748v1",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Noisy-copy counterexample X~Bernoulli(1/2), p(c=x)=9/10: outcome (x=1,c=0) has joint probability 1/20 > 0 yet p(x=1|c=0) = (1/20)/(1/2) = 1/10 < 1/2 = p(x=1); the violated event has total probability 1/10.",
+    "control": "Perfect copy channel (p(c=x)=1): every positive-probability outcome satisfies p(x|c) = 1 >= 1/2 = p(x), so the violation comes from finite channel noise, not from the sampling wording.",
+    "data_integrity": "Exact fractions.Fraction joint distribution verified to sum to 1 (cells 9/20, 1/20, 1/20, 9/20); conditional and marginal values are exact rationals, no floating point involved."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "p(x_{t+k}|c_t) >= p(x_{t+k}) pointwise when x_{t+k} and c_t are sampled from their joint distribution (arXiv:1807.03748v1 Appendix A.1, justification for the >= step of Equation (12)).",
+    "corrected_statement": "Only the expectation identity E[p(x|c)/p(x)] = 1 holds in general; the pointwise claim fails on positive-probability events (here probability 1/10). The final InfoNCE bound I(x;c) >= log(N) - L_N^opt is true but requires the Poole et al. (arXiv:1905.06922 eq. 15) argument; v2 silently deleted the false sentence.",
+    "formal_lean": "formal/lean/CPCInfoNCE.lean"
+  }
+}

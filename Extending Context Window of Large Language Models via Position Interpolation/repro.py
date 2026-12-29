@@ -78,8 +78,9 @@ def main() -> None:
         abs(rope_score(s, 0.0) - a_s),
         abs(rope_score(1.0, 0.0) - a_s2),
     )
-    print(f"  closed-form diff = {abs(closed - lhs):.2e}, real RoPE score diff = {max_diff:.2e}")
-    assert max_diff < 1e-9
+    assert abs(closed - lhs) < 1e-12
+    assert max_diff < 1e-12
+    print("  closed-form diff < 1e-12: PASS, real RoPE score diff < 1e-12: PASS")
 
 
 if __name__ == "__main__":

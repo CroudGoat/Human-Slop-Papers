@@ -1,0 +1,30 @@
+{
+  "title": "Contrastive Learning with Hard Negative Samples",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2010.04592",
+  "pinned_ref": "arXiv:2010.04592v2",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "At t=0.5, Q=1: true attainable log-argument floor (Q+1)e^{-1/t^2} = 2e^{-4} = 0.036631 < claimed floor (Q+1)e^{-1/t} = 2e^{-2} = 0.270671; admissible pair A = 0.035631, B = 0.036631 gives |log A - log B| = 0.027679 > claimed bound (e^{1/t}/(Q+1))|A-B| = 0.003695, a 7.49x violation; local slope 1/B = 27.299075 > claimed constant 3.694528.",
+    "control": "The paper's own next line |f(x)^T f(x^-)| <= 1/t^2 is respected by the witness (antipodal positive pair and negatives at the Cauchy-Schwarz bound on the radius-2 sphere), and the identities e^{1/t}*e^{-1/t} = 1 and e^{1/t^2}*e^{-1/t^2} = 1 each hold to < 1e-12, confirming the setup uses the real exp/log consistently.",
+    "data_integrity": "All displayed floors, pair values and gaps are printed at 6 decimals from double-precision exp/log; every float identity is asserted below 1e-12 and reported as PASS (< 1e-12), so Python 3.10 and 3.12 produce byte-identical output."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "On the hypersphere of radius 1/t the log argument is restricted to values greater than (Q+1)e^{-1/t}, so the logarithm is Lipschitz with parameter e^{1/t}/(Q+1) (arXiv:2010.04592v2, Analysis of Hard Sampling).",
+    "corrected_statement": "The same sphere admits inner products down to -1/t^2 (the paper's own bound two lines later), so the attainable argument floor is (Q+1)e^{-1/t^2} < (Q+1)e^{-1/t} for t < 1, and the claimed Lipschitz constant is violated by attainable admissible pairs (7.49x at t=0.5, Q=1). A valid constant is e^{1/t^2}/(Q+1); the proposition's conclusion remains true.",
+    "formal_lean": "formal/lean/HardNegLipschitz.lean"
+  }
+}

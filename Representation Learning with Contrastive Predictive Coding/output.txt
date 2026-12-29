@@ -1,0 +1,27 @@
+CPC v1 App. A.1 claim: p(x_{t+k}|c_t) >= p(x_{t+k}) for (x,c) from the joint
+Counterexample: X ~ Bernoulli(1/2), noisy copy C with p(c=x)=9/10
+
+joint distribution sums to 1: True
+  p(x=0, c=0) = 9/20
+  p(x=0, c=1) = 1/20
+  p(x=1, c=0) = 1/20
+  p(x=1, c=1) = 9/20
+
+p(c=0)                     = 1/2
+p(x=1)                     = 1/2
+p(x=1|c=0)                 = 1/10   (= 0.1)
+joint outcome p(x=1, c=0)  = 1/20 > 0 : True
+CLAIM VIOLATED: p(x=1|c=0) < p(x=1) : True
+violated outcomes: [(0, 1), (1, 0)]
+P(pointwise claim fails at the sampled (x,c)) = 1/10 > 0 : True
+
+Control (perfect copy channel, p(c=x)=1):
+  p(x=0, c=0) = 1/2: p(x|c) = 1 >= p(x) = 1/2 : True
+  p(x=1, c=1) = 1/2: p(x|c) = 1 >= p(x) = 1/2 : True
+  all positive-probability outcomes satisfy the claim (channel noise 0).
+
+Side note: the final InfoNCE bound I(x;c) >= log(N) - L_N^opt is still
+TRUE (proven by Poole et al., arXiv:1905.06922 eq. 15); only the v1
+justification sentence above is false, and v2 deleted it silently.
+
+PASS (< 1e-12)  [all assertions exact rational arithmetic]

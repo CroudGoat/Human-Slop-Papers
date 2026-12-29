@@ -1,0 +1,33 @@
+{
+  "title": "Simple and Effective Masked Diffusion Language Models",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2406.07524",
+  "pinned_ref": "arXiv:2406.07524v1",
+  "status": "mathematical-property",
+  "upstream_links": [
+    "https://arxiv.org/abs/2406.07524v2"
+  ],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Under schedule alpha(t)=1-t (alpha'=-1), v1's claimed R_t = alpha'_t (1 m^T - I) gives negative token->mask rate -1.0 (invalid CTMC) and Euler P(masked at t=0.5)=-0.648701 (or 1-exp(-0.5)=0.393469 under positive hazard -alpha'); at t=0.9, claimed 1-exp(-0.9)=0.5934 vs true 1-alpha(0.9)=0.9000 (abs error 0.3066).",
+    "control": "The v2 corrected generator R_t = (alpha'_t / alpha_t)(I - 1 m^T) has valid nonnegative masking hazard 1/(1-t) and Euler integration (M=10000) yields P(masked at t=0.5)=0.500013, matching the discrete Eq.(2) chain 0.500000 (PASS < 1e-12).",
+    "data_integrity": "Exact algebraic relation R_v1(t) = -alpha_t * R_v2(t) verified (ratio 1/2 at t=1/2 for hazard magnitudes 1 vs 2), and discrete Eq.(2) chain preserves p_mask(t)=1-alpha(t) to <1e-12."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "The forward absorbing diffusion process q(z_t|x) = Cat(alpha_t x + (1-alpha_t) m) corresponds to the CTMC rate matrix R_t = alpha'_t (1 m^T - I) (arXiv:2406.07524v1 Sec. 6).",
+    "corrected_statement": "Because alpha'_t < 0, alpha'_t (1 m^T - I) has negative off-diagonal rates and misses the 1/alpha_t hazard normalization; the valid CTMC generator of q(z_t|x) is R_t = (alpha'_t / alpha_t)(I - 1 m^T) (adopted in arXiv:2406.07524v2).",
+    "formal_lean": "formal/lean/MDLMRateMatrix.lean"
+  }
+}

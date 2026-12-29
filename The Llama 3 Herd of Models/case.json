@@ -1,0 +1,30 @@
+{
+  "title": "The Llama 3 Herd of Models",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2407.21783",
+  "pinned_ref": "arXiv:2407.21783v3",
+  "status": "unreported",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 5 interruption counts sum to exactly 419 and 17/18 rows match count/419 at 0.1% precision, but Faulty GPU prints 30.1% instead of 148/419 = 35.322% (-5.222 pp), so the % column sums to 94.9%; the prose GPU share 58.7% equals the sum of the wrong printed GPU cells while the counts give 268/419 = 63.962%.",
+    "control": "The other 17 rows (GPU HBM3 Memory 17.2 vs 17.184, Software Bug 12.9 vs 12.888, ..., System Memory 0.5 vs 0.477) all satisfy |count/419 - printed| <= 0.05, isolating the defect to the single Faulty GPU cell.",
+    "data_integrity": "Exact fractions.Fraction arithmetic over all 18 transcribed rows: count total 419, percentage-column total 94.9, GPU count subtotal 268, and each row's exact count/419 value are computed as rationals with no floating point."
+  },
+  "verdict": {
+    "result": "benchmark-bug-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "Table 5's '% of Interruptions' column equals each cause's interruption count divided by 419 at the printed precision, and GPU issues account for 58.7% of all unexpected interruptions (arXiv:2407.21783v3 Sec. 3.3.4).",
+    "corrected_statement": "With the counts as printed, the Faulty GPU row must be 35.3% (not 30.1%), the % column sums to 100%, and the GPU share is 268/419 = 63.962%; the printed 30.1% and the prose 58.7% cannot both hold with the count column, and 17 of 18 rows are already consistent so no single reclassification explains the mismatch.",
+    "formal_lean": "formal/lean/Llama3Table5.lean"
+  }
+}

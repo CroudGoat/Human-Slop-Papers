@@ -1,0 +1,30 @@
+{
+  "title": "Score-Based Generative Modeling through Stochastic Differential Equations",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2011.13456",
+  "pinned_ref": "arXiv:2011.13456v2",
+  "status": "mathematical-property",
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "repro.py"
+    ],
+    "expected_file": "output.txt",
+    "deterministic": true,
+    "timeout_sec": 60
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "At sigma_{i-1}^2=1, sigma_i^2=2, x_0=0, z=1 (x_i=sqrt(2)=1.414214), the paper's claimed sign s_theta = +z/sigma_i gives mu_claimed = 3/sqrt(2) = 2.121320 (moving farther from x_0=0 than x_i, 3x the exact posterior mean 0.707107) with paper loss 2.000000.",
+    "control": "Using the corrected denoising score sign s_theta = -z/sigma_i = -1/sqrt(2) yields mu_correct = 1/sqrt(2) = 0.707107, matching exact posterior mean E[x_{i-1}|x_i,x_0] and attaining zero loss (PASS < 1e-12).",
+    "data_integrity": "Exact algebraic identity verifies loss-optimal mean x_i - ((sigma_i^2 - sigma_{i-1}^2)/sigma_i) z coincides with posterior mean (sigma_{i-1}^2/sigma_i^2)x_i + (1 - sigma_{i-1}^2/sigma_i^2)x_0 identically, forcing s_theta = -z/sigma_i and exact overshoot ratio 3."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "lean4-verified",
+    "false_statement": "In Appendix 'Ancestral sampling for SMLD models' (arXiv:2011.13456v2), the mean parameterization mu_theta(x_i, i) = x_i + (sigma_i^2 - sigma_{i-1}^2) s_theta(x_i, i) has s_theta(x_i, i) estimating +z / sigma_i.",
+    "corrected_statement": "Minimizing the paper's own SMLD loss forces mu_theta^* = x_i - ((sigma_i^2 - sigma_{i-1}^2)/sigma_i) z, which equals the Gaussian posterior mean and requires s_theta(x_i, i) to estimate the denoising score -z / sigma_i.",
+    "formal_lean": "formal/lean/ScoreSDESign.lean"
+  }
+}

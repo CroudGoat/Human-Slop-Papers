@@ -1,0 +1,52 @@
+==============================================================================
+Spectral Normalization (arXiv:1802.05957v1, Sec 2.1 Eq.(4)-(5) & Sec 4.1 fn.3)
+==============================================================================
+Adjoint check (<Th, y> vs <h, T^T y>): PASS (< 1e-12)
+
+  circular padding (exact eigenvector 1): d_in=1 d_out=1 k=3 N=8 all-ones kernel
+    sigma(reshape W)           = 3.000000
+    sigma(T) (power iteration) = 9.000000
+    witness ||T*1||/||1||      = 9.000000
+    sigma(T)/sigma(reshape W)  = 3.000000 (predicted k=3)
+    after Eq.(4): layer Lip    = 3.000000 vs claimed bound 1.000000
+    exact rational check: (T*1)_00 = 9, sigma(reshape W) = 3, ratio = 3
+
+  zero padding 'same' (paper setting): d_in=1 d_out=1 k=3 N=8 all-ones kernel
+    sigma(reshape W)           = 3.000000
+    sigma(T) (power iteration) = 8.290859
+    witness ||T*1||/||1||      = 7.750000
+    sigma(T)/sigma(reshape W)  = 2.763620 (predicted k=3)
+    after Eq.(4): layer Lip    = 2.763620 vs claimed bound 1.000000
+
+  multi-channel circular: d_in=2 d_out=2 k=3 N=8 all-ones kernel
+    sigma(reshape W)           = 6.000000
+    sigma(T) (power iteration) = 18.000000
+    witness ||T*1||/||1||      = 18.000000
+    sigma(T)/sigma(reshape W)  = 3.000000 (predicted k=3)
+    after Eq.(4): layer Lip    = 3.000000 vs claimed bound 1.000000
+
+Zero padding, all-ones 3x3 kernel vs feature-map size N:
+  N= 8: sigma(T)=8.290859  ratio sigma(T)/sigma(W)=2.763620
+  N=16: sigma(T)=8.796837  ratio sigma(T)/sigma(W)=2.932279
+  N=32: sigma(T)=8.945745  ratio sigma(T)/sigma(W)=2.981915
+
+Violation factor vs kernel size k (circular padding, 1 channel, all-ones):
+  k=2: sigma(T)= 4.0000  sigma(reshape W)= 2.0000  ratio=2.0000
+  k=3: sigma(T)= 9.0000  sigma(reshape W)= 3.0000  ratio=3.0000
+  k=4: sigma(T)=16.0000  sigma(reshape W)= 4.0000  ratio=4.0000
+  k=5: sigma(T)=25.0000  sigma(reshape W)= 5.0000  ratio=5.0000
+  k=6: sigma(T)=36.0000  sigma(reshape W)= 6.0000  ratio=6.0000
+
+Footnote 3 test ('only differ by some predefined K', k=3 circular):
+  all-ones        : sigma(W)= 3.0000  sigma(T)= 9.0000  ratio=3.0000
+  centre delta    : sigma(W)= 1.0000  sigma(T)= 1.0000  ratio=1.0000
+  horizontal edge : sigma(W)= 3.4641  sigma(T)= 8.0000  ratio=2.3094
+  vertical edge   : sigma(W)= 3.4641  sigma(T)= 8.0000  ratio=2.3094
+  checkerboard    : sigma(W)= 3.0000  sigma(T)= 9.0000  ratio=3.0000
+  uniform noise   : sigma(W)= 2.3195  sigma(T)= 3.9295  ratio=1.6941
+
+Matched Control (normalize by true Toeplitz operator norm sigma(T)):
+  all-ones / sigma(T): sigma(T_norm) = 1.000000 (1-Lipschitz PASS (< 1e-12))
+  centre delta (k=3):  sigma(T)/sigma(W) = 1.000000 (exact match PASS (< 1e-12))
+
+VERDICT: SN-normalized 3x3 all-ones conv layer violates 1-Lipschitz bound by 3.000x (circular) / 2.764x (zero pad); ratio varies 1.0000..3.0000 across kernels.
