@@ -3,7 +3,7 @@
   "category": "benchmark",
   "source_url": "https://arxiv.org/abs/2409.12122",
   "pinned_ref": "arXiv:2409.12122v1",
-  "status": "upstream-reported",
+  "status": "unreported",
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -27,7 +27,5 @@
     "corrected_statement": "The Qwen2.5-Math-7B-Instruct CoT Avg. should be 443/7 = 63.2857 (rounds to 63.3); the printed 62.9 violates the 1/10 double-rounding bound by 3.86x while the other 40 rows all satisfy it (39 within ±0.05). The abstract's TIR MATH 85.3 also disagrees with the table's 85.2.",
     "formal_lean": "formal/lean/Qwen25MathTableAvg.lean"
   },
-  "upstream_links": [
-    "https://github.com/QwenLM/Qwen2.5-Math/issues/79"
-  ]
+  "upstream_links": []
 }

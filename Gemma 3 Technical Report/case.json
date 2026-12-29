@@ -3,7 +3,7 @@
   "category": "benchmark",
   "source_url": "https://arxiv.org/abs/2503.19786",
   "pinned_ref": "arXiv:2503.19786v1",
-  "status": "upstream-reported",
+  "status": "unreported",
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -27,7 +27,5 @@
     "corrected_statement": "Only MATH and GMMLU-Lite agree across the two tables; the LiveCodeBench and HiddenMath cells contradict for every model (up to 10.4 points), so at least one of the two tables is wrong for those 8 cells. Which table is correct is outside the scope of this record.",
     "formal_lean": "formal/lean/Gemma3TableMismatch.lean"
   },
-  "upstream_links": [
-    "https://github.com/google-deepmind/gemma/issues/908"
-  ]
+  "upstream_links": []
 }

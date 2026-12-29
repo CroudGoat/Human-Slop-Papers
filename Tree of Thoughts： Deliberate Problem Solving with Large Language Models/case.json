@@ -3,7 +3,7 @@
   "category": "benchmark",
   "source_url": "https://arxiv.org/abs/2305.10601",
   "pinned_ref": "arXiv:2305.10601v2",
-  "status": "upstream-reported",
+  "status": "unreported",
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -27,7 +27,5 @@
     "corrected_statement": "Fifteen of the eighteen cells are exact integer counts under the 500/200/20 denominators, but IO letter 38.7 (=193.5 letters), CoT word 15.6 (=31.2 words), and CoT game 1 (=0.2 games) are unattainable by any integer count within the 1-decimal rounding window, so those three cells cannot come from the stated evaluation.",
     "formal_lean": "formal/lean/ToTCrosswordsGRIM.lean"
   },
-  "upstream_links": [
-    "https://github.com/princeton-nlp/tree-of-thought-llm/issues/86"
-  ]
+  "upstream_links": []
 }

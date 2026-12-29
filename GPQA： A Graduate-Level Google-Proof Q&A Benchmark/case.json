@@ -3,7 +3,7 @@
   "category": "benchmark",
   "source_url": "https://arxiv.org/abs/2311.12022",
   "pinned_ref": "arXiv:2311.12022v1",
-  "status": "upstream-reported",
+  "status": "unreported",
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -27,7 +27,5 @@
     "corrected_statement": "All six cells differ, by +0.60, -0.20, +0.60, +0.10, -0.10 and -0.20 points; Table 3's domain breakdown, whose counts total the printed 546 and whose rounded accuracies force an extended-set mean in [64.8192, 64.9192] and [34.0766, 34.1766], admits Table 2's 64.8 and 34.1 and excludes Table 5's 65.4 and 33.9, so Table 5's two human-validator rows are the ones that disagree with the rest of the paper.",
     "formal_lean": "formal/lean/GPQATableMismatch.lean"
   },
-  "upstream_links": [
-    "https://github.com/idavidrein/gpqa/issues/43"
-  ]
+  "upstream_links": []
 }

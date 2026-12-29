@@ -3,7 +3,7 @@
   "category": "math",
   "source_url": "https://arxiv.org/abs/2502.00883",
   "pinned_ref": "arXiv:2502.00883v4; Theorem 3.1, Eq.(28), Eq.(32), Appendix A",
-  "status": "upstream-reported",
+  "status": "mathematical-property",
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -27,7 +27,5 @@
     "corrected_statement": "L_SimPER is linear in pi_theta with coefficients (pi_rejected - pi_chosen), so its minimizer is the point mass on the token where that coefficient is most negative - which can be a chosen token. In the verified counterexample that minimizer has TV = 1/2 while min TV = 0, so minimizing L_SimPER does not even approximately minimize TV. Eq.(32) fails (-1/2 >= 1/2 is false), and the Appendix A identity is impossible because TV >= 0 while -pi_theta(y_i) < 0 for any pi_theta(y_i) > 0.",
     "formal_lean": "formal/lean/SimPER.lean"
   },
-  "upstream_links": [
-    "https://github.com/tengxiao1/SimPER/issues/7"
-  ]
+  "upstream_links": []
 }

@@ -3,7 +3,7 @@
   "category": "math",
   "source_url": "https://arxiv.org/abs/2010.04592",
   "pinned_ref": "arXiv:2010.04592v2",
-  "status": "upstream-reported",
+  "status": "mathematical-property",
   "repro": {
     "kind": "stdlib",
     "command": [
@@ -27,7 +27,5 @@
     "corrected_statement": "The same sphere admits inner products down to -1/t^2 (the paper's own bound two lines later), so the attainable argument floor is (Q+1)e^{-1/t^2} < (Q+1)e^{-1/t} for t < 1, and the claimed Lipschitz constant is violated by attainable admissible pairs (7.49x at t=0.5, Q=1). A valid constant is e^{1/t^2}/(Q+1); the proposition's conclusion remains true.",
     "formal_lean": "formal/lean/HardNegLipschitz.lean"
   },
-  "upstream_links": [
-    "https://github.com/joshr17/HCL/issues/15"
-  ]
+  "upstream_links": []
 }
